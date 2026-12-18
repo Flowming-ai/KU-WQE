@@ -41,6 +41,7 @@ nav.toc .nav-btn{
 }
 nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
 nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
 main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
 
 /* ---------- 顶部 Hero ---------- */
@@ -181,9 +182,11 @@ figcaption{font-size:13px; color:var(--muted); margin-top:5px}
   <a href="#p7"><span class="n">7</span>软件测试 · EP/BVA · 圈复杂度</a>
   <a href="#p8"><span class="n">8</span>软件演化 · 维护 · Ops 与 Drift</a>
   <a href="#p9"><span class="n">9</span>复用 · CBSE · 分布式与 SOA/REST</a>
+  <a href="#fine-details"><span class="n">★</span>考场高频细节速查</a>
   <div class="nav-tools">
     <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
     <a class="nav-btn primary" href="SE_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn pdf" href="SE_WQE_Mock_Exam.pdf">模拟试卷 PDF（100分/3h）↓</a>
   </div>
 </nav>
 
@@ -2277,6 +2280,369 @@ Draw the <b>Control Flow Graph (CFG)</b>, compute the <b>Cyclomatic Complexity</
   <li>Delete draft prescription <code>D88</code> → <code><b>DELETE</b> /api/prescriptions/drafts/D88</code></li>
 </ul>
 <p><b>(iii) Orchestration vs. Choreography:</b> In <b>Orchestration</b>, a single central coordinator (orchestrator) explicitly invokes and sequences every participating service—easy to monitor and manage error compensation, but introduces a central coordination point. In <b>Choreography</b>, there is no central controller; independent services collaborate by publishing and reacting to asynchronous events—highly decoupled and scalable, but harder to trace end-to-end workflows.</p>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<section class="prob" id="fine-details">
+<h2 class="ph"><span class="pn">★ 考场高频细节</span> 考场高频细粒度考点与易错微知识点速查 <span class="pm">Sommerville 10e + KU 2026 真题微考点全扫盲</span></h2>
+<div class="tags">
+  <span class="tag">易混概念精辨</span>
+  <span class="tag">EARS &amp; INVEST 精准触发器</span>
+  <span class="tag">Use Case / DFD / ER 违规红线</span>
+  <span class="tag">5 大架构 + 8 大模式</span>
+  <span class="tag">4 类维护 &amp; Legacy 2×2</span>
+  <span class="tag">Reuse / CBSE / 分布式 / REST 幂等</span>
+  <span class="tag">DevOps / MLOps &amp; Drift</span>
+  <span class="tag">12 道快问快答</span>
+</div>
+
+<h3 class="sh">一、Sommerville &amp; KU 高频易混概念精准辨析（简答 / 选择必拿满分）</h3>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>高频对比概念对</th><th>精准核心区别（中文秒记）</th><th>Exam-Ready English One-Liner（考场直接背写）</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Verification</b> vs. <b>Validation</b></td>
+      <td>Verification 查“有没有<b>按规格书把软件做对</b>”；Validation 查“有没有<b>做客户真正想要的对的软件</b>”。</td>
+      <td><b>Verification</b> checks whether the software conforms to its specification (<em>building the product right</em>); <b>Validation</b> checks whether it meets the customer's actual needs (<em>building the right product</em>).</td>
+    </tr>
+    <tr>
+      <td><b>Alpha</b> vs. <b>Beta</b> vs. <b>Acceptance</b> Testing</td>
+      <td>Alpha = <b>开发方现场</b>由精选用户测；Beta = <b>客户真实环境</b>由更广泛外部用户测；Acceptance = 客户依据合同验收标准做<b>正式签收测试</b>。</td>
+      <td><b>Alpha testing</b> runs at the developer's site with selected users; <b>Beta testing</b> releases to external users in their own environments; <b>Acceptance testing</b> formally verifies contractual criteria for customer sign-off.</td>
+    </tr>
+    <tr>
+      <td><b>Black-Box</b> vs. <b>White-Box</b> vs. <b>Regression</b> vs. <b>Stress/Performance</b></td>
+      <td>黑盒只看规格（EP/BVA，不看源码）；白盒看源码控制流（CFG/路径/分支覆盖）；回归测试改代码后<b>重跑旧用例防引入新缺陷</b>；压力测试超负载验证<b>优雅降级（fail-soft）</b>。</td>
+      <td><b>Black-box</b> derives tests solely from specifications (EP/BVA); <b>White-box</b> inspects internal code paths (CFG/\(V(G)\)); <b>Regression testing</b> re-runs existing tests after changes to detect unintended side effects; <b>Stress testing</b> pushes beyond peak load to verify fail-soft behavior.</td>
+    </tr>
+    <tr>
+      <td><b>Fault</b> vs. <b>Error</b> vs. <b>Failure</b></td>
+      <td>因果链：人犯错（Mistake）→ 代码静态缺陷（<b>Fault/Defect</b>）→ 运行时错误内部状态（<b>Error</b>）→ 外部可观测偏离规格（<b>Failure</b>）。测试暴露 Failure，调试定位并修复 Fault！</td>
+      <td>A human mistake introduces a static <b>fault</b> (defect) in code, which during execution may produce an incorrect internal state (<b>error</b>) that manifests as an externally observable deviation from specification (<b>failure</b>).</td>
+    </tr>
+    <tr>
+      <td><b>Coupling (Low)</b> vs. <b>Cohesion (High)</b></td>
+      <td>好设计永远追求<b>低耦合（模块间依赖弱、修改不波及）</b> + <b>高内聚（模块内部元素紧密聚焦单一职责）</b>。</td>
+      <td>Good modular design seeks <b>low coupling</b> (minimal inter-module dependency so changes stay localized) and <b>high cohesion</b> (elements within a module strongly focused on a single well-defined responsibility).</td>
+    </tr>
+    <tr>
+      <td><b>Refactoring</b> vs. <b>Reengineering</b></td>
+      <td><b>Refactoring（重构）</b>是开发/敏捷中<b>持续、小步、不改变外部行为</b>地改善代码内部结构；<b>Reengineering（再工程）</b>是对<b>遗留系统（legacy）做大规模重组/逆向文档/数据迁移</b>以延长寿命。</td>
+      <td><b>Refactoring</b> makes continuous, small, behavior-preserving internal improvements during development; <b>Reengineering</b> performs large-scale restructuring, redocumentation, or migration of an entire legacy system to extend its operational life.</td>
+    </tr>
+    <tr>
+      <td><b>Throwaway</b> vs. <b>Evolutionary</b> Prototyping</td>
+      <td><b>Throwaway（抛弃型）</b>用来搞清模糊需求，用完<b>必须丢弃</b>（因文档和 NFR 很差，绝不可当成品交付！）；<b>Evolutionary（演化型）</b>以可用版本为起点持续按用户反馈迭代成最终产品。</td>
+      <td><b>Throwaway prototyping</b> rapidly clarifies misunderstood requirements and is then discarded (never shipped due to poor NFRs/structure); <b>Evolutionary prototyping</b> iteratively refines an initial working system with customer feedback into the final product.</td>
+    </tr>
+    <tr>
+      <td><b>Top-Down</b> vs. <b>Bottom-Up</b> vs. <b>Big-Bang</b> Integration</td>
+      <td>自顶向下集成用 <b>Stub（桩，代替未完成下层模块返回假数据）</b>；自底向上集成用 <b>Driver（驱动，调用下层被测模块）</b>；Big-Bang 一次性合入导致故障难以定位。</td>
+      <td><b>Top-down integration</b> uses <b>stubs</b> to simulate unfinished lower modules; <b>Bottom-up integration</b> uses <b>drivers</b> to invoke low-level modules; <b>Big-bang integration</b> combines everything at once, making fault localization very hard.</td>
+    </tr>
+    <tr>
+      <td><b>Static Inspection</b> vs. <b>Dynamic Testing</b></td>
+      <td>静态评审/走查<b>不运行代码</b>（可检查需求、设计、代码风格、可维护性，一次发现多个错误且无级联遮蔽）；动态测试必须运行程序，仅能证明存在错误而<b>不能证明无错误</b>。</td>
+      <td><b>Static inspections</b> examine artifacts without execution (finding multiple faults without masking and checking NFRs like readability), whereas <b>dynamic testing</b> executes the system to observe failures and can never prove the absence of faults.</td>
+    </tr>
+    <tr>
+      <td><b>Sprint Review</b> vs. <b>Sprint Retrospective</b></td>
+      <td>Review（评审会）面对<b>干系人演示产品增量</b>并调整 Product Backlog（关注 <em>What was built</em>）；Retrospective（回顾会）仅团队内部复盘<b>过程与协作改进</b>（关注 <em>How we worked</em>）。</td>
+      <td>A <b>Sprint Review</b> inspects the shippable product increment with stakeholders to adapt the Product Backlog, whereas a <b>Sprint Retrospective</b> is an internal team meeting to improve the engineering process and collaboration.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="trap">
+  <span class="nt">高危过程细节补充：</span>
+  (1) <b>RUP（Rational Unified Process）四大阶段</b>：<em>Inception</em>（立项）→ <em>Elaboration</em>（细化架构）→ <em>Construction</em>（构造）→ <em>Transition</em>（移交部署）。
+  (2) <b>XP（Extreme Programming）高频实践</b>：<em>Pair Programming</em>（结对编程）、<em>TDD</em>（测试先于代码）、<em>Continuous Integration</em>（持续集成）、<em>Collective Ownership</em>（代码集体所有权）、<em>Sustainable Pace</em>（反对长期加班）。
+  (3) <b>Scrum 角色红线</b>：<b>Product Owner</b> 负责产品价值与 Backlog 优先级（不是项目经理）；<b>Scrum Master</b> 是流程教练与障碍清除者（<b>不是团队老板</b>，不分配具体编程任务！）。
+</div>
+
+<h3 class="sh">二、需求工程与建模红线（FR/NFR 边界 · EARS · INVEST · Use Case · DFD · ER）</h3>
+
+<h4>1. FR vs. NFR（Product / Organisational / External）边界判定表</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>类别</th><th>判定准则</th><th>易错边界案例（考场分类必会）</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Functional Requirement (FR)</b></td>
+      <td>系统<b>做什么（What the system shall do）</b>：具体业务服务、输入→处理→输出、异常响应。</td>
+      <td>“The system shall allow patients to book appointments”; “When login fails 5 times, the system shall lock the account.”（<b>注：具体安全动作/锁定逻辑属于 FR</b>，总体安全合规标准属于 NFR！）</td>
+    </tr>
+    <tr>
+      <td><b>Product NFR</b></td>
+      <td>约束<b>软件运行时自身行为</b>（Efficiency/Performance/Space、Usability、Dependability/Reliability/Availability、Security）。</td>
+      <td>“95% of queries shall respond within 2 s under 500 concurrent users”; “Monthly availability \(\ge 99.9\%\)”; “90% of first-time users complete checkout in \(\le 3\) min.”</td>
+    </tr>
+    <tr>
+      <td><b>Organisational NFR</b></td>
+      <td>源自<b>组织内部政策、流程、开发标准或运营环境</b>。</td>
+      <td>“The system shall be implemented in Java 21 following company coding guidelines”; “Development shall follow Scrum and ISO 9001 delivery documentation.”</td>
+    </tr>
+    <tr>
+      <td><b>External NFR</b></td>
+      <td>源自<b>外部法律、行业法规、伦理、第三方互操作标准</b>。</td>
+      <td>“Patient records shall comply with GDPR/HIPAA encryption and retention laws”; “Tax calculation shall follow federal accounting statutes”; “Must interoperate with HL7 FHIR API.”</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+  <span class="nt">需求质量 8 特征 MCQ 秒杀关键词 + 模糊改写公式：</span>
+  <em>Unambiguous</em> = <b>only one interpretation</b>（唯一解释）；<em>Verifiable/Testable</em> = <b>objective measurable pass/fail criterion</b>；<em>Consistent</em> = <b>no contradiction with other requirements</b>；<em>Complete</em> = no missing info/TBD；<em>Feasible</em> = technically &amp; financially achievable；<em>Traceable</em> = unique ID linked forward/backward in RTM；<em>Correct</em> = matches true stakeholder need；<em>Necessary</em> = justified business purpose。<br>
+  <b>模糊→可验证万能句式：</b><code>[Condition / Load] + The system shall [observable action] + [quantified threshold &amp; unit]</code>。另记：<b>Domain requirements</b> 来自业务领域隐含规则（工程师极易遗漏）；<b>Enduring vs. Volatile</b> 分别对应核心稳定需求 vs 易变支持需求；<b>Wicked problem</b> 指需求永远无法完全预先定义的问题。
+</div>
+
+<h4>2. EARS 五大规范句式关键词触发器 &amp; INVEST 六字母违规诊断</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>EARS Pattern</th><th>唯一关键词触发器</th><th>标准模板（Exam Syntax）</th><th>适用情景</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Ubiquitous</b>（普遍型）</td><td><em>无前缀关键词</em></td><td><code>The system shall &lt;system response&gt;.</code></td><td>系统任何时刻都必须满足的常驻要求</td></tr>
+    <tr><td><b>Event-driven</b>（事件驱动）</td><td><code>When ...</code></td><td><code>When &lt;trigger&gt;, the system shall &lt;response&gt;.</code></td><td>离散瞬时触发事件（点击、超时、收到消息）</td></tr>
+    <tr><td><b>State-driven</b>（状态驱动）</td><td><code>While ...</code></td><td><code>While &lt;in a specific state&gt;, the system shall &lt;response&gt;.</code></td><td>系统持续处于某种状态/模式期间的行为</td></tr>
+    <tr><td><b>Optional feature</b>（可选特性）</td><td><code>Where ...</code></td><td><code>Where &lt;feature is included&gt;, the system shall &lt;response&gt;.</code></td><td>仅在包含某可选模块/产品线变体时生效</td></tr>
+    <tr><td><b>Unwanted behaviour</b>（异常/非期望）</td><td><code>If ... then ...</code></td><td><code>If &lt;unwanted condition&gt;, then the system shall &lt;response&gt;.</code></td><td>错误、故障、非法输入或违例容错处理</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>字母</th><th>INVEST 属性</th><th>考场违规典型症状（Violation Trigger）</th><th>标准修复方式</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>I</b></td><td><b>Independent</b></td><td>两个 Story 强耦合，必须按固定顺序一起做才能演示/交付。</td><td>拆分或合并依赖项，使每个 Story 可独立排期交付。</td></tr>
+    <tr><td><b>N</b></td><td><b>Negotiable</b></td><td>写成死板合同或锁死底层实现（如“必须用红色弹窗+MySQL表X”）。</td><td>只写业务目标与价值，保留实现细节与 PO 协商空间。</td></tr>
+    <tr><td><b>V</b></td><td><b>Valuable</b></td><td>纯技术任务（“配置数据库索引”），对最终用户/客户无可见价值。</td><td>改写为面向用户可感知结果的垂直切片（vertical slice）。</td></tr>
+    <tr><td><b>E</b></td><td><b>Estimable</b></td><td>范围含糊或存在未知技术黑洞，团队完全无法估出 Story Points。</td><td>补充澄清细节或先做限时技术调研 Spike。</td></tr>
+    <tr><td><b>S</b></td><td><b>Small</b></td><td>大而空的 Epic（“实现整个支付与财务系统”），一个 Sprint 根本做不完。</td><td>拆分为可在单个 Sprint 内完成的小 Story。</td></tr>
+    <tr><td><b>T</b></td><td><b>Testable</b></td><td>含“fast / easy / user-friendly”等主观词，没有客观通过标准。</td><td>附上可测量的 <b>Acceptance Criteria（验收标准）</b>。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. Use Case、Context/DFD 六大禁线与 ER / UML 精细红线</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>图型 / 考点</th><th>考场最细失分红线（Exact Rules）</th><th>正确做法 / 判别口诀</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Use Case 参与者与有效性</b></td>
+      <td><b>Primary Actor</b> 主动发起用例并获得业务目标（画左侧）；<b>Secondary / Supporting Actor</b> 被动为用例提供支持服务（如 Payment Gateway、SMS Service，画右侧）。把“Use MySQL”或“Respond in 2s”写成用例 = <b>0 分</b>！</td>
+      <td>有效 Use Case 必须是<b>动宾短语 + Actor 可观测业务目标</b>；实现细节与 NFR 绝不是 Use Case。</td>
+    </tr>
+    <tr>
+      <td><b><code>&laquo;include&raquo;</code> vs. <code>&laquo;extend&raquo;</code> 箭头方向</b></td>
+      <td>最致命反箭陷阱！且术语是 <b>extend</b>，绝不是 exclude！</td>
+      <td><code>&laquo;include&raquo;</code>（必选复用子步骤）：虚线箭头 <b>Base \(\rightarrow\) Included</b>；<br><code>&laquo;extend&raquo;</code>（条件/可选扩展）：虚线箭头 <b>Extending \(\rightarrow\) Base</b>（从扩展指向基用例！）。</td>
+    </tr>
+    <tr>
+      <td><b>Context Diagram vs. Level-0/1 DFD</b></td>
+      <td>Context 图画了 Data Store 或画了多个处理圆圈 = <b>直接扣分</b>；父图与子图外部流不守恒 = <b>Unbalanced DFD</b>！</td>
+      <td><b>Context Diagram</b> 有且仅有<b>1 个处理圆圈（Process 0）</b>、<b>0 个数据存储（Data Store）</b>、全部外部实体与具名数据流；<b>DFD Balancing</b> 要求子图外部输入/输出流与父处理完全一一对应。</td>
+    </tr>
+    <tr>
+      <td><b>DFD 六大非法连线（找错题必背！）</b></td>
+      <td>
+        ① <b>Black Hole（黑洞）</b>：处理只有输入、零输出；<br>
+        ② <b>Miracle（奇迹）</b>：处理只有输出、零输入；<br>
+        ③ <b>Gray Hole（灰洞）</b>：输入数据在逻辑上不足以产出该输出；<br>
+        ④ <b>Entity \(\to\) Entity</b>：外部实体之间直接连线（在系统边界之外）；<br>
+        ⑤ <b>Store \(\to\) Store</b>：数据存储直接连数据存储（无处理圆圈）；<br>
+        ⑥ <b>Entity \(\to\) Store</b>：外部实体绕过处理直接读写数据存储！
+      </td>
+      <td><b>DFD 黄金铁律：每一条合法数据流的起点或终点至少有一端必须是带编号的 Process（动词短语圆圈）！</b></td>
+    </tr>
+    <tr>
+      <td><b>ER 图：强实体 vs 弱实体</b></td>
+      <td>忽略 <b>Weak Entity（弱实体）</b> 双线框与 <b>Identifying Relationship（标识关系）</b> 双菱形；M:N 未拆解。</td>
+      <td><b>Strong Entity</b> 独立存在，有完整实线下划线 <b>PK</b>；<b>Weak Entity</b>（双框）依赖 Owner 存在，用虚线下划线 <b>Partial Key</b> + 双菱形 Identifying Relationship 组成完整主键；<b>M:N</b> 必须拆成两个 1:M + 关联实体（复合主键或代理主键+双 FK）。</td>
+    </tr>
+    <tr>
+      <td><b>UML 细节：类图 / 序列图 / 活动图 / 状态图</b></td>
+      <td>混淆 Aggregation（空心菱形）与 Composition（实心菱形）；混淆 Activity 并发条与分支菱形。</td>
+      <td><b>Aggregation（空心）</b> = 弱拥有，部分可独立存活；<b>Composition（实心）</b> = 强拥有，整体销毁部分随之销毁。序列图四大框：<code>alt</code>（条件分支）、<code>opt</code>（可选）、<code>loop</code>（循环）、<code>par</code>（并行）。活动图 <code>fork/join</code> 粗黑条表并发，菱形 <code>[guard]</code> 表互斥分支。状态迁移标 <code>event [guard] / action</code>。</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh">三、架构模式、GoF 设计模式、演化维护、复用/CBSE、分布式与 SOA/REST/Ops 全景速查</h3>
+
+<h4>1. 五大架构模式权衡速查表（Sommerville Ch. 6）</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>Architectural Pattern</th><th>核心机制</th><th>核心优点</th><th>核心短板 / 风险</th><th>典型考场场景</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>MVC</b></td><td>分离 Model（数据与业务）、View（展示）、Controller（输入交互）</td><td>支持同一数据多视图、独立演进 UI 与数据</td><td>小系统代码与事件流复杂度偏高</td><td>Web 应用、多端交互 GUI</td></tr>
+    <tr><td><b>Layered</b></td><td>分层调用，每层仅依赖紧邻下层接口</td><td><b>高可维护性/可替换性</b>、安全与认证可集中于底层</td><td>跨多层调用带来<b>性能开销</b>，难完全避免跨层捷径</td><td>操作系统、网络协议栈、企业业务系统</td></tr>
+    <tr><td><b>Repository</b>（含 Blackboard）</td><td>所有组件共享中心数据库（Blackboard 在数据变更时主动触发组件）</td><td>大数据共享零冗余、备份安全统一管理</td><td><b>单点故障/性能瓶颈</b>、数据模型演化波及所有子系统</td><td>IDE、编译器、大型医疗/银行记录库</td></tr>
+    <tr><td><b>Client–Server</b></td><td>服务按功能拆分到独立服务器，客户端按需远程请求</td><td>服务分布灵活、易于水平增删服务器</td><td>网络延迟、服务发现复杂、服务器过载风险</td><td>在线银行、视频流、图书馆检索</td></tr>
+    <tr><td><b>Pipe &amp; Filter</b>（含 Batch Sequential）</td><td>数据流依次经过独立无状态过滤器变换（Batch Sequential 整批处理）</td><td>过滤器高度可复用、易并行、易于增删流水环节</td><td>不适合交互式系统、需统一公共数据格式及解析开销</td><td>编译器前端、账单批处理、信号/日志处理</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>2. 八大高频设计模式速选表（Creational / Structural / Behavioral / Architectural）</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>分类</th><th>模式名称</th><th>意图与 Exam-Ready One-Liner</th><th>典型考题触发词</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Creational</b></td><td><b>Singleton</b></td><td>Ensures a class has <b>only one instance</b> and provides a global point of access to it.</td><td>全局配置管理器、日志器、唯一连接池</td></tr>
+    <tr><td><b>Creational</b></td><td><b>Factory Method / Abstract Factory</b></td><td>Decouples object instantiation from concrete classes by delegating creation to subclasses or factory interfaces.</td><td>跨平台 UI 组件族、运行时按配置创建子类对象</td></tr>
+    <tr><td><b>Structural</b></td><td><b>Adapter</b></td><td>Converts the incompatible interface of an existing class/component into the interface clients expect (wrapper/glue).</td><td>复用遗留组件、解决 CBSE 接口不兼容</td></tr>
+    <tr><td><b>Structural</b></td><td><b>Facade</b></td><td>Provides a <b>single simplified unified interface</b> hiding a complex set of subsystem classes.</td><td>封装复杂子系统降低客户端耦合</td></tr>
+    <tr><td><b>Structural</b></td><td><b>Decorator</b></td><td>Dynamically attaches additional responsibilities to an object at runtime without creating a subclass explosion.</td><td>流式 I/O 包装（加密+压缩+缓冲动态叠加）</td></tr>
+    <tr><td><b>Behavioral</b></td><td><b>Observer</b></td><td>Defines a one-to-many dependency so when a subject's state changes, all registered observers are notified automatically.</td><td>实时仪表盘、价格订阅、MVC 视图同步更新</td></tr>
+    <tr><td><b>Behavioral</b></td><td><b>Strategy</b></td><td>Encapsulates a family of interchangeable algorithms behind one interface so the algorithm can vary at runtime.</td><td>动态切换支付/排序/路由/折扣计费算法</td></tr>
+    <tr><td><b>Architectural</b></td><td><b>MVC</b></td><td>Decouples domain state (Model), visual presentation (View), and user input handling (Controller).</td><td>同一业务模型同步渲染表格与图表</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. 四类维护（ISO/IEC 14764）+ 遗留系统 2×2 矩阵 + 开源协议</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>Maintenance Type</th><th>精确 ISO 定义关键词</th><th>考场高频案例</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Corrective</b>（纠错性）</td><td>Reactive modification after delivery to <b>correct discovered faults / bugs</b>.</td><td>修复登录崩溃、结算小数舍入 Bug、安全漏洞热补丁</td></tr>
+    <tr><td><b>Adaptive</b>（适应性）</td><td>Modification after delivery to keep software usable in a <b>changed environment</b> (OS, hardware, regulation, API).</td><td>适配新版本操作系统、迁移到新云平台、适配新税法/GDPR</td></tr>
+    <tr><td><b>Perfective</b>（完善性）</td><td>Modification after delivery to <b>improve performance, usability, or add/enhance user functionality</b>.</td><td>新增导出 PDF 功能、优化报表查询速度、改进 UI 易用性</td></tr>
+    <tr><td><b>Preventive</b>（预防性）</td><td>Modification after delivery to <b>detect and correct latent faults before they become operational failures</b>.</td><td>重构脆弱遗留代码、清理技术债、升级即将停止维护的库</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="sym">
+  <div><span class="st">Legacy System 2×2 评估矩阵</span>
+    <b>高业务价值 + 高技术质量</b> \(\to\) <em>Continue normal maintenance</em>（正常运维）；
+    <b>高业务价值 + 低技术质量</b> \(\to\) <em>Reengineer or replace with COTS</em>（再工程或商用替换，绝不能直接报废！）；
+    <b>低业务价值 + 高技术质量</b> \(\to\) <em>Maintain minimally / replace with COTS / scrap if costs rise</em>；
+    <b>低业务价值 + 低技术质量</b> \(\to\) <em>Scrap completely</em>（果断淘汰下线！）。
+  </div>
+  <div><span class="st">开源协议三强秒选</span>
+    <b>GPL</b>（强 Copyleft：衍生作品必须同样 GPL 开源）；<b>LGPL</b>（弱 Copyleft：动态链接进闭源商业软件可不开源）；<b>MIT / BSD</b>（宽松许可：可闭源商用，仅需保留版权声明）。
+  </div>
+</div>
+
+<h4>4. 软件复用、CBSE、分布式系统、SOA/REST 幂等性与现代 Ops / Drift</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>主题</th><th>细粒度核心规则与考场陷阱</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Software Reuse</b>（Ch. 15）</td>
+      <td>
+        • <b>Framework vs. Library（核心区别 = Inversion of Control / IoC / Hollywood Principle）</b>：“<em>Don't call us, we'll call you</em>” — 你的代码调用 Library，而 <b>Framework 控制主流程并回调你的代码</b>！<br>
+        • <b>Software Product Lines (SPL)</b>：基于共享 <b>Core Assets（核心资产）</b> + 明确 <b>Variation Points（变体点）</b> 批量生成同领域产品家族。<br>
+        • <b>COTS / ERP：Configuration vs. Customization</b>：<b>Configuration（配置）</b>通过内置参数/规则适配（升级容易、成本低）；<b>Customization（定制改源码）</b>成本高、导致 <b>Vendor Lock-in</b> 且后续官方升级极难合并。
+      </td>
+    </tr>
+    <tr>
+      <td><b>CBSE 构件工程</b>（Ch. 16）</td>
+      <td>
+        • <b>三种组合方式</b>：<b>Sequential（顺序）</b>（A 输出喂给 B 输入）、<b>Hierarchical（层次）</b>（A 通过 <code>Requires</code> 直接调用 B 的 <code>Provides</code>）、<b>Additive（叠加）</b>（并排合并 A 与 B 的对外接口，两者互不调用）。<br>
+        • <b>三种接口不兼容</b>：<b>Parameter incompatibility</b>（同名方法但参数类型/个数/顺序不同）、<b>Operation incompatibility</b>（方法命名不同）、<b>Operation incompleteness</b>（<code>Provides</code> 缺少另一构件 <code>Requires</code> 的操作）\(\to\) 统一靠 <b>Adaptor / Glue Code</b> 桥接！<br>
+        • <b>Substitutability（可替换性）</b>：新构件前置条件不能更强（equal/weaker precondition），后置条件不能更弱（equal/stronger postcondition）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Distributed SE</b>（Ch. 17）</td>
+      <td>
+        • <b>2-Tier Thin Client</b>：客户端仅做展示层，应用逻辑+DB 全在服务端（易升级部署，但服务端与网络负载重）；<b>2-Tier Fat Client</b>：客户端承担展示+应用逻辑，服务端仅管 DB（减轻服务端压力，但客户端版本分发维护极难）。<br>
+        • <b>3-Tier / Multi-Tier</b>：严格分离 <em>Presentation / Application Logic / Data Management</em>，各层独立横向扩展、安全隔离最佳。<br>
+        • <b>P2P</b>：<b>Decentralized</b>（无中心目录，容错高但搜索跳数开销大）vs. <b>Semi-centralized</b>（超节点/目录服务器负责发现，节点间直接传数据）。<br>
+        • <b>SaaS Multi-tenancy（多租户）</b>：单套云端共享实例服务多个逻辑隔离租户，弹性计费且免本地部署，权衡点是数据主权、隐私隔离与供应商锁定。
+      </td>
+    </tr>
+    <tr>
+      <td><b>SOA &amp; RESTful</b>（Ch. 18）</td>
+      <td>
+        • <b>SOAP/WSDL vs. REST</b>：SOAP 基于 XML 信封 + WSDL 强契约 + WS-* 企业事务/安全（重型）；REST 是基于 HTTP 的资源架构风格，采用 URI + JSON/XML，核心铁律是 <b>Stateless（无状态：每次请求自包含完整上下文，服务端不存会话状态）</b>。<br>
+        • <b>HTTP 四动词安全与幂等性（高频陷阱！）</b>：<br>
+          – <code>GET</code>：<b>Safe &amp; Idempotent</b>（只读，重复执行无副作用）；<br>
+          – <code>PUT</code>：Not Safe, <b>Idempotent</b>（按 URI 完整替换/幂等更新，重复调用结果状态一致）；<br>
+          – <code>DELETE</code>：Not Safe, <b>Idempotent</b>（重复删除同一 URI，系统最终态仍为已删除）；<br>
+          – <code>POST</code>：Not Safe, <b>NOT Idempotent</b>（每次提交都会创建新资源或触发重复扣款/下单！）。<br>
+        • <b>Orchestration vs. Choreography</b>：编排有中心协调器（如 BPEL，易监控与补偿）；协同无中心控制，靠事件发布/订阅（高解耦、难追踪端到端状态）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Modern Ops &amp; ML Drift</b>（2026 真题确认）</td>
+      <td>
+        • <b>DevOps</b>：开发与运维协同 + CI/CD 自动化；<b>DevSecOps / SecOps</b>：安全左移嵌入 CI/CD 全流程；<b>MLOps</b>：ML 模型训练、版本注册、部署监控与自动重训流水线；<b>DataOps</b>：数据管道自动化、质量校验与治理；<b>GitOps</b>：以 Git 仓库为基础设施与部署状态的唯一声明式真相源（Single Source of Truth）。<br>
+        • <b>Data Drift（数据/协变量漂移）</b>：<b>输入特征分布 \(P(X)\) 随时间变化</b>（如用户年龄/季节图像光线变化）；<br>
+        • <b>Concept Drift（概念漂移）</b>：<b>输入到标签的真实映射 \(P(Y \mid X)\) 发生变化</b>（如“欺诈交易”的定义规则改变）；<br>
+        • <b>Model Degradation（模型退化）</b>：线上预测指标下降的<b>可观测结果症状</b>；<br>
+        • <b>Data Leakage（数据泄漏）</b>：训练/评估错误混入了推理时不可得的目标或未来信息，导致离线虚高。
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh g">四、12 道 KU 高频微题快问快答（Quick-Fire Self-Test · 可点左侧「隐藏答案」刷题）</h3>
+
+<div class="q"><span class="ql">Q1–Q12</span> 请尝试用 1 句精准考场英文作答以下 12 道 KU 高频简答 / 单选陷阱题，然后核对下方标准答案：
+<ol>
+  <li>A requirement quality MCQ asks: <em>"Which quality ensures that a requirement has only one clear interpretation?"</em></li>
+  <li>Why is a list of input values (e.g., <code>age = -1, 0, 18, 65</code>) <b>not</b> a valid test case by itself?</li>
+  <li>In a UML Use Case diagram, <code>Apply Discount</code> is only triggered if a customer enters a promo code during <code>Checkout</code>. Which stereotype applies and which way does the dashed arrow point?</li>
+  <li>Which HTTP method among <code>GET</code>, <code>POST</code>, <code>PUT</code>, and <code>DELETE</code> is <b>non-idempotent</b>, and why?</li>
+  <li>What is the defining technical difference between a <b>Software Framework</b> and a <b>Class Library</b>?</li>
+  <li>An ML fraud detector's accuracy drops after customers begin shopping with a brand-new payment device whose input feature range never appeared in training, even though fraud rules are unchanged. Is this <b>Data Drift</b> or <b>Concept Drift</b>?</li>
+  <li>A team refactors tightly coupled legacy billing code to prevent future outages before any bug is reported. Which ISO maintenance type is this?</li>
+  <li>Distinguish a <b>Stub</b> from a <b>Driver</b> during integration testing.</li>
+  <li>Why should a <b>Throwaway Prototype</b> never be deployed directly as the production system?</li>
+  <li>Explain the exact relationship among <b>Fault</b>, <b>Error</b>, and <b>Failure</b>.</li>
+  <li>A student draws a <code>Patient DB</code> data store on a <b>Context Diagram</b> and connects the <code>Nurse</code> external entity directly to it. Name the <b>two</b> modeling violations.</li>
+  <li>A project involves unproven autonomous navigation algorithms and strict safety regulations. Which process model should you select, what does it do, and why?</li>
+</ol>
+</div>
+
+<div class="ans">
+<span class="al">QUICK-FIRE ANSWERS (1-LINE EXAM ENGLISH)</span>
+<div class="en">
+<ol>
+  <li><b>Unambiguous</b> — every stakeholder and developer reads the requirement with exactly one consistent meaning.</li>
+  <li>A valid <b>test case</b> must specify both the input (and preconditions) and the <b>expected output</b>; input data alone cannot determine pass/fail.</li>
+  <li>Use <code>&laquo;extend&raquo;</code> with a dashed arrow pointing from the extending use case to the base use case: <b><code>Apply Discount</code> \(\dashrightarrow\) <code>Checkout</code></b>.</li>
+  <li><b><code>POST</code></b> is non-idempotent because submitting the same <code>POST</code> request multiple times creates multiple distinct resources or repeats side effects, whereas repeating <code>GET</code>, <code>PUT</code>, or <code>DELETE</code> leaves the server in the same resource state.</li>
+  <li><b>Inversion of Control (IoC)</b>: application code calls a library's functions, whereas a framework controls the main execution flow and calls back into application-provided hooks/subclasses.</li>
+  <li><b>Data Drift</b> (covariate shift), because the statistical distribution of input features \(P(X)\) changed over time while the underlying input-to-label concept \(P(Y \mid X)\) remained unchanged.</li>
+  <li><b>Preventive maintenance</b>, because the code is proactively modified to detect and remove latent structural weaknesses before they cause operational failures.</li>
+  <li>A <b>stub</b> simulates a not-yet-implemented lower-level module in <b>top-down</b> integration, whereas a <b>driver</b> is a temporary calling harness that invokes a lower-level module in <b>bottom-up</b> integration.</li>
+  <li>A throwaway prototype intentionally sacrifices non-functional requirements (performance, security, reliability, documentation, and maintainability) to clarify requirements quickly, making it unsafe and costly to evolve into production.</li>
+  <li>A static <b>fault</b> (defect) in code can cause an invalid internal runtime state (<b>error</b>), which may propagate to produce an observable deviation from specified behavior (<b>failure</b>).</li>
+  <li>(1) A <b>Context Diagram must contain zero data stores</b> (only one central system process bubble and external entities); (2) an <b>Entity-to-Store</b> flow is illegal in any DFD—all data store accesses must pass through a numbered process.</li>
+  <li><b>Spiral Model</b>: a risk-driven iterative process cycling through <em>planning, risk analysis, engineering, and evaluation</em>; it fits high-risk projects because major technical and safety risks are identified and mitigated early in every loop before committing full resources.</li>
+</ol>
 </div>
 </div>
 </section>

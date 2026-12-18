@@ -41,6 +41,7 @@ nav.toc .nav-btn{
 }
 nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
 nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
 main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
 
 /* ---------- 顶部 Hero ---------- */
@@ -182,9 +183,11 @@ figcaption{font-size:13px; color:var(--muted); margin-top:5px}
   <a href="#p8"><span class="n">8</span>BFS/DFS、SCC 与 MST</a>
   <a href="#p9"><span class="n">9</span>最短路径与最大流最小割</a>
   <a href="#p10"><span class="n">10</span>数论/RSA 与 NP 完全性</a>
+  <a href="#fine-details"><span class="n">★</span>考场高频细节速查</a>
   <div class="nav-tools">
     <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
     <a class="nav-btn primary" href="Algorithms_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn pdf" href="Algorithms_WQE_Mock_Exam.pdf">模拟试卷 PDF（100分/3h）↓</a>
   </div>
 </nav>
 
@@ -2326,6 +2329,216 @@ If a negative-weight cycle exists in the constraint graph, summing the inequalit
 </div>
 </section>
 
+<!-- ====================================================================== -->
+<section class="prob" id="fine-details">
+<h2 class="ph"><span class="pn">★ 考场高频细节</span> 考场高频细粒度考点、定理边界与证明避坑速查 <span class="pm">CLRS 4e 全书易错微细节与反例全扫盲</span></h2>
+<div class="tags">
+  <span class="tag">Master Theorem 四大失效间隙</span>
+  <span class="tag">代入法减低阶项陷阱</span>
+  <span class="tag">7 大排序全景对比</span>
+  <span class="tag">全域散列 / 墓碑 / RB 旋转界 / 扩张定理</span>
+  <span class="tag">DP vs D&amp;C vs Greedy / 动态表 1/4</span>
+  <span class="tag">无向 DFS 边 / 负权 / 差分约束 / Johnson / EK</span>
+  <span class="tag">数论 CRT / NPC 归约方向铁律</span>
+  <span class="tag">12 道快问快答</span>
+</div>
+
+<h3 class="sh">一、渐近分析、递归式陷阱与全排序算法全景表（CLRS Ch. 1–9）</h3>
+
+<div class="f">
+  <div class="fm">
+    \[T(n) = a\,T(n/b) + f(n) \qquad (a &gt; 0,\; b &gt; 1,\; \text{watershed } n^{\log_b a})\]
+  </div>
+  <div class="lg">
+    <div><b>Case 1：</b>\(f(n) = O(n^{\log_b a - \epsilon})\)（存在常数 \(\epsilon &gt; 0\)，多项式意义下更小）\(\implies T(n) = \Theta(n^{\log_b a})\)。</div>
+    <div><b>Case 2（CLRS 4e 扩展）：</b>\(f(n) = \Theta(n^{\log_b a}\lg^k n)\)（常数 \(k \ge 0\)）\(\implies T(n) = \Theta(n^{\log_b a}\lg^{k+1} n)\)。（延伸：\(k = -1 \implies \Theta(n^{\log_b a}\lg\lg n)\)；\(k &lt; -1 \implies \Theta(n^{\log_b a})\)，但 CLRS 4e 正式定理要求 \(k \ge 0\)！）</div>
+    <div><b>Case 3：</b>\(f(n) = \Omega(n^{\log_b a + \epsilon})\)（\(\epsilon &gt; 0\)）<b>且满足正则条件（Regularity Condition）</b> \(a\,f(n/b) \le c\,f(n)\)（某 \(c &lt; 1\) 及充分大 \(n\)）\(\implies T(n) = \Theta(f(n))\)。</div>
+  </div>
+</div>
+
+<div class="trap">
+  <span class="nt">递归式与渐近分析五大致命失分陷阱：</span>
+  (1) <b>Master Theorem Case 1–2 间隙失效：</b>\(T(n) = 2T(n/2) + n/\lg n\) 中，\(n/\lg n\) 虽小于 \(n\) 但<b>不是多项式更小</b>（对任何 \(\epsilon &gt; 0\) 均无 \(1/\lg n = O(n^{-\epsilon})\)），且 \(k = -1 &lt; 0\)，标准主定理不适用！用递归树得 \(\Theta(n\lg\lg n)\)。<br>
+  (2) <b>Case 2 vs. Case 3 多项式间隙陷阱：</b>\(T(n) = 2T(n/2) + n\lg n\) <b>不满足 Case 3</b>（\(\lg n\) 并非多项式因子 \(n^\epsilon\)），但满足 <b>CLRS 4e Case 2（\(k = 1\)）</b>，解为 \(\Theta(n\lg^2 n)\)！而 \(T(n) = 2T(n/2) + n\cdot 2^{\sqrt{\lg n}}\) 才真正落入 Case 2–3 间隙。<br>
+  (3) <b>Case 3 正则条件失效：</b>如 \(T(n) = T(n/2) + n(2 - \cos n)\)，虽满足多项式主导，但 \(f(n/2)/f(n)\) 震荡可超过 1，正则条件不成立！此外子问题不等分（\(T(n/3)+T(2n/3)+n\)）或 \(a\) 非常数均不能套用主定理（改用递归树 / 代入法 / Akra–Bazzi）。<br>
+  (4) <b>代入法（Substitution Method）经典翻车点：</b>证 \(T(n) = 2T(\lfloor n/2\rfloor) + 1 = O(n)\) 若猜 \(T(n) \le cn\) 会得到 \(cn + 1 \not\le cn\) 导致证明失败！<b>必须加强归纳假设减去低阶项</b>：猜 \(T(n) \le cn - d\)（\(d \ge 1\)），得 \(2(c\lfloor n/2\rfloor - d) + 1 \le cn - 2d + 1 \le cn - d\)！且<b>严禁在归纳假设中使用匿名 \(O(\cdot)\)</b>！<br>
+  (5) <b>渐近细节：</b>函数不满足三分律（Trichotomy，如 \(n\) 与 \(n^{1+\sin n}\) 不可比）；\(2^{n+1} = O(2^n)\) <b>成立</b>，但 \(2^{2n} = O(2^n)\) <b>不成立</b>！Stirling：\(\lg(n!) = \Theta(n\lg n)\)；调和数 \(H_n = \ln n + O(1) = \Theta(\lg n)\)。
+</div>
+
+<h4>全排序算法与堆/顺序统计量终极对比表（7 大排序一表打尽）</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Extra Space</th><th>Stable?</th><th>In-Place?</th><th>考场最细陷阱 / 边界</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Insertion Sort</b></td><td>\(\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(n^2)\)</td><td>\(O(1)\)</td><td><b>Yes</b></td><td><b>Yes</b></td><td>移动次数 = 逆序对数；近乎有序或小 \(n\) 最优</td></tr>
+    <tr><td><b>Merge Sort</b></td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n)\)</td><td><b>Yes</b></td><td><b>No</b></td><td>比较排序渐近最优，但需线性辅助数组</td></tr>
+    <tr><td><b>Heapsort</b></td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n\lg n)\)</td><td>\(O(1)\)</td><td><b>No</b></td><td><b>Yes</b></td><td><b><code>BUILD-MAX-HEAP</code> 是 \(O(n)\)（绝非 \(O(n\lg n)\)！）</b>；<code>MAX-HEAPIFY</code> 是 \(O(\lg n)\)</td></tr>
+    <tr><td><b>Quicksort</b></td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n\lg n)\)</td><td>\(\Theta(n^2)\)</td><td>\(O(\lg n)\) avg / \(O(n)\) worst</td><td><b>No</b></td><td><b>Yes</b></td><td>全相等元素在 Lomuto 划分下退化 \(\Theta(n^2)\)（改三路划分/Hoare）；尾递归优先递归小区间保 \(O(\lg n)\) 栈深</td></tr>
+    <tr><td><b>Counting Sort</b></td><td>\(\Theta(n+k)\)</td><td>\(\Theta(n+k)\)</td><td>\(\Theta(n+k)\)</td><td>\(\Theta(n+k)\)</td><td><b>Yes</b></td><td><b>No</b></td><td>仅在<b>从后往前遍历 <code>j = n downto 1</code></b> 写入输出数组时才稳定！</td></tr>
+    <tr><td><b>Radix Sort</b></td><td>\(\Theta(d(n+k))\)</td><td>\(\Theta(d(n+k))\)</td><td>\(\Theta(d(n+k))\)</td><td>\(\Theta(n+k)\)</td><td><b>Yes</b></td><td><b>No</b></td><td><b>铁律：按位（LSD &rarr; MSD）内部排序必须稳定</b>，否则高一位排序会破坏低位顺序导致结果错误！</td></tr>
+    <tr><td><b>Bucket Sort</b></td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(n)\)</td><td><b>Yes</b></td><td><b>No</b></td><td>期望线性要求输入近似均匀分布；全落入同一桶时退化为 \(\Theta(n^2)\)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+  <span class="nt">顺序统计量两大微考点：</span>
+  ① <b>同时找 Min 和 Max</b>：两两配对比较仅需 <b>\(\lceil 3n/2\rceil - 2\)</b>（或 \(3\lfloor n/2\rfloor\)）次比较，绝非 \(2n - 2\)！
+  ② <b>最坏线性 <code>SELECT</code>（Median-of-Medians）</b>：每组 5 个元素时递归式 \(T(n) \le T(\lceil n/5\rceil) + T(7n/10 + 6) + \Theta(n)\)（\(1/5 + 7/10 = 9/10 &lt; 1 \implies O(n)\)）；每组 7 个也成立（\(1/7 + 5/7 = 6/7 &lt; 1\)）；<b>但每组 3 个会退化为 \(\Theta(n\lg n)\)</b>（因 \(1/3 + 2/3 = 1\)）！
+</div>
+
+<h3 class="sh">二、数据结构、动态规划、贪心与摊还分析精细陷阱（CLRS Ch. 11–17）</h3>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>微考点模块</th><th>考场精准规则、边界与反例</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Universal Hashing &amp; 开放寻址墓碑陷阱</b></td>
+      <td>
+        • <b>全域散列（Universal Hashing）</b>：族 \(\mathcal{H}\) 满足对任意不同键 \(k \ne l\)，\(\Pr_{h\in\mathcal{H}}[h(k)=h(l)] \le 1/m\)（即最多 \(|\mathcal{H}|/m\) 个函数发生碰撞）；Carter–Wegman 族 \(h_{a,b}(k) = ((ak+b)\bmod p)\bmod m\) 族大小为 <b>\(p(p-1)\)</b>（质数 \(p &gt; |U|\)，\(a \in \{1,\dots,p-1\}, b \in \{0,\dots,p-1\}\)）。<br>
+        • <b>开放寻址删除墓碑（<code>DELETED</code>）陷阱</b>：直接把被删槽改回 <code>NIL</code> 会<b>截断后续键的探测链导致查找出错</b>！改为写入 <code>DELETED</code> 墓碑虽保正确性，但 <code>SEARCH</code> 必须跳过 <code>DELETED</code> 继续探测，导致<b>查找时间不再受 \(\alpha = n/m\) 控制而退化为 \(\Theta(m)\)</b>！删除频繁时应改用链接法（Chaining）。<br>
+        • <b>聚集对比</b>：线性探测有 <b>Primary Clustering</b>；二次探测有 <b>Secondary Clustering</b>；双重散列消除两者（需 \(\gcd(h_2(k), m) = 1\) 才能遍历全部 \(m\) 槽）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>BST 删除、红黑树 5 性质与旋转上界</b></td>
+      <td>
+        • <b>BST <code>TREE-DELETE</code> 三情形</b>：① 无左子直接移花接木右子；② 无右子直接移花接木左子；③ <b>双子俱全</b>时找右子树最小后继 \(y = \text{TREE-MINIMUM}(z.\text{right})\)：若 \(y\) 不是 \(z\) 的直接右子，须<b>先用 \(y.\text{right}\) 替换 \(y\) 并把 \(z.\text{right}\) 挂给 \(y.\text{right}\)</b>，再用 \(y\) 替换 \(z\) 并接上 \(z.\text{left}\)。<br>
+        • <b>RB-Tree 五大性质</b>：① 每节点红或黑；② <b>根必为黑</b>；③ <b>所有 <code>T.nil</code> 叶哨兵必为黑</b>；④ <b>红节点的两子节点必为黑</b>（无连续双红）；⑤ 任一节点 \(x\) 到其所有后代 <code>T.nil</code> 的简单路径含相同黑节点数（<b>黑高 \(bh(x)\) 不算 \(x\) 自身，算 <code>T.nil</code>！</b>）。<br>
+        • <b>为什么 RB-Tree 旋转次数是 \(O(1)\)？</b><b><code>RB-INSERT</code> 最多 2 次旋转</b>（Case 1 只变色上推；Case 2 &rarr; Case 3 共 1+1=2 次旋转即结束）；<b><code>RB-DELETE</code> 最多 3 次旋转</b>（Case 1 &rarr; Case 3 &rarr; Case 4 即终止）！虽可重染色 \(O(\lg n)\) 节点，但结构旋转严格 \(O(1)\)（对比 AVL 删除最多需 \(O(\lg n)\) 次旋转！）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>数据结构扩张 4 步法与可维护性定理</b></td>
+      <td>
+        <b>CLRS Ch. 17 四步法</b>：① 选定底层结构（常为 RB-tree）；② 确定附加字段；③ 验证底层修改操作下可高效维护该字段；④ 基于新字段设计新操作。<br>
+        <b>扩张定理（Augmenting Theorem）：</b>若节点字段 \(x.f\) <b>仅由 \(x\) 自身属性及左右孩子 \(x.\text{left}.f, x.\text{right}.f\) 决定</b>，则红黑树插入/删除均可在 <b>\(O(\lg n)\)</b> 内维护 \(f\)（旋转仅需 \(O(1)\) 更新两节点）。<b>反例：节点 <code>depth</code> 或全局 <code>rank</code> 不可 \(O(\lg n)\) 维护</b>（因依赖祖先或全部更小元素，单次插入可改变 \(\Theta(n)\) 节点！）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>DP vs. D&amp;C vs. Greedy 三方精准辨析</b></td>
+      <td>
+        • <b>Divide-and-Conquer</b>：子问题<b>互不重叠</b>（独立分解再合并，如 Merge Sort）；<br>
+        • <b>Dynamic Programming</b>：<b>最优子结构 + 重叠子问题</b>，自底向上（或自顶向下记忆化）评估<b>全部</b>子问题决策（注：<b>Longest Simple Path 违反最优子结构</b>，因两段简单路径共享顶点不独立！0-1 背包 \(\Theta(nW)\) 是<b>伪多项式时间</b>，对输入位宽 \(\lg W\) 呈指数！）；<br>
+        • <b>Greedy</b>：<b>最优子结构 + 贪心选择性质（Greedy-Choice Property）</b>——<b>无需先解子问题</b>，自顶向下做出唯一局部最优选择并规约为单个更小子问题（对 0-1 背包及硬币面额 <code>{1,3,4}</code> 凑 6 均失败！）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>摊还分析势能约束 &amp; 动态表 1/4 缩容铁律</b></td>
+      <td>
+        • <b>势能法铁律</b>：必须验证对一切 \(i\) 满足 <b>\(\Phi(D_i) \ge \Phi(D_0)\)</b>（常取 \(\Phi(D_0)=0\) 且 \(\Phi(D_i)\ge 0\)），才能保证摊还总和是实际总代价的合法上界：\(\sum_{i=1}^n \hat{c}_i = \sum_{i=1}^n c_i + \Phi(D_n) - \Phi(D_0) \ge \sum_{i=1}^n c_i\)！<b>摊还分析针对最坏任意操作序列，绝不是概率平均分析！</b><br>
+        • <b>为什么动态表必须在 \(\alpha &lt; 1/4\) 时才减半（绝不能在 \(\alpha &lt; 1/2\) 时减半！）？</b>若满时（\(\alpha = 1\)）倍增、刚降到 \(\alpha &lt; 1/2\) 就立刻减半，则在半满边界反复交替执行 <code>INSERT</code> / <code>DELETE</code> 会导致<b>每次操作都触发 \(\Theta(n)\) 拷贝抖动（Thrashing）</b>，摊还代价暴涨至 \(\Theta(n)\)！延迟到 <b>\(\alpha &lt; 1/4\)</b> 才缩容减半后，表立刻回到 \(\alpha = 1/2\) 的安全缓冲中点，距下次扩容或缩容至少隔开 \(n/4\) 次操作，从而维持 <b>\(O(1)\)</b> 摊还代价！
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh">三、图论、最短路径、最大流、数论与 NP 完全性陷阱（CLRS Ch. 20–24, 31, 34）</h3>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>微考点模块</th><th>考场精准定理、边界与致命反例</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>图表示、无向 DFS 边定理、DAG 与 SCC</b></td>
+      <td>
+        • <b>邻接表</b> \(\Theta(V+E)\) 空间（适合稀疏图）；<b>邻接矩阵</b> \(\Theta(V^2)\) 空间、\(O(1)\) 查边（适合稠密图）；<br>
+        • <b>无向图 DFS 边分类铁律</b>：<b>无向图的 DFS 永远只有 Tree Edge 和 Back Edge，绝对不可能出现 Forward Edge 或 Cross Edge！</b><br>
+        • <b>DAG 充要判定</b>：有向图 \(G\) 是 <b>DAG \(\iff\) DFS 产生零条 Back Edge</b>；<br>
+        • <b>Topological Sort</b> = 按 DFS <b>完成时间 \(v.f\) 降序</b>排列（仅对 DAG 合法）；Kosaraju 两遍 DFS 缩点后，所有 <b>SCC 构成一个有向无环分量图（Component DAG）</b>。
+      </td>
+    </tr>
+    <tr>
+      <td><b>MST 唯一性 &amp; Prim vs. Kruskal</b></td>
+      <td>
+        • <b>MST 唯一性定理</b>：若所有边权<b>互不相同</b>，则 MST <b>必定唯一</b>（注意：逆命题不成立，有重权边时 MST 也可能唯一！）；<br>
+        • <b>复杂度对比</b>：<b>Kruskal</b> \(O(E\lg V)\)（边排序 + 并查集，稀疏图佳）；<b>Prim</b> 用二叉堆 \(O((V+E)\lg V) = O(E\lg V)\)，用 <b>Fibonacci Heap</b> 降至 <b>\(O(E + V\lg V)\)</b>（稠密图占优）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Dijkstra / Bellman-Ford / DAG / 差分约束 / APSP</b></td>
+      <td>
+        • <b>Dijkstra 负权致命误区</b>：<b>只要存在任意一条负权边（哪怕图中完全没有负权环！），Dijkstra 就可能算出错误答案</b>——因为顶点一旦从优先队列弹出进入已定集合 \(S\)，Dijkstra 永不再次松弛它！<br>
+        • <b>Bellman-Ford</b>：执行 \(|V|-1\) 轮全边松弛（\(O(VE)\)），<b>支持负权边</b>，并在<b>第 \(|V|\) 轮检测</b>任何仍可松弛的边以判定可达负权环；<b>DAG 最短路</b>按拓扑序单趟松弛仅 <b>\(\Theta(V+E)\)</b> 且支持负权（取反边权即得 DAG 最长路径！）；<br>
+        • <b>差分约束系统（Difference Constraints）方向铁律</b>：不等式 <b>\(x_j - x_i \le w_{ij}\)</b> 对应有向边 <b>\(v_i \xrightarrow{w_{ij}} v_j\)</b>（箭头指向被减数 \(x_j\)，切勿画反！），再加超级源 \(v_0\) 连 0 权边至各点跑 Bellman-Ford；有解 \(\iff\) 无负环！<br>
+        • <b>APSP 对比</b>：<b>Floyd–Warshall</b> \(\Theta(V^3)\)（支持负权，对角线 \(d_{ii}^{(n)} &lt; 0\) 判负环）；<b>Johnson 算法</b>用 Bellman-Ford 势能重赋权 \(\hat{w}(u,v) = w(u,v) + h(u) - h(v) \ge 0\) 后跑 \(|V|\) 次 Dijkstra，复杂度 <b>\(O(V^2\lg V + VE)\)</b>（稀疏图远快于 Floyd–Warshall）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>最大流：Ford–Fulkerson vs. Edmonds–Karp</b></td>
+      <td>
+        • <b>Ford–Fulkerson（方法，未定选路）</b>：整数容量下最坏 <b>\(O(E|f^*|)\)</b> 伪多项式（容量 \(10^9\) 桥上每次交替增广 1 单位需 \(2\times 10^9\) 轮！）；若容量为<b>无理数</b>，甚至可能<b>永不终止且收敛到错误的非最大流</b>！<br>
+        • <b>Edmonds–Karp（算法，BFS 选边数最少增广路）</b>：保证强多项式时间 <b>\(O(VE^2)\)</b>（最多 \(O(VE)\) 次增广，与容量大小无关！）。追踪残量网络 \(G_f\) 时<b>切勿漏画允许退流的反向残量边</b>！
+      </td>
+    </tr>
+    <tr>
+      <td><b>数论、CRT 与 RSA 边界条件</b></td>
+      <td>
+        • <b>扩展欧几里得（Extended Euclid）</b>：输出 \((d, x, y)\) 满足 \(d = \gcd(a,b) = ax + by\)；<b>模逆元 \(a^{-1} \bmod n\) 存在 \(\iff \gcd(a, n) = 1\)</b>；<br>
+        • <b>模线性方程 \(ax \equiv b \pmod n\)</b>：有解 \(\iff d = \gcd(a,n) \mid b\)，且有解时恰有 <b>\(d\) 个模 \(n\) 互不同余的解</b>；<br>
+        • <b>中国剩余定理（CRT）前提</b>：各模数 \(n_1, \dots, n_k\) 必须<b>两两互素（Pairwise Coprime）</b>；<br>
+        • <b>费马小定理 vs. 欧拉定理</b>：费马 \(a^{p-1} \equiv 1 \pmod p\) 需 \(p\) 为素数且 \(p \nmid a\)；欧拉 \(a^{\phi(n)} \equiv 1 \pmod n\) 需 \(\gcd(a,n)=1\)；<b>Carmichael 数</b>（最小 = 561）是能骗过所有互素底数费马检验的合数！
+      </td>
+    </tr>
+    <tr>
+      <td><b>NP 完全性证明绝对红线（归约方向 + 双步缺一不可！）</b></td>
+      <td>
+        要证明问题 \(Y\) 是 <b>NP-Complete</b>，考场答案<b>必须完整写出以下两大部分</b>：<br>
+        <b>① 证明 \(Y \in \text{NP}\)</b>：明确给出多项式大小的<b>证书（Certificate）</b>及<b>多项式时间验证器（Verifier）</b>（漏写此步直接扣 30%–40%！）；<br>
+        <b>② 证明 \(Y\) 是 NP-Hard</b>：构造多项式时间归约 <b>从已知 NPC 问题 \(X\) 归约到目标问题 \(Y\)：\(X \le_p Y\)</b>（<b>绝对禁止写反为 \(Y \le_p X\)！</b>把 \(Y\) 归约到 \(X\) 只能说明 \(Y\) 至多和 \(X\) 一样难，完全不能证明 \(Y\) 难！），同时必须证明：① 变换 \(f\) 耗时多项式；② <b>双向充要性 \(x \in X \iff f(x) \in Y\)</b>！<br>
+        <b>CLRS 核心归约链：</b>\(\text{CIRCUIT-SAT} \le_p \text{SAT} \le_p \text{3-CNF-SAT} \le_p \text{CLIQUE} \le_p \text{VERTEX-COVER} \le_p \text{HAM-CYCLE} \le_p \text{TSP}\)（另记：\(\text{CLIQUE} \equiv \text{IND-SET}\) 取补图 \(\bar{G}\)；\(S\) 是独立集 \(\iff V \setminus S\) 是点覆盖）。
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh g">四、12 道 Algorithms 高频微题快问快答（Quick-Fire Self-Test · 可点左侧「隐藏答案」刷题）</h3>
+
+<div class="q"><span class="ql">Q1–Q12</span> 考前自测 12 道最易丢分的 KU Algorithms 概念陷阱与定理反例微题：
+<ol>
+  <li>Why does the standard CLRS Master Theorem <b>fail</b> on \(T(n) = 2T(n/2) + n/\lg n\), and what is its true asymptotic bound?</li>
+  <li>Why does guessing \(T(n) \le cn\) fail when proving \(T(n) = 2T(\lfloor n/2\rfloor) + 1 = O(n)\) by substitution, and how do you fix the induction hypothesis?</li>
+  <li>What is the tight worst-case running time of <code>BUILD-MAX-HEAP</code> on \(n\) elements—\(O(n)\) or \(O(n\lg n)\)—and why?</li>
+  <li>Why <b>must</b> the inner digit-sorting subroutine used by LSD <b>Radix Sort</b> be <b>stable</b>?</li>
+  <li>In an open-addressing hash table, why can we NOT simply replace a deleted key with <code>NIL</code>, and what performance problem remains even when using a <code>DELETED</code> tombstone?</li>
+  <li>What is the maximum number of rotations performed by <code>RB-INSERT</code> and <code>RB-DELETE</code> in an \(n\)-node red-black tree?</li>
+  <li>Can you augment a red-black tree to store each node's <b>depth</b> and still maintain it in \(O(\lg n)\) time per insertion/deletion? Why or why not?</li>
+  <li>In a dynamic table that doubles at \(\alpha = 1\), why do we wait until \(\alpha &lt; 1/4\) rather than \(\alpha &lt; 1/2\) before halving the table size?</li>
+  <li>Which of the four DFS edge types (Tree, Back, Forward, Cross) can <b>never</b> appear during DFS of an <b>undirected</b> graph?</li>
+  <li>Give a minimal concrete reason why <b>Dijkstra's algorithm</b> can return a wrong shortest path on a graph with a <b>negative-weight edge</b> even when there is <b>no negative-weight cycle</b>.</li>
+  <li>Convert the difference constraint \(x_3 - x_1 \le -4\) into the exact weighted directed edge of the constraint graph.</li>
+  <li>A student proves that problem \(Y \in \text{NP}\) and constructs a polynomial-time reduction \(Y \le_p \text{3-CNF-SAT}\). Did the student prove that \(Y\) is NP-complete? Explain!</li>
+</ol>
+</div>
+
+<div class="ans">
+<span class="al">QUICK-FIRE ANSWERS (EXAM-GRADE ENGLISH)</span>
+<div class="en">
+<ol>
+  <li>Here \(n^{\log_b a} = n\), and \(f(n) = n/\lg n\) is smaller than \(n\) by only a logarithmic factor—<b>not polynomially smaller</b> by \(n^\epsilon\) for any \(\epsilon &gt; 0\) (and \(k = -1 &lt; 0\) is outside standard Case 2). Summing the recursion tree gives \(T(n) = \Theta(n\lg\lg n)\).</li>
+  <li>Substituting \(T(\lfloor n/2\rfloor) \le c\lfloor n/2\rfloor\) yields \(T(n) \le cn + 1\), which fails to prove \(T(n) \le cn\) due to the leftover \(+1\). <b>Fix:</b> strengthen the hypothesis by subtracting a constant, \(T(n) \le cn - d\) (for \(d \ge 1\)), giving \(2(c\lfloor n/2\rfloor - d) + 1 \le cn - 2d + 1 \le cn - d\).</li>
+  <li><b>\(O(n)\)</b> (tightly \(\Theta(n)\)): although <code>MAX-HEAPIFY</code> takes \(O(h)\) for a node of height \(h\), at most \(\lceil n/2^{h+1}\rceil\) nodes have height \(h\), so the total work is \(\sum_{h=0}^{\lfloor\lg n\rfloor}\lceil n/2^{h+1}\rceil O(h) = O\!\left(n\sum_{h=0}^\infty h/2^h\right) = O(n)\).</li>
+  <li>LSD Radix Sort relies on <b>stability</b> so that keys with equal digits at the current (more significant) position preserve the relative order already established by all earlier (less significant) digit passes; an unstable sort destroys prior passes and produces wrong output.</li>
+  <li>Setting a deleted slot to <code>NIL</code> prematurely terminates probe sequences for keys inserted past that slot, causing false negative searches. Using <code>DELETED</code> preserves correctness, but <code>SEARCH</code> must skip tombstones, so lookup time degrades to \(\Theta(m)\) independent of the live load factor \(\alpha\).</li>
+  <li><b><code>RB-INSERT</code> performs at most 2 rotations</b> (Cases 2 &amp; 3 terminate immediately), and <b><code>RB-DELETE</code> performs at most 3 rotations</b> (Cases 1, 3, 4 terminate immediately), even though recoloring may touch \(O(\lg n)\) nodes.</li>
+  <li><b>No.</b> Under the Augmenting Theorem, an augmented field is maintainable in \(O(\lg n)\) time if it depends only on the node and its children; a node's <b>depth</b> depends on its ancestors, so a single rotation near the root changes the depth of \(\Theta(n)\) descendants.</li>
+  <li>Halving immediately at \(\alpha &lt; 1/2\) allows alternating <code>INSERT</code> and <code>DELETE</code> operations right at the boundary to trigger \(\Theta(n)\) table copies on <b>every single operation</b> (thrashing). Waiting until \(\alpha &lt; 1/4\) guarantees that after contraction the table sits at \(\alpha = 1/2\), requiring at least \(n/4\) operations before any subsequent resize and preserving \(O(1)\) amortized cost.</li>
+  <li><b>Forward edges and Cross edges</b> can never occur in DFS of an undirected graph—every edge is either a <b>Tree edge</b> or a <b>Back edge</b>.</li>
+  <li>Dijkstra greedily locks a vertex's distance once it is extracted into the settled set \(S\) and never re-relaxes it; a later path reaching that vertex through a longer positive detour followed by a large negative edge can yield a strictly smaller total distance that Dijkstra permanently misses.</li>
+  <li>The constraint \(x_j - x_i \le w_{ij}\) becomes a directed edge from \(v_i\) to \(v_j\) of weight \(w_{ij}\), so \(x_3 - x_1 \le -4\) becomes the directed edge <b>\(v_1 \xrightarrow{-4} v_3\)</b>.</li>
+  <li><b>No—the reduction is backwards!</b> Showing \(Y \le_p \text{3-CNF-SAT}\) proves only that \(Y\) is <em>no harder</em> than 3-CNF-SAT (which already follows from \(Y \in \text{NP}\)). To prove \(Y\) is NP-hard, the reduction must go <b>from a known NP-complete problem to \(Y\)</b>: \(\text{3-CNF-SAT} \le_p Y\).</li>
+</ol>
+</div>
+</div>
+</section>
 
 </main>
 </div>

@@ -13,13 +13,13 @@
 | 科目 | 笔记文件 | 对标课程 | 主要教材（配图目录） | 章节 | `localStorage` 键 |
 | --- | --- | --- | --- | --- | --- |
 | Software Engineering | `Software-Engineering/SE_WQE_notes.html` | COSC 336 | Sommerville 10e (`SOM/`), Valente | `c01`–`c12` | `wqe-se-zh` |
-| Artificial Intelligence | `Artificial-Intelligence/AI_WQE_notes.html` | COSC 330, 434 | AIMA 4e (`AIMA/`), Lindholm (`LIND/`) | `c01`–`c12` | `wqe-ai-zh` |
+| Artificial Intelligence | `Artificial-Intelligence/AI_WQE_notes.html` | COSC 330, 434 | AIMA 4e (`AIMA/`), Lindholm (`LIND/`) | `c01`–`c13` | `wqe-ai-zh` |
 | Operating Systems | `Operating-Systems/OS_WQE_notes.html` | COSC 354 | Silberschatz OSC 10e (`OSC/`) | `c01`–`c07` | `wqe-os-zh` |
 | Algorithms | `Algorithms/Algorithms_WQE_notes.html` | COSC 312 | CLRS 4e (`CLRS/`) | `c01`–`c21` | `wqe-alg-zh` |
 | Security | `Computer-and-Network-Security/Security_WQE_notes.html` | COSC 340, CCEN 446 | Stallings CSPP 5e (`CSPP/`), CNS 8e (`CNS/`) | `c01`–`c24` | `wqe-sec-zh` |
 | Computer Architecture | `Computer-Architecture/CA_WQE_notes.html` | ECCE 350, ECCE 450 | Hennessy & Patterson 5e, Valvano Vol. 1 5e | `c01`–`c04` | `wqe-ca-zh` |
 
-考试规则：6 科均闭卷且允许基础科学计算器；仅 **AI** 额外允许携带 1 张双面 A4 纯公式纸。每科均另配有 COSC738 风格的大纲串讲题精讲 HTML（`<Short>_WQE_串讲精讲.html`），以及 `WQE-Syllabus-*.pdf`、`textbooks/`、`reference_materials/`。
+考试规则：6 科均闭卷且允许基础科学计算器；仅 **AI** 额外允许携带 1 张双面 A4 纯公式纸。每科均配备三件套：分章四模式复习笔记（`<Short>_WQE_notes.html`，支持中英双语 / 纯英文 / 纯中文 / 中讲英答切换）、COSC738 风格大纲串讲题精讲（`<Short>_WQE_串讲精讲.html`，含 `#fine-details` 考场高频细粒度速查）、100 分 / 3h 纯英文 LaTeX 模拟试卷 PDF（`<Short>_WQE_Mock_Exam.pdf`），以及 `WQE-Syllabus-*.pdf`、`textbooks/`、`reference_materials/`。
 
 ## 语言表达与可读性准则（重点）
 
@@ -36,7 +36,7 @@
 
 ## HTML 与格式底线
 
-- **双语结构**：正文、例题与答案以英文为主；中文译文统一放在对应块级元素（`<p>`、`<li>`、`<td>`、`<th>`、`<h1-h4>`、`<figcaption>`、`<summary>`）末尾的 `<span class="zh" lang="zh-CN">...</span>` 内，保证「隐藏中文」生效。英文首次出现核心术语可括注中文，如 `<strong>software process</strong>（软件过程）`。
+- **双语结构**：正文、例题与答案以英文为主；中文译文统一放在对应块级元素（`<p>`、`<li>`、`<td>`、`<th>`、`<h1-h4>`、`<figcaption>`、`<summary>`）末尾的 `<span class="zh" lang="zh-CN">...</span>` 内，保证四模式语言切换（`中英双语` / `纯英文` / `纯中文` / `中讲英答`）生效。英文首次出现核心术语可括注中文，如 `<strong>software process</strong>（软件过程）`。
 - **公式（KaTeX）**：行内 `<span class="math">\(...\)</span>`，块级 `<p><span class="math display">\[...\]</span></p>`。**严禁 `$...$` / `$$...$$`**；公式内 `<`、`>`、`&` 须转义为 `&lt;`、`&gt;`、`&amp;`。
 - **代码、表格与配图**：代码用 `<pre><code class="language-xxx">`（伪代码用 `language-text`）；表格外包 `<div class="tw">`；配图用 `.figs.n1`（单图）/ `.figs.n2`（双图）+ `<a class="zoom" href="...">` + `<figcaption>`。
 

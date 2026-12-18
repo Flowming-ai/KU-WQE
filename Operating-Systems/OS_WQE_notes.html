@@ -126,7 +126,35 @@ th .zh { display: inline-block; margin-left: .5em; font-size: .93em; font-weight
 .callout .title .zh { display: inline; margin-left: .6em; font-size: .92em; font-weight: 400; color: var(--muted); }
 figcaption .zh { font-size: 1em; }
 details.fold > summary .zh { display: inline; margin-left: 10px; font-weight: 400; }
-body.no-zh .zh { display: none; }
+body.lang-en .zh, body.lang-en .title-cn, body.lang-en .callout.cn, body.lang-en .zh-sample, body.no-zh .zh { display: none !important; }
+body.lang-zh .en-seg, body.lang-zh-enans .en-seg { display: none !important; }
+body.lang-zh main .zh, body.lang-zh-enans main .zh { color: var(--ink); font-size: 1em; margin-top: 0; }
+body.lang-zh h1 .zh, body.lang-zh h2 .zh, body.lang-zh h3 .zh, body.lang-zh h4 .zh,
+body.lang-zh th .zh, body.lang-zh .callout .title .zh, body.lang-zh details.fold > summary .zh,
+body.lang-zh-enans h1 .zh, body.lang-zh-enans h2 .zh, body.lang-zh-enans h3 .zh, body.lang-zh-enans h4 .zh,
+body.lang-zh-enans th .zh, body.lang-zh-enans .callout .title .zh, body.lang-zh-enans details.fold > summary .zh {
+  margin-left: 0; color: inherit; font-size: 1em; font-weight: inherit;
+}
+body.lang-zh section.chapter > h1 .title-cn, body.lang-zh-enans section.chapter > h1 .title-cn {
+  margin-left: 0; color: inherit; font-size: 1em; font-weight: inherit;
+}
+body.lang-zh h1 .title-cn::before, body.lang-zh-enans h1 .title-cn::before { content: none; }
+body.lang-zh-enans details:not(.fold) > :not(summary) .en-seg,
+body.lang-zh-enans .callout.example .callout-body .en-seg,
+body.lang-zh-enans .callout.exam .callout-body .en-seg { display: inline !important; }
+body.lang-zh-enans details:not(.fold) > :not(summary) .zh,
+body.lang-zh-enans .callout.example .callout-body .zh,
+body.lang-zh-enans .callout.exam .callout-body .zh { display: none !important; }
+.toc-zh { display: none; }
+body.lang-zh .toc .toc-en, body.lang-zh-enans .toc .toc-en { display: none; }
+body.lang-zh .toc .toc-zh, body.lang-zh-enans .toc .toc-zh { display: inline; }
+.lang-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin: 8px 0 6px; }
+.lang-btn {
+  padding: 5px 4px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper);
+  color: var(--ink); font: 600 12px/1.25 inherit; cursor: pointer; text-align: center; white-space: nowrap;
+}
+.lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+.lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .legend .zh-sample { --c: var(--zh); color: var(--zh); }
 
 /* 提示框：白底卡片，左边一条色线，小号彩色标签 */
@@ -204,13 +232,17 @@ details.fold > summary { font-size: 14px; padding: 8px 0; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 14px; min-width: 0; }
 .card-title { display: block; font-weight: 650; text-decoration: none; margin-bottom: 3px; }
 .generated h2 a { color: inherit; text-decoration: none; }
-
 a.guide-link {
-  display: block; margin: 10px 0 6px; padding: 7px 10px; border-radius: 6px;
-  background: #eef3fe; border: 1px solid #bfd3fb; color: #1d4ed8; font-size: 13px; font-weight: 600;
+  display: block; margin: 6px 0; padding: 6px 10px; border-radius: 6px;
+  background: #eef3fe; border: 1px solid #bfd3fb; color: #1d4ed8; font-size: 12.8px; font-weight: 600;
   text-decoration: none; text-align: center;
 }
 a.guide-link:hover { background: #dce7fd; }
+a.guide-link.pdf { background: #edf8f2; border-color: #b7e4cc; color: #0f7a4a; }
+a.guide-link.pdf:hover { background: #d9f2e4; }
+.svg-wrap { margin: 12px 0; text-align: center; overflow-x: auto; }
+.svg-wrap svg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.svg-wrap figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
 @media (max-width: 900px) {
   #nav { width: 290px; transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 24px rgba(0,0,0,.18); }
@@ -234,14 +266,20 @@ a.guide-link:hover { background: #dce7fd; }
 <button id="menu" class="tool" type="button">☰ 目录</button>
 <nav id="nav">
   <div class="brand">Operating Systems<br>WQE 复习笔记</div>
-  <div class="sub">更新于 2026-11-22</div>
+  <div class="sub">更新于 2026-12-18</div>
+    <div class="lang-bar" role="group" aria-label="语言模式">
+    <button class="lang-btn" data-lang="bi" type="button" title="中英双语对照">中英双语</button>
+    <button class="lang-btn" data-lang="en" type="button" title="纯英文考场模式">纯英文</button>
+    <button class="lang-btn" data-lang="zh" type="button" title="纯中文快速阅读">纯中文</button>
+    <button class="lang-btn" data-lang="zh-enans" type="button" title="中文看讲解，例题/易错/答案为纯英文">中讲英答</button>
+  </div>
   <div class="tools">
-    <button class="tool" id="zhtoggle" type="button">隐藏中文</button>
     <button class="tool" id="answers" type="button">展开全部答案</button>
     <button class="tool" id="totop" type="button">回到顶部</button>
     <button class="tool" id="coreonly" type="button" hidden>只看 ★★★ 必考</button>
   </div>
   <a class="guide-link" href="OS_WQE_串讲精讲.html">大纲串讲题精讲版 →</a>
+  <a class="guide-link pdf" href="OS_WQE_Mock_Exam.pdf">模拟试卷 PDF（100分/3h）↓</a>
   <ol class="toc">
 <li><a href="#c00"><span class="chnum">Guide</span>How to Use These Notes</a>
 <ol><li><a href="#c00-s1"><span class="secnum"></span>The exam</a></li><li><a href="#c00-s2"><span class="secnum"></span>Syllabus map</a></li><li><a href="#c00-s3"><span class="secnum"></span>How to read these notes</a></li><li><a href="#c00-s4"><span class="secnum"></span>Core items by chapter</a></li></ol>
@@ -278,7 +316,7 @@ a.guide-link:hover { background: #dce7fd; }
   <div class="kicker">Khalifa University · PhD Written Qualifying Exam · Operating Systems</div>
   <h1>操作系统 复习笔记</h1>
   <p>考试规则：Closed book and closed notes. A basic scientific calculator is allowed.</p>
-  <p>这是<strong>复习版</strong>：只留会考的内容。每章开头的 Exam map 列出这一章能考什么、对应的公式或结论；每一节是一个考点，标题后面的 <span class="prio p3">★★★</span> 是必考、<span class="prio p2">★★</span> 是常考、<span class="prio p1">★</span> 是认识即可。时间紧时点左侧「只看 ★★★ 必考」，页面只留必考小节。每节的顺序是：目标 → 需要的基础知识 → 分步讲解 → 例题 → 易错点 → 练习。章末是 Exam-style questions 和折叠起来的教材习题（题目和答案都在）。</p><p>正文用英文（考试用英文作答），每段英文下方是中文翻译；左侧「隐藏中文」可以切换成纯英文自测。点任意原图可以放大。</p>
+  <p>这是<strong>复习版</strong>：只留会考的内容。每章开头的 Exam map 列出这一章能考什么、对应的公式或结论；每一节是一个考点，标题后面的 <span class="prio p3">★★★</span> 是必考、<span class="prio p2">★★</span> 是常考、<span class="prio p1">★</span> 是认识即可。时间紧时点左侧「只看 ★★★ 必考」，页面只留必考小节。每节的顺序是：目标 → 需要的基础知识 → 分步讲解 → 例题 → 易错点 → 练习。章末是 Exam-style questions 和折叠起来的教材习题（题目和答案都在）。</p><p>正文支持 4 种阅读模式（左侧一键切换）：<strong>中英双语</strong>、<strong>纯英文</strong>（考场自测）、<strong>纯中文</strong>（快速扫盲）、<strong>中讲英答</strong>（中文读讲解，例题/易错/答案保持纯英文）。点任意原图可以放大。</p>
   <div class="legend">
     <span class="formula">Formula 公式</span><span class="basics">Basics 基础知识</span><span class="cn">Intuition 中文解释</span><span class="exam">Traps 易错点</span><span class="example">Worked example 例题</span><span class="zh-sample">中文翻译</span>
   </div>
@@ -15647,17 +15685,90 @@ document.getElementById("nav").addEventListener("click", e => {
 });
 document.getElementById("totop").addEventListener("click", () => window.scrollTo({top: 0}));
 
-const zhToggle = document.getElementById("zhtoggle");
-function showZh(on) {
-  document.body.classList.toggle("no-zh", !on);
-  zhToggle.textContent = on ? "隐藏中文" : "显示中文";
-}
-try { showZh(localStorage.getItem("wqe-os-zh") !== "off"); } catch (e) { showZh(true); }
-zhToggle.addEventListener("click", () => {
-  const on = document.body.classList.contains("no-zh");
-  showZh(on);
-  try { localStorage.setItem("wqe-os-zh", on ? "on" : "off"); } catch (e) {}
-});
+// 4-mode language switcher: bi (中英) / en (纯英) / zh (纯中) / zh-enans (中讲英答)
+(function initLangModes() {
+  const KEEP_CLS = new Set(["zh", "prio", "chnum", "title-cn", "reading", "secnum", "kind"]);
+  const BLOCK_TAGS = new Set(["UL", "OL", "DIV", "TABLE", "PRE", "DETAILS", "ASIDE", "FIGURE", "SECTION", "BLOCKQUOTE", "HR"]);
+  function wrapBefore(parent, stopNode) {
+    const toWrap = [];
+    for (let n = parent.firstChild; n && n !== stopNode; n = n.nextSibling) {
+      if (n.nodeType === 1) {
+        if (BLOCK_TAGS.has(n.tagName)) continue;
+        if ([...n.classList].some(c => KEEP_CLS.has(c))) continue;
+        if (n.classList.contains("en-seg")) continue;
+      }
+      if (n.nodeType === 3 && !n.textContent.trim()) continue;
+      toWrap.push(n);
+    }
+    if (!toWrap.length) return;
+    const span = document.createElement("span");
+    span.className = "en-seg";
+    parent.insertBefore(span, toWrap[0]);
+    toWrap.forEach(n => span.appendChild(n));
+  }
+  document.querySelectorAll("main span.zh").forEach(zh => {
+    if (zh.parentElement && !zh.parentElement.classList.contains("en-seg")) {
+      wrapBefore(zh.parentElement, zh);
+    }
+  });
+  document.querySelectorAll("section.chapter > h1").forEach(h1 => {
+    const cn = h1.querySelector(":scope > .title-cn");
+    if (cn) wrapBefore(h1, cn);
+  });
+  // Sync Chinese labels into TOC for 纯中 / 中讲英答 modes
+  document.querySelectorAll("#nav .toc a[href^='#']").forEach(a => {
+    const id = a.getAttribute("href").slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    let zhText = "";
+    if (target.tagName === "SECTION") {
+      const cn = target.querySelector(":scope > h1 .title-cn");
+      if (cn) zhText = cn.textContent.trim();
+    } else {
+      const zh = target.querySelector(":scope > .zh");
+      if (zh) zhText = zh.textContent.trim();
+    }
+    if (!zhText) return;
+    const prefix = a.querySelector(":scope > .chnum, :scope > .secnum");
+    const prio = a.querySelector(":scope > .prio");
+    const enNodes = [];
+    for (let n = a.firstChild; n; n = n.nextSibling) {
+      if (n === prefix || n === prio) continue;
+      enNodes.push(n);
+    }
+    if (!enNodes.length) return;
+    const enSpan = document.createElement("span");
+    enSpan.className = "toc-en";
+    const zhSpan = document.createElement("span");
+    zhSpan.className = "toc-zh";
+    zhSpan.textContent = zhText + (prio ? " " : "");
+    a.insertBefore(enSpan, enNodes[0]);
+    enNodes.forEach(n => enSpan.appendChild(n));
+    a.insertBefore(zhSpan, prio || null);
+  });
+
+  const btns = [...document.querySelectorAll(".lang-btn")];
+  const VALID = new Set(["bi", "en", "zh", "zh-enans"]);
+  function setLang(mode) {
+    if (!VALID.has(mode)) mode = "bi";
+    document.body.classList.remove("no-zh", "lang-bi", "lang-en", "lang-zh", "lang-zh-enans");
+    document.body.classList.add("lang-" + mode);
+    if (mode === "en") document.body.classList.add("no-zh");
+    btns.forEach(b => b.classList.toggle("active", b.dataset.lang === mode));
+  }
+  let saved = "bi";
+  try {
+    const v = localStorage.getItem("wqe-os-zh");
+    if (v === "off") saved = "en";
+    else if (v === "on") saved = "bi";
+    else if (VALID.has(v)) saved = v;
+  } catch (e) {}
+  setLang(saved);
+  btns.forEach(b => b.addEventListener("click", () => {
+    setLang(b.dataset.lang);
+    try { localStorage.setItem("wqe-os-zh", b.dataset.lang); } catch (e) {}
+  }));
+})();
 
 const answers = document.getElementById("answers");
 answers.addEventListener("click", () => {

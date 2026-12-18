@@ -41,6 +41,7 @@ nav.toc .nav-btn{
 }
 nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
 nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
 main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
 
 /* ---------- 顶部 Hero ---------- */
@@ -180,9 +181,11 @@ figcaption{font-size:13px; color:var(--muted); margin-top:5px}
   <a href="#p6"><span class="n">6</span>片上存储、MMIO 与非一致 DMA</a>
   <a href="#p7"><span class="n">7</span>WCET、RM/RTA/DM、EDF 与 RR</a>
   <a href="#p8"><span class="n">8</span>PIP/PCP、死锁与 FreeRTOS</a>
+  <a href="#fine-details"><span class="n">★</span>考场高频细节速查</a>
   <div class="nav-tools">
     <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
     <a class="nav-btn primary" href="CA_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn pdf" href="CA_WQE_Mock_Exam.pdf">模拟试卷 PDF（100分/3h）↓</a>
   </div>
 </nav>
 
@@ -2051,6 +2054,198 @@ for (;;) { sample_sensor(); <b>vTaskDelayUntil(&amp;xLastWake, pdMS_TO_TICKS(20)
 </div>
 </section>
 
+<!-- ====================================================================== -->
+<section class="prob" id="fine-details">
+<h2 class="ph"><span class="pn">★ 考场高频细节</span> 考场高频细粒度考点、Top 12 致命陷阱纠错与公式速查卡 <span class="pm">00_Coverage_Review 纠错全覆盖 · 公式单位一览</span></h2>
+<div class="tags">
+  <span class="tag">Top 12 致命陷阱纠错</span>
+  <span class="tag">Cache / VIPT / TLB 合法组合</span>
+  <span class="tag">Superscalar / ROB / SMT / MESI</span>
+  <span class="tag">DSP vs GPU SIMT</span>
+  <span class="tag">Cortex-M / W1C / 非一致 DMA</span>
+  <span class="tag">RM / RTA / DM / EDF / PIP / PCP / FreeRTOS</span>
+  <span class="tag">全公式速查卡</span>
+</div>
+
+<h3 class="sh">一、KU CA 考场 Top 12 致命陷阱与权威纠错（直击历年真题与回忆稿错误！）</h3>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>#</th><th>高频陷阱 / 误区（Trap）</th><th>权威纠错与考场精准结论（Exam-Ready Rule）</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num"><b>1</b></td>
+      <td><b>Cache Line 位数 vs 字节数</b><br>把 256-bit line 当成 256 B！</td>
+      <td><b>必须先除以 8 换算成字节：</b>\(256\text{-bit line} = 256 / 8 = 32\text{ B}\)！<br><b>KU 真题原版纠错：</b>128 KiB、8-way、256-bit line \(\implies\) 总行数 \(= 128\text{ KiB} / 32\text{ B} = 4096\) lines（绝非 512 lines！），组数 \(= 4096 / 8 = 512\) sets，32-bit 字节地址切分为 <b>Tag = 18 / Index = 9 / Offset = 5</b>。</td>
+    </tr>
+    <tr>
+      <td class="num"><b>2</b></td>
+      <td><b>Byte-Addressable vs. Word-Addressable Offset</b></td>
+      <td><b>Byte-addressable（字节寻址）</b>下 \(\text{Offset} = \log_2(B_{\text{bytes}})\)；若题目明确给 <b>Word-addressable（字寻址，每个地址指向 1 个字）</b>，则 \(\text{Offset} = \log_2(B_{\text{words}})\)，切勿多算 \(\log_2(\text{word size})\)！</td>
+    </tr>
+    <tr>
+      <td class="num"><b>3</b></td>
+      <td><b>Inclusive vs. Exclusive vs. NINE 层级关系</b></td>
+      <td>
+        • <b>Inclusive（包含）</b>：\(L1 \subseteq L2\)；L2 淘汰行时必须向 L1 发 <em>back-invalidation</em>，但多核监听只需查 L2。<br>
+        • <b>Exclusive（互斥）</b>：\(L1 \cap L2 = \emptyset\)；有效总容量 \(= C_{L1} + C_{L2}\)，L1 淘汰行换入 L2，无冗余副本。<br>
+        • <b>NINE（非包含非互斥）</b>：两者均不强制，硬件控制开销低于严格包含。
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>4</b></td>
+      <td><b>3C Misses（Compulsory / Capacity / Conflict）对策双刃剑</b></td>
+      <td>
+        • <b>Compulsory（冷启动）</b>：首次访问必失 \(\to\) <b>增大 Block Size 或 Prefetching</b> 有效，但<b>增大 Block Size 会增加 Miss Penalty、减少总行数，反而加剧 Conflict Misses 与 Cache Pollution</b>！<br>
+        • <b>Capacity（容量）</b>：工作集超出总容量 \(C\)（等容量全相联仍缺失）\(\to\) <b>增大容量 \(C\)</b>。<br>
+        • <b>Conflict（冲突）</b>：等容量全相联命中但直接/组相联缺失 \(\to\) <b>提高相联度 \(A\)</b> 或增加小型全相联 <b>Victim Cache</b>。
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>5</b></td>
+      <td><b>Write Policy \(\ne\) Write-Allocation Policy；Line \(\ne\) Bus Word</b></td>
+      <td>
+        • <b>Write-Through + No-Write-Allocate (WT+NWA)</b>：每次写穿透到下级（需 <b>Write Buffer</b> 防阻塞；<b>无需 Dirty bit</b>；写缺失直接改主存不调行）。<br>
+        • <b>Write-Back + Write-Allocate (WB+WA)</b>：写命中只改 Cache 并置 <b>Dirty bit = 1</b>；写缺失先读整行（<b>RFO</b>）；仅当脏行被淘汰时才写回下级（节省重复写总线流量，但淘汰会产生脏写回流量）。<br>
+        • <b>Cache line \(\ne\) Bus word</b>：行填充需要多拍总线传输，可用 <b>Critical Word First</b> 与 <b>Early Restart</b> 缩短 CPU 等待；区分 <b>Local vs. Global Miss Rate</b>：\(M_{L2,\text{global}} = M_{L1} \cdot M_{L2,\text{local}}\)。
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>6</b></td>
+      <td><b>VIPT Cache 别名（Aliasing / Synonym）条件</b></td>
+      <td>Virtually Indexed, Physically Tagged L1 可把 TLB 查表与 Cache 组索引并行重叠；为确保 Index 与 Offset 完全落在不经翻译的页内偏移中、<b>杜绝虚拟别名冲突</b>，必须满足：<b>\(\text{Index} + \text{Offset} \le \log_2(\text{Page Size}) \iff \dfrac{C}{A} \le \text{Page Size}\)</b>（即<b>单路容量 \(\le\) 页大小</b>）！</td>
+    </tr>
+    <tr>
+      <td class="num"><b>7</b></td>
+      <td><b>TLB Miss \(\ne\) Page Fault！合法组合全排查</b></td>
+      <td>
+        • <b>TLB Miss + Page Hit + Cache Hit</b>：<b>完全合法！</b>TLB 缺失只触发页表遍历（Page-Table Walk）；只要 PTE 有效位 = 1（页在 RAM），就不缺页，且物理标签 Cache 仍可能命中该数据块！<br>
+        • <b>TLB Miss + Page Fault</b>：PTE 有效位 = 0（页不在 RAM），触发磁盘/按需调页（Demand Paging）。<br>
+        • <b>TLB Hit + Page Fault</b>：<b>绝对不可能！</b>TLB 仅缓存常驻物理页的有效翻译（页面换出时 OS 必须刷掉对应 TLB 项）。<br>
+        • <b>实时红线</b>：<b>AMAT 是平均指标，绝对不能用来证明硬实时截止期（Hard RT Deadline）可满足！</b>
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>8</b></td>
+      <td><b>Super-Pipelining vs. Superscalar vs. VLIW vs. SIMD</b></td>
+      <td>
+        • <b>Super-pipelining（超流水）</b>：切分更多级数缩短周期，但<b>峰值 \(\text{IPC} \le 1\)</b>，分支与锁存开销上升（<b>2-way superscalar 绝不是 2-stage pipeline！</b>）。<br>
+        • <b>Superscalar（超标量）</b>：加宽发射宽度 \(W\)，硬件动态同拍发射多条独立指令，<b>峰值 \(\text{IPC} = W &gt; 1\)</b>。<br>
+        • <b>VLIW</b>：由<b>编译器静态打包</b>多条独立操作进超长指令字（硬件简单、无动态冒险检查，但对变长访存延迟与二进制兼容脆弱）。<br>
+        • <b>SIMD</b>：单指令同时作用于多数据通道（Data-Level Parallelism, DLP）。
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>9</b></td>
+      <td><b>冒险分类、寄存器重命名、ROB 精确异常与重叠停顿</b></td>
+      <td>
+        • <b>Structural</b>：硬件资源冲突（如统一指令/数据端口）；<b>RAW</b>：<b>真数据依赖</b>（重命名无法消除，靠 <b>Forwarding</b> 缓解；经典 5 级流水线的 <b>Load-Use</b> 仍不可避免停顿 1 拍！）；<b>WAR / WAW</b>：<b>伪/名字依赖</b>，由 <b>Register Renaming（RAT）</b> 彻底消除！<br>
+        • <b>Speculative Execution + ROB</b>：乱序执行并在 CDB 广播结果，但由 <b>Reorder Buffer (ROB) 严格按程序顺序 Commit</b>，从而保证分支误预测冲刷与<b>精确异常（Precise Exceptions）</b>。<br>
+        • <b>性能计算红线</b>：<b>切勿把时间上重叠的停顿重复相加</b>；在并行计算中，<b>Barrier（栅栏）永远等待最慢的那个 Worker</b>（受负载不均支配）！
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>10</b></td>
+      <td><b>硬件多线程（Coarse / Fine / SMT）与 MESI + True/False Sharing</b></td>
+      <td>
+        • <b>Coarse-grained</b>：仅遇长停顿（如 L2 Miss）才切线程（换出有气泡）；<b>Fine-grained</b>：每拍轮换线程（掩盖短/长停顿，单线程延迟变长）；<b>SMT</b>：单超标量核<b>同拍从多线程混合发射</b>，同时填补横向与纵向空槽（<b>SMT \(\ne\) Multicore</b>，共享同一物理核的执行单元与 L1！）。<br>
+        • <b>MESI 四态核心转移</b>：<b>Silent <code>E &rarr; M</code></b>（本地写独占干净行时<b>零总线流量</b>，正是 E 态相对 MSI 的核心价值！）；<code>I &rarr; E</code>（<code>BusRd</code> 无他核共享）vs <code>I &rarr; S</code>（有共享）；<code>S &rarr; M</code> 发 <b><code>BusUpgr</code></b>（只无效化、不重传数据）；<code>I &rarr; M</code> 发 <b><code>BusRdX</code></b>；他核 <code>BusRd</code> 命中本地 <code>M</code> 须先回写/提供脏数据再降为 <code>S</code>。<br>
+        • <b>True Sharing</b>（多核读写<b>同一变量</b>）vs. <b>False Sharing</b>（多核改写<b>同一 Cache Line 内的不同独立变量</b>导致一致性乒乓失效 \(\to\) 用<b>结构体填充/缓存行对齐</b>修复！）。
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>11</b></td>
+      <td><b>DSP vs. GPU SIMT &amp; ARM Cortex-M / MMIO / 非一致 DMA</b></td>
+      <td>
+        • <b>DSP 五大专用硬件</b>：<b>Modified Harvard</b>（多数据体/总线每拍并行取指令 + 双操作数 <code>x[n], h[k]</code>）、单拍 <b>MAC</b> + <b>Guard Bits（保护位防中间溢出）</b>、<b>Saturating Arithmetic（饱和截断不回绕）</b>、<b>Zero-Overhead Hardware Loop</b>、<b>Circular（FIR）与 Bit-Reversed（FFT）寻址</b>。<br>
+        • <b>GPU SIMT 三大性能杀手</b>：<b>Warp Divergence</b>（同 warp 内分支分叉导致 <code>if</code>/<code>else</code> 串行掩码执行）；<b>Global Memory Coalescing</b>（同 warp 连续访问合并为 32 B/128 B 扇区事务，跨步/随机访存带宽骤降）；<b>Shared-Memory Bank Conflicts</b>（不同地址撞同一 Bank 串行化，同地址广播免费，常用 <b><code>+1</code> 数组填充</b>消除 32-stride 冲突！）；小任务因 H2D/D2H 拷贝与 Kernel 启动开销会<b>输给 CPU</b>。<br>
+        • <b>Cortex-M 内存映射与 MMIO</b>：Code (<code>0x0000_0000</code>)、SRAM (<code>0x2000_0000</code>)、Peripheral MMIO (<code>0x4000_0000</code>)、NVIC/PPB (<code>0xE000_0000</code>)；不完全译码产生<b>地址镜像（Aliasing）</b>；<b>TCM/Scratchpad</b> 提供确定 1 拍延迟。<b><code>volatile</code></b> 禁编译器缓存/删除/外提 MMIO 读写（但不提供原子性或跨核屏障）；<b><code>const volatile</code></b> 表硬件只读状态寄存器；<b>W1C 寄存器必须写 <code>REG = BIT;</code>（严禁 <code>REG |= BIT;</code>，否则误清其他置 1 的中断标志！）</b>；汇编优化绝不可把 I/O 读取当循环不变量！<br>
+        • <b>非一致 DMA（Non-Coherent DMA）缓存铁律</b>：<br>
+          – <b>TX（CPU &rarr; RAM &rarr; 外设）</b>：CPU 写完缓冲 \(\to\) <b><code>Cache Clean / Flush</code></b> 刷脏行进 RAM \(\to\) 启动 DMA；<br>
+          – <b>RX（外设 &rarr; RAM &rarr; CPU）</b>：启动前防脏行误覆盖，DMA 写完 RAM 后 \(\to\) <b><code>Cache Invalidate</code></b> 丢弃旧缓存行 \(\to\) CPU 读新数据！
+      </td>
+    </tr>
+    <tr>
+      <td class="num"><b>12</b></td>
+      <td><b>实时系统定义、WCET、RM/DM/EDF/LLF、PIP/PCP 与 FreeRTOS</b></td>
+      <td>
+        • <b>Hard / Firm / Soft RT</b>：<b>严格按“错过截止期的后果”定义</b>（Hard = 灾难性失效；Firm = 超时结果作废可安全丢弃、偶发可容忍；Soft = 性能/效用平滑降级），<b>绝不是按“速度更快”或“抖动更小”定义！</b><br>
+        • <b>WCET</b>：必须沿<b>可行控制流路径（Feasible Path）</b>求无抢占最大 CPU 时间（绝不可把互斥分支时间相加；WCET \(\ne\) 含抢占/阻塞/中断干扰的 Wall-Clock Response Time！）。<br>
+        • <b>RM / RTA / DM / EDF / LLF</b>：RM 极限是 <b>\(\ln 2 \approx 0.6931\)（绝非 \(0.682\)！）</b>，仅是充分条件；<b>谐波周期（Harmonic）</b>下界升至 <b>\(U \le 1.0\)</b>；超出充分界必须做精确 <b>RTA</b>；当 \(D_i &lt; T_i\) 时 RM 非最优，须用 <b>Deadline Monotonic (DM)</b>。过载（\(U &gt; 1\)）时 EDF 出现<b>多米诺效应（Domino Effect）</b>，LLF 出现<b>松弛度抖动（Laxity Thrashing）</b>。<br>
+        • <b>互斥锁与优先级反转</b>：<b>持有 Mutex 绝不禁止抢占</b>（高优先级任务仍可抢占持锁者！）；<b>PIP</b> 临时提升持锁者优先级，消除无界反转但仍允许<b>链式阻塞与死锁</b>；<b>PCP</b> 绑定锁的天花板优先级，<b>额外消除链式阻塞并杜绝死锁（最多被 1 个低优先级临界区阻塞）</b>！<br>
+        • <b>FreeRTOS 与可重入红线</b>：<b><code>vTaskDelay</code> 是相对延时（累积执行时间导致周期漂移）</b>，周期任务必须用绝对延时 <b><code>vTaskDelayUntil</code></b>；<b><code>vTaskResume</code> 不锁存事件</b>（若发生在 <code>vTaskSuspend</code> 之前则永久丢唤醒，必须用二值信号量或任务通知）；ISR 内严禁阻塞 API，必须用 <b><code>...FromISR(..., &amp;xHigherPrioWoken)</code> + <code>portYIELD_FROM_ISR(xHigherPrioWoken)</code></b>；<b>局部指针变量不等于数据私有</b>（若指向共享静态缓冲仍不可重入！）。
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh">二、CA 全考纲核心公式与单位速查卡（Formula &amp; Unit Quick-Check Card）</h3>
+
+<div class="f">
+  <div class="fm">
+    \[\text{Blocks}=\frac{C}{B},\quad \text{Sets}=\frac{C}{B\cdot A},\quad \text{Offset}=\log_2 B,\quad \text{Index}=\log_2(\text{Sets}),\quad \text{Tag}=W_{\text{addr}}-\text{Index}-\text{Offset}\]
+  </div>
+  <div class="lg">
+    <div><b>总硬件 SRAM 位数：</b>\(\text{Total Bits} = \text{Blocks} \times (8B + \text{Tag} + \text{Valid}[1] + \text{Dirty}[1\text{ if WB, }0\text{ if WT}])\)；切记先检查 \(B\) 是 <b>Bytes</b> 还是 <b>Bits</b>！</div>
+    <div><b>VIPT 无别名条件：</b>\(\dfrac{C}{A} \le \text{Page Size}\)（等价于 \(\text{Index} + \text{Offset} \le \log_2(\text{Page Size})\)）。</div>
+  </div>
+</div>
+
+<div class="f">
+  <div class="fm">
+    \[\text{AMAT} = H_{L1} + M_{L1}\cdot\bigl(H_{L2} + M_{L2,\text{local}}\cdot P_{\text{mem}}\bigr), \qquad M_{L2,\text{global}} = M_{L1}\cdot M_{L2,\text{local}}\]
+    \[\text{CPI}_{\text{eff}} = \text{CPI}_{\text{base}} + \text{MemRefs/Inst}\times M \times P_{\text{miss}} + \text{BranchFreq}\times M_{\text{br}}\times P_{\text{br}}\]
+  </div>
+  <div class="lg">
+    <div><b>流水线周期与有限批次加速比（\(k\) 级、锁存开销 \(t_{\text{latch}}\)、\(N\) 条指令）：</b>\(T_{\text{clk}} = \max_i(t_i) + t_{\text{latch}}\)，\(T_{\text{pipe}}(N) = (k + N - 1)T_{\text{clk}}\)，\(S(N) = \dfrac{N\cdot T_{\text{unpipe}}}{(k+N-1)T_{\text{clk}}} \xrightarrow{N\to\infty} \dfrac{T_{\text{unpipe}}}{T_{\text{clk}}}\)。</div>
+    <div><b>Amdahl 定律与 GPU Offload 盈亏点：</b>\(S(P) = \dfrac{1}{(1-f) + f/P} \le \dfrac{1}{1-f}\)；Offload 划算当且仅当 \(T_{\text{H2D}} + T_{\text{launch}} + T_{\text{GPU}} + T_{\text{D2H}} &lt; T_{\text{CPU}}\)。</div>
+  </div>
+</div>
+
+<div class="f">
+  <div class="fm">
+    \[U = \sum_{i=1}^{n}\frac{C_i}{T_i},\qquad U_{\text{RM,LL}}(n) = n(2^{1/n}-1) \xrightarrow{n\to\infty} \ln 2 \approx 0.6931\]
+    \[R_i^{(k+1)} = C_i + \sum_{j \in hp(i)} \left\lceil \frac{R_i^{(k)}}{T_j} \right\rceil C_j \le D_i, \qquad L_i(t) = d_i - t - c_i^{\text{rem}}\]
+  </div>
+  <div class="lg">
+    <div><b>调度充要性边界：</b>EDF / LLF（单核独立抢占、\(D_i=T_i\)）：\(U \le 1.0\) <b>充要</b>；RM 谐波周期：\(U \le 1.0\) <b>充要</b>；RM 一般周期：\(U \le U_{\text{RM,LL}}(n)\) <b>仅充分</b>，超界必须迭代求精确 RTA（初值 \(R_i^{(0)} = C_i\)，迭代至 \(R_i^{(k+1)} = R_i^{(k)}\) 收敛或超出 \(D_i\) 失败）！</div>
+  </div>
+</div>
+
+<h3 class="sh g">三、8 道 CA 高频微题快问快答（Quick-Fire Self-Test · 可点左侧「隐藏答案」刷题）</h3>
+
+<div class="q"><span class="ql">Q1–Q8</span> 考前自测 8 道最易丢分的 KU CA 概念判断与细粒度计算微题：
+<ol>
+  <li>A 64 KiB, 4-way set-associative VIPT L1 cache is used on a CPU with 4 KiB pages. Can virtual aliasing (synonyms) occur? Explain using the exact bound.</li>
+  <li>Can a single memory reference experience a <b>TLB miss</b>, a <b>page hit</b>, and an <b>L1 cache hit</b> simultaneously? What about a <b>TLB hit</b> and a <b>page fault</b>?</li>
+  <li>Why does MESI add the <b>Exclusive (E)</b> state compared to the 3-state MSI protocol?</li>
+  <li>Two threads on separate cores increment adjacent 4-byte integers <code>cnt[0]</code> and <code>cnt[1]</code> inside the same 64-byte cache line. What phenomenon degrades performance, and what is the simplest fix?</li>
+  <li>An ARM peripheral interrupt status register uses <b>Write-1-to-Clear (W1C)</b> semantics. Why is <code>IRQ_STAT |= (1u &lt;&lt; 3);</code> a serious bug, and what should replace it?</li>
+  <li>Before initiating a <b>non-coherent DMA TX</b> (memory to UART) and after completing a <b>non-coherent DMA RX</b> (ADC to memory) on a CPU with a write-back D-cache, which exact cache maintenance operation is required for each?</li>
+  <li>A 3-task harmonic periodic set has periods \(T = \{10, 20, 40\}\) ms and total utilization \(U = 0.90 &gt; 3(2^{1/3}-1) \approx 0.7798\). Is it schedulable under Rate Monotonic (RM)?</li>
+  <li>Why does <b>Priority Ceiling Protocol (PCP)</b> strictly improve upon <b>Priority Inheritance Protocol (PIP)</b> beyond preventing unbounded priority inversion?</li>
+</ol>
+</div>
+
+<div class="ans">
+<span class="al">QUICK-FIRE ANSWERS (EXAM-GRADE ENGLISH)</span>
+<div class="en">
+<ol>
+  <li><b>Yes, aliasing can occur.</b> Each way has size \(C/A = 64\text{ KiB}/4 = 16\text{ KiB} &gt; 4\text{ KiB}\) page size (Index + Offset \(= 14\text{ bits} &gt; 12\text{ page-offset bits}\)), so 2 index bits come from the virtual page number (VPN), allowing two virtual aliases of the same physical frame to map to different sets.</li>
+  <li><b>TLB miss + page hit + L1 hit: YES</b>—the page-table walk finds PTE valid = 1 (resident in RAM) and produces the physical address, which can still hit in a physically tagged L1 cache. <b>TLB hit + page fault: NO (impossible)</b>—valid TLB entries only cache resident pages; evicting a page flushes its TLB entry.</li>
+  <li>The <b>E state</b> distinguishes a clean private copy from a shared copy, enabling a <b>silent <code>E &rarr; M</code> transition</b> on a local write with <b>zero coherence bus traffic</b> (eliminating the unnecessary <code>BusUpgr</code> required by MSI on private read-modify-write sequences).</li>
+  <li><b>False sharing</b>: although the two variables are logically independent, they share one 64-byte coherence line, causing repeated cache-line invalidations (ping-ponging) between cores. <b>Fix:</b> pad/align each thread's counter to separate 64-byte cache lines.</li>
+  <li><code>IRQ_STAT |= (1u &lt;&lt; 3)</code> performs a read-modify-write that writes <code>1</code> back to <b>all other currently asserted status bits</b>, inadvertently clearing unrelated pending interrupts. <b>Fix:</b> use a direct write <code>IRQ_STAT = (1u &lt;&lt; 3);</code> so only bit 3 receives <code>1</code>.</li>
+  <li><b>DMA TX:</b> execute <b>Cache Clean (Flush)</b> on the TX buffer before starting DMA so dirty write-back lines reach RAM. <b>DMA RX:</b> execute <b>Cache Invalidate</b> on the RX buffer after DMA finishes (and clean/invalidate beforehand to avoid dirty write-back corruption) so the CPU fetches fresh data from RAM.</li>
+  <li><b>Yes, it is schedulable.</b> Because the periods \((10, 20, 40)\) are strictly <b>harmonic</b> (each larger period is an integer multiple of every smaller period), the exact RM schedulability bound rises to \(U \le 1.0\), and \(0.90 \le 1.0\).</li>
+  <li>Beyond bounding priority inversion, <b>PCP prevents chained blocking</b> (a high-priority task can be blocked by at most <b>one</b> lower-priority critical section) and <b>prevents circular-wait deadlocks</b> on mutexes, whereas PIP prevents neither.</li>
+</ol>
+</div>
+</div>
+</section>
 
 </main>
 </div>

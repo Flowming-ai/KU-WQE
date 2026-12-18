@@ -41,6 +41,7 @@ nav.toc .nav-btn{
 }
 nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
 nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
 main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
 
 /* ---------- 顶部 Hero ---------- */
@@ -180,9 +181,11 @@ figcaption{font-size:13px; color:var(--muted); margin-top:5px}
   <a href="#p6"><span class="n">6</span>死锁、RAG 与银行家算法</a>
   <a href="#p7"><span class="n">7</span>主存分配、分页与 TLB EAT</a>
   <a href="#p8"><span class="n">8</span>虚拟内存、页面置换与抖动</a>
+  <a href="#fine-details"><span class="n">★</span>考场高频细节速查</a>
   <div class="nav-tools">
     <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
     <a class="nav-btn primary" href="OS_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn pdf" href="OS_WQE_Mock_Exam.pdf">模拟试卷 PDF（100分/3h）↓</a>
   </div>
 </nav>
 
@@ -1983,6 +1986,263 @@ while (true) {                      while (true) {
   <li>\(t = 15\) (window <code>[3, 2, 1, 2]</code>): \(WS = \{1, 2, 3\}\), <b>\(\text{WSS} = 3\)</b></li>
 </ul>
 <p><strong>(3) Thrashing &amp; cures:</strong> <b>Thrashing</b> occurs when active processes do not have enough frames to hold their current localities (\(D = \sum \text{WSS}_i &gt; m\)), causing continuous page faults and collapsing CPU utilization. Under <b>global replacement</b>, a faulting process steals frames from other processes, causing them to fault too and spreading thrashing system-wide (whereas local replacement confines thrashing to the offending process). Both the <b>working-set model</b> (suspend a process whenever \(D &gt; m\)) and <b>page-fault frequency (PFF)</b> (allocate a frame if fault rate exceeds an upper bound, reclaim if below a lower bound, or suspend if no frames remain) prevent thrashing by matching memory allocation to locality and lowering the degree of multiprogramming when overloaded.</p>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<section class="prob" id="fine-details">
+<h2 class="ph"><span class="pn">★ 考场高频细节</span> 考场高频细粒度考点与易错微知识点速查 <span class="pm">Silberschatz 10e Ch. 3–10 微细节全扫盲</span></h2>
+<div class="tags">
+  <span class="tag">PCB / 三级调度 / fork-exec / Zombie-Orphan</span>
+  <span class="tag">IPC / 线程模型 / 取消与信号 / TLS</span>
+  <span class="tag">4 大调度点 / 指数平均 / MLFQ</span>
+  <span class="tag">临界区 / Peterson / CAS / Spinlock / Hoare vs Mesa</span>
+  <span class="tag">Coffman / RAG / Safe State</span>
+  <span class="tag">50% 规则 / 3 类页表 / ASID / CoW / Belady / Clock / Buddy &amp; Slab</span>
+  <span class="tag">10 道快问快答</span>
+</div>
+
+<h3 class="sh">一、进程管理与多线程细粒度考点（Silberschatz Ch. 3–4）</h3>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>微考点模块</th><th>考场精准规则与易错边界（必背核心结论）</th><th>Exam-Ready English Key Point</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>PCB（<code>task_struct</code>）精确字段</b></td>
+      <td>7 大核心域：① <b>Process State</b>；② <b>Program Counter (PC)</b>；③ <b>CPU Registers</b>；④ <b>CPU-Scheduling Info</b>（优先级、队列指针）；⑤ <b>Memory-Management Info</b>（页表/基址界限）；⑥ <b>Accounting Info</b>（CPU 用时/限额）；⑦ <b>I/O Status Info</b>（打开文件表/设备）。<b>红线：PCB 只存元数据指针，绝不存放程序指令代码或堆数据本身！</b></td>
+      <td>The PCB holds process state, PC, CPU registers, scheduling metadata, memory-management tables/pointers, accounting data, and I/O status—never the code or heap data itself.</td>
+    </tr>
+    <tr>
+      <td><b>三级调度器精准分工</b></td>
+      <td>
+        • <b>Long-term（作业调度）</b>：从磁盘准入就绪队列，控制<b>多道程序度（Degree of Multiprogramming）</b>并平衡 CPU-bound / I/O-bound（现代 UNIX/Windows 通常无传统长期调度器）；<br>
+        • <b>Short-term（CPU 调度）</b>：从就绪队列挑下一运行进程，执行频率最高（毫秒级），必须极快；<br>
+        • <b>Medium-term（中级/交换调度 Swapper）</b>：把进程整体换出到磁盘（Swap out）再适时换回，动态降低多道程序度以缓解内存紧缺。
+      </td>
+      <td><b>Long-term</b> controls degree of multiprogramming; <b>Short-term</b> selects the next ready process for the CPU; <b>Medium-term</b> swaps processes out/in to free memory.</td>
+    </tr>
+    <tr>
+      <td><b><code>fork()</code> / <code>exec()</code> / <code>wait()</code> 与 Zombie vs. Orphan</b></td>
+      <td>
+        • <b><code>fork()</code> 返回值</b>：<b>父进程返回子 PID（\(&gt; 0\)）</b>，<b>子进程返回 <code>0</code></b>，<b>失败返回 <code>-1</code></b>（连续 \(n\) 次无条件 <code>fork()</code> 产生 \(2^n\) 个总进程，即 \(2^n - 1\) 个新子进程！）；<br>
+        • <b><code>exec()</code></b>：用新程序完全替换当前进程地址空间（代码/数据/堆/栈），<b>PID 保持不变</b>！仅失败时返回 <code>-1</code>；<br>
+        • <b>Zombie（僵尸进程）</b>：子进程已 <code>exit()</code> 释放内存，但 <b>PCB 仍留在进程表中</b>等待父进程调用 <code>wait()</code> 回收退出码；<br>
+        • <b>Orphan（孤儿进程）</b>：父进程先于子进程退出且未 <code>wait()</code>，活着的孤儿由 <b><code>init</code> / <code>systemd</code>（PID 1）领养</b>并负责后续回收。
+      </td>
+      <td><code>fork()</code> returns child PID to parent, <code>0</code> to child, <code>-1</code> on error; <code>exec()</code> replaces the memory image without changing PID. A <b>zombie</b> has terminated but awaits parent <code>wait()</code>; an <b>orphan</b> loses its parent and is adopted by <code>init</code>/<code>systemd</code> (PID 1).</td>
+    </tr>
+    <tr>
+      <td><b>IPC 通信维度与管道</b></td>
+      <td>
+        • <b>Direct（显式命名收发双方，一对一链路）</b> vs. <b>Indirect（经由 Mailbox/Port，支持多对多）</b>；<br>
+        • <b>Blocking（同步）</b> vs. <b>Non-blocking（异步）</b>：<b>Blocking Send + Blocking Receive = Rendezvous（零缓冲会合！）</b>；<br>
+        • <b>缓冲容量</b>：Zero（会合）/ Bounded（满则发送阻塞）/ Unbounded（发送永不阻塞）；<br>
+        • <b>Ordinary Pipe</b>（单向、仅亲缘进程）vs. <b>Named Pipe / FIFO</b>（双向/半双工、无亲缘关系进程可用、存在于文件系统）。
+      </td>
+      <td>Blocking send paired with blocking receive implements a zero-buffer <b>rendezvous</b>. Ordinary pipes connect related processes unidirectionally; named pipes (FIFOs) connect unrelated processes persistently.</td>
+    </tr>
+    <tr>
+      <td><b>用户/内核线程 &amp; 三大模型</b></td>
+      <td>
+        • <b>共享资源</b>：Code、Data、Heap、Open Files、Signals；<b>每线程私有</b>：Thread ID、PC、Registers、<b>独立 Stack</b> + <b>TLS（Thread-Local Storage，线程局部静态存储）</b>；<br>
+        • <b>Many-to-One (M:1)</b>（Green Threads）：用户态切换快，但<b>任一线程发起阻塞系统调用会冻结整个进程</b>，且<b>无法利用多核并行</b>！<br>
+        • <b>One-to-One (1:1)</b>（Linux/Windows）：<b>真正多核并行</b>、单线程阻塞不影响兄弟线程，但内核创建开销较高；<br>
+        • <b>Many-to-Many (M:N) &amp; Two-Level</b>：经由 LWP 与调度激活（Upcall）复用少量内核线程；Two-Level 允许将关键用户线程绑定 1:1。
+      </td>
+      <td>In <b>M:1</b>, one blocking syscall stalls the entire process and multicore parallelism is impossible; <b>1:1</b> achieves true multicore concurrency at higher kernel overhead; <b>M:N</b> multiplexes user threads onto kernel threads via LWPs.</td>
+    </tr>
+    <tr>
+      <td><b>线程取消、信号与多线程 <code>fork()</code></b></td>
+      <td>
+        • <b>Thread Cancellation</b>：<b>Asynchronous（异步立即强杀）</b>风险极高（可能持锁或半途释放资源导致泄露/死锁）；<b>Deferred（延迟取消，默认安全）</b>仅在目标线程到达安全 <b>Cancellation Point</b> 时退出；<br>
+        • <b>多线程信号投递</b>：同步信号（如除零）发给触发线程；异步信号（如 <code>Ctrl-C</code>）可发给指定线程、所有线程、部分线程或专门的信号处理线程；<br>
+        • <b>多线程 <code>fork()</code></b>：UNIX 提供两种语义——复制全部线程 vs 仅复制调用线程（若紧接 <code>exec()</code> 只复制调用线程即可，否则须防消失线程留下的死锁！）。
+      </td>
+      <td><b>Deferred cancellation</b> safely terminates a thread only at defined cancellation points, avoiding the inconsistent state and leaked locks caused by <b>asynchronous cancellation</b>.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh">二、CPU 调度与进程同步细粒度考点（Silberschatz Ch. 5–6）</h3>
+
+<div class="sym">
+  <div><span class="st">抢占 vs 非抢占 4 大调度决策点（必背编号！）</span>
+    ① <b>Running &rarr; Waiting</b>（如 I/O 请求或 <code>wait()</code>）；
+    ② <b>Running &rarr; Ready</b>（如时钟中断/时间片耗尽）；
+    ③ <b>Waiting &rarr; Ready</b>（如 I/O 完成唤醒）；
+    ④ <b>Terminates</b>（进程终止）。<br>
+    <b>铁律：Non-preemptive（非抢占/协作式）仅在 ① 和 ④ 发生调度；Preemptive（抢占式）在全部 ①②③④ 均可发生调度！</b>
+  </div>
+</div>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>微考点</th><th>细粒度规则、公式边界与陷阱</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Dispatch Latency / Convoy Effect / Aging</b></td>
+      <td>
+        • <b>Dispatch Latency</b>：Dispatcher 停止一个进程并启动另一个进程所需的全部切换耗时（上下文切换 + 切回用户态 + 跳至 PC）；<br>
+        • <b>Convoy Effect（护航效应）</b>：<b>FCFS</b> 中大量短 CPU/I/O 密集进程排在一个超长 CPU 密集进程身后，导致平均等待时间暴涨与 I/O 利用率骤降；<br>
+        • <b>Starvation &amp; Aging</b>：Priority、SJF、SRTF 均可引起饥饿，<b>Aging（老化）</b>随等待时长逐步提升优先级根治饥饿；<br>
+        • <b>Round-Robin 经验法则</b>：时间片 \(q \to \infty\) 退化为 FCFS，\(q\) 过小上下文切换占比过高，Silberschatz 准则为<b>约 80% 的 CPU Burst 应短于 \(q\)</b>；<br>
+        • <b>MLFQ 5 大定义参数</b>：队列数、各队列调度算法、升级（Aging）规则、降级规则、新进程初始入队规则。
+      </td>
+    </tr>
+    <tr>
+      <td><b>SJF 指数平均预测边界</b></td>
+      <td>
+        公式：<b>\(\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n\)</b>（\(0 \le \alpha \le 1\)），展开为历史几何加权和。<br>
+        <b>考场边界必问：</b>当 <b>\(\alpha = 0\)</b> 时 \(\tau_{n+1} = \tau_n\)（<b>完全忽略最近一次实际运行时间</b>，只信历史初值）；当 <b>\(\alpha = 1\)</b> 时 \(\tau_{n+1} = t_n\)（<b>只看上一次实际运行时间</b>，完全抛弃更早历史）！
+      </td>
+    </tr>
+    <tr>
+      <td><b>Critical-Section 三大必要条件</b></td>
+      <td>
+        ① <b>Mutual Exclusion（互斥）</b>：任意时刻最多 1 个进程在临界区内；<br>
+        ② <b>Progress（前进）</b>：若临界区空闲且有进程欲进入，只有不在剩余区的进程参与决策且选择不能无限推迟（<b>严格交替法 <code>turn</code> 违反 Progress！</b>）；<br>
+        ③ <b>Bounded Waiting（有限等待）</b>：进程发出进入请求后，其他进程被允许抢先进入临界区的次数存在有限上界（防止饥饿）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Peterson 算法 &amp; 硬件原子指令陷阱</b></td>
+      <td>
+        • <b>Peterson 算法</b>：在顺序一致性下完美满足全部 3 条件，但在<b>现代乱序执行 CPU</b>上，编译器/硬件可能把 <code>flag[i]=true</code> 与读取 <code>flag[j]</code> 发生 Store–Load 重排从而打破互斥 \(\to\) 必须在二者之间插入 <b>Memory Barrier（内存屏障）</b>！<br>
+        • <b><code>test_and_set</code> / <code>compare_and_swap</code>（CAS）</b>：基础自旋锁满足 Mutual Exclusion 与 Progress，但<b>违反 Bounded Waiting</b>（需额外维护循环 <code>waiting[n]</code> 数组做顺序交接才满足！）。另记无锁 CAS 的 <b>ABA 问题</b>（用带版本号的标签指针修复）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Spinlock vs. Blocking Semaphore &amp; Mutex Ownership</b></td>
+      <td>
+        • <b>Spinlock（自旋锁）</b>：免上下文切换开销 \(\to\) <b>适合多核系统上极短的临界区（持有时间 &lt; 2 次上下文切换）</b>；但在<b>单核系统上是灾难</b>（等待者在 CPU 空转烧完整个时间片，反而阻塞持锁者无法运行释放锁！）；<br>
+        • <b>Mutex vs. Binary / Counting Semaphore</b>：<b>Mutex 具有严格所有权（Ownership）</b>——只有加锁线程才能解锁（因此可支持优先级继承 PIP）；<b>Binary Semaphore（\(\in \{0,1\}\)）无所有权</b>，任意线程或 ISR 均可 <code>signal()</code> 用于事件同步；<b>Counting Semaphore</b> 管理 \(N\) 个同类资源实例（如生产者–消费者 <code>empty=N, full=0</code>）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Monitor：Hoare vs. Mesa 语义</b></td>
+      <td>
+        • <b>Hoare 语义（Signal-and-Wait）</b>：发信号者立刻让出管程锁给被唤醒线程，条件保证仍成立 \(\to\) 用 <code>if (!cond) wait();</code> 即可；<br>
+        • <b>Mesa 语义（Signal-and-Continue，Java / POSIX <code>pthread_cond</code> 标准）</b>：发信号者继续执行，在被唤醒者重新抢到锁前条件可能被第三者改坏 \(\to\) <b>必须用 <code>while (!cond) wait();</code>（写 <code>if</code> 必扣分！）</b>。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Deadlock vs. Livelock vs. Starvation</b></td>
+      <td>
+        • <b>Deadlock（死锁）</b>：一组线程陷入循环等待并永久阻塞，CPU 消耗为 0；<br>
+        • <b>Livelock（活锁）</b>：线程保持可运行并不断步调一致地重试失败动作（消耗 CPU 却无任何进展，如走廊礼让）\(\to\) 靠<b>随机退避（Random Back-off）</b>打破；<br>
+        • <b>Starvation（饥饿）</b>：个别线程长期得不到资源，而其他线程正常推进 \(\to\) 靠 <b>Aging / 公平排队</b>解决。
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh">三、死锁、主存管理与虚拟内存细粒度考点（Silberschatz Ch. 8–10）</h3>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>微考点模块</th><th>考场精准规则、边界与对比</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Coffman 四条件与预防对应表</b></td>
+      <td>
+        ① <b>Mutual Exclusion</b>：对天然不可共享资源（如互斥锁/打印机）无法打破，仅只读文件等可共享资源可绕开；<br>
+        ② <b>Hold and Wait</b>：要求一次性原子申请全部所需资源，或申请新资源前先释放全部已占资源（代价：资源利用率低、易饥饿）；<br>
+        ③ <b>No Preemption</b>：请求失败时隐式释放全部已占资源（仅适用于状态易保存恢复的资源如 CPU 寄存器/内存，不适用于互斥锁）；<br>
+        ④ <b>Circular Wait</b>：给所有资源赋予严格全序编号 \(F(R_i)\)，强制按编号递增顺序申请（<b>工业界最实用的预防手段！</b>）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>RAG 判环法则 &amp; Safe State 逻辑边界</b></td>
+      <td>
+        • <b>单实例资源 RAG</b>：<b>有环 \(\iff\) 死锁</b>（充要条件！）；<br>
+        • <b>多实例资源 RAG</b>：<b>有环仅是死锁的必要非充分条件</b>（有环未必死锁，须用 Banker / 多实例检测算法进一步判断！）；<br>
+        • <b>Safe State（安全状态）</b>：<b>\(\text{Safe} \implies \text{No Deadlock}\)</b>，但<b>\(\text{Unsafe} \not\implies \text{Immediate Deadlock}\)</b>（Unsafe 只代表系统无法再保证避免死锁，若进程不再请求满额仍可安全结束！）；<b>Ostrich Approach（鸵鸟策略）</b>：忽略极罕见死锁（Linux/Windows 常规策略）。
+      </td>
+    </tr>
+    <tr>
+      <td><b>连续分配 50% 规则、紧缩与分页碎片</b></td>
+      <td>
+        • <b>Address Binding 三时机</b>：Compile time（绝对地址）、Load time（可重定位代码）、Execution time（需 MMU Base/Limit 动态重定位）；<br>
+        • <b>50-Percent Rule</b>：First-Fit 下分配 \(N\) 块时约有 \(0.5N\) 块因外部碎片不可用（即<b>约 1/3 内存被浪费</b>）；<b>Compaction（紧缩）</b>消除外部碎片的前提是硬件支持<b>执行时动态重定位</b>！<br>
+        • <b>Paging 碎片铁律</b>：分页有<b>零外部碎片</b>，仅每进程最后一页产生<b>内部碎片（平均每进程浪费 \(P / 2\)）</b>；页越大则页表越小但内部碎片越大！<br>
+        • <b>Valid–Invalid 位 &amp; Protection 位</b>：Valid–Invalid 标记该页是否属于进程合法逻辑空间/驻留物理内存；Protection 位控制 <code>R / W / X</code> 权限；<b>Dynamic Loading</b> 无需 OS 支持，<b>Dynamic Linking（共享库）</b>需要 OS 支持。
+      </td>
+    </tr>
+    <tr>
+      <td><b>三大页表结构对比 &amp; TLB ASID</b></td>
+      <td>
+        • <b>Hierarchical（多级页表）</b>：免分配未用子页表，但 \(k\) 级页表 TLB 缺失时需 <b>\(k + 1\) 次访存</b>；<br>
+        • <b>Hashed Page Table</b>：常用于 \(&gt;32\) 位稀疏地址空间，哈希链冲突项（Clustered 变体每项存多个连续页）；<br>
+        • <b>Inverted Page Table（反置页表 IPT）</b>：全系统仅 1 张表，<b>每个物理帧仅占 1 项</b>（存 <code>(PID, VPN)</code>），大幅省内存，但查表需哈希遍历且<b>破坏常规共享内存映射</b>（同一物理帧无法直接映射多对 <code>(PID, VPN)</code>！）；<br>
+        • <b>TLB 与 ASID</b>：若 TLB 不含 <b>ASID（Address-Space Identifier）</b>，每次上下文切换<b>必须清空（Flush）全部 TLB</b> 防跨进程地址越权；带 ASID 则允许不同进程项共存。
+      </td>
+    </tr>
+    <tr>
+      <td><b>Demand Paging / CoW / 页面置换与 Belady 异常</b></td>
+      <td>
+        • <b>Pure Demand Paging</b>：进程启动时 <b>0 页在内存</b>，取第一条指令即触发缺页；<b>Major Fault</b> 需磁盘 I/O，<b>Minor Fault</b> 页已在内存仅补建页表映射；<br>
+        • <b>Copy-on-Write (CoW)</b>：<code>fork()</code> 后父子共享只读物理页，<b>仅当某方写入时才复制该页</b>（紧跟 <code>exec()</code> 时极大提速！）；<br>
+        • <b>Belady's Anomaly</b>：<b>FIFO</b> 不是栈算法，增帧反而可能增缺页（经典序列 <code>1,2,3,4,1,2,5,1,2,3,4,5</code>：3 帧 9 次缺页，<b>4 帧反而 10 次缺页！</b>）；<b>OPT</b> 与 <b>LRU</b> 均属<b>栈算法（Stack Algorithm，满足子集包含性质）</b>，<b>绝无 Belady 异常</b>！精确 LRU 靠计数器（淘汰时全扫找最小）或双向链表栈（每次访存改 6 根指针），软硬件开销过高；<br>
+        • <b>Enhanced Second-Chance (Clock) 四优先级 <code>(Ref, Mod)</code></b>（优先淘汰最靠前类！）：<br>
+          <b><code>(0, 0)</code>（未近用且干净，最佳淘汰！）&lt; <code>(0, 1)</code>（未近用但脏，需写回）&lt; <code>(1, 0)</code>（近用但干净）&lt; <code>(1, 1)</code>（近用且脏，最差淘汰！）</b>。
+      </td>
+    </tr>
+    <tr>
+      <td><b>局部/全局置换、抖动治理与内核内存分配</b></td>
+      <td>
+        • <b>Local vs. Global Replacement</b>：Global 允许抢占他进程帧（吞吐高，但单进程缺页率受他进程干扰不可预测）；Local 仅淘汰自身帧（性能隔离好，但可能闲置全局空闲帧）；<br>
+        • <b>Working-Set \(\Delta\) &amp; PFF</b>：总工作集需求 \(\sum \text{WSS}_i &gt; m\) 时发生 <b>Thrashing（抖动，CPU 利用率断崖暴跌）</b>。窗口 \(\Delta\) 过小漏掉当前局部性，过大跨越多个局部性，\(\Delta = \infty\) 等于全程序页集；<b>PFF（缺页频率）</b>按上下阈值动态增减帧或挂起进程；<br>
+        • <b>内核内存分配：Buddy System vs. Slab Allocator</b>：<br>
+          – <b>Buddy System（伙伴系统）</b>：按 2 的幂次分裂与快速合并相邻伙伴块，缺点是<b>严重内部碎片</b>（如申请 21 KB 须给 32 KB！）；<br>
+          – <b>Slab Allocator（SLAB / SLUB）</b>：为每种固定大小内核对象（如 <code>task_struct</code>、inode）预分配缓存池，<b>零内部/外部碎片且免重复初始化，分配极快！</b>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh g">四、10 道 OS 高频微题快问快答（Quick-Fire Self-Test · 可点左侧「隐藏答案」刷题）</h3>
+
+<div class="q"><span class="ql">Q1–Q10</span> 考前自测 10 道最细的 KU OS 概念辨析与边界判断微题：
+<ol>
+  <li>A process calls <code>fork()</code> successfully, and the child immediately calls <code>exec()</code>. What value does <code>fork()</code> return to each process, and does the child's PID change after <code>exec()</code>?</li>
+  <li>Why is a <b>Many-to-One (M:1)</b> user-thread library unsuitable for an I/O-intensive server running on an 8-core CPU?</li>
+  <li>List the <b>four</b> scheduling decision events and identify which two apply to <b>non-preemptive</b> scheduling.</li>
+  <li>In SJF burst prediction \(\tau_{n+1} = \alpha t_n + (1-\alpha)\tau_n\), what happens when \(\alpha = 0\) versus \(\alpha = 1\)?</li>
+  <li>Why is a <b>spinlock</b> a poor choice on a <b>single-core</b> processor, yet often preferred on a <b>multicore</b> system for very short critical sections?</li>
+  <li>Why must a thread waiting on a condition variable under <b>Mesa monitor semantics</b> use <code>while (!cond) wait();</code> rather than <code>if (!cond) wait();</code>?</li>
+  <li>In a multi-instance Resource-Allocation Graph (RAG), a cycle exists. Does that guarantee deadlock? What if every resource type has only a single instance?</li>
+  <li>Why does an <b>Inverted Page Table (IPT)</b> make standard shared memory difficult to implement?</li>
+  <li>In Enhanced Second-Chance (Clock) replacement, order the four <code>(reference, modify)</code> bit pairs from <b>best victim</b> to <b>worst victim</b>.</li>
+  <li>Contrast the <b>Buddy System</b> and the <b>Slab Allocator</b> for kernel memory allocation with respect to fragmentation.</li>
+</ol>
+</div>
+
+<div class="ans">
+<span class="al">QUICK-FIRE ANSWERS (EXAM-GRADE ENGLISH)</span>
+<div class="en">
+<ol>
+  <li><code>fork()</code> returns the <b>child's positive PID</b> to the parent and <b><code>0</code></b> to the child; calling <code>exec()</code> replaces the child's address space with the new program image <b>without changing its PID</b>.</li>
+  <li>Under M:1, all user threads map to a single kernel thread, so <b>one blocking I/O system call blocks the entire process</b>, and only one thread can execute on one core at a time (<b>zero multicore parallelism</b>).</li>
+  <li>The four events are: (1) Running &rarr; Waiting, (2) Running &rarr; Ready, (3) Waiting &rarr; Ready, and (4) Terminates. <b>Non-preemptive</b> scheduling occurs <b>only at (1) and (4)</b>.</li>
+  <li>With <b>\(\alpha = 0\)</b>, \(\tau_{n+1} = \tau_n\), completely ignoring recent burst history; with <b>\(\alpha = 1\)</b>, \(\tau_{n+1} = t_n\), relying solely on the most recent actual CPU burst.</li>
+  <li>On a <b>single core</b>, a spinning waiter wastes its entire quantum holding the CPU while preventing the lock holder from running to release the lock; on a <b>multicore</b> system, the holder runs simultaneously on another core, so spinning for a very short duration avoids the cost of two context switches.</li>
+  <li>Under <b>Mesa (signal-and-continue)</b> semantics, the signaling thread keeps the monitor lock and another thread may enter and invalidate the condition before the woken thread resumes, so the condition <b>must be re-checked in a <code>while</code> loop</b>.</li>
+  <li>With <b>multi-instance</b> resources, a cycle is <b>necessary but NOT sufficient</b> for deadlock (an unblocked process may release an instance to break the cycle). With <b>single-instance</b> resources, a cycle is <b>both necessary and sufficient</b> (\(\text{cycle} \iff \text{deadlock}\)).</li>
+  <li>Because an IPT stores only <b>one entry <code>(PID, VPN)</code> per physical frame</b>, a single physical frame cannot simultaneously map to multiple virtual addresses belonging to different processes without auxiliary structures.</li>
+  <li>Best to worst victim: <b><code>(0,0)</code> &lt; <code>(0,1)</code> &lt; <code>(1,0)</code> &lt; <code>(1,1)</code></b>—clean, recently unused pages are evicted first; dirty, recently used pages are evicted last.</li>
+  <li>The <b>Buddy System</b> rounds requests up to powers of two and therefore suffers substantial <b>internal fragmentation</b> (e.g., 21 KB uses 32 KB), whereas the <b>Slab Allocator</b> carves slabs into exact-sized caches for specific kernel objects, achieving <b>zero fragmentation</b> and fast reuse.</li>
+</ol>
 </div>
 </div>
 </section>
