@@ -1,0 +1,120 @@
+2024年3月27日 下午 10:06|14分钟 57秒
+
+关键词:
+network security、layer security、transfer security、cybersecurity security、application security、computer security、secure soccer layer、technical cyber security、TNS Secure socket layer、important topics、Doctor Hardy、doctor panels、doctor mina、Doctor Hadi、other words、Other syllabus、other people
+
+文字记录:
+说话人 1 00:03 
+But other people, yes. Good morning. How are you? Okay, good. We store the syllabus, right? Other syllabus. Do we have syllabus for the whole exam? Yeah, we already.
+
+说话人 2 00:31 
+Found the syllabus for one course, but not for.
+
+说话人 2 00:35 
+I find it or is it in the system? Okay, yeah, so the this exam will be divide into two section. Okay, I will be I'll be 50% I will be setting the exam 5th substance reduced by doctor. Adios.
+
+Dr.Chan 01:04 
+Okay, so, you know, so you need to not only see me, but also see Doctor Hadi. Okay, and for, and yeah, he shows it, right? Okay, so, oh, I think the topic is all covered. Okay. And in here, I think you have to know the definition is must and we have to know, as you can see from you know the definition, what is computer security, network security, what is it?
+
+Dr.Chan 01:42 
+Okay, I think it's a worry here in the topic and it's like cryptography means measure key and all symmetric key. Okay, and the public key cryptography, PKR. Okay, so that is, and you mentioned RSA. That's it. Okay, so it repeat public key, they use RSA.
+
+说话人 1 01:58 
+Yeah, very good.
+
+Dr.Chan 02:06 
+And you know, spr injections, football tackling and all this is like a, you know, authentication is important. Okay, thank you.
+
+Dr.Chan 02:14 
+And oh, every year, you know, since you came, every year, computer and networking, one of the most important topics is, you know, SSR, SSN and TNS protocol. This is fundamental. Like for example, a C, t P, right? There is a https. He asked me secure. So in other words, you know, SSL protocol, they're using this. You understand every day you use SSL and TNS protocol. Okay? Every year I set the cash up. Okay? Okay. Because he's one of the most important protocol because you use it every day. Okay, every day.
+
+说话人 1 03:00 
+Okay. So, and IP set IPC. Okay, like for example, you know, the SSL and TNS Secure socket layer.
+
+Dr.Chan 03:10 
+Okay, secure soccer layer, transfer layer security, okay, transfer their security, this they are securing in the transporter. Okay, security is the right that reside in the transfer security. We call it assessment care as cross code. Okay, if we use the security is in the network level, then IP set, you understand? Yes, they can secure it in application.
+
+Dr.Chan 03:38 
+There security can apply application security can focus on transfer lab. Security can focus on network lab. Okay, if I focus on the transfer layer sslps, if I focus on network, what do you focus? Then I decide, understand, and then that can provide security in the, hey, telling Claire, okay, there are five layer of internet, right? You have to know five layer of internet, okay, and where the security will be raised.
+
+说话人 1 04:08 
+Okay, yes. So this thing that I will ask in the exam, okay, so I think all covered, but I just points out to important W, right? Yes, yes. Thank you.
+
+Dr.Chan 04:22 
+Yeah, why? Because, you know, since you came, so I didn't came, I didn't take anything, but you know, every year I said because it's important. Okay, why?
+
+说话人 2 04:33 
+Because use it opinion every day. So IPC and BPN, BP, what is working? Virtual private network.
+
+Dr.Chan 04:43 
+Okay, so s, s, L and t s 87 BP, these are the three important topics for computer and network security. The other is, you know, you have to agree by yourself, but this topic is very important in my opinion. Okay, and you can ask Doctor Hadi, okay, he may give you hint, he may not give you hint. I don't know. But I will really give you hint. Okay, so good luck.
+
+说话人 2 05:13 
+Okay, doctor. Thank you.
+
+Dr.Chan 05:15 
+Yeah, so what are so you're doing, you're qualifying them, right?
+
+说话人 2 05:19 
+Yes. What are you taking my Michaels and what and AI and math.
+
+Dr.Chan 05:27 
+Yeah, AI is very important. Yeah, we also doing AI.
+
+Dr.Chan 05:31 
+So yeah, very, yeah, AI is because I teach AI technical cyber security.
+
+说话人 2 05:37 
+Oh, okay. So you combine these two together. Yeah, together.
+
+Dr.Chan 05:40 
+It's a very odd topic. And, you know, so it's very important, I think, because.
+
+说话人 2 05:45 
+Yeah, the most two are very.
+
+Dr.Chan 05:46 
+Important to like cybersecurity is important. Yeah, yeah, AI is important. I'm using AI technique for cybersecurity security. Okay, so this is a very hot topic that are still taking. And this is a PhD course of this is PhD next year. Well, and maybe in September. Okay, they may, because it's nothing be going through because the master level to his level I'm applying and they're approving this. Okay, so so so that's that.
+
+说话人 1 06:10 
+Yeah, next master.
+
+Dr.Chan 06:23 
+Okay, so and who is your supervisor?
+
+说话人 2 06:27 
+A mines, a doctor Mina. Mina. Doctor Mina.
+
+Dr.Chan 06:31 
+Yes, a doctor panels.
+
+说话人 2 06:35 
+He said, yeah, you're very good.
+
+Dr.Chan 06:39 
+Not good enough. Okay, thank you, Squanc Doctor Hardy for that. Yeah, yeah, before the exam. So he may give you, may I give you, I don't know.
+
+说话人 2 06:51 
+Okay. And doctor, is there any like your previous homework assignment that. Oh, yes, I have a we can do to practice. I have a lecture note.
+
+Dr.Chan 07:03 
+Okay, can to every USB.
+
+说话人 2 07:06 
+I have. You have USB?
+
+说话人 2 07:08 
+Yeah, yep. Okay. Thank you.
+
+说话人 2 07:29 
+Never said, just excuse me, doctor. Oh, economics or math. We can bring one page with formula or some important contents for this topic. We cannot, we cannot. Yeah, we cannot. Sure. Yeah, we should remember all the things.
+
+说话人 2 12:49 
+Yeah, I that's the national. Okay, so, oh yeah, yeah.
+
+说话人 2 13:26 
+And to do for the questions in exam is all about understanding. Yeah, there's no multiple choice. Just you have to no multiple choice. Yeah, in the past, multiple choice university doesn't like, okay, so you change. So all questions. Okay, we have to read again. Pull up. Okay, so you have seen you and you can ask around. Thank you so much. Thank you. Thank you.
+
+说话人 1 14:21 
+We will open up the online. Okay, may I have the broad?
+

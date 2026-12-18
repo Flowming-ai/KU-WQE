@@ -1,0 +1,2088 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+    <meta name="Generator" content="Microsoft Word 15 (filtered)">
+    <title>Chapter 4: Arrays and Functional Debugging</title>
+    <style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Courier;
+	panose-1:2 7 4 9 2 2 5 2 4 4;}
+@font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:"Arial Unicode MS";
+	panose-1:2 11 6 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Garamond;
+	panose-1:2 2 4 4 3 3 1 1 8 3;}
+@font-face
+	{font-family:"Arial Narrow";
+	panose-1:2 11 6 6 2 2 2 3 2 4;}
+@font-face
+	{font-family:"Book Antiqua";
+	panose-1:2 4 6 2 5 3 5 3 3 4;}
+@font-face
+	{font-family:"ClassGarmnd BT";}
+@font-face
+	{font-family:Geneva;}
+@font-face
+	{font-family:Georgia;
+	panose-1:2 4 5 2 5 4 5 2 3 3;}
+@font-face
+	{font-family:"Bookman Old Style";
+	panose-1:2 5 6 4 5 5 5 2 2 4;}
+@font-face
+	{font-family:Tahoma;
+	panose-1:2 11 6 4 3 5 4 4 2 4;}
+@font-face
+	{font-family:Times;
+	panose-1:2 2 6 3 5 4 5 2 3 4;}
+@font-face
+	{font-family:"\@Arial Unicode MS";
+	panose-1:2 11 6 4 2 2 2 2 2 4;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";}
+h1
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	page-break-after:avoid;
+	font-size:16.0pt;
+	font-family:"Arial","sans-serif";
+	font-weight:bold;}
+h2
+	{margin-top:28.0pt;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:0in;
+	page-break-after:avoid;
+	border:none;
+	padding:0in;
+	font-size:16.0pt;
+	font-family:"Garamond","serif";
+	font-weight:bold;}
+h3
+	{margin-top:28.0pt;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:28.35pt;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Garamond","serif";
+	font-weight:bold;}
+h4
+	{margin-top:24.0pt;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:56.7pt;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Garamond","serif";
+	font-weight:bold;}
+h5
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	page-break-after:avoid;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";
+	font-weight:bold;}
+h6
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-align:center;
+	page-break-after:avoid;
+	font-size:18.0pt;
+	font-family:"Times New Roman","serif";
+	font-weight:normal;}
+p.MsoHeading7, li.MsoHeading7, div.MsoHeading7
+	{mso-style-link:"Heading 7 Char";
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoHeading8, li.MsoHeading8, div.MsoHeading8
+	{margin:0in;
+	margin-bottom:.0001pt;
+	page-break-after:avoid;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";
+	font-style:italic;}
+p.MsoHeading9, li.MsoHeading9, div.MsoHeading9
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-align:center;
+	page-break-after:avoid;
+	font-size:8.0pt;
+	font-family:"Times New Roman","serif";
+	font-weight:bold;}
+p.MsoIndex1, li.MsoIndex1, div.MsoIndex1
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:11.0pt;
+	margin-bottom:.0001pt;
+	text-indent:-11.0pt;
+	font-size:9.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoToc1, li.MsoToc1, div.MsoToc1
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:9.0pt;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Arial","sans-serif";
+	font-weight:bold;}
+p.MsoToc2, li.MsoToc2, div.MsoToc2
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:4.0pt;
+	margin-left:35.45pt;
+	text-indent:-21.25pt;
+	font-size:12.0pt;
+	font-family:"Arial","sans-serif";
+	font-weight:bold;}
+p.MsoToc3, li.MsoToc3, div.MsoToc3
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:4.0pt;
+	margin-left:49.6pt;
+	text-indent:-21.25pt;
+	font-size:12.0pt;
+	font-family:"Book Antiqua","serif";}
+p.MsoToc4, li.MsoToc4, div.MsoToc4
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:22.0pt;
+	font-size:10.0pt;
+	font-family:"Book Antiqua","serif";}
+p.MsoToc5, li.MsoToc5, div.MsoToc5
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:40.0pt;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoToc6, li.MsoToc6, div.MsoToc6
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:50.0pt;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoToc7, li.MsoToc7, div.MsoToc7
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:60.0pt;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoToc8, li.MsoToc8, div.MsoToc8
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:70.0pt;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoToc9, li.MsoToc9, div.MsoToc9
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:80.0pt;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoFootnoteText, li.MsoFootnoteText, div.MsoFootnoteText
+	{mso-style-link:"Footnote Text Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:12.0pt;
+	margin-left:0in;
+	text-align:justify;
+	line-height:10.0pt;
+	font-size:9.0pt;
+	font-family:"Arial","sans-serif";}
+p.MsoHeader, li.MsoHeader, div.MsoHeader
+	{mso-style-link:"Header Char";
+	margin:0in;
+	margin-bottom:.0001pt;
+	punctuation-wrap:simple;
+	text-autospace:none;
+	border:none;
+	padding:0in;
+	font-size:9.0pt;
+	font-family:"Garamond","serif";}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{margin:0in;
+	margin-bottom:.0001pt;
+	punctuation-wrap:simple;
+	text-autospace:none;
+	border:none;
+	padding:0in;
+	font-size:9.0pt;
+	font-family:"Garamond","serif";
+	font-weight:bold;}
+p.MsoCaption, li.MsoCaption, div.MsoCaption
+	{mso-style-link:"Caption Char1";
+	margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:12.0pt;
+	margin-left:0in;
+	text-indent:0in;
+	font-size:11.0pt;
+	font-family:"Garamond","serif";
+	letter-spacing:.25pt;
+	font-style:italic;}
+span.MsoFootnoteReference
+	{vertical-align:super;}
+span.MsoPageNumber
+	{font-weight:bold;}
+p.MsoListBullet, li.MsoListBullet, div.MsoListBullet
+	{mso-style-link:"List Bullet Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:5.0pt;
+	margin-left:74.9pt;
+	text-align:justify;
+	text-indent:-.25in;
+	page-break-after:avoid;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoListNumber, li.MsoListNumber, div.MsoListNumber
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:5.0pt;
+	margin-left:78.5pt;
+	text-align:justify;
+	text-indent:-.3in;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoListBullet2, li.MsoListBullet2, div.MsoListBullet2
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:5.0pt;
+	margin-left:1.0in;
+	text-align:justify;
+	text-indent:-.25in;
+	page-break-after:avoid;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoListBullet3, li.MsoListBullet3, div.MsoListBullet3
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:5.0pt;
+	margin-left:1.5in;
+	text-indent:-.25in;
+	font-size:11.0pt;
+	font-family:"Book Antiqua","serif";}
+p.MsoListNumber2, li.MsoListNumber2, div.MsoListNumber2
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:100.1pt;
+	text-align:justify;
+	text-indent:-.3in;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoListNumber3, li.MsoListNumber3, div.MsoListNumber3
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:121.7pt;
+	text-align:justify;
+	text-indent:-.3in;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoTitle, li.MsoTitle, div.MsoTitle
+	{margin-top:141.75pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	text-align:right;
+	background:black;
+	font-size:36.0pt;
+	font-family:"Arial Narrow","sans-serif";
+	font-weight:bold;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Body Text Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:7.5pt;
+	margin-left:0in;
+	text-align:justify;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoBodyTextIndent, li.MsoBodyTextIndent, div.MsoBodyTextIndent
+	{mso-style-name:"Body Text Indent\,Chapter overview";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:7.5pt;
+	margin-left:85.05pt;
+	text-align:justify;
+	font-size:10.0pt;
+	font-family:"Garamond","serif";}
+p.MsoSubtitle, li.MsoSubtitle, div.MsoSubtitle
+	{margin-top:56.7pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	text-align:right;
+	font-size:22.0pt;
+	font-family:"Arial Narrow","sans-serif";}
+p.MsoBodyTextFirstIndent, li.MsoBodyTextFirstIndent, div.MsoBodyTextFirstIndent
+	{mso-style-link:"Body Text First Indent Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	text-align:justify;
+	text-indent:10.5pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoBodyText2, li.MsoBodyText2, div.MsoBodyText2
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	line-height:200%;
+	font-size:11.0pt;
+	font-family:"Book Antiqua","serif";}
+p.MsoBodyText3, li.MsoBodyText3, div.MsoBodyText3
+	{margin-top:0in;
+	margin-right:0in;
+	margin-bottom:6.0pt;
+	margin-left:0in;
+	font-size:8.0pt;
+	font-family:"Book Antiqua","serif";}
+p.MsoBodyTextIndent2, li.MsoBodyTextIndent2, div.MsoBodyTextIndent2
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-indent:.5in;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoBodyTextIndent3, li.MsoBodyTextIndent3, div.MsoBodyTextIndent3
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:.25in;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.MsoBlockText, li.MsoBlockText, div.MsoBlockText
+	{margin-top:0in;
+	margin-right:.25in;
+	margin-bottom:0in;
+	margin-left:.25in;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;}
+em
+	{text-transform:uppercase;
+	font-style:normal;}
+p.MsoPlainText, li.MsoPlainText, div.MsoPlainText
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Courier New";}
+p
+	{margin-top:5.0pt;
+	margin-right:0in;
+	margin-bottom:5.0pt;
+	margin-left:0in;
+	font-size:10.0pt;
+	font-family:"Arial","sans-serif";}
+address
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";
+	font-style:italic;}
+code
+	{font-family:"Courier New";}
+tt
+	{font-family:"Courier New";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-link:"Balloon Text Char";
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:8.0pt;
+	font-family:"Tahoma","sans-serif";}
+p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing
+	{mso-style-link:"No Spacing Char";
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";}
+span.BodyTextChar
+	{mso-style-name:"Body Text Char";
+	mso-style-link:"Body Text";}
+span.Heading7Char
+	{mso-style-name:"Heading 7 Char";
+	mso-style-link:"Heading 7";
+	font-family:"Calibri","sans-serif";}
+span.CaptionChar1
+	{mso-style-name:"Caption Char1";
+	mso-style-link:Caption;
+	font-family:"Garamond","serif";
+	letter-spacing:.25pt;
+	font-style:italic;}
+p.PictureWide, li.PictureWide, div.PictureWide
+	{mso-style-name:"Picture Wide";
+	mso-style-link:"Picture Wide Char";
+	margin:0in;
+	margin-bottom:.0001pt;
+	text-align:left;
+	font-size:11.0pt;
+	font-family:"Garamond","serif";}
+span.PictureWideChar
+	{mso-style-name:"Picture Wide Char";
+	mso-style-link:"Picture Wide";
+	font-family:"Garamond","serif";}
+p.Checkpoint, li.Checkpoint, div.Checkpoint
+	{mso-style-name:Checkpoint;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:7.5pt;
+	margin-left:1.0in;
+	font-size:10.0pt;
+	font-family:"Garamond","serif";}
+p.BulletList, li.BulletList, div.BulletList
+	{mso-style-name:"Bullet List";
+	mso-style-link:"Bullet List Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:1.0in;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Garamond","serif";}
+span.BulletListChar
+	{mso-style-name:"Bullet List Char";
+	mso-style-link:"Bullet List";
+	font-family:"Garamond","serif";}
+p.BodyText, li.BodyText, div.BodyText
+	{mso-style-name:BodyText;
+	mso-style-link:"BodyText Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:7.5pt;
+	margin-left:0in;
+	text-align:justify;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+span.BodyTextChar0
+	{mso-style-name:"BodyText Char";
+	mso-style-link:BodyText;}
+span.BodyTextFirstIndentChar
+	{mso-style-name:"Body Text First Indent Char";
+	mso-style-link:"Body Text First Indent";
+	font-family:"Times New Roman","serif";}
+p.CoverSubHeads, li.CoverSubHeads, div.CoverSubHeads
+	{mso-style-name:"Cover SubHeads";
+	margin-top:28.35pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	font-size:16.0pt;
+	font-family:"Arial Narrow","sans-serif";
+	font-weight:bold;}
+span.HeaderChar
+	{mso-style-name:"Header Char";
+	mso-style-link:Header;
+	font-family:"Garamond","serif";}
+span.ListBulletChar
+	{mso-style-name:"List Bullet Char";
+	mso-style-link:"List Bullet";}
+p.Picture, li.Picture, div.Picture
+	{mso-style-name:Picture;
+	mso-style-link:"Picture Char";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:9.0in;
+	font-size:11.0pt;
+	font-family:"Garamond","serif";}
+span.PictureChar
+	{mso-style-name:"Picture Char";
+	mso-style-link:Picture;
+	font-family:"Garamond","serif";}
+p.TableBodyText, li.TableBodyText, div.TableBodyText
+	{mso-style-name:"Table Body Text";
+	margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	text-align:justify;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.TableBullet, li.TableBullet, div.TableBullet
+	{mso-style-name:"Table Bullet";
+	margin-top:3.0pt;
+	margin-right:0in;
+	margin-bottom:10.0pt;
+	margin-left:110.4pt;
+	text-indent:-.25in;
+	font-size:11.0pt;
+	font-family:"ClassGarmnd BT","serif";
+	color:black;}
+p.TableHeading, li.TableHeading, div.TableHeading
+	{mso-style-name:"Table Heading";
+	margin-top:4.0pt;
+	margin-right:0in;
+	margin-bottom:4.0pt;
+	margin-left:.05in;
+	text-indent:0in;
+	font-size:10.0pt;
+	font-family:"Garamond","serif";
+	font-weight:bold;}
+p.BlockQuotation, li.BlockQuotation, div.BlockQuotation
+	{mso-style-name:"Block Quotation";
+	margin-top:12.0pt;
+	margin-right:.5in;
+	margin-bottom:12.0pt;
+	margin-left:.5in;
+	text-align:justify;
+	border:none;
+	padding:0in;
+	font-size:10.0pt;
+	font-family:"Georgia","serif";
+	font-style:italic;}
+p.HeadingBase, li.HeadingBase, div.HeadingBase
+	{mso-style-name:"Heading Base";
+	mso-style-link:"Heading Base Char";
+	margin:0in;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Arial","sans-serif";}
+span.HeadingBaseChar
+	{mso-style-name:"Heading Base Char";
+	mso-style-link:"Heading Base";
+	font-family:"Arial","sans-serif";}
+p.FootnoteBase, li.FootnoteBase, div.FootnoteBase
+	{mso-style-name:"Footnote Base";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:12.0pt;
+	margin-left:0in;
+	text-align:justify;
+	line-height:10.0pt;
+	font-size:9.0pt;
+	font-family:"Arial","sans-serif";}
+span.FootnoteTextChar
+	{mso-style-name:"Footnote Text Char";
+	mso-style-link:"Footnote Text";
+	font-family:"Arial","sans-serif";}
+p.SubtitleCover, li.SubtitleCover, div.SubtitleCover
+	{mso-style-name:"Subtitle Cover";
+	margin:0in;
+	margin-bottom:.0001pt;
+	text-align:center;
+	line-height:22.0pt;
+	page-break-after:avoid;
+	border:none;
+	padding:0in;
+	font-size:18.0pt;
+	font-family:"Bookman Old Style","serif";
+	text-transform:uppercase;
+	letter-spacing:1.5pt;}
+p.TitleCover, li.TitleCover, div.TitleCover
+	{mso-style-name:"Title Cover";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:12.0pt;
+	margin-left:0in;
+	text-align:center;
+	line-height:36.0pt;
+	page-break-after:avoid;
+	font-size:32.0pt;
+	font-family:"Bookman Old Style","serif";
+	text-transform:uppercase;
+	letter-spacing:3.25pt;}
+p.CaptionCenteredBefore12ptNounderl, li.CaptionCenteredBefore12ptNounderl, div.CaptionCenteredBefore12ptNounderl
+	{mso-style-name:"Caption + Centered Before\: 12 pt + No underl\.\.\.";
+	margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:0in;
+	margin-bottom:.0001pt;
+	text-align:center;
+	page-break-after:avoid;
+	font-size:8.0pt;
+	font-family:"Arial","sans-serif";
+	letter-spacing:.25pt;
+	font-weight:bold;
+	text-decoration:underline}
+span.NoSpacingChar
+	{mso-style-name:"No Spacing Char";
+	mso-style-link:"No Spacing";
+	font-family:"Calibri","sans-serif";}
+span.BalloonTextChar
+	{mso-style-name:"Balloon Text Char";
+	mso-style-link:"Balloon Text";
+	font-family:"Tahoma","sans-serif";}
+p.Code, li.Code, div.Code
+	{mso-style-name:Code;
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:1.5in;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	font-weight:bold;}
+p.Example, li.Example, div.Example
+	{mso-style-name:Example;
+	margin:0in;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	background:#F3F3F3;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+p.StyleJustifiedTopSinglesolidlineAuto075ptLinewidth, li.StyleJustifiedTopSinglesolidlineAuto075ptLinewidth, div.StyleJustifiedTopSinglesolidlineAuto075ptLinewidth
+	{mso-style-name:"Style Justified Top\: \(Single solid line Auto 0\.75 pt Line width\)";
+	margin-bottom:.0001pt;
+	text-align:justify;
+	border:medium none;
+	padding:0in;
+	font-size:11.0pt;
+	font-family:"Times New Roman","serif"; margin-left:0in; margin-right:0in; margin-top:0in}
+p.DefinitionTerm, li.DefinitionTerm, div.DefinitionTerm
+	{mso-style-name:"Definition Term";
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";
+	layout-grid-mode:line;}
+p.DefinitionList, li.DefinitionList, div.DefinitionList
+	{mso-style-name:"Definition List";
+	margin-top:0in;
+	margin-right:0in;
+	margin-bottom:0in;
+	margin-left:.25in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";
+	layout-grid-mode:line;}
+span.Definition
+	{mso-style-name:Definition;
+	font-style:italic;}
+p.Address, li.Address, div.Address
+	{mso-style-name:Address;
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";
+	layout-grid-mode:line;
+	font-style:italic;}
+p.Blockquote, li.Blockquote, div.Blockquote
+	{mso-style-name:Blockquote;
+	margin-top:5.0pt;
+	margin-right:.25in;
+	margin-bottom:5.0pt;
+	margin-left:.25in;
+	font-size:12.0pt;
+	font-family:"Times New Roman","serif";
+	layout-grid-mode:line;}
+span.CITE
+	{mso-style-name:CITE;
+	font-style:italic;}
+span.CODE0
+	{mso-style-name:CODE;
+	font-family:"Courier New";}
+span.Keyboard
+	{mso-style-name:Keyboard;
+	font-family:"Courier New";
+	font-weight:bold;}
+p.Preformatted, li.Preformatted, div.Preformatted
+	{mso-style-name:Preformatted;
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	layout-grid-mode:line;}
+span.Sample
+	{mso-style-name:Sample;
+	font-family:"Courier New";}
+span.Typewriter
+	{mso-style-name:Typewriter;
+	font-family:"Courier New";}
+span.Variable
+	{mso-style-name:Variable;
+	font-style:italic;}
+span.HTMLMarkup
+	{mso-style-name:"HTML Markup";
+	color:red;
+	display:none;}
+span.Comment
+	{mso-style-name:Comment;
+	display:none;}
+p.StyleCourierNew10ptBoldJustified, li.StyleCourierNew10ptBoldJustified, div.StyleCourierNew10ptBoldJustified
+	{mso-style-name:"Style Courier New 10 pt Bold Justified";
+	margin:0in;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Courier New";
+	font-weight:bold;}
+span.texhtml
+	{mso-style-name:texhtml;
+	font-family:"Times New Roman","serif";}
+span.editsection
+	{mso-style-name:editsection;}
+span.CharChar6
+	{mso-style-name:"Char Char6";}
+span.CaptionChar
+	{mso-style-name:"Caption Char";
+	font-family:"Garamond","serif";
+	letter-spacing:.25pt;
+	font-style:italic;}
+span.CharChar8
+	{mso-style-name:"Char Char8";}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.WordSection1
+	{page:WordSection1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+  </style>
+    <script src="ModuleCheckpoints.js"></script>
+  </head>
+  <body vlink="purple" link="blue" lang="EN-US">
+    <div class="WordSection1">
+      <p class="MsoNormal" style="text-align: center;" align="center"><span style="font-size: 14pt;">Chapter
+          4 Arrays, Time, and Functional Debugging</span></p>
+      <p class="MsoNormal" style="text-align: center;" align="center">Jonathan
+        Valvano and Ramesh Yerraballi</p>
+      <p class="MsoNormal"><b>&#160;</b></p>
+      <p class="MsoBodyText">In this chapter, we will illustrate a formal method
+        for testing. Because embedded systems are deployed in safety-critical
+        systems, we need to be rigorous in our methods that evaluate if the
+        deployed system performs its tasks as required. Embedded systems not
+        only need to arrive at the correct answer, they need to arrive at it at
+        the correct time. We will introduce a simple hardware counter that we
+        can use to measure time. The testing method we will develop in this
+        chapter will be to create a data logger to store when and what our
+        system is doing.</p>
+      <p class="MsoBodyText"></p>
+      <p class="MsoNormal"><b>&#160;</b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt;">Table of Contents:</span></b><i><span
+
+            style="font-size: 10pt;"> </span></i></p>
+      <ul style="margin-top: 0in;" type="disc">
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#4_1">4.1.
+              Arm Architecture Procedure Call Standard (AAPCS)<br>
+            </a></span></li>
+        <li class="MsoNormal"><a href="#4_2"><span style="font-size: 10pt;">4.2.
+              Debugging</span></a></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#4_3">4.3.
+              SysTick Timer</a><br>
+          </span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#4_4">4.4.
+              Arrays in Assembly</a></span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#4_5">4.5.
+              Functional debugging</a><br>
+          </span></li>
+      </ul>
+      <p> </p>
+      <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/80saw2XIx8M?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption"><a href="http://youtu.be/80saw2XIx8M" target="_blank">Video
+          4.0. Introduction to Arrays and Functional Debugging </a></p>
+      <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+        <a name="4_1"></a>
+        <h2>4.1. Arm Architecture Procedure Call Standard (AAPCS)</h2>
+      </div>
+      <p class="BodyText"><b>Arm Architecture Procedure Call Standard (AAPCS)</b>
+        allows your code to work with others. The procedures relevant to this
+        course include: </p>
+      <p class="BodyText"> </p>
+      <ul>
+        <li class="MsoNormal"><span style="font-size: 10pt;">Input parameters in
+            R0,R1,R2,R3</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">Call by value is a
+            number</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">Call by reference
+            is a pointer</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">If more than 4,
+            rest go on stack</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">Output parameter in
+            R0 if needed</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">You can freely use
+            R0-R3,R12</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">If you use R4-R11,
+            then save/restore on stack</span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;">Push/pop an even
+            number of registers</span></li>
+      </ul>
+      <p class="BodyText"><br>
+      </p>
+      <p class="BodyText">It is not officially an AAPCS rule, but we must save
+        the LR if one function calls another function. </p>
+      <p><br>
+      </p>
+      <p></p>
+      <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+        <a name="4_2"></a>
+        <h2>4.2. Debugging</h2>
+      </div>
+      <p class="BodyText">Every programmer is faced with the need to debug and
+        verify the correctness of his or her software. There are two important
+        aspects of debugging: control and observability. <b>Control </b>allows
+        you to run small pieces of code over and over with know inputs. <b>Observability
+          </b>allows the programmer to visualize the inputs and outputs. A
+        debugging <b>instrument</b>&#160;is hardware or software used for the
+        purpose of debugging. In this class, we will study hardware-level probes
+        like the logic analyzer, oscilloscope, and Joint Test Action Group (JTAG
+        standardized as the IEEE 1149.1) interface; software-level tools like
+        simulators, monitors, and profilers; and manual tools like inspection
+        and print statements. <b>Nonintrusiveness</b>&#160;is the
+        characteristic or quality of a debugger that allows the
+        software/hardware system to operate normally as if the debugger did not
+        exist. Intrusiveness&#160;is used as a measure of the degree of
+        perturbation caused in system performance by the debugging instrument
+        itself. For example, a print statement added to your source code is very
+        intrusive because it significantly affects the real-time interaction of
+        the hardware and software. It is important to quantify the intrusiveness
+        of an instrument. Let <i>t</i> be the average time it takes to run the
+        software code comprising the debugging instrument. This time<i> t</i> is
+        how much less time the system has, in order to perform its regular
+        duties. Let <i>&#916;t</i> be the average time between executions of
+        the instrument. A quantitative measure of intrusiveness is <i>t</i>/<i>&#916;t</i>,
+        which is the fraction of the time consumed by the process of debugging
+        itself. A debugging instrument is classified as <b>minimally intrusive</b>&#160;if
+it
+        has a negligible effect on the system being debugged. In other words, if
+        <i>t</i>/<i>&#916;t</i> is so small that the debugging activities have a
+        finite but inconsequential effect on the system behavior, we classify it
+        as minimally intrusive. In a real microcomputer system, breakpoints and
+        single-stepping are intrusive, because the real hardware continues to
+        change while the software has stopped. When a program interacts with
+        real-time events, the performance can be significantly altered when
+        using intrusive debugging tools. On the other hand, we will learn later
+        in this chapter that dumps, dumps with filter, and monitors (e.g., which
+        output strategic information on LEDs or an OLED display) are much less
+        intrusive. A logic analyzer that passively monitors the activity of the
+        software is completely nonintrusive. Interestingly, breakpoints and
+        single-stepping on a mixed hardware/software simulator are often
+        nonintrusive, because the simulated hardware and the simulated software
+        are affected together.</p>
+      <p class="BodyText"> For example, the heartbeat code GPIO_PORTF_DATA_R ^=
+        0x02; requires only 6 bus cycles to execute. If the heartbeat runs every
+        1ms, and the bus clock is 80 MHz, then is equal to 6/80000. Normally, if
+        this ratio is less than 1/1000 we classify it minimally intrusive.</p>
+      <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+              onclick="popitup('Checkpoint_4_1')">Checkpoint 4.1</button>:</span></b>
+        What does it mean for a debugging instrument to be minimally intrusive?
+        Give both a general answer and a specific criterion. </p>
+      <p class="BodyText"><br>
+      </p>
+      <p class="BodyText"><b>Stabilization</b>&#160;is process of fixing the
+        inputs so that the system can be run over and over again yielding
+        repeatable outputs.</p>
+      <p class="BodyText"><b>Black-box testing</b> is simply observing the
+        inputs and outputs without looking inside. Black-box testing has an
+        important place in debugging a module for its functionality. On the
+        other hand, <b>white-box testing</b> allows you to control and observe
+        the internal workings of a system. A common mistake made by new
+        engineers is to just perform black box testing. Effective debugging uses
+        both. One must always start with black-box testing by subjecting a
+        hardware or software module to appropriate test-cases. Once we document
+        the failed test-cases, we can use them to aid us in effectively
+        performing the task of white-box testing.</p>
+      <p class="BodyText">A print statement is a common example of a debugging
+        instrument. Using the editor, one adds print statements to the code that
+        either verify proper operation or illustrate the programming errors. If
+        we test a system, then remove the instruments, the system may actually
+        stop working, because of the importance of timing in embedded systems.
+        If we leave debugging instruments in the final product, we can use the
+        instruments to test systems on the production line, or test systems
+        returned for repair. On the other hand, sometimes we wish to provide a
+        mechanism to reliably and efficiently remove all instruments when the
+        debugging is done. Consider the following mechanisms as you develop your
+        own unique debugging style.</p>
+      <p class="BulletList"><span style="font-family: &quot;Times New Roman&quot;,&quot;serif&quot;;"
+
+          lang="en-US">&#8226;</span><span lang="en-US"> Place all instruments
+          in a unique column, so you can easily distinguish instruments from
+          regular programs.</span></p>
+      <p class="BulletList"><span style="font-family: &quot;Times New Roman&quot;,&quot;serif&quot;;"
+
+          lang="en-US">&#8226;</span><span lang="en-US"> Define all debugging
+          instruments as functions that all have a specific pattern in their
+          names. In this way, the find/replace mechanism of the editor can be
+          used to find all the calls to the instruments.</span></p>
+      <p class="BulletList"><span style="font-family: &quot;Times New Roman&quot;,&quot;serif&quot;;"
+
+          lang="en-US">&#8226;</span><span lang="en-US"> Define the instruments
+          so that they test a run time global flag. When this flag is turned
+          off, the instruments perform no function. Notice that this method
+          leaves a permanent copy of the debugging code in the final system,
+          causing it to suffer a runtime overhead, but the debugging code can be
+          activated dynamically without recompiling. Many commercial software
+          applications utilize this method because it simplifies
+          &#8220;on-site&#8221; customer support.</span></p>
+      <p class="BulletList"><span style="font-family: &quot;Times New Roman&quot;,&quot;serif&quot;;"
+
+          lang="en-US">&#8226;</span><span lang="en-US"> Use conditional
+          compilation (or conditional assembly) to turn on and off the
+          instruments when the software is compiled. When the assembler or
+          compiler supports this feature, it can provide both performance and
+          effectiveness.</span></p>
+      <p class="BulletList">&#160;</p>
+      <p class="BodyText"><br>
+      </p>
+      <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+              onclick="popitup('Checkpoint_4_2')">Checkpoint 4.2</button>:</span></b>
+        Consider the difference between a runtime flag that activates a
+        debugging command versus an assembly/compile-time flag. In both cases it
+        is easy to activate/deactivate the debugging statements. For each
+        method, list one factor for which that method is superior to the other.</p>
+      <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+              onclick="popitup('Checkpoint_4_3')">Checkpoint 4.3</button>:</span></b>
+        What is the advantage of leaving debugging instruments in a final
+        delivered product?&#160;&#160;&#160; </p>
+      <p class="Checkpoint"><b><span style="color: black;">Observation:</span></b><span
+
+          style="color: black;"> </span>There are two important components of
+        debugging: having control over events and being able to see what is
+        happening. Remember: <b>control</b> and <b>observability</b>!</p>
+      <p class="Checkpoint"><b><span style="color: black;">Common Error:</span></b><span
+
+          style="color: black;"> </span>The most common debugging mistake new
+        programmers make is to simply observe the overall inputs and outputs
+        system without looking inside the device. Then they go to their
+        professor and say, &#8220;My program gives incorrect output. Do you know
+        why?&#8221;</p>
+      <p class="MsoNormal"><span style="font-size: 10pt;">&#160;</span></p>
+      <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+        <a name="4_3"></a>
+        <h2>4.3. SysTick Timer</h2>
+      </div>
+      <p class="MsoBodyText">Before we describe the process of instrumentation,
+        we will discus a feature that exists on all Cortex<span style="font-family: Symbol;"></span>-M
+        microcontrollers, a timer, called <b>SysTick</b>. Therefore, the use of
+        SysTick in designing your system will assure you that your system will
+        easily port to other Cortex-M microcontrollers. SysTick&#160;is a simple
+        counter that we can use to create time delays and generate periodic
+        interrupts. Table 4.1 shows the register definitions for SysTick. The
+        basis of SysTick is a 24-bit down counter that runs at the bus clock
+        frequency. There are four steps involved in the initialization of the
+        SysTick timer. First, we clear the <b>ENABLE</b> bit to turn off
+        SysTick during initialization. Second, we set the <b>RELOAD</b>
+        register. Third, we write to the <b><span style="font-family: &quot;Courier New&quot;;">NVIC_ST_CURRENT_R</span></b>
+        value to clear the counter. Lastly, we write the desired mode to the
+        control register,<span style="font-size: 9pt;"> </span><b><span style="font-family: &quot;Courier New&quot;;">NVIC_ST_CTRL_R</span></b>.
+        The mode involves the <b>CLK_SRC</b> and the <b>INTEN</b> bits. We set
+        the <b>CLK_SRC</b> bit specifying the core clock will be used. We will
+        set <b>CLK_SRC</b>=1, so the counter runs off the system clock. Later,
+        we will set <b>INTEN</b> to enable interrupts, but in this first
+        example we clear <b>INTEN</b> so interrupts will not be requested. We
+        need to set the <b>ENABLE</b> bit so the counter will run. Once the
+        initialization is complete, the timer starts to count down, i.e., <b>CURRENT</b>
+        is decremented once every clock tick. <br>
+        When the <b>CURRENT</b> value counts down from 1 to 0, the <b>COUNT</b>
+        flag is set. On the next clock, the <b>CURRENT</b> is loaded with the <b>RELOAD</b>
+        value. In this way, the SysTick counter (<b>CURRENT</b>) is continuously
+        decrementing. If the <b>RELOAD</b> value is <i>n</i>, then the SysTick
+        counter operates at modulo <i>n</i>+1 (&#8230;<i>n</i>, <i>n</i>-1, <i>n</i>-2
+&#8230;
+        1, 0, <i>n</i>, <i>n</i>-1, &#8230;). In other words, it rolls over
+        every <i>n</i>+1 counts. In this chapter we set <b>RELOAD</b> to
+        0x00FFFFFF, so the <b>CURRENT</b> value is a simple indicator of what
+        count is now. Noting what the count was at some point and then what it
+        is now, allows us to calculate the time that has elapsed</p>
+      <p class="MsoBodyText">&#160;</p>
+      <table class="MsoNormalTable" style="border: medium none ; width: 431.75pt; border-collapse: collapse;"
+
+        width="864" cellspacing="0" cellpadding="0" border="1">
+        <tbody>
+          <tr>
+            <td style="border: 1pt solid black; padding: 0in 5.4pt; width: 53.4pt;"
+
+              width="107" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">Address</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 33.25pt;"
+
+              width="67" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">31-24</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 33.2pt;"
+
+              width="66" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">23-17</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 41.8pt;"
+
+              width="84" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">16</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 30.7pt;"
+
+              width="61" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">15-3</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 50.35pt;"
+
+              width="101" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">2</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 37.9pt;"
+
+              width="76" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">1</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 46.3pt;"
+
+              width="93" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">0</span></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: black black black -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 104.85pt;"
+
+              width="210" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">Name</span></p>
+            </td>
+          </tr>
+          <tr>
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color black black; border-width: medium 1pt 1pt; padding: 0in 5.4pt; width: 53.4pt;"
+
+              width="107" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">$E000E010</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 33.25pt;"
+
+              width="67" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">0</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 33.2pt;"
+
+              width="66" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">0</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 41.8pt;"
+
+              width="84" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">COUNT</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 30.7pt;"
+
+              width="61" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">0</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 50.35pt;"
+
+              width="101" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">CLK_SRC</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 37.9pt;"
+
+              width="76" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">INTEN</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 46.3pt;"
+
+              width="93" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">ENABLE</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 104.85pt;"
+
+              width="210" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">NVIC_ST_CTRL_R</span></p>
+            </td>
+          </tr>
+          <tr>
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color black black; border-width: medium 1pt 1pt; padding: 0in 5.4pt; width: 53.4pt;"
+
+              width="107" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">$E000E014</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 33.25pt;"
+
+              width="67" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">0</span></p>
+            </td>
+            <td colspan="6" style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 240.25pt;"
+
+              width="481" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;" lang="en-US">24-bit RELOAD value</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 104.85pt;"
+
+              width="210" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">NVIC_ST_RELOAD_R</span></p>
+            </td>
+          </tr>
+          <tr>
+            <td style="border-style: none solid solid; border-color: -moz-use-text-color black black; border-width: medium 1pt 1pt; padding: 0in 5.4pt; width: 53.4pt;"
+
+              width="107" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">$E000E018</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 33.25pt;"
+
+              width="67" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">0</span></p>
+            </td>
+            <td colspan="6" style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 240.25pt;"
+
+              width="481" valign="top">
+              <p class="MsoNormal" style="text-align: center;" align="center"><span
+
+                  style="font-size: 9pt;">24-bit CURRENT value of SysTick
+                  counter</span></p>
+            </td>
+            <td style="border-style: none solid solid none; border-color: -moz-use-text-color black black -moz-use-text-color; border-width: medium 1pt 1pt medium; padding: 0in 5.4pt; width: 104.85pt;"
+
+              width="210" valign="top">
+              <p class="MsoNormal"><span style="font-size: 9pt;">NVIC_ST_CURRENT_R</span></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="TableHeading">Table 4.1. SysTick registers.</p>
+      <p class="TableHeading">&#160;</p>
+      <p class="MsoBodyText">If we activate the PLL to run the microcontroller
+        at 80 MHz, then the SysTick counter decrements every 12.5 ns. In
+        general, if the period of the core bus clock is <i>t</i>, then the <b>COUNT</b>
+        flag will be set every (<i>n</i>+1)<i>t</i>. Note that, reading the<span
+
+          style="font-family: &quot;Courier New&quot;;"> <b>NVIC_ST_CTRL_R</b></span>
+        control register will return the <b>COUNT</b> flag in bit 16. The act
+        of reading this register when the <b>COUNT</b> flag is set will
+        automatically clear it (post read). Also, writing any value to the <b><span
+
+            style="font-family: &quot;Courier New&quot;;">NVIC_ST_CURRENT_R</span>
+        </b>&#160;register will reset the counter to zero and clear the <b>COUNT</b>
+        flag. Program 4.1 initializes the SysTick. To determine the time, one
+        simply reads the <b><span style="font-family: &quot;Courier New&quot;;">NVIC_ST_CURRENT_R</span></b>
+        register. </p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">#define
+NVIC_ST_CTRL_R&#160;&#160;&#160;&#160;&#160;
+            (*((volatile unsigned long *)0xE000E010))</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">#define
+NVIC_ST_RELOAD_R&#160;&#160;&#160;
+            (*((volatile unsigned long *)0xE000E014))</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">#define
+NVIC_ST_CURRENT_R&#160;&#160;
+            (*((volatile unsigned long *)0xE000E018))</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">void
+            SysTick_Init(void){</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+NVIC_ST_CTRL_R
+            =
+            0;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+            // 1) disable SysTick during setup</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+NVIC_ST_RELOAD_R
+            = 0x00FFFFFF;&#160; &#160;// 2) maximum reload value</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+NVIC_ST_CURRENT_R
+            = 0;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; //
+            3) any write to current clears it</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+NVIC_ST_CTRL_R
+            = 0x00000005;&#160;&#160;&#160;&#160; // 4) enable SysTick with core
+            clock</span></b></p>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+      <p class="MsoCaption">Program 4.1. Initialization of SysTick.</p>
+      <!--- Start C9_video_1 --->
+      <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/fMqCBMWZ0pk?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption"><a href="http://youtu.be/fMqCBMWZ0pk" target="_blank">Video
+          4.1. Working of the Systick Timer</a></p>
+      <!--- End C9_video_1 --->
+      <p class="MsoBodyText"> Program 4.2 shows how to measure the elapsed time
+        between calls to a function. Assume the system calls the function <b><span
+
+            style="font-family: &quot;Courier New&quot;;">Action() </span></b>over
+        and over. The variable <b><span style="font-family: &quot;Courier New&quot;;">Now</span></b>
+        is the time (in 12.5ns units) when the function has been called. The
+        variable <b><span style="font-family: &quot;Courier New&quot;;">Last</span></b>
+        is the time (also in 12.5ns units) when the function was called
+        previously. To measure elapsed time, we perform a time subtraction.
+        Since the SysTick counts down we subtract <b><span style="font-family: &quot;Courier New&quot;;">Last-Now</span></b>.
+        Since the time is only 24 bits and the software variables are 32 bits we
+        &#8220;<b>and&#8221;</b> with 0x00FFFFFF to create a 24-bit difference.
+      </p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">uint32_t
+            Now;&#160;&#160;&#160;&#160;&#160; // 24-bit time at this call
+            (12.5ns)</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">uint32_t
+            Last;&#160;&#160;&#160;&#160; // 24-bit time at previous call
+            (12.5ns)</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">uint32_t
+            Elapsed;&#160; // 24-bit time between calls (12.5ns)</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">void
+Action(void){&#160;&#160;&#160;&#160;&#160;
+            // function under test</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+            Now =
+            NVIC_ST_CURRENT_R;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+            // what time is it now?</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+            Elapsed = (Last-Now)&amp;0x00FFFFFF; // 24-bit difference</span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+Last
+            =
+            Now;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+//
+            set up for next </span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+...&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+            </span></b></p>
+      <p class="MsoNormal" style="margin-left: 56.9pt;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+      <p class="MsoCaption" style="margin-left: 62.65pt;">Program 4.2. Use of
+        SysTick to measure elapsed time.</p>
+      <p class="MsoBodyText">The first measurement will be wrong because there
+        is no previous execution from which to measure. The system will be
+        accurate as long as the elapsed time is less than 0.209 second. More
+        precisely, as long as the elapsed time is less than 2<sup>24</sup>*12.5ns.
+        This is similar to the problem of using an analog clock to measure
+        elapsed time. For example you notice the clock says 10:00 when you go to
+        sleep, and you notice it says 7:00 when you wake up. As long as you are
+        sure you slept less than 12 hours, you are confident you slept for 9
+        hours.</p>
+      <p class="MsoBodyText">Our TM4C123 microcontroller has some 32-bit and
+        some 64-bit timers, but we will use SysTick because it is much simpler
+        to configure. We just have to be aware that we are limited to 24 bits.</p>
+      <p class="Checkpoint"><b><button onclick="popitup('Checkpoint_4_4')">Checkpoint
+            4.4</button>.</b> If the bus clock to 80 MHz (12.5ns) and we were to
+        use a 32-bit timer, what is the longest elapsed time we could measure?</p>
+      <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+        <a name="4_4"></a>
+        <h2>4.4. Arrays in Assembly</h2>
+      </div>
+      <!--- Start C9_video_2 --->
+      <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/9ottKw5xe2Y?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption"><a href="http://youtu.be/9ottKw5xe2Y" target="_blank">Video
+          4.2. Assembly language access to arrays<br>
+        </a></p>
+      <!--- End C9_video_2 --->
+      <p class="BodyText">In developing our instrument we will need a place to
+        put data. One of the simplest and fastest places to store data is in RAM
+        memory. The TM4C123 has 32 kibibytes of RAM, and we can use it to store
+        temporary data. If the information is a constant, and we know its values
+        at compile time, we can place the data in ROM. The TM4C123 has 256
+        kibibytes of flash ROM, and we can use it to store constant data. In
+        assembly, we define a variable array in RAM using the <b>AREA Data</b>
+        pseudo-op. We define a constant array in ROM using the <b>AREA |.text|
+        </b>pseudo-op<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>&#160;&#160;&#160;&#160;&#160;
+            AREA&#160; Data <br>
+            A&#160;&#160;&#160;&#160; SPACE 400<br>
+            &#160;&#160;&#160;&#160;&#160; AREA&#160; |.text|<br>
+            Prime DCW 1,2,3,5,7,11,13</b><br>
+        </span></p>
+      <p class="BodyText">In C, the compiler will automatically put variable
+        arrays in RAM and constant arrays in ROM.<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>uint32_t
+            A[100];<br>
+            const uint16_t Prime[] = {1,2,3,5,7,11,13};</b><br>
+        </span> </p>
+      <br>
+      <p class="BodyText">The following functions will add up the 7 values from
+        the constant array. If the address of the array is <b>base</b>, the
+        number of bytes in each element is <b>n</b>, and the index is <b>i</b>,
+        then the address of the ith element is <b>base+n*i</b>. In the
+        following example, each value is a 16-bit unsigned integer, or 2 bytes.
+        In assembly, we have<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>
+            j &#160; RN 1 </b></span><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><b><span
+
+              style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><b>;j
+                is 2*i</b></span> <br>
+            sum RN 0<br>
+            Sum7Primes<br>
+            &#160;&#160;&#160;&#160;LDR R3,=Prime<br>
+            &#160;&#160;&#160;&#160;MOV sum,#0 ;sum = 0<br>
+            &#160;&#160;&#160;&#160;MOV j,#0 &#160; ;ofs = 0<br>
+            lp&#160; LDRH R2,[R3,j] ;Prime[i]<br>
+            &#160;&#160;&#160;&#160;ADD sum,sum,R2 ; sum<br>
+            &#160;&#160;&#160;&#160;ADD j,j,#2 ; ofs += 2<br>
+            &#160;&#160;&#160;&#160;CMP j,#14&#160; ; end? <br>
+            &#160;&#160;&#160;&#160;BLO lp<br>
+            &#160;&#160;&#160;&#160;BX LR<br>
+          </b><br>
+        </span></p>
+      <p class="BodyText">In C, we have<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>
+            uint32_t Sum7Primes(void){<br>
+            &#160;&#160;uint32_t sum = 0;<br>
+            &#160;&#160;uint32_t i = 0;<br>
+            &#160;&#160;do{<br>
+            &#160;&#160;&#160;&#160;sum += Prime[i];<br>
+            &#160;&#160;&#160;&#160;i++;<br>
+            &#160;&#160;}while(i&lt;7);<br>
+            &#160;&#160;return sum;<br>
+            } </b><br>
+        </span> </p>
+      <br>
+      <p class="BodyText">The previous example hard-coded the address and size
+        of the array. To make it more general, we will pass in the address of
+        the array as a pointer, and pass the size of the array as an integer. In
+        this example each element is 32-bits, or 4 bytes, In assembly, the
+        parameter in R0 is the base address of the array. The size of the array
+        is passed by value in R1<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>
+            p&#160;&#160; RN 0<br>
+            n&#160;&#160; RN 1<br>
+            sum RN 2<br>
+            x &#160; RN 3<br>
+            Sum MOV sum,#0 ;sum = 0<br>
+            lp&#160; LDR x,[p] ;*p<br>
+            &#160;&#160;&#160; ADD sum,sum,x ;sum +=x <br>
+            &#160;&#160;&#160; ADD p,p,#4 ;p++<br>
+            &#160;&#160;&#160; SUBS n,n,#1<br>
+            &#160;&#160;&#160; BNE lp<br>
+            &#160; &#160; MOV R0,sum<br>
+            &#160;&#160;&#160; BX LR<br>
+          </b><br>
+        </span></p>
+      <p class="BodyText">In C, we have<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>
+            uint32_t Sum(uint32_t *p, uint32_t n){<br>
+            &#160;&#160;uint32_t sum,x;<br>
+            &#160;&#160;sum = 0;<br>
+            &#160;&#160;for(; n; n--){<br>
+            &#160;&#160;&#160;&#160;x = *p; <br>
+            &#160;&#160;&#160;&#160;sum += x;<br>
+            &#160;&#160;&#160;&#160;p++;<br>
+            &#160;&#160;}<br>
+            &#160;&#160;return sum;<br>
+            } </b><br>
+        </span> </p>
+      <br>
+      <p class="BodyText">To invoke a function with pointer parameter we use<b>
+          call by reference</b>, which means we pass the address. In assembly,
+        we have<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>
+            &#160;&#160; &#160; AREA data<br>
+            SIZE EQU 100<br>
+            y &#160;&#160; SPACE 4<br>
+            Buf&#160; SPACE SIZE*4<br>
+            &#160;&#160; &#160; AREA |.text|<br>
+            main LDR R0,=Buf<br>
+            &#160;&#160;&#160;&#160; MOV R1,#SIZE<br>
+            &#160;&#160; &#160; BL&#160; Sum<br>
+            &#160;&#160; &#160; LDR R1,=y<br>
+            &#160;&#160;&#160;&#160; STR R0,[R1]<br>
+            Loop B Loop<br>
+            <br>
+          </b><br>
+        </span></p>
+      <p class="BodyText">In C, we have<br>
+        <span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"> <b>
+            #define SIZE 100<br>
+            int32_t Buf[SIZE];<br>
+            int32_t y;<br>
+            int main(void){<br>
+            &#160;&#160;y = Sum(Buf,SIZE);<br>
+            &#160;&#160;while(1){<br>
+            &#160;&#160;}<br>
+            } </b><br>
+        </span> </p>
+      <br>
+      <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;</span></b></p>
+      <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+        <a name="4_5"></a>
+        <h2>4.5. Functional debugging</h2>
+      </div>
+      <!--- Start C9_video_3 --->
+      <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/MPMa70YEFB4?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption"><a href="http://youtu.be/MPMa70YEFB4" target="_blank">Video
+          4.3. Testing and Debugging - Intrusiveness</a></p>
+      <!--- End C9_video_3 --->
+      <h3><a name="_Toc357151012"></a><a name="_Toc293059555">4.5.1.
+          Stabilization</a></h3>
+      <p class="BodyText"><b>Functional debugging</b> involves the verification
+        of input/output parameters. Functional debugging is a static process
+        where inputs are supplied, the system is run, and the outputs are
+        compared against the expected results. Four methods of functional
+        debugging&#160;are presented in this section. There are two important
+        aspects of debugging: control and observability. The first step of
+        debugging is to <b>stabilize</b>&#160;the system. In the debugging
+        context, we stabilize the system by creating a test routine that fixes
+        (or stabilizes) all the inputs. In this way, we can reproduce the exact
+        inputs over and over again. Stabilization is an effective approach to
+        debugging because we can control exactly what software is being
+        executed. Once stabilized, if we modify the program, we are sure that
+        the change in our outputs is a function of the modification we made in
+        our software and not due to a change in the input parameters. When a
+        system has a small number of possible inputs (e.g., less than a
+        million), it makes sense to test them all. When the number of possible
+        inputs is large we need to choose a set of inputs. There are many ways
+        to make this choice. We can select values: </p>
+      <p class="BulletList"><span lang="en-US">Near the extremes and in the
+          middle</span></p>
+      <p class="BulletList"><span lang="en-US">Most typical of how our clients
+          will properly use the system </span></p>
+      <p class="BulletList"><span lang="en-US">Most typical of how our clients
+          will improperly </span>attempt to <span lang="en-US">use the system
+        </span></p>
+      <p class="BulletList"><span lang="en-US">That differ by one</span></p>
+      <p class="BulletList"><span lang="en-US">You know your system will find
+          difficult</span></p>
+      <p class="BulletList"><span lang="en-US">Using a random number generator</span></p>
+      <p class="BulletList"><span lang="en-US">&#160;</span></p>
+      <p class="BodyText">To stabilize the system we define a fixed set of
+        inputs to test, run the system on these inputs, and record the outputs.
+        Debugging is a process of finding patterns in the differences between
+        recorded behavior and expected results. The advantage of modular
+        programming is that we can perform modular debugging. We make a list of
+        modules that might be causing the bug. We can then create new test
+        routines to stabilize these modules and debug them one at a time.
+        Unfortunately, sometimes all the modules seem to work, but the
+        combination of modules does not. In this case we study the interfaces
+        between the modules, looking for intended and unintended (e.g.,
+        unfriendly code) interactions.</p>
+      <h3><a name="_Toc357151013"></a><a name="_Toc293059556">4.5.2. Single
+          Stepping</a></h3>
+      <p class="BodyText">Many debuggers allow you to set the program counter to
+        a specific address then execute one instruction at a time. The debugger<b>
+        </b>provides three stepping commands <b>Step</b>,&#160; <b>StepOver</b>
+        and <b>StepOut</b> commands. <b>Step</b> is the usual execute one
+        assembly instruction. However, when debugging C we can also execute one
+        line of C. <b>StepOver</b> will execute one assembly instruction,
+        unless that instruction is a subroutine call, in which case the debugger
+        will execute the entire subroutine and stop at the instruction following
+        the subroutine call. <b>StepOut</b> assumes the execution has already
+        entered a subroutine, and will finish execution of the subroutine and
+        stop at the instruction following the subroutine call.</p>
+      <h3><a name="_Toc357151014"></a><a name="_Toc293059557">4.5.3. Breakpoints</a></h3>
+      <p class="BodyText">A <b>breakpoint</b>&#160;is a mechanism to tag places
+        in our software, which when executed will cause the software to stop.
+        Normally, you can break on any line of your program.</p>
+      <p class="BodyText">One of the problems with breakpoints is that sometimes
+        we have to observe many breakpoints before the error occurs. One way to
+        deal with this problem is the conditional breakpoint. To illustrate the
+        implementation of conditional breakpoints, add a global variable called
+        <b><span style="font-family: &quot;Courier New&quot;;">Count</span></b>
+        and initialize it to 32 in the initialization ritual. Add the following
+        conditional breakpoint to the appropriate location in your software.
+        Using the debugger, we set a regular breakpoint at <b><span style="font-family: &quot;Courier New&quot;;">bkpt</span></b>.
+        We run the system again (you can change the 32 to match the situation
+        that causes the error.)</p>
+      <table class="MsoNormalTable" style="border: medium none ; margin-left: 35.4pt; border-collapse: collapse;"
+
+        cellspacing="0" cellpadding="0" border="1">
+        <tbody>
+          <tr>
+            <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 306.9pt;"
+
+              width="614" valign="top">
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+                    </span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">PUSH {R1, R2}&#160;&#160; ; save R1 and R2</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+                    </span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">LDR
+                    &#160;R2, =Count ; R2 = Count</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+LDR&#160;
+                    R1, [R2]&#160;&#160; ; R1 = Count</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+SUBS
+                    R1, R1, #1 ; Count = Count &#8211; 1</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+STR&#160;
+                    R1, [R2]&#160;&#160; ; store to Count</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+BNE&#160;
+                    DEBUG_skip ; if Count != 0, skip </span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">DEBUG_bkpt
+NOP&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+;
+                    put breakpoint here</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">DEBUG_skip POP {R1, R2}&#160;&#160;&#160; ;
+                    restore R1 and R2</span></b></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 106.5pt;"
+
+              width="213" valign="top">
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">if(--Count==0)</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;
+bkpt&#160;
+                    &#160;&#160; </span></b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="BodyText">&#160;</p>
+      <p class="BodyText">Notice that the breakpoint occurs only on the 32<sup>nd</sup>
+        time the break is encountered. Any appropriate condition can be
+        substituted. Most modern debuggers allow you to set breakpoints that
+        will trigger on a count. However, this method allows flexibility of
+        letting you choose the exact conditions that cause the break.</p>
+      <h3><a name="_Toc357151015"></a><a name="_Toc293059559">4.5.4.
+          Instrumentation: Print Statements</a></h3>
+      <p class="BodyText">The use of print statements is a popular and effective
+        means for functional debugging. One difficulty with print statements in
+        embedded systems is that a standard &#8220;printer&#8221; may not be
+        available. Another problem with printing is that most embedded systems
+        involve time-dependent interactions with its external environment. The
+        print statement itself may be so slow, that the debugging process itself
+        causes the system to fail. In this regard, the print statement is <b>intrusive</b>.
+        Therefore, throughout this book we will utilize debugging methods that
+        do not rely on the availability of a standard output device.</p>
+      <p class="MsoNormal">&#160;</p>
+      <h3><a name="_Toc357151033"></a><a name="_Toc293059590">4.5.5.
+          Instrumentation: Dump into Array without Filtering</a></h3>
+      <p class="BodyText">There are three limitations of using print statements
+        to debug. First, many embedded systems do not have a standard output
+        device onto which we could stream debugging information. A second
+        difficulty with print statements is that they can significantly slow
+        down the execution speed in real-time systems. The bandwidth of the
+        print functions often cannot keep pace with the real-time execution. For
+        example, our system may wish to call a function 1000 times a second (or
+        every 1 ms). If we add print statements to it that require more than 1
+        ms to perform, the presence of the print statements will cause the
+        system to crash. In this situation, the print statements would be
+        considered extremely intrusive. Another problem with print statements
+        occurs when the system is using the same output hardware for its normal
+        operation, as is required to perform the print function. For example,
+        your watch may have an LCD, but that display is used to implement the
+        watch functionality. If we output debugging information to the LCD, the
+        debugger output and normal system output are intertwined. </p>
+      <p class="BodyText">To solve these limitations, we can add a debugging
+        instrument that dumps strategic information into an array at run time.
+        We can then observe the contents of the array at a later time. One of
+        the advantages of dumping is that the JTAG&#160;debugger allows you to
+        visualize memory even when the program is running. So this technique
+        will be quite useful in systems with a JTAG debugger. Assume <b><span style="font-family: &quot;Courier New&quot;;">happy</span></b>
+        and <b><span style="font-family: &quot;Courier New&quot;;">sad</span></b>
+        are strategic 8-bit variables. The first step when instrumenting a dump
+        is to define a buffer in RAM to save the debugging measurements. </p>
+      <table class="MsoNormalTable" style="border: medium none ; margin-left: 47.4pt; border-collapse: collapse;"
+
+        cellspacing="0" cellpadding="0" border="1">
+        <tbody>
+          <tr>
+            <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 174pt;"
+
+              width="348" valign="top">
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">SIZE&#160;&#160;&#160;&#160;
+EQU
+                    20</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">HappyBuf
+                    SPACE SIZE</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">SadBuf&#160;&#160;
+SPACE
+                    SIZE</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">Cnt&#160;&#160;&#160;&#160;&#160;
+SPACE
+                    4</span></b></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 220.5pt;"
+
+              width="441" valign="top">
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">#define
+                    SIZE 20</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">unsigned
+                    char HappyBuf[SIZE];</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">unsigned
+                    char SadBuf[SIZE];</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">unsigned
+                    long Cnt;</span></b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="MsoNormal" style="text-align: justify;"><span style="font-size: 8pt;">&#160;</span></p>
+      <p class="BodyText">The <b><span style="font-family: &quot;Courier New&quot;;">Cnt</span></b>
+        will be used to index into the buffers. <b><span style="font-family: &quot;Courier New&quot;;">Cnt</span></b>
+        must be initialized to zero, before the debugging begins. The debugging
+        instrument, shown in Program 4.3, dumps the strategic variables into the
+        buffers. When writing debugging instruments it is good style to preserve
+        all registers.</p>
+      <table class="MsoNormalTable" style="border: medium none ; border-collapse: collapse;"
+
+        cellspacing="0" cellpadding="0" border="1">
+        <tbody>
+          <tr>
+            <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 3in;"
+
+              width="432" valign="top">
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">Save PUSH {R0-R3,LR}</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160;
+                    R0,=Cnt&#160; ;R0 = &amp;Cnt</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160;
+                    R1,[R0]&#160; ;R1 = Cnt</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; CMP&#160; R1,#SIZE</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; </span></b><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">BHS&#160;
+done&#160;&#160;&#160;&#160;
+                    ;full?</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+LDR&#160;
+                    R3,=Happy</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+                    </span></b><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">LDRB R3,[R3]&#160; ;R3 is happy</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160; R2,=HappyBuf</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; STRB R3,[R2,R1] ;save
+                    happy</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160; R3,=Sad</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDRB R3,[R3]&#160; ;R3
+                    is sad</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160; R2,=SadBuf</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; STRB R3,[R2,R1] ;save
+                    sad</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; ADD&#160; R1,#1</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; STR&#160; R1,[R0]
+                    ;save Cnt&#160; </span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">done POP&#160; {R0-R3,PC}</span></b></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 3in;"
+
+              width="432" valign="top">
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">void
+                    Save(void){</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;
+                    if(Cnt &lt; SIZE){</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+HappyBuf[Cnt]
+                    = happy;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+SadBuf[Cnt]
+                    = sad;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+                    Cnt++;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;
+                    }</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="MsoCaption">Program 4.3. Instrumentation dump.</p>
+      <p class="BodyText" style="margin-bottom: 0.0001pt;">Next, you add <b><span
+
+            style="font-family: &quot;Courier New&quot;;">BL Save</span></b>
+        statements at strategic places within the system. You can either use the
+        debugger to display the results, or add software that prints the results
+        after the program has run and stopped.</p>
+      <h3><a name="_Toc357151034"></a><a name="_Toc293059591">4.5.6.
+          Instrumentation: Dump into Array with Filtering.</a></h3>
+      <p class="BodyText">One problem with dumps is that they can generate a
+        tremendous amount of information. If you suspect a certain situation is
+        causing the error, you can add a <b>filter</b> to the instrument. A
+        filter&#160;is a software/hardware condition that must be true in order
+        to place data into the array. In this situation, if we suspect the error
+        occurs when another variable gets large, we could add a filter that
+        saves in the array only when the variable is above a certain value. In
+        the example shown in Program 4.4, the instrument dumps only when <b><span
+
+            style="font-family: &quot;Courier New&quot;;">sad</span></b> is
+        greater than 100.</p>
+      <table class="MsoNormalTable" style="border: medium none ; border-collapse: collapse;"
+
+        cellspacing="0" cellpadding="0" border="1">
+        <tbody>
+          <tr>
+            <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 3in;"
+
+              width="432" valign="top">
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">Save PUSH {R0-R3,LR}</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160; R3,=Sad</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDRB R3,[R3]&#160; ;R3
+                    is sad</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; </span></b><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">CMP&#160;
+                    R3,#100</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+BLS&#160;
+                    done&#160;&#160;&#160;&#160; ;assuming unsigned</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+                    </span></b><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">LDR&#160; R0,=Cnt&#160; ;R0 = &amp;Cnt</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160;
+                    R1,[R0]&#160; ;R1 = Cnt</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; </span></b><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">CMP&#160;
+                    R1,#SIZE</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+BHS&#160;
+                    done&#160;&#160;&#160;&#160; ;full?</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+                    </span></b><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">LDR&#160; R2,=SadBuf</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; STRB R3,[R2,R1] ;save
+                    sad</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160; R3,=Happy</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDRB R3,[R3]&#160; ;R3
+                    is happy</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; LDR&#160; R2,=HappyBuf</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; STRB R3,[R2,R1] ;save
+                    happy</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; ADD&#160; R1,#1</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; STR&#160; R1,[R0]
+                    ;save Cnt&#160; </span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">done POP&#160;
+                    {R0-R3,PC}&#160;&#160;&#160;&#160; </span></b></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 3in;"
+
+              width="432" valign="top">
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">void
+                    Save(void){</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;
+                    if(sad &gt; 100){</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+if(Cnt
+                    &lt; SIZE*2){</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+&#160;&#160;HappyBuf[Cnt]
+                    = happy;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+&#160;&#160;SadBuf[Cnt]
+                    = sad;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+                    &#160;&#160;Cnt++;</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+                    }</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">&#160;
+                    }</span></b></p>
+              <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 9pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="MsoCaption">Program 4.4. Instrumentation dump with filter.</p>
+      <h3>4.5.7. Prove that our system is functioning as intended.</h3>
+      <!--- Start C9_video_4 --->
+      <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/zGX-3FEN5IY?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption"><a href="http://youtu.be/zGX-3FEN5IY" target="_blank">Video
+          4.4. Making the case for Functional Debugging</a></p>
+      <!--- End C9_video_4 --->
+      <p class="BodyText">When embedded systems are deployed in safety critical
+        situations we need to document how the system was tested, and provide
+        proof it is functioning as intended. We will illustrate the process with
+        the example from module 2. In Lab02 the goal was to create a system that
+        toggled the light at 5 Hz. This means the red LED should be on for 0.1
+        sec and off for 0.1 sec. If we look at the LED with our eyes it looks
+        like it is running correctly. If we look at the signal on the
+        oscilloscope or logic analyzer, again it looks correct. But can we prove
+        it? In this first debugging process we will dump the value of PF1 in one
+        array and the time difference in a second array, see Program 4.5. When
+        we run this program, it reveals all 49 measurements where the average
+        time difference is 1,599,996 bus cycles, which is 0.09999975 seconds,
+        which is close to the desired time of 0.1 second.</p>
+      <!--- Start C9_video_5 --->
+      <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/QLZLfkZn7Jo?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption"><a href="http://youtu.be/QLZLfkZn7Jo" target="_blank">Video
+          4.5. Functional Debugging </a></p>
+      <!--- End C9_video_5 --->
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">//
+            first data point is wrong, the other 49 will be correct</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">uint32_t
+            Time[50];</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">uint32_t
+            Data[50];</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">int
+main(void){&#160;
+          <b>uint32_t i,last,now;</b></span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+//
+          initialize PF0 and PF4 and make them inputs</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+PortF_Init();&#160;&#160;
+          // make PF3-1 out (PF3-1 built-in LEDs)</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+SysTick_Init();
+          // initialize SysTick, runs at 16 MHz</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+            i = 0;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; //
+            array index</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+            last = NVIC_ST_CURRENT_R;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          while(1){</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+Led
+          = GPIO_PORTF_DATA_R;&#160;&#160; // read previous</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+Led
+          =
+          Led^0x02;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+          // toggle red LED</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+GPIO_PORTF_DATA_R
+          = Led;&#160;&#160; // output </span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+            if(i&lt;50){</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+now
+            = NVIC_ST_CURRENT_R;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+Time[i]
+            = (last-now)&amp;0x00FFFFFF;&#160; // 24-bit time difference</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+Data[i]
+            = GPIO_PORTF_DATA_R&amp;0x02; // record PF1</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+last
+            = now;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+            i++;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+            }</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+          Delay();</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          }</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></p>
+      <p class="MsoCaption" style="margin-left: 41.75pt;">Program 4.5.
+        Instrumentation to record the first 49 time differences (debugging shown
+        in bold).</p>
+      <p class="BodyText">However compelling this data is, it doesn&#8217;t
+        prove it is always 0.1 sec. Let&#8217;s further specify the desire is to
+        create a system that is accurate to &#177;0.01%. This means any time
+        difference 1,600,000&#177;160 cycles is acceptable. In Program 4.6 we
+        will count the number of times the time difference is unacceptable. If
+        we run this program for a month we can observe its behavior over 25
+        million times. Furthermore, we can leave this debugging code into the
+        deployed system, and verify the system is running as expected for the
+        entire life of the system.</p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">//
+            first data point is wrong, the others will be correct</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">int32_t
+            Errors;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">#define
+            CORRECT 1600000</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">#define
+            TOLERANCE 160</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">int
+          main(void){<b>&#160; uint32_t last,now,diff;</b></span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+//
+          initialize PF0 and PF4 and make them inputs</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+PortF_Init();&#160;&#160;
+          // make PF3-1 out (PF3-1 built-in LEDs)</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+SysTick_Init();
+          // initialize SysTick, runs at 16 MHz</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+            Errors = -1;&#160;&#160; &#160;// no errors (ignore first
+            measurement)</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+            last = NVIC_ST_CURRENT_R;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          while(1){</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+Led
+          = GPIO_PORTF_DATA_R;&#160;&#160; // read previous</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+Led
+          =
+          Led^0x02;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+          // toggle red LED</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+GPIO_PORTF_DATA_R
+          = Led;&#160;&#160; // output </span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+now
+            = NVIC_ST_CURRENT_R;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+diff
+            = (last-now)&amp;0x00FFFFFF;&#160; // 24-bit time difference</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+            if((diff&lt;(CORRECT-TOLERANCE))||(diff&gt;(CORRECT+TOLERANCE)){</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+            Error++;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+            }</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+last
+            = now;</span></b></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;
+          Delay();</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          }</span></p>
+      <p class="MsoNormal" style="margin-left: 0.5in;"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></p>
+      <p class="MsoCaption" style="margin-left: 41.75pt;">Program 4.6.
+        Instrumentation to count the number of mistakes (debugging shown in
+        bold).</p>
+      <p class="BodyText">One interesting feature we could add to this system is
+        to implement the <b><span style="font-family: &quot;Courier New&quot;;">Error</span></b>
+        count in ROM. The flash ROM allows the running program to change its
+        value. The disadvantage of storing data in ROM is it takes over 1ms to
+        cause the change. In situations where we have infrequent but important
+        data, this 1ms overhead is not significant. The advantage of storing
+        infrequent but important debugging information in ROM is that this data
+        is available even if power is removed and restored. For example, if the
+        embedded system were to be involved in a loss of life accident, the data
+        stored in ROM could be recovered to determine if any run-time errors
+        might have contributed to the accident. Conversely, this data stored in
+        ROM could verify that no errors in the operation of the embedded system
+        had occurred prior to the accident. If you wish to write to flash ROM,
+        look at example projects called &#8220;flash&#8221; on
+        http://users.ece.utexas.edu/~valvano/arm/. </p>
+      <p class="MsoBodyText">&#160;</p>
+      <p></p>
+      <p class="MsoNormal">Reprinted with approval from <a href="https://www.amazon.com/Introduction-Embedded-Systems-Jonathan-Valvano/dp/1537105728">Introduction
+          to Embedded Systems, 2022, ISBN: 978-1537105727</a> </p>
+      <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/deed.en_US"><img
+
+          alt="Creative Commons License" style="border-width: 0pt;" src="http://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png"></a><br>
+      <span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Embedded
+        Systems - Shape the World</span> by <a xmlns:cc="http://creativecommons.org/ns#"
+
+        href="http://users.ece.utexas.edu/%7Evalvano/" property="cc:attributionName"
+
+        rel="cc:attributionURL">Jonathan Valvano and Ramesh Yerraballi</a> is
+      licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/deed.en_US">Creative
+Commons
+        Attribution-NonCommercial-NoDerivatives 4.0 International License</a>.<br>
+      Based on a work at <a xmlns:dct="http://purl.org/dc/terms/" href="http://users.ece.utexas.edu/%7Evalvano/arm/outline1.htm"
+
+        rel="dct:source">http://users.ece.utexas.edu/~valvano/arm/outline1.htm</a>.
+    </div>
+  </body>
+</html>

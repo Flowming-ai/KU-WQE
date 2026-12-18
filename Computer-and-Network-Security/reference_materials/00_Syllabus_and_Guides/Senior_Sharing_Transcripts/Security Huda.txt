@@ -1,0 +1,351 @@
+2024年3月27日 下午 9:20|25分钟 3秒
+
+关键词:
+other things、other variables、other exams、other labs、other cipher、computational thing、other questions、other options、other courses、Other centers、other one、function code、good thing、simple computation、only computation、many characters
+
+文字记录:
+Ruosi 00:12 
+Hi, doctor.
+
+Pengfei 00:28 
+A machine learning.
+
+Ruosi 00:31 
+We also, yeah, yeah, yeah. Oh, we didn't know that. Yeah, back. I know.
+
+Huda 00:42 
+Okay, so you need the material or do you?
+
+Ruosi 00:47 
+We only have the slides. The slides. Yeah, the slides. Okay. I think the slides should be like more than a, the computer security and the computer network. Still have a network. Yeah, we have a network. Yeah, see all these slides? Yeah, yeah, these slides.
+
+Pengfei 01:14 
+Computers only slides. Okay, these.
+
+Ruosi 01:20 
+Are more, but there are no like exercise or assignments that we can do to practice. Okay, let me give you some example. Really.
+
+Ruosi 01:39 
+Recipe for the buffer button here. A buffer overflow, for example, in this size.
+
+Huda 01:47 
+Most of the time, the type of a question that would come like, definitely not all of this. Okay? You understand the idea of the buffer overflow. Okay, you would get, for example, a code, se code, you, Julia, and you would be asked to draw the stack to perform the attack. Okay, let me see. I think they are not clear in the slides. Do we have something like that? Okay, cm, this is a simple code. You would get a full code. You need to identify which line would cause the buffer over flow the attacker can use to get the upper overflow. Okay, and then draw the stack, okay, of that only part, okay, to perform the buffer of the floor.
+
+Huda 02:33 
+Usually buffer ovary flow can be taken advantage of when you have a function code, function card. Yeah, so if you have which function usually can cause the buffer over a floor, if you are doing copy, right? If you're doing copy, string copy, where is the function is password okay, input strain was worth character 12 gets password a you reading from the user input. Okay, so it will it should be some user input. Okay, so if you're doing copy or you're getting it directly into the variable, you will get a buffer overall. You can have a buffer overall. So the user can take advantage of that cuz he's adding the input and he can add more characters if the code isn't checking how many characters are you inputting, right? So that's how you can overflow the buffer. That's how they are saying you can overflow the stack and start writing to the other variables here. Okay, okay. So this is your stack. Okay, usually you are not asked to write this part.
+
+Huda 03:58 
+Okay, this is the main. So where is the main function? This is the main function. Okay, so the return address, the ebb, the base pointer, you know that, right? The base pointer, and then you start adding the local variables. Great. This is how the stock grows. It grows up. So usually how we do take buff advantage of the buffer overflow is that the stack grows up. Okay? And the variables when you write and to them, do you write down, okay? It's completely the opposite. That's why we can actually overflow the return address. You get me? Right?
+
+Ruosi 04:39 
+Okay. So we need to draw this stack. And to draw.
+
+Huda 04:43 
+The stack. So usually you would start writing, for example, in the stack of the, in the exam, you would start writing from when you are calling the function, you do the return address. You just try to return addresses for byte. You write ebb for bytes and then you start putting the local variables of the function. The first variable is character password is 12 by. Okay, if there is other variables, you will write them up. Okay, let's assume there is another variable, okay, called X. So X is, for example, 6 bytes. You would put it up. Okay, you keep building up. Great. Keep building up.
+
+Huda 05:21 
+No, wait, give me a second. I was teaching this in the last semester. That's why. Okay, let me see. It was computer security. Maybe that would be more clear. Assignments slow. Was it lap 2? I think, yeah, the buffer over front. Let me show you the stack here is more clear. Actually. Say this is usually the stack. This is the highest addresses. This is the lowest addresses in the memory. Okay, so past return at your past parameters as well. So if the function is void, right, the parameters are void. So if you have x and y, they will be added here. So it will be y and X. If it's x, y, it will be y, x.
+
+Huda 06:14 
+The return address, eh, eh, any, the EBP, usually we ignore this one naturally stuck. It is there. In reality, these variables are there some registers. But when we draw the stack, we just would like kind of ignore them. And then we have the local variables inside the function. If you can take a picture of this, this would be like helpful if you. Oh, okay. Okay. Okay. Can you share this like assignments with us? Okay, I think this assignment and the other one, it is about the stronger string format, most useful. The rest are like more practical and nothing related to. Yeah, I can share with you these two. Definitely. Thank you.
+
+Ruosi 07:04 
+Yeah, because we, after we read all these slides and we don't know how to practice, we don't know what will the exams be like.
+
+Huda 07:12 
+I think this example here in the lab, would it be helpful if you can like practice on it? Okay, so basically in this function, okay, you have function hacked that is never called in domain. Okay, so in this example, we are trying to call hacked from the user input, okay, without being executed directly. So the user input will make the pointer the return. Yeah, so we are calling copy. Okay, so we are modifying the return address of copy so it could call hacked. Okay, you don't need to know how you can get the address of hacked. Okay, but you need to know like what is the stack, how to draw the stack. So ignore hack, for example, and try to draw the stack. When copy is called, here's copy. It has an argument. The good thing is that has an argument. Okay? And this is the function copy. So it will have to lack of variance. Yes. Okay. And then this is your vulnerable line. So this line is the vulnerable one. So in the exam, for example, you would say string copy is I'm the vulnerable. Yes. Okay. So usually from the buffer overall, this is the type of a question that would come. Okay, okay. I think also, and yeah, format string is like, right.
+
+Ruosi 09:03 
+Eh, and this year we don't have.
+
+Huda 09:07 
+A buffer floor and stack overflow. This is just the same thing stuck over from the photography. The other is the same thing. Okay. SQL injection. Are you familiar with SQL?
+
+Ruosi 09:21 
+Not really.
+
+Pengfei 09:23 
+We just look through the slide. Okay.
+
+Huda 09:25 
+Yeah, just go through the slides. Not more than the slides actually don't really need to be deep into SQL.
+
+Ruosi 09:33 
+Okay, so there will only be written, adverse written exams. No.
+
+Huda 09:39 
+Multiple choices would be in Doctor Chan's part.
+
+Ruosi 09:42 
+Usually. Okay, okay. But we went to him like, okay, yesterday he told us this year, no multiple choices for him.
+
+Huda 09:50 
+No multiple.
+
+Ruosi 09:51 
+Yeah, no multiple choices for Doctor Chan. Yeah, yeah, he said that really? Yeah, he said like last year he did that, but this.
+
+Huda 09:59 
+Year he wouldn't. Yes, the questions are from the tutorials here. Yeah, yeah, like he had both. Actually, when I did the exam last semester, they're qualifying, he had both the multiple choice and the non multiple choice, but most of them were from the tutorial, which is very good.
+
+Pengfei 10:20 
+Tutorial.
+
+Ruosi 10:21 
+So we're thinking like for.
+
+Huda 10:23 
+The tutorial, his tutorial as Yani, it's the material is just questions from the material. It would be enough just to go through the material again after you study the tutorials, it would make you easier to go through the material.
+
+Ruosi 10:37 
+Yeah, at first we go through tutorial and then, yeah. Okay. Yeah, that's a very good suggestion. Thank you. This.
+
+Pengfei 10:44 
+Is the whole injection.
+
+Ruosi 10:45 
+So we just need to, yeah.
+
+Pengfei 10:47 
+What's the problem? Oh, is it enough? It's not enough for the side.
+
+Huda 10:52 
+SQL. Enough, more than enough, actually. For example, you would get, okay, this is the input. Okay, he would ask you one example is that what would be the input to perform SQL injection? This is an enough to bypass the authentication. So this is an example.
+
+Huda 11:16 
+How do you bypass the authentication? Very simple, you know. Okay. Also, yeah, in such exam, harder, you would get a Java code. It's not difficult if you don't know Java, it the whole code is commented like this line would do that, this line would do that. Okay, it is not difficult. It's readable, you know, okay, even if you don't know Java.
+
+Ruosi 11:39 
+You can know.
+
+Huda 11:41 
+Yeah, you can read it. You can read the code. It's completely right. And let me remember, you would get, for example, an input, for example, for password, username and token. It's reading from the username, the password, and the token. Okay, and then you have an FS statement. For example, it's only a checking for the password and the username, but it's not checking for the token. So you can take advantage of the token to bypass the authentication. Okay. Okay. So you need to be careful of what is the input and what is the effort statement to check in.
+
+Ruosi 12:16 
+Oh, okay. Okay. Thank you. So.
+
+Huda 12:18 
+This is an example of an sq error code. Oh, yeah, the good thing is that, you know, it's the difference between these exams, like how I felt actually, okay, the 3 exams, right? Yeah, the thing is that other exams are treating us seriously as a PhD student and this exam is not a bachelor. Really? Yeah, this exam, the computer security is passionate. Never like the questions that come there. Comes to the passion to the subscene though.
+
+Ruosi 12:46 
+Oh, that's nice. Thank you.
+
+Huda 12:49 
+Yeah, so yeah, good. Okay. What else do you have questions about? Malware is all of them. You need to know what are they?
+
+Ruosi 13:04 
+What are on the definition?
+
+Huda 13:06 
+Okay. Rainbow tables. I remember in my exam, we had the question on.
+
+Ruosi 13:11 
+Rainbow tables, how to test file that, how to do exam.
+
+Huda 13:15 
+Eh, the question was basically, it's like a re, let me remember if you had a rainbow table. Okay. And then he was giving me numbers of fan and like the, the, the, what is it, the search length, you know, how long would it take to do the search? Okay, what if we added two more characters to each, sorry, to each word? How long could it become? Oh, okay. The search length. So we.
+
+Ruosi 13:56 
+Need to use the table to.
+
+Huda 13:57 
+It's not a table. There's no table. You would just do a computation. It's like that number plus 2 power of something, 2 power of the number of characters that was added.
+
+Ruosi 14:07 
+Okay, we don't need to know how to use it in.
+
+Huda 14:11 
+No, it was just a simple computation. We just think of it like it's a mathematical computation completely. And we had a table actually with, let me remember, okay, you would have the length of the password, okay, the table would have length 6, length 7, length 8, and then the columns would be, for example, if it includes uppercase, lowercase, what does it include? Okay, some passwords with English, for example, lower and upper, some would have numbers and uppercase only.
+
+Huda 14:42 
+So you would compute, what is it called? Let me remember the name exactly. The how many possibilities you know, to search for the to do brute force attack. So how many possibilities you will have to perform the brute force? Okay, okay. So the maximum number of possibilities to do the search, okay, with this number, and then which one of them is the hardest, that would be the biggest number among them. Okay, did you remember how did he used to do that?
+
+Huda 15:16 
+Okay, so for example, if you have uppercase, you would have up to 26 letters, right? And the numbers are 10 men, 10 variables. So 26+10 is 36 ray. And then that would be, we were using the 36 number for what? And yeah, and the length is six, right? So it's this, it's either sex power of 36 or 36 power sex, something like this, something.
+
+Ruosi 15:45 
+With like 6 to the power of 36. Check that, double check. Now.
+
+Huda 15:51 
+I will think it, yeah, double check that this is a type of a question. Okay, they.
+
+Pengfei 15:57 
+Would come. And for RC, the slides are enough.
+
+Huda 16:02 
+For RSA, yeah, you have an example on RSA. Try to do it. I think RCA is the end. And the last slide is the RSA.
+
+Huda 16:18 
+You need to know how each of this works. So it would be a computational thing. So I.
+
+Ruosi 16:25 
+Remember how this for this work.
+
+Huda 16:29 
+Hanging for the RSA.
+
+Ruosi 16:30 
+For us. And we need to.
+
+Huda 16:31 
+Remember. So you would get huge value, which values? Okay, Fe equal 3, d equal 7, I think you would get E and d. No, let me remember how it was used to example help. Okay, my second RCA generation encryption, decryption. I'll tell you what you will get. Choose two big numbers, B and DQ. This you will need to choose. Okay, compute their product, compute. And I think you would get n. Okay, he will give you an in the exam. Okay, and then you need to do to determine pndq based on n. Okay, it's two prime numbers. Yeah, so you need to find which two prime numbers will give you n. And then based on it, you will compute C. Definitely if you know what's PNDQ, okay, and you would continue based on that. So would give you just the basic values and you would continue. Okay.
+
+Ruosi 17:39 
+So besides R, RSA, the other things do we need to remember them? Session material, sugar.
+
+Huda 18:01 
+Oh, so you need to compute MNC at the end. Actually.
+
+Ruosi 18:08 
+Finish. Let me just find. You can continue 8 feet.
+
+Huda 18:26 
+Which other exams are you taking?
+
+Huda 18:37 
+Thank you. Shoe.
+
+Ruosi 18:49 
+Oh, like there are a lot of, oh, different ciphers. Do we need to remember most.
+
+Huda 18:56 
+From this? Oh, okay. Okay. Remember like which one is which, like how does it work with? And so in my exam, it was only RSA, but.
+
+Ruosi 19:08 
+Other centers might communicate.
+
+Pengfei 19:15 
+So last year only, I see.
+
+Huda 19:17 
+Last year was only online. Oh my God.
+
+Pengfei 19:21 
+TS, you don't use it. Last year, you didn't use des? No, des. I don't think it's a little complex. I.
+
+Huda 19:31 
+Don't think if it's very complicated.
+
+Pengfei 19:32 
+Yeah, very complex. Yeah, only computation for ISA.
+
+Huda 19:43 
+Even the other cipher is there.
+
+Pengfei 19:45 
+Only. Usually.
+
+Huda 19:46 
+Doctor said Haddy was put your questions that would need computations. He would really put conceptually.
+
+Ruosi 19:54 
+Competition instead of writing a lot of, there's.
+
+Huda 19:57 
+No writing a lot, even if the question was conceptual, it would be one or two words not work.
+
+Ruosi 20:02 
+Actually, that's nice because I think for Doctor Chen, we need to write.
+
+Pengfei 20:09 
+Yeah, remember a lot of materials and yeah, yeah, yeah.
+
+Huda 20:13 
+So yeah, at least you would give combination of this and that.
+
+Ruosi 20:17 
+Like they wouldn't focus on one thing. So yeah. Oh, and for this code, we, we can, we're not allowed to bring like formulation, I don't think. Yeah, we know we do that the.
+
+Pengfei 20:28 
+Test paper will provide the formula or not. No formula. No, we need to remember all the. Oh, oh my god.
+
+Huda 20:37 
+When is your, when is the exam?
+
+Ruosi 20:40 
+This exam? April 15,19th. Nineteen.
+
+Pengfei 20:43 
+April 19.
+
+Huda 20:45 
+It's coming closer. How many videos? Don't worry, everything would go fine. Yeah, I was very stressed that time. But no, it will be final shot. Which other courses are you taking?
+
+Ruosi 20:59 
+AI and mathematics for me, economics. Okay, good humans for the other options outside the department. I don't do that.
+
+Huda 21:11 
+I didn't do AI though, but everyone says like a manageable, you know.
+
+Ruosi 21:16 
+It's managing. Yeah, especially last year, it's very easy. Really. I, yeah, but this year we don't know. I took the.
+
+Huda 21:22 
+Computer architecture and software engineering actually outside this.
+
+Ruosi 21:26 
+Similar to this, you need to write the examination link ex for the software engineering, right? You draw the diagrams and.
+
+Huda 21:35 
+Yeah, there was the diagram. Computer.
+
+Pengfei 21:37 
+Architecture is a little difficult. Last year.
+
+Huda 21:39 
+Yes, you have very difficult, very difficult here.
+
+Ruosi 21:43 
+But we passed. Yeah, that's the most. It doesn't matter how much it matter. We passed. Good calculation.
+
+Huda 21:51 
+Hopefully you would be able to. Don't worry. Sorry, I can see a lot of comments. You would be able to.
+
+Ruosi 21:57 
+Thank you so much. And.
+
+Pengfei 21:59 
+Can you send us about buffer flow or some important lab materials?
+
+Huda 22:08 
+I'll send you these two laps. The buffer overflow and the format string as well. 1. Okay, just go through. You don't need really to know these commands and stuff and how things work. Okay, honestly, the most important part is the stack here. Stack, this is how the stack is actually you built from here to here. So this is how you need to know the stack grows to the lowest, from highest to the lowest. Okay, and then the strings when you start building, when you put for this is the local variable, we called it, for example, password, it starts building from up to down, which is from lowest to highest. Okay, that's why we can retrieve the return address with more characters. Okay, okay, so this is the most important thing you need to know. And then everything will be alike. Okay, I'll send you this one. Okay, the other labs, I think they're.
+
+Ruosi 23:03 
+Not.
+
+Huda 23:03 
+Really useful for the exam. Okay, thank you.
+
+Pengfei 23:08 
+And slides and live, they're enough. And do we need to do assignments or because we don't. Assignments? No assignments. Oh, just scratch. Okay. Slides and legs are. Yes. Okay. Thank you very much. Very.
+
+Huda 23:26 
+Useful. Very best of luck.
+
+Ruosi 23:28 
+Thank you. Very curious. You can do it. Everyone did. He can. Yeah, yeah, sure. Hopefully we can finish. Okay, thank you for your time here.
+
+Huda 23:40 
+Come anytime if you need any help or any other questions, send me on teams if you find me.
+
+Ruosi 23:48 
+I'm usually not clear.
+
+Huda 23:50 
+You can like email me, send me your teams and send me on teams. I'll send you the and just for send you the.
+
+Ruosi 23:57 
+File. Okay. Okay. You can find name. Yeah, the same names. Okay, thank you. Have a good day.
+
+Pengfei 24:06 
+Thank you very much. Goodbye. Bye. Bye.
+
+Pengfei 24:15 
+I didn't share. Would you call Tiong robot table.
+
+Ruosi 24:45 
+Rainbow table.
+
+Pengfei 24:50 
+To Mega in a.
+

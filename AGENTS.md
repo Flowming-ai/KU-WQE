@@ -17,8 +17,9 @@
 | Operating Systems | `Operating-Systems/OS_WQE_notes.html` | COSC 354 | Silberschatz OSC 10e (`OSC/`) | `c01`–`c07` | `wqe-os-zh` |
 | Algorithms | `Algorithms/Algorithms_WQE_notes.html` | COSC 312 | CLRS 4e (`CLRS/`) | `c01`–`c21` | `wqe-alg-zh` |
 | Security | `Computer-and-Network-Security/Security_WQE_notes.html` | COSC 340, CCEN 446 | Stallings CSPP 5e (`CSPP/`), CNS 8e (`CNS/`) | `c01`–`c24` | `wqe-sec-zh` |
+| Computer Architecture | `Computer-Architecture/CA_WQE_notes.html` | ECCE 350, ECCE 450 | Hennessy & Patterson 5e, Valvano Vol. 1 5e | `c01`–`c04` | `wqe-ca-zh` |
 
-考试规则：5 科均闭卷且允许基础科学计算器；仅 **AI** 额外允许携带 1 张双面 A4 纯公式纸。
+考试规则：6 科均闭卷且允许基础科学计算器；仅 **AI** 额外允许携带 1 张双面 A4 纯公式纸。每科均另配有 COSC738 风格的大纲串讲题精讲 HTML（`<Short>_WQE_串讲精讲.html`），以及 `WQE-Syllabus-*.pdf`、`textbooks/`、`reference_materials/`。
 
 ## 语言表达与可读性准则（重点）
 

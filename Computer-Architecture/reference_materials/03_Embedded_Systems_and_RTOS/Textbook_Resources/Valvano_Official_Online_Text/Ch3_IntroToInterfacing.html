@@ -1,0 +1,1668 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+    <meta name="Generator" content="Microsoft Word 15 (filtered)">
+    <title>Chapter 3: Introduction to Interfacing</title>
+    <style>
+<!--
+/* Font Definitions */
+@font-face
+{font-family:Wingdings;
+panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+{font-family:"Cambria Math";
+panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+{font-family:"Arial Unicode MS";
+panose-1:2 11 6 4 2 2 2 2 2 4;}
+@font-face
+{font-family:Garamond;
+panose-1:2 2 4 4 3 3 1 1 8 3;}
+@font-face
+{font-family:Geneva;}
+@font-face
+{font-family:"\@Arial Unicode MS";
+panose-1:2 11 6 4 2 2 2 2 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+{margin:0in;
+margin-bottom:.0001pt;
+font-size:12.0pt;
+font-family:"Times New Roman","serif";}
+h1
+{margin-top:12.0pt;
+margin-right:0in;
+margin-bottom:3.0pt;
+margin-left:0in;
+page-break-after:avoid;
+font-size:16.0pt;
+font-family:"Arial","sans-serif";}
+h2
+{margin-top:28.0pt;
+margin-right:0in;
+margin-bottom:10.0pt;
+margin-left:0in;
+page-break-after:avoid;
+border:none;
+padding:0in;
+font-size:16.0pt;
+font-family:"Garamond","serif";}
+h4
+{margin-top:12.0pt;
+margin-right:0in;
+margin-bottom:3.0pt;
+margin-left:0in;
+page-break-after:avoid;
+font-size:14.0pt;
+font-family:"Times New Roman","serif";}
+p.MsoCaption, li.MsoCaption, div.MsoCaption
+{mso-style-link:"Caption Char";
+margin-top:3.0pt;
+margin-right:0in;
+margin-bottom:12.0pt;
+margin-left:0in;
+text-indent:0in;
+font-size:11.0pt;
+font-family:"Garamond","serif";
+letter-spacing:.25pt;
+font-style:italic;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+{mso-style-link:"Body Text Char";
+margin-top:0in;
+margin-right:0in;
+margin-bottom:7.5pt;
+margin-left:0in;
+text-align:justify;
+font-size:10.0pt;
+font-family:"Times New Roman","serif";}
+a:link, span.MsoHyperlink
+{color:blue;
+text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+{color:#954F72;
+text-decoration:underline;}
+span.BodyTextChar
+{mso-style-name:"Body Text Char";
+mso-style-link:"Body Text";}
+span.CaptionChar
+{mso-style-name:"Caption Char";
+mso-style-link:Caption;
+font-family:"Garamond","serif";
+letter-spacing:.25pt;
+font-style:italic;}
+p.PictureWide, li.PictureWide, div.PictureWide
+{mso-style-name:"Picture Wide";
+mso-style-link:"Picture Wide Char";
+margin:0in;
+margin-bottom:.0001pt;
+text-align:left;
+font-size:11.0pt;
+font-family:"Garamond","serif";}
+span.PictureWideChar
+{mso-style-name:"Picture Wide Char";
+mso-style-link:"Picture Wide";
+font-family:"Garamond","serif";}
+p.Checkpoint, li.Checkpoint, div.Checkpoint
+{mso-style-name:Checkpoint;
+margin-top:0in;
+margin-right:0in;
+margin-bottom:7.5pt;
+margin-left:1.0in;
+font-size:10.0pt;
+font-family:"Garamond","serif";}
+p.TableHeading, li.TableHeading, div.TableHeading
+{mso-style-name:"Table Heading";
+margin-top:4.0pt;
+margin-right:0in;
+margin-bottom:4.0pt;
+margin-left:.05in;
+text-indent:0in;
+font-size:10.0pt;
+font-family:"Garamond","serif";
+font-weight:bold;}
+p.StyleJustifiedTopSinglesolidlineAuto075ptLinewidth, li.StyleJustifiedTopSinglesolidlineAuto075ptLinewidth, div.StyleJustifiedTopSinglesolidlineAuto075ptLinewidth
+{mso-style-name:"Style Justified Top\: \(Single solid line Auto 0\.75 pt Line width\)";
+margin:0in;
+margin-bottom:.0001pt;
+text-align:justify;
+border:none;
+padding:0in;
+font-size:11.0pt;
+font-family:"Times New Roman","serif";}
+span.CODE
+{mso-style-name:CODE;
+font-family:"Courier New";}
+p.BodyText, li.BodyText, div.BodyText
+{mso-style-name:BodyText;
+mso-style-link:"BodyText Char";
+margin-top:0in;
+margin-right:0in;
+margin-bottom:7.5pt;
+margin-left:0in;
+text-align:justify;
+font-size:10.0pt;
+font-family:"Times New Roman","serif";}
+span.BodyTextChar0
+{mso-style-name:"BodyText Char";
+mso-style-link:BodyText;}
+@page WordSection1
+{size:8.5in 11.0in;
+margin:1.0in 1.25in 1.0in 1.25in;}
+div.WordSection1
+{page:WordSection1;}
+/* List Definitions */
+ol
+{margin-bottom:0in;}
+ul
+{margin-bottom:0in;}
+-->
+  </style>
+    <script src="ModuleCheckpoints.js"></script>
+    <script src="Ch3_files/C6_MicrocontrollerPorts_script.js"></script>
+    <meta content="Jonathan Valvano and Ramesh Yerraballi" name="author">
+  </head>
+  <body vlink="#954f72" link="blue" lang="EN-US">
+    <div class="WordSection1">
+      <p class="MsoNormal" style="text-align: center;" align="center"><font size="4">Chapter
+          3: Introduction to Interfacing<br>
+        </font></p>
+      <p class="MsoNormal" style="text-align: center; font-style: italic;" align="center"><span
+
+          style="font-weight: 700;"><font size="4"> Jonathan Valvano and Ramesh
+            Yerraballi</font></span></p>
+      <p class="MsoNormal"><b>&#160;</b></p>
+      <p class="MsoBodyText">What makes this course so much fun is you will make
+        your microcontroller interact with real physical devices. Input/output
+        devices are critical components of an embedded system. In this chapter,
+        you will learn how to connect switches and LEDs to the microcontroller.
+        You will use switches to input data and use LEDs to output
+        results.&#160; The switch, LED, and LaunchPad components will then be
+        combined to create a system. To interface the switches and LEDs, you
+        will need a solid understanding of Ohm's Law. If you may need to review
+        current, voltage, power, and resistance, please see <a href="Electronics.html"
+
+          target="_blank">Appendix: Electronics</a>. </p>
+      <br>
+      <p class="MsoNormal"><b><span style="font-size: 10pt;">Table of Contents:</span></b><i><span
+
+            style="font-size: 10pt;"> </span></i></p>
+      <ul style="margin-top: 0in;" type="disc">
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_1">3.1.
+              Stack and functions<br>
+            </a></span></li>
+        <li class="MsoNormal"><a href="#3_2"><span style="font-size: 10pt;">3.2.
+              Software Delay Loops</span></a></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_3">3.3.
+              Conditional statements</a><br>
+          </span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_4">3.4.
+              Interfacing the LaunchPad to a Breadboard</a></span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_5">3.5.
+              Switch Interfacing</a><br>
+          </span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_6">3.6.
+              LED Interfacing</a><br>
+          </span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_7">3.7.
+              Pulse width modulation<br>
+            </a></span></li>
+        <li class="MsoNormal"><span style="font-size: 10pt;"><a href="#3_8">3.8.
+              Design Example<br>
+            </a></span></li>
+      </ul>
+      <p> </p>
+      <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/ahjCuR8avjE?feature=player_detailpage"
+
+          allowfullscreen="" height="240" frameborder="0" width="320"></iframe>
+      </p>
+      <p class="MsoCaption" align="left"><a href="http://youtu.be/ahjCuR8avjE" target="_blank">Video
+          3.0. Circuit elements and Interfacing them to a Microcontroller</a> </p>
+      <p class="MsoNormal"><b>Reference material relative to this chapter:&#160;</b><i>
+        </i></p>
+      <ul style="margin-top: 0in;" type="disc">
+        <li class="MsoNormal"><a href="Electronics.html" target="_blank">Electronics
+            </a></li>
+        <li class="MsoNormal"><a href="AssemblyReference.htm" target="_blank">Assembly
+            reference</a></li>
+        <li class="MsoNormal"><a href="http://users.ece.utexas.edu/%7Evalvano/embed/toc1.htm"
+
+            target="_blank">Embedded Software in C for an ARM Cortex M</a></li>
+        <li class="MsoNormal"><a target="_blank" href="Appendix.htm">TM4C123
+            Hardware Reference Material</a></li>
+      </ul>
+      <p> </p>
+      <p></p>
+      <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+      </div>
+      <a name="3_1"></a>
+      <h2>3.1. Stack and functions</h2>
+    </div>
+    <p class="MsoBodyText">As our software becoming more complex, we will need
+      to create functions. The SP points to data on the top of the <b>stack</b>.
+      We use push to save data and pop to retrieve data. The stack operates in a
+      last in first out manner. Let's present rules for using the stack <br>
+      &#160;&#160;&#160;&#160;&#160; 1. Functions should have an equal number of
+      pushes and pops <br>
+      &#160;&#160;&#160;&#160;&#160; 2. Stack accesses should not be performed
+      outside the allocated area <br>
+      &#160;&#160;&#160;&#160;&#160; 3. Stack reads and writes should not be
+      performed within the free area <br>
+      &#160;&#160;&#160;&#160;&#160; 4. Stack push should first decrement SP,
+      then store the data <br>
+      &#160;&#160;&#160;&#160;&#160; 5. Stack pop should first read the data,
+      and then increment <br>
+    </p>
+    <p class="MsoBodyText"><br>
+      The stack grows downwards in memory as we push data on to it so, although
+      we refer to the most recent item as the &#8220;top of the stack&#8221; it
+      is actually the item stored at the lowest address! To <b>push </b>data
+      on the stack, the stack pointer is first decremented by 4, and then the
+      32-bit information is stored at the address specified by SP. To <b>pop </b>data
+      from the stack, the 32-bit information pointed to by SP is first
+      retrieved, and then the stack pointer is incremented by 4. SP points to
+      the last item pushed, which will also be the next item to be popped. The
+      boxes in Figure 3.1 represent 32-bit storage elements in RAM. The grey
+      boxes in the figure refer to actual data stored on the stack, and the
+      white boxes refer to locations in the stack area, but do not contain stack
+      data. This figure illustrates how the stack is used to push the contents
+      of Registers R0, R1, and R2 in that order. Assume Register R0 initially
+      contains the value 1, R1 contains 2, and R2 contains 3. The drawing on the
+      left shows the initial stack. The software executes these six instructions
+      in this order:</p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+          PUSH {R0}<br>
+          &#160;&#160;&#160;&#160;&#160; PUSH {R1}<br>
+          &#160;&#160;&#160;&#160;&#160; PUSH {R2}<br>
+          &#160;&#160;&#160;&#160;&#160; POP {R3}<br>
+          &#160;&#160;&#160;&#160;&#160; POP {R4}<br>
+          &#160;&#160;&#160;&#160;&#160; POP {R5}</span></b></p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: left;" align="left"><span style="color: black;"><img
+
+          style="width: 500px; " alt="" src="Ch3_files/stack.png"><br>
+      </span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> Figure 3.1.
+      Stack picture showing three numbers first being pushed, then three numbers
+      being popped. You are allowed to draw stack pictures so that the lowest
+      address is on the top (like this one) or so that lowest address is on the
+      bottom. It is important however to be clear, accurate, and consistent. </p>
+    <p class="MsoBodyText"> Remember the order in the register list does not
+      matter. The register with the lower number is stored in memory with the
+      lower address. These are the same instructions </p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">
+          &#160;&#160;&#160;&#160;&#160; PUSH {R2,R5}<br>
+          &#160;&#160;&#160;&#160;&#160; PUSH {R5,R2}</span></b></p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><br>
+        </span></b></p>
+    <p class="MsoBodyText">We use the <b>BL</b> instruction to call a
+      subroutine. The <b>BL</b> instruction will save the return address in <b>LR
+        </b>and branch to the subroutine.&#160; The <b>BX LR</b> will return
+      the <b>LR </b>back into the <b>PC</b>, causing control flow to revert
+      back to the place from which the function was called. If one function
+      calls another it will need to save the <b>LR </b>on the stack. In
+      general we will adhere to the following rules according to <b>ARM
+        Architecture Procedure Call Standard </b>(AAPCS) <br>
+      &#160;&#160;&#160;&#160;&#160;We use<b> R0,R1,R2,R3</b> as input
+      parameters <br>
+      &#160;&#160;&#160;&#160;&#160;We use<b> R0 </b>as the return parameter.<br>
+      &#160;&#160;&#160;&#160;&#160;We can freely use <b>R0,R1,R2,R3,R12 </b>without
+      needing to push or pop.<br>
+      &#160;&#160;&#160;&#160;&#160;We can use <b>R4-R11</b>, but must push the
+      values at the start and pop the values at then end.<br>
+    </p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><br>
+        </span></b></p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+    </div>
+    <a name="3_2"></a>
+    <h2>3.2. Software Delay Loops</h2>
+    <p class="MsoBodyText">Time is one of the most important aspects of an
+      embedded system. Throughout the course we will develop more complex, but
+      more accurate methods for the software to control when events occur. We
+      will begin with the most simple, a software delay loop. When performing
+      Labs 3 and 4 with software delay loops, you will witness this method is
+      inaccurate and hard to manage. Therefore for Labs 3 and 4 we expect the
+      timing to be approximate. Lab 5 will introduce a hardware timer, and Lab 6
+      will introduce interrupts. Program 3.1 shows one possible way to create a
+      software delay loop. The <b>NOP</b> instructions are added to increase the value
+      of the time delay. To determine the actual delay you will have to run this
+      code on your microcontroller and measure the delay with a scope or logic
+      analyzer. This delay function is 100ns*count. The <b>ALIGN 8</b>
+      pseudo-op fixes a time of 3 bus cycles to execute the <b>BNE</b>
+      instruction regardless of the machine code alignment.</p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">;
+          Input: R0 is count, the amount to delay in 100ns<br>
+          &#160;&#160;&#160;&#160;&#160; ALIGN 8<br>
+          Delay NOP ;dummy operation<br>
+          &#160;&#160;&#160;&#160;&#160; NOP<br>
+          &#160;&#160;&#160;&#160;&#160; NOP <br>
+          &#160;&#160;&#160;&#160;&#160; NOP <br>
+          &#160;&#160;&#160;&#160;&#160; SUBS R0,R0,#1<br>
+          &#160;&#160;&#160;&#160;&#160; BNE&#160; Delay<br>
+          &#160;&#160;&#160;&#160;&#160; BX &#160; LR</span></b></p>
+    <p class="MsoCaption">Program 3.1. Software delay loop.</p>
+    <p class="MsoBodyText"> </p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+    </div>
+    <a name="3_3"></a>
+    <h2>3.3. Conditional statements</h2>
+    <p class="MsoBodyText">One of the ways we affect execution flow is the
+      conditional. In the last chapter, we presented if-then, while-loop, and
+      do-while in C. Here, we present a simple approach to create conditionals
+      in assembly. To compare two values, they must be the same type. </p>
+	  <p class="MsoBodyText">First, we present an approach to conditionally test for individual bits.
+	  Let <b>mask</b> specify which bit to test. For example, to test bit 3, we set the <b>mask</b> to 0x08.
+	  In general the <b>mask</b> for bit <b>n</b> is <b>1&lt;&lt;n</b>.
+	  The approach is<br>
+	  &#160;&#160;&#160;&#160; Bring the entire value into R0<br>
+      &#160;&#160;&#160;&#160; Check for bit <b>n</b> using <b>ANDS R0,R0,#mask</b><br>
+      &#160;&#160;&#160;&#160; Execute one of the following conditionals<br>
+    </p>
+		
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+          BEQ target ; Branch if R0 bit n is 0 <br>
+          &#160;&#160;&#160;&#160;&#160; BNE target ; Branch if R0 bit n is 1</b>
+<br><br>
+
+	  </p>
+	  <p class="MsoBodyText">For example, let's write software that sets bit 1 of variable <b>V1</b> to 1 if bit 8 of variable <b>V0</b> is set.
+	The flowchart is given the following figure. Notice, we skip over the body if bit 8 is clear.</p>
+    <p class="MsoNormal" style="text-align: left;" align="left"><span style="color: black;"><img
+
+          style="width: 300px; " alt="" src="Ch3_files/ifthen.png"><br>
+      </span></p>
+	<p class="MsoBodyText">
+	For the assembly implementation, we assume variable
+	<b>V0</b> is in register <b>R0</b> and <b>V1</b> is in register <b>R1</b>. 
+    The mask for bit 8 is 0x0100. The assembly version destroys <b>R12.</b></p>
+      <table class="MsoNormalTable" style="border: medium none ; margin-left: 11.4pt; border-collapse: collapse;"
+
+        cellspacing="0" cellpadding="0" border="1">
+        <tbody>
+          <tr>
+            <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 257.4pt;"
+
+              width="515" valign="top">
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160;&#160;&#160;&#160; ANDS R12,R0,#0x0100</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;
+BEQ &#160;next</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;
+&#160;&#160;ORR&#160;&#160;R1,R1,#0x02&#160;; set bit 1</span></b></p>
+
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">next</span></b></p>
+            </td>
+            <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 174pt;"
+
+              width="348" valign="top">
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"></span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">if((V0&amp;0x0100) == 0x0100{</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                    lang="en-US">&#160; </span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">V1 |= 0x02;</span></b></p>
+              <p class="MsoNormal"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="MsoCaption">Program 3.2. Conditional to test individual bits.</p>
+	  <p class="MsoBodyText">Next, we
+      present if-then for signed 32-bit integers. The approach is<br>
+      &#160;&#160;&#160;&#160; Bring the first value into R0<br>
+      &#160;&#160;&#160;&#160; Bring the second value into R1<br>
+      &#160;&#160;&#160;&#160; Compare the two values using <b>CMP R0,R1</b><br>
+      &#160;&#160;&#160;&#160; Execute one of the following signed conditionals<br>
+    </p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+          BEQ target ; Branch if R0 equals R1 <br>
+          &#160;&#160;&#160;&#160;&#160; BNE target ; Branch if R0 does not
+          equal R1 <br>
+          &#160;&#160;&#160;&#160;&#160; BLT target ; Branch if R0 is less than
+          R1 (signed) <br>
+          &#160;&#160;&#160;&#160;&#160; BLE target ; Branch if R0 is less than
+          or equal to R1 (signed)<br>
+          &#160;&#160;&#160;&#160;&#160; BGE target ; Branch if R0 is greater
+          than or equal to R1 (signed) <br>
+          &#160;&#160;&#160;&#160;&#160; BGT target ; Branch if R0 is greater
+          than R1 (signed)</span></b></p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">
+          <br>
+        </span></b></p>
+    <p class="MsoBodyText">The approach is similar when comparing two unsigned
+      32-bit integers<br>
+      &#160;&#160;&#160;&#160; Bring the first value into R0<br>
+      &#160;&#160;&#160;&#160; Bring the second value into R1<br>
+      &#160;&#160;&#160;&#160; Compare the two values using <b>CMP R0,R1</b><br>
+      &#160;&#160;&#160;&#160; Execute one of the following unsigned
+      conditionals<br>
+    </p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;&#160;&#160;&#160;&#160;
+          BEQ target ; Branch if R0 equals R1 <br>
+          &#160;&#160;&#160;&#160;&#160; BNE target ; Branch if R0 does not
+          equal R1 <br>
+          &#160;&#160;&#160;&#160;&#160; BLO target ; Branch if R0 is less than
+          R1 (unsigned) <br>
+          &#160;&#160;&#160;&#160;&#160; BLS target ; Branch if R0 is less than
+          or equal to R1 (unsigned)<br>
+          &#160;&#160;&#160;&#160;&#160; BHS target ; Branch if R0 is greater
+          than or equal to R1 (unsigned) <br>
+          &#160;&#160;&#160;&#160;&#160; BHI target ; Branch if R0 is greater
+          than R1 (unsigned) <br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><br>
+        </span></b></p>
+    <p class="MsoBodyText">Examples of conditional operations were presented back in
+<span style="font-size: 10pt;"><a href="Ch2_SoftwareDesign.html#2_6"> Section 2.6.</a><br>
+          </span>	</p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+    </div>
+    <a name="3_4"></a>
+    <h2>3.4. Interfacing the TM4C123 to the breadboard</h2>
+    <p class="MsoNormal"> <iframe src="http://www.youtube.com/embed/nsB1jbKzyb8?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption"><a href="http://youtu.be/nsB1jbKzyb8" target="_blank">Video
+        3.1. Overview of Ports </a></p>
+    <p class="MsoBodyText" style="margin-bottom: 0.0001pt;">The
+      LaunchPad&#160;evaluation board (Figure 3.2) is a low-cost development
+      board available as part number<span class="ListBulletChar"> </span>EK-TM4C123GXL.
+      The microcontroller board provides an integrated In-Circuit Debug
+      Interface (ICDI), which allows programming and debugging of the onboard
+      TM4C123 microcontroller. One USB cable is used by the debugger (ICDI), and
+      the other USB allows the user to develop USB applications (device). The
+      user can select board power to come from either the debugger (ICDI) or the
+      USB device (device) by setting the Power selection switch. </p>
+    <p class="MsoBodyText" style="margin-bottom: 0.0001pt;">&#160;</p>
+    <p class="MsoBodyText" style="margin-bottom: 0.0001pt;">&#160;</p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/image002.jpg"
+
+          height="429" width="643"></span></p>
+    <p class="MsoCaption"><span lang="en-US">Figure </span>3<span lang="en-US">.</span>2<span
+
+        lang="en-US">. Tiva LaunchPad based on the TM4C123GH6PM.</span></p>
+    <p class="MsoBodyText">Pins PA1 &#8211; PA0 create a serial port, which is
+      linked through the debugger cable to the PC. The serial link is a physical
+      UART as seen by the TM4C and mapped to a virtual COM port on the PC. The
+      USB device interface uses PD4 and PD5. The JTAG debugger requires pins PC3
+      &#8211; PC0. The LaunchPad connects PB6 to PD0, and PB7 to PD1. If you
+      wish to use both PB6 and PD0 you will need to remove the R9 resistor.
+      Similarly, to use both PB7 and PD1 remove the R10 resistor. </p>
+    <p class="MsoBodyText">The Tiva LaunchPad evaluation board has two switches
+      and one 3-color LED. See Figure 3.3. The switches are negative logic and
+      will require activation of the internal pull-up resistors. In particular,
+      you will set bits 0 and 4 in <b><span style="font-family: &quot;Courier New&quot;;">GPIO_PORTF_PUR_R</span></b>
+      register. The LED interfaces on PF3 &#8211; PF1 are positive logic. To use
+      the LED, make the PF3 &#8211; PF1 pins an output. To activate the red
+      color, output a one to PF1. The blue color is on PF2, and the green color
+      is controlled by PF3. The 0-&#8486; resistors (R1, R2, R11, R12, R13, R25,
+      and R29) can be removed to disconnect the corresponding pin from the
+      external hardware.</p>
+    <p class="MsoBodyText"><br>
+    </p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/image003.gif"
+
+          height="390" width="837"></span></p>
+    <p class="MsoCaption"><span lang="en-US">Figure </span>3<span lang="en-US">.</span>3<span
+
+        lang="en-US">. Switch and LED interfaces on the Tiva LaunchPad
+        Evaluation Board. The zero ohm resistors can be removed so the
+        corresponding pin can be used for its regular purpose.</span></p>
+    <!-- Interactive Tool -->
+    <p style="font-weight: bold; text-decoration: underline; margin-left: 80px;"><a
+
+        name="ITool6.1"></a>Interactive Tool 3.1</p>
+    <p style="font-style: italic; margin-left: 80px;">The following tool allows
+      you to test your understanding of what happens when you WRITE to the DATA
+      register for PortF. <br>
+      Note, writing to input pins has no effect. See what happens if you click
+      on one of the two switches.</p>
+    <div style="text-align: center;"> <embed id="port_svg" onload="initializeArr()"
+
+        src="Ch3_files/C6_DedicatedPorts.svg" style="height: 50%; width: 50%;"><br>
+      <br>
+      <p class="MsoNormal"><span style="background-color: rgb(255, 255, 0);">Enter
+a
+          5 bit number to write to GPIO_PORTF_DATA_R, bits 4 through 0:&#160;</span><br>
+        <input id="writedata" maxlength="5" size="10" onsubmit="runme(event)" type="number"><button
+
+          onclick="writeDataR()">Write</button><br>
+      </p>
+      <embed id="dataR" src="Ch3_files/register_bitfield_data.svg" style="width: 50%;">
+      <embed id="dirR" src="Ch3_files/register_bitfield_dir.svg" style="width: 50%;">
+      <embed id="denR" src="Ch3_files/register_bitfield_den.svg" style="width: 50%;">
+      <embed id="purR" src="Ch3_files/register_bitfield_pur.svg" style="width: 50%;">
+      <embed id="afselR" src="Ch3_files/register_bitfield_afsel.svg" style="width: 50.5%; margin-left: 0.3cm;"><br>
+    </div>
+    <!--- Start C6_video_1c --->
+    <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/du1c7LVPDFA?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption"><a href="http://youtu.be/du1c7LVPDFA" target="_blank">Video
+        3.2. Device registers, Port Initialization steps with an PortF as an
+        example</a></p>
+    <!--- End C6_video_1c --->
+    <p class="MsoBodyText">In most cases, a software module needs access to only
+      some of the port pins. If two or more software modules access the same
+      port, a conflict will occur if one module changes modes or output values
+      set by another module. It is good software design to write <b>friendly</b>&#160;software,
+      which only affects the individual pins as needed. Friendly software does
+      not change the other bits in a shared register. Conversely, <b>unfriendly</b>&#160;software
+      modifies more bits of a register than it needs to. The difficulty of
+      unfriendly code is each module will run properly when tested by itself,
+      but weird bugs result when two or more modules are combined. </p>
+    <p class="MsoBodyText">Consider the problem that a software module needs to
+      output to just Port A bit 7. After enabling the clock for Port A, we use
+      read-modify-write software to initialize just pin 7. The following
+      initialization does not modify the configurations for the other 7 bits in
+      Port A. Unlocking is not required for PA7 (just PD7 and PF0 require
+      unlocking)</p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+SYSCTL_RCGCGPIO_R
+          |= 0x00000001;&#160; // activate clock for Port A</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+delay
+          = SYSCTL_RCGCGPIO_R;&#160; &#160;&#160;&#160;&#160;&#160; // allow
+          time for clock to start</span></b></p>
+    <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;" lang="en-US">&#160;
+        GPIO_PORTA_DIR_R |=
+        0x80;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // PA7 out</span></b>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+          lang="en-US">&#160; GPIO_PORTA_DEN_R |=
+          0x80;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // enable
+          digital I/O on PA7</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 6pt; font-family: &quot;Courier New&quot;;"
+
+          lang="en-US">&#160;</span></b></p>
+    <p class="MsoBodyText">There is no conflict if two or more modules enable
+      the clock for Port A. The best way for microcontrollers to access
+      individual port bit is to use read-modify-write software to change just
+      one pin. A read-or-write sequence can be used to set bits.</p>
+    <table class="MsoNormalTable" style="border: medium none ; width: 409.5pt; margin-left: 27.9pt; border-collapse: collapse;"
+
+      width="819" cellspacing="0" cellpadding="0" border="1">
+      <tbody>
+        <tr>
+          <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 225.7pt;"
+
+            width="451" valign="top">
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; LDR R1, =GPIO_PORTA_DATA_R</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; LDR R0, [R1]&#160;&#160;&#160;&#160;
+                  &#160;; previous</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; ORR R0, R0, #0x80 ; set bit 1</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; STR R0, [R1]</span></b></p>
+          </td>
+          <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 183.8pt;"
+
+            width="368" valign="top">
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">// make PA7 high</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">GPIO_PORTA_DATA_R |= 0x80;</span></b></p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+          lang="en-US">&#160;&#160;&#160;&#160;&#160;&#160; </span></b></p>
+    <p class="MsoBodyText">A read-and-write sequence can be used to clear one or
+      more bits.</p>
+    <table class="MsoNormalTable" style="border: medium none ; width: 409.5pt; margin-left: 27.9pt; border-collapse: collapse;"
+
+      width="819" cellspacing="0" cellpadding="0" border="1">
+      <tbody>
+        <tr>
+          <td style="border: 1pt solid windowtext; padding: 0in 5.4pt; width: 225.7pt;"
+
+            width="451" valign="top">
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; LDR R1, =GPIO_PORTA_DATA_R</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; LDR R0, [R1]&#160;&#160;&#160;&#160;
+                  &#160;; previous</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; BIC R0, R0, #0x80 ; clear bit 1</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">&#160; STR R0, [R1]</span></b></p>
+          </td>
+          <td style="border-style: solid solid solid none; border-color: windowtext windowtext windowtext -moz-use-text-color; border-width: 1pt 1pt 1pt medium; padding: 0in 5.4pt; width: 183.8pt;"
+
+            width="368" valign="top">
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">// make PA7 low</span></b></p>
+            <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+                  lang="en-US">GPIO_PORTA_DATA_R &amp;= ~0x80;</span></b></p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/yp9-AbVyljc?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption"><a href="http://youtu.be/yp9-AbVyljc" target="_blank">Video
+        3.3. Software Development of solution </a></p>
+    <p class="MsoNormal"><iframe src="http://www.youtube.com/embed/0LLD1kLFN-U?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption"><a href="http://youtu.be/0LLD1kLFN-U" target="_blank">Video
+        3.4. Writing friendly code </a></p>
+    <p class="MsoBodyText">To build circuits, we&#8217;ll use a solderless
+      breadboard, also referred to as a protoboard. The holes in the protoboard
+      are internally connected in a systematic manner, as shown in Figure 3.4.
+      The long rows of holes along the outer sides of the protoboard are
+      electrically connected. Some protoboards like the one in Figure 3.4 have
+      four long rows (two on each side), while others have just two long rows
+      (one on each side). We refer to the long rows as power buses. If your
+      protoboard has long rows on the side, we will connect one long row to
+      +3.3V and another long row to ground. In the middle of the protoboard,
+      you&#8217;ll find two groups of holes placed in a 0.1 inch grid. Each
+      adjacent row of five pins is electrically connected. We insert components
+      like resistors, switches and LEDs into these holes. If integrated circuits
+      (IC) are to be placed on the protoboard, it is done such that the two rows
+      of pins straddle the center valley. </p>
+    <p class="MsoNormal" style="text-indent: 0.5in; text-align: left;"><span style="color: black;">&#160;<br>
+      </span></p>
+    <p class="MsoNormal" style="text-align: left;" align="left"><span style="color: black;"><img
+
+          style="width: 500px; " alt="" src="Ch3_files/Figure8_1.jpg"><br>
+      </span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.4. The
+      pins on each of the four long rows are connected. The 5 pins in each short
+      row are connected. Place a +3.3V wire from the Launchpad to one long row.
+      Place a ground wire from the LaunchPad to another long row.</p>
+    <p class="MsoBodyText">To build a circuit and to connect the circuit to the
+      microcontroller we will use 22-gauge or 24-gauge solid wires. We strip off
+      about 1/4 to 1/2 inch of insulation so the bare wire can be pushed
+      straight into a hole. We only push one wire into a hole keeping track of
+      which rows are internally connected. </p>
+    <p class="MsoBodyText"><strong><em>&#160;<br>
+        </em></strong></p>
+    <p class="MsoNormal" style="text-align: left;" align="left"><span style="color: black;"><img
+
+          alt="" src="Ch3_files/SolderlessBreadBoardQuestion.jpg" style="width: 500px; height: 405px;"><br>
+      </span></p>
+    <p class="MsoNormal" style="text-align: left;" align="left"><span style="color: black;"><br>
+      </span></p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_1')">Checkpoint 3.1</button>:</span></b>
+      In the above figure, the five colored lines represent wires plugged into
+      the protoboard. All five wires are plugged into row 21. Which wires are
+      connected via the protoboard?</p>
+    <p class="MsoBodyText"><br>
+    </p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+    </div>
+    <a name="3_5"></a>
+    <h2>3.5. Switch Interfacing</h2>
+    <p class="MsoBodyText">Before interfacing switches, let's review how an
+      input port converts voltage into digital logic. Most pins on the TM4C
+      microcontrollers are 5V-tolerant, meaning an input voltage from 2.145 to
+      5.0 V will be considered high, and a voltage from 0 to 1.155 V will be
+      considered as low. Since the microcontroller is built with CMOS logic we
+      assume the current into the input port is 0.</p>
+    <p class="MsoBodyText"> </p>
+    <ul>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>V<sub>IH</sub> </i>=
+          2.145V is the voltage above which the input is considered high. </span></li>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>V<sub>IL</sub> </i>=
+          1.155V is the input voltage below which the input is considered low.</span></li>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>I<sub>IH</sub> </i>&#8804;
+          2 &#956;A is the current into the pin when the input is high. </span></li>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>I<sub>IL</sub> </i>&#8804;
+          2 &#956;A is the current into the pin when the input is low.</span></li>
+    </ul>
+    <p></p>
+    <p class="MsoBodyText">The first input device we will interface is the <b>switch</b>.
+      It allows the human to input binary information into the computer.
+      Typically we define the asserted state, or logic true, when the switch is
+      pressed. Contact switches can also be used in machines to detect
+      mechanical contact (e.g., two parts touching, paper present in the
+      printer, window open/closed, or wheels on the ground etc.) A single
+      pole&#160;single throw&#160;(SPST) switch has two connections as shown in
+      Figure 3.5. In a normally open switch (NO), the resistance between the
+      connections is infinite (over 100 M&#937; on the B3F tactile switch) if
+      the switch is not pressed, and the resistance is zero (under 0.1 &#937; on
+      the B3F tactile switch) if the switch is pressed.&#160;</p>
+    <p class="MsoNormal"><span lang="en-US"><img src="Ch3_files/Switch1.png" style="width: 257px; height: 225px;"></span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.5.
+      Single Pole Single Throw (SPST) Switch interface. When not pressed, the
+      switch is open (over 100M&#937;). When pressed, the switch is closed
+      (under 0.1&#937;). </p>
+    <p class="MsoBodyText"> We encourage you to read the data sheet for your
+      switch and find which pins connect to the switch. <a href="http://users.ece.utexas.edu/%7Evalvano/Datasheets/B3F-1059.pdf"
+
+        target="_blank">Data sheet for the B3F-1059</a></p>
+    <p></p>
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/wimHddQckWA?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" align="left"><a href="http://youtu.be/wimHddQckWA" target="_blank">Video
+        3.5. B3F Switch Datasheet</a></p>
+    <p class="MsoBodyText"></p>
+    <p class="MsoBodyText">To convert the 100M&#937;/0.1&#937; resistance into a
+      digital signal, we can use a pull-down resistor to ground or a pull-up
+      resistor to +3.3V as shown in Figure 3.6. Notice that 10 k&#937; is
+      100,000 times larger than the on-resistance of the switch and 10,000 times
+      smaller than its off-resistance. Another way to choose the pull-down or
+      pull-up resistor is to consider the input current of the microcontroller
+      input pin. The current into the microcontroller will be less than 2&#181;A
+      (shown as <i>I<sub>IL</sub></i> and <i>I<sub>IH</sub></i> in the data
+      sheet). So, if the current into microcontroller is 2&#181;A, then the
+      voltage drop across the 10 k&#937; resistor will be 0.02 V, which is
+      negligibly small. With a pull-down resistor shown on the right side of
+      Figure 3.6, the digital signal will be low if the switch is not pressed
+      and high if the switch is pressed. The signal being 3.3V when the switch
+      is pressed is defined as <b>positive logic,</b> because the asserted
+      switch state is a logic high. Conversely, with a pull-up resistor shown on
+      the left side of Figure 3.6, the digital signal will be high if the switch
+      is not pressed and low if the switch is pressed. The signal being 0V when
+      the switch is pressed is defined as <b>negative logic</b>, because the
+      asserted switch state is a logic low.</p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/Switch2.png" style="width: 594px; height: 154px;"></span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.6. Two
+      ways to interface a Single Pole Single Throw (SPST) Switch to the
+      microcontroller.</p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_2')">Checkpoint 3.2</button>:</span></b>
+      On the left side of Figure 3.6, when the switch is pressed, will the
+      signal <b>s</b> be a logic 0 or logic 1?</p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_3')">Checkpoint 3.3</button>:</span></b>
+      On the right side of Figure 3.6, when the switch is pressed, will the
+      signal<b> t</b> be a logic 0 or logic 1?</p>
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/2yMyb80A4IA?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/2yMyb80A4IA"
+
+        target="_blank">Video 3.6. Circuit for Switch Interface</a></p>
+    <p class="MsoBodyText">To interface a switch&#160;we connect it to a pin,
+      and we initialize the pin as an input. Figure 3.7 connects the switch to
+      PA5, but any microcontroller pin could have been used. </p>
+    <p class="MsoNormal" style="margin: 0in 0.25in 0.0001pt; text-align: left;"
+
+      align="left"><img src="Ch3_files/Switch3.png" style="width: 258px; height: 212px;"></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.7.
+      Interface of a switch to a microcomputer input.</p>
+    <p class="MsoBodyText"> Figure 3.8 shows how we could build this circuit
+      with a protoboard and a LaunchPad. The brown-black-orange resistor is
+      10k&#937;. The B3F switch should plug directly into the protoboard. The
+      actual switch is across the pins that are closer to each other. The pins
+      that are farther from each other will fit across the gap in the middle of
+      the protoboard. It doesn't matter what color the wires are, but in this
+      figure the wires are black, red and green. The two black wires are ground,
+      the two red wires are +3.3V, and the green wire is the signal <span style="font-weight: bold;">in</span>,
+      which connects the switch to pin PA5 of the microcontroller.</p>
+    <p class="MsoCaption" style="text-align: left;" align="left"><img style="width: 410px; height: 245px;"
+
+        alt="" src="Ch3_files/Figure8_4.jpg"></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.8.
+      Construction of the interface of a B3F switch to a microcomputer input. </p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_4')">Checkpoint 3.4</button>:</span></b>
+      Notice the switch in Figure 3.8 has four connections to the breadboard,
+      but the switch in Figure 3.7 circuit only has two connections. What are
+      the two extra connections on the actual switch?</p>
+    <p class="MsoBodyText">The initialization function will set the direction
+      register to input and enable the pin. Notice the software is friendly
+      because it just affects PA5 without affecting the other bits in Port A.
+      The input function reads Port A and returns a true (0x20) if the switch is
+      pressed and returns a false (0) if the switch is not pressed. The software
+      in Program 3.3 is called a driver, and it includes an initialization,
+      which is called once, and a second function that can be called to read the
+      current state of the switch. Writing software this way is called an
+      abstraction, because it separates what the switch does (Init and Input)
+      from how it works (PortA, bit 5, and TM4C123). The input function reads
+      the entire port and selects bit 5 using a logical AND.</p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">;
+          Assembly version</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">Switch_Init</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          LDR R0,=SYSCTL_RCGCGPIO_R</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          LDR R1,[R0] <br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          ORR R1,R1,#0x01&#160; ;activate clock for Port A</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          STR R1,[R0]<br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><b><span
+
+              style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+              NOP&#160;&#160;&#160;&#160; ; allow time for clock to start</span></b>
+          <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"></span></b>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          NOP&#160;&#160;&#160;&#160; ; allow time for clock to start</span></b></p>
+    <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"></span></b>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><b><span
+
+              style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+LDR
+              R0,=</span></b></span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">GPIO_PORTA_DIR_R</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          LDR R1,[R0] <br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          BIC R1,R1,#0x20&#160; ;</span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">direction
+          PA5 input</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          STR R1,[R0]<br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><b><span
+
+              style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+LDR
+              R0,=</span></b></span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+          lang="en-US"> GPIO_PORTA_DEN_R</span></b> </p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          LDR R1,[R0] <br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          ORR R1,R1,#0x20&#160; ;</span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+          lang="en-US">enable PA5 digital port</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          STR R1,[R0]</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          BX&#160; LR</span></b></p>
+    <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"></span></b>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">Switch_Input</span></b><br>
+      <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+LDR
+          R1,=</span></b><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">GPIO_PORTA_DATA_R</span></b>
+    </p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          LDR R0,[R1]</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          AND R0,R0,#0x20 ; 0x20(pressed) or 0(not pressed)</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          BX&#160; LR<br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><br>
+      <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">//
+          C version</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">void
+          Switch_Init(void){ volatile uint32_t delay;</span></b> </p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          SYSCTL_RCGCGPIO_R |= 0x01;&#160; // activate clock for Port A</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          delay = SYSCTL_RCGCGPIO_R;&#160; // allow time for clock to start</span></b></p>
+    <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"></span></b>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          GPIO_PORTA_DIR_R &amp;= ~0x20;&#160; // direction PA5 input</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"
+
+          lang="en-US">&#160; GPIO_PORTA_DEN_R |= 0x20;&#160;&#160; // enable
+          PA5 digital port</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+    <b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"></span></b>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><b><span
+
+              style="font-size: 10pt; font-family: &quot;Courier New&quot;;">uint32_t</span></b>
+          Switch_Input(void){</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">&#160;
+          return(GPIO_PORTA_DATA_R&amp;0x20); // 0x20(pressed) or 0(not pressed)</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">}</span></b></p>
+    <p class="MsoCaption" style="margin-left: 62.65pt;">Program 3.3. Software
+      interface for a switch on PA5.</p>
+    <p class="Checkpoint"><b>Maintenance Tip:</b> When interacting with just
+      some of the bits of an I/O register it is better to modify just the bits
+      of interest, leaving the other bits unchanged. In this way, the action of
+      one piece of software does not undo the action of another piece. Modifying
+      just the bits of interest is called <b>friendly</b>.</p>
+    <p class="Checkpoint"><b>Observation: </b>One of the complicating issues
+      with mechanical switches is they can bounce&#160;(oscillate on and off)
+      when touched and when released. The contact bounce&#160;varies from switch
+      to switch and from time to time, but usually bouncing is a transient event
+      lasting less than 5 ms. We can eliminate the effect of bounce if we design
+      software that waits at least 10 ms between times we read the switch
+      values. </p>
+    <p class="MsoBodyText">&#160;</p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+      <a name="3_6"></a>
+      <h2>3.6. LED Interfacing</h2>
+    </div>
+    <p class="MsoBodyText">Before interfacing LEDs, let's review how an output
+      port converts digital logic into voltage. Software can configure output
+      pins to set<i> I<sub>OH</sub> </i>and<i> I<sub>OL</sub> </i>to 2mA, 4mA
+      or 8mA. All ports have <b>DR2R DR4R </b>and <b>DR8R </b>registers,
+      which software can use to select the maximum current on each output pin.</p>
+    <p class="MsoBodyText"> </p>
+    <ul>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>V<sub>OH</sub> </i>&#8805;
+          2.4V is the voltage when the output is high. </span></li>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>V<sub>OL</sub> </i>&#8804;
+          0.4V is the voltage when the output is low.</span></li>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>I<sub>OH</sub> </i>&#8804;
+          2 mA is the current out of the pin when the output is high. </span></li>
+      <li class="MsoNormal"><span style="font-size: 10pt;"><i>I<sub>OL</sub> </i>&#8804;
+          2 mA is the current out of the pin when the output is low.</span></li>
+    </ul>
+    <p></p>
+    <p class="MsoBodyText">A <b>light emitting diode</b>&#160;(LED) emits light
+      when an electric current passes through it. LEDs have polarity, meaning
+      current must pass from anode to cathode to activate, see Figure 3.9. The
+      anode&#160;is labelled <b>a</b> or <b>+</b> , and cathode&#160;is
+      labelled <b>k</b> or <b>-</b>. The cathode is the short lead and there
+      may be a slight flat spot on the body of round LEDs. Thus, the anode is
+      the longer lead. The brightness of an LED depends on the applied
+      electrical power (<i>P</i>=<i><i>V<sub>d</sub></i></i>*<i>I<sub>d</sub></i>).
+      Notice in&#160; the LED operating range of 5 to 40 mA, the voltage only
+      changes from 1.8 to 2.2V. For this reason, we will establish the desired
+      brightness by setting the LED current rather than trying to set the LED
+      voltage.</p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/LED1.png" width="400"></span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.9.
+      Positive logic LED interface (Lite-On LTL-10223W).</p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_5')">Checkpoint 3.5</button>:</span></b>
+      Notice black dot in Figure 3.9 shows <i>V<sub>d</sub></i>=1.9V and <i>I<sub>d</sub></i>=10mA
+      for a power of 19mW. What would be the LED power if the LED voltage were
+      to increase just a little bit to<i>V<sub>d</sub></i>=2V?</p>
+    <p class="MsoBodyText">We encourage you to open up the data sheet for your
+      LED and find the curve similar to Figure 3.9. <a href="http://users.ece.utexas.edu/%7Evalvano/Volume1/HLMP-4700.pdf"
+
+        target="_blank">Data sheet for HLMP-4700</a>. .</p>
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/IR8Ikwf5dZM?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" align="left"><a href="http://youtu.be/IR8Ikwf5dZM" target="_blank">Video
+        3.7. LED Datasheet</a></p>
+    <!--- End Ch3_video_Pre3 --->
+    <p class="MsoBodyText"></p>
+    <!--- Start Ch3_video_2 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/CJuJ_cc2JIo?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"><a href="http://youtu.be/CJuJ_cc2JIo"
+
+        target="_blank">Video 3.8. Circuit for LED Interface</a></p>
+    <!--- End Ch3_video_2 --->
+    <p class="MsoBodyText">When the LED current is less than 8 mA, we can
+      interface it directly to an output pin without using any integrated
+      circuits. The LED shown in Figure 3.10a has an operating point of 1.6 V
+      and 1 mA.</p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/LED3.png" style="width: 671px; height: 175px;"></span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.10.
+      Interface of a low current LED</p>
+    <p class="MsoBodyText"><br>
+    </p>
+    <p class="MsoBodyText"> <span style="color: black;">For the positive logic
+        interface</span><span style="color: black;"><span style="color: black;">
+          (Figure 3.10b)</span> we calculate the resistor value based on the
+        desired LED voltage and current</span></p>
+    <p class="MsoBodyText"><br>
+      <span style="color: black;">&#160;&#160;&#160; R = (</span><span style="color: black;"><span
+
+          style="color: black;"></span><span style="color: black;"><i>V<sub>OH </sub></i></span>
+        - </span><span style="color: black;"><i>V<sub>d</sub></i>) / </span><span
+
+        style="color: black;"> <i>I<sub>d</sub></i> = </span><span style="color: black;">
+        (3.1 </span><span style="color: black;"><span style="color: black;">-
+          1.6</span></span><span style="color: black;">) /0.001 </span><span style="color: black;">=
+      </span><span style="color: black;">1500</span>&#937;<span style="color: black;"></span>
+    </p>
+    <p class="MsoBodyText"> </p>
+    <p class="MsoBodyText"><span style="color: black;">where <i>V<sub>OH</sub></i>
+        is the output high voltage of the </span>microcontroller <span style="color: black;">output
+pin,
+        which will be about 3.1V when sourcing 1mA of current. Since <i>V<sub>OH</sub></i>
+        can vary from 2.4 to 3.3 V, it makes sense to choose a resistor from a
+        measured value of <i>V<sub>OH</sub></i>, rather than the minimum value
+        of 2.4 V. Negative logic means the LED is activated when the software
+        outputs a zero. For the negative logic</span><span style="color: black;">&#160;interface
+        (Figure 3.10c) we use a similar equation to determine the resistor value</span></p>
+    <p class="MsoBodyText"><br>
+      <span style="color: black;">&#160;&#160;&#160; R = (</span><span style="color: black;"><span
+
+          style="color: black;"></span><span style="color: black;">3.3 - </span></span><span
+
+        style="color: black;"><span style="color: black;"><i><span style="color: black;"></span><span
+
+              style="color: black;"><i>V<sub>d</sub></i></span></i></span></span><span
+
+        style="color: black;"><span style="color: black;"><i><span style="color: black;"><i><sub><span
+
+                    style="color: black;"><span style="color: black;"><i><sub>&#160;
+                          </sub></i></span></span></sub></i></span></i></span></span><span
+
+        style="color: black;"><span style="color: black;"><i><span style="color: black;"><i><sub><span
+
+                    style="color: black;"><span style="color: black;"><span style="color: black;"></span></span><span
+
+                      style="color: black;"><span style="color: black;"><i><span
+
+                            style="color: black;"></span><span style="color: black;"></span></i></span></span></span></sub></i></span>-
+            V<sub>OL</sub></i></span> </span><span style="color: black;">) / </span><span
+
+        style="color: black;"> <i>I<sub>d</sub></i> = </span><span style="color: black;">
+        (3.3 - </span><span style="color: black;"><span style="color: black;">1.6</span></span><span
+
+        style="color: black;"> - 0.2) /0.001 </span><span style="color: black;">=
+      </span><span style="color: black;">1500</span>&#937;<span style="color: black;"></span><span
+
+        style="color: black;">&#160;&#160; </span><br>
+      <span style="color: black;"></span> </p>
+    <p class="MsoBodyText"><span style="color: black;">where <i>V<sub>OL</sub></i>
+        is the output low voltage of the microcontroller output pin</span><span
+
+        style="color: black;"><span style="color: black;">, which will be about
+          0.2V when sinking 1mA of current. Since <i>V<sub>OL</sub></i> can
+          vary from 0 to 0.4 V, it makes sense to choose a resistor from a
+          measured value of <i>V<sub>OL</sub></i>, rather than the maximum
+          value of 0.4 V. <br>
+        </span></span></p>
+    <p class="MsoBodyText">Figure 3.11 shows how we could build this circuit
+      with a protoboard and a LaunchPad. The brown-green-red resistor is
+      1.5k&#937;. The LED should plug directly into the protoboard. The longer
+      lead on the LED is the positive or anode. It doesn't matter what color the
+      wires are, but in this figure the wires are black, red and green. The two
+      black wires are ground, and the green wire is the signal <span style="font-weight: bold;">out</span>,
+      which connects the switch to pin PA2 of the microcontroller. </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"><img style="width: 410px; height: 245px;"
+
+        alt="" src="Ch3_files/LED4.jpg"></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.11.
+      Construction of the interface of an LED to a microcomputer output. </p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_6')">Checkpoint 3.6</button>:</span></b>
+      What resistor value in of Figure 3.10 is needed if the desired LED
+      operating point is 1.8V and 5 mA? Use the positive logic interface and, V<sub>OH</sub>
+      of 3.2V.</p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_7')">Checkpoint 3.7</button>:</span></b>
+      What resistor value in of Figure 3.10 is needed if the desired LED
+      operating point is 1.7V and 2 mA? Use the negative logic interface and, V<sub>OL</sub>
+      of 0.2V.</p>
+    <p class="MsoBodyText"><br>
+    </p>
+    <p class="MsoBodyText">The software in Program 3.4 is called a driver, and
+      it includes an initialization, which is called once, and two functions
+      that can be called to turn on and off the LED. Writing software this way
+      is called an abstraction, because it separates what the LED does (Init,
+      On, Off) from how it works (PortA, bit 2, TM4C123). </p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">
+          ; Assembly version<br>
+          LED_Init<br>
+          &#160;&#160; LDR R0,=SYSCTL_RCGCGPIO_R<br>
+          &#160;&#160; LDR R1,[R0]<br>
+          &#160;&#160; ORR R1,R1,#0x01 ;activate clock for Port A<br>
+          &#160;&#160; STR R1,[R0]<br>
+          &#160;&#160; NOP <br>
+          &#160;&#160; NOP ; allow time for clock to start<br>
+          &#160;&#160; LDR R0,=GPIO_PORTA_DIR_R<br>
+          &#160;&#160; LDR R1,[R0]<br>
+          &#160;&#160; ORR R1,R1,#0x04 ;direction PA2 output<br>
+          &#160;&#160; STR R1,[R0]<br>
+          &#160;&#160; LDR R0,= GPIO_PORTA_DEN_R<br>
+          &#160;&#160; LDR R1,[R0]<br>
+          &#160;&#160; ORR R1,R1,#0x04 ;enable PA2 digital port<br>
+          &#160;&#160; STR R1,[R0]<br>
+          &#160;&#160; BX LR<br>
+          <br>
+        </span></b><b><span style="font-size: 10pt; font-family: 'Courier New';"><b><span
+
+              style="font-size: 10pt; font-family: 'Courier New';">LED_On<br>
+              &#160;&#160; LDR R1,=GPIO_PORTA_DATA_R<br>
+              &#160;&#160; LDR R0,[R1]<br>
+              &#160;&#160; ORR R0,R0,#0x04 ; bit 2 high</span></b> </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">&#160;&#160;
+          STR R0,[R1]</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">&#160;&#160;
+          BX LR </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">LED_Off<br>
+          &#160;&#160; LDR R1,=GPIO_PORTA_DATA_R<br>
+          &#160;&#160; LDR R0,[R1]<br>
+          &#160;&#160; BIC R0,R0,#0x04 ; bit 2 low</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">&#160;&#160;
+          STR R0,[R1]</span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">&#160;&#160;
+          BX LR <br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';"><br>
+        </span></b></p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">
+          // C version <br>
+          void LED_Init(void){ volatile uint32_t delay;<br>
+          &#160; SYSCTL_RCGCGPIO_R |=
+          0x01;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // activate clock for
+          Port A<br>
+          &#160; delay =
+          SYSCTL_RCGCGPIO_R;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // allow
+          time for clock to start<br>
+          &#160; GPIO_PORTA_DIR_R |=
+          0x04;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // set direction
+          to output<br>
+          &#160; GPIO_PORTA_DEN_R |=
+          0x04;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // enable
+          digital port<br>
+          }<br>
+          // Make PA2 high<br>
+          void LED_On(void){<br>
+          &#160; GPIO_PORTA_DATA_R |= 0x04;<br>
+          }<br>
+          // Make PA2 low<br>
+          void LED_Off(void){<br>
+          &#160; GPIO_PORTA_DATA_R &amp;= ~0x04;<br>
+          }</span></b></p>
+    <p class="MsoBodyText"><i>Program 3.4. Software interface for an LED on PA2</i></p>
+    <p class="MsoBodyText">If the LED current is above 8 mA, we cannot connect
+      it directly to the microcontroller because the high currents may damage
+      the chip. There are many possible solutions to interface an LED needing
+      more than 8 mA of current. Examples include 7405, 7406 or PN2222. We have
+      chosen the ULN2003B because it has 7 drivers in each package. The ULN2003B
+      comes in a DIP package with 7 <b>base </b>(B) signals, 7 <b>collector </b>(C)
+      signals and one <b>emitter </b>(E) pin. Figure 3.12 shows one driver in
+      the ULN2003B.The B signals are the inputs, the C signals are the outputs,
+      and the E pin will be grounded. If the base input is high, the collector
+      output will be low (0.5V). If the base input is low, the collector output
+      will float (neither high nor low). </p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/ULN2003B.png"
+
+          width="300"></span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.12.
+      The ULN2003B LED driver.</p>
+    <p class="MsoBodyText"><br>
+    </p>
+    <p class="MsoBodyText">For high current LEDs we typically use the 5V supply
+      rather than the 3.3V, because the available current at 5V is often much
+      more than the available current at 3.3V. Figure 3.13 shows how to
+      interface a 10 mA 1.9V LED using the ULN2003B. When the software writes a
+      logic 1 to the output port, the input to the ULN2003B becomes high, output
+      from the ULN2003B becomes low, 10 mA travels through the LED, and the LED
+      is on. When the software writes a logic 0 to the output port, the input to
+      the ULN2003B becomes low, output from the ULN2003B floats (neither high
+      nor low), no current travels through the LED, and the LED is dark.<span style="color: black;">
+        <br>
+      </span></p>
+    <p class="MsoBodyText"><span style="color: black;"><br>
+      </span></p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/LED2.png" width="300"></span></p>
+    <p class="MsoCaption" style="text-align: left;" align="left">Figure 3.13.
+      Interface a high current LED using a ULN2003B driver.</p>
+    <p class="MsoBodyText"><span style="color: black;"> The value of the
+        resistor is selected to establish the proper LED current. When active,
+        the LED voltage will be between 1.8 and 2.2 V, and the power delivered
+        to the LED will be controlled by its current. If the desired brightness
+        requires an operating point of 1.9 V at 10 mA, then the resistor value
+        should be</span></p>
+    <p class="MsoBodyText"><span style="color: black;"><br>
+      </span></p>
+    <p class="MsoBodyText"><span style="color: black;">&#160;&#160;&#160; R = (5
+      </span><span style="color: black;"><span style="color: black;">- </span><span
+
+          style="color: black;"><i>V<sub>d </sub></i></span> - </span><span style="color: black;"><i>V<sub>CE</sub></i>)
+        / </span><span style="color: black;"> <i>I<sub>d</sub></i> = </span><span
+
+        style="color: black;"> (5 </span><span style="color: black;"><span style="color: black;">-
+          1.9</span>- 0.5</span><span style="color: black;">) /0.01 </span><span
+
+        style="color: black;">= 26</span><span style="color: black;">0</span>&#937;<span
+
+        style="color: black;"></span></p>
+    <p class="MsoBodyText"><span style="color: black;">&#160;&#160;&#160;&#160;&#160;
+        <br></span></p>
+    <p class="MsoBodyText"><span style="color: black;">where <i>V<sub>d</sub></i>,
+        <i>I<sub>d</sub></i> is the desired LED operating point, and <i>V<sub>CE</sub></i>
+        is the output low voltage of the LED driver. If we use a standard
+        resistor value of 270</span>&#937;<span style="color: black;"> in place
+        of the 260</span>&#937;<span style="color: black;">, then the current
+        will be (5-1.9-0.5V)/270</span>&#937;<span style="color: black;">, which
+        is about 9.6 mA. This slightly lower current is usually acceptable.</span></p>
+    <p class="PictureWide"><span lang="en-US"><br>
+      </span></p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_8')">Checkpoint 3.8</button>:</span></b>
+      What resistor value in Figure 3.13 is needed if the desired LED operating
+      point is <i>V<sub>d</sub></i>=1.7V and <i>I<sub>d</sub></i>=11 mA?</p>
+    <p class="MsoCaption" style="margin-left: 62.65pt;"><br>
+    </p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+    </div>
+    <a name="3_7"></a>
+    <h2>3.7. Pulse width modulation</h2>
+    <p class="MsoBodyText">Controlling time is an important function of an
+      embedded system. One of the methods software can perform to set the
+      delivered power to an external device is <b>pulse width modulation</b>
+      (PWM). The basic idea is to oscillate an output so fast the external
+      device does not respond to the individual on and off events. Rather, the
+      delivered power will be a function of the average, called <b>duty cycle</b>.
+      Let H be the time the output is high, and L the time the output is low.
+      For PWM we will set P=H+L as a constant, and adjust H and L. The duty
+      cycle is defined as<br>
+      <br>
+      &#160; Duty Cycle = H/(H+L)</p>
+    <p class="MsoBodyText">The human eye can see a flashing LED up to about 10
+      Hz. If we flash the LED at 100 Hz, our eyes will see a constant light, but
+      the brightness of the LED will depend linearly on the duty cycle. In
+      particular if the LED operating point is <i>V<sub>d</sub></i>, <i>I<sub>d</sub></i>,
+      the LED power will be<br>
+      <br>
+      &#160; Power = <i>V<sub>d</sub></i>*<i>I<sub>d</sub></i>*H/(H+L) </p>
+    <p class="MsoBodyText">Program 3.5 presents a simple PWM output. Notice that
+      this implementation uses all the processor time.<br>
+    </p>
+    <p class="MsoNormal" style="text-align: left;"><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;">
+          ; R4 is H, the time the LED is on<br>
+          ; R5 is L, the time the LED is off (H+L should be constant)<br>
+          PWM&#160;&#160; BL&#160;&#160; LED_On<br>
+          &#160;&#160;&#160;&#160;&#160; MOV&#160; R0,R4 ;H<br>
+          &#160;&#160;&#160;&#160;&#160; BL&#160;&#160; Delay<br>
+          &#160;&#160;&#160;&#160;&#160; BL&#160;&#160; LED_Off<br>
+          &#160;&#160;&#160;&#160;&#160; MOV&#160; R0,R5 ;L<br>
+          &#160;&#160;&#160;&#160;&#160; BL &#160; Delay<br>
+          &#160;&#160;&#160;&#160;&#160; B&#160;&#160;&#160; PWM<br>
+        </span></b></p>
+    <p class="MsoCaption">Program 3.5. Software implementation of PWM.</p>
+    <p class="Checkpoint"><b><span style="color: windowtext; text-decoration: none;"><button
+
+            onclick="popitup('Checkpoint_3_9')">Checkpoint 3.9</button>:</span></b>
+      If H+L=100000, creating a 100 Hz wave in Program 3.5, how many different
+      duty cycles can be created? How bits of precision does this represent?</p>
+    <p class="MsoBodyText"> </p>
+    <div style="border-style: solid none none; border-color: silver -moz-use-text-color -moz-use-text-color; border-width: 3pt medium medium; padding: 1pt 0in 0in;">
+    </div>
+    <a name="3_8"></a>
+    <h2>3.8. Design Example </h2>
+    <p class="MsoBodyText">Some problems are so unique that they require the
+      engineer to invent completely original solutions. Most of the time,
+      however, the engineer can solve even complex problems by building the
+      system from components that already exist. Creativity will still be
+      required in selecting the proper components, making small changes in their
+      behavior (tweaking), arranging them in an effective and efficient manner,
+      and then verifying the system satisfies both the requirements and
+      constraints. When young engineers begin their first job, they are
+      sometimes surprised to see that education does not stop with college
+      graduation, but rather is a life-long activity. In fact, it is the
+      educational goal of all engineers to continue to learn both processes
+      (rules about how to solve problems) and products (hardware and software
+      components). As the engineer becomes more experienced, he or she has a
+      larger toolbox from which processes and components can be selected.</p>
+    <p class="MsoBodyText">The hardest step for most new engineers is the first
+      one: <span style="font-weight: bold;">where to begin</span>? We begin by
+      analyzing the problem to create a set of specifications and constraints in
+      the form of a requirements document. Next, we look for components, in the
+      form of previously debugged solutions, which are similar to our needs.
+      Often during the design process, additional questions or concerns arise.
+      We at that point consult with our clients to clarify the problem. Next we
+      rewrite the requirements document and get it reapproved by the clients.</p>
+    <p class="MsoBodyText">It is often difficult to distinguish whether a
+      parameter is a specification or a constraint. In actuality, when designing
+      a system it often doesn&#8217;t matter into which category a parameter
+      falls, because the system must satisfy all specifications and constraints.
+      Nevertheless, when documenting the device it is better to categorize
+      parameters properly. <span style="font-weight: bold;">Specifications</span>
+      generally define in a quantitative manner the overall system objectives as
+      given to us by our customers.</p>
+    <p class="MsoBodyText"><span style="font-weight: bold;">Constraints</span>,
+      on the other hand, generally define the boundary space within which we
+      must search for a solution to the problem. If we must use a particular
+      component, it is often considered a constraint. In this class, we
+      constrain most designs to include a Tiva LaunchPad. Constraints also are
+      often defined as an inequality, such as the cost must be less than $50, or
+      the battery must last for at least one week. Specifications on the other
+      hand are often defined as a quantitative number, and the system satisfies
+      the requirement if the system operates within a specified tolerance of
+      that parameter. Tolerance can be defined as a percentage error or as a
+      range with minimum and maximum values.</p>
+    <p class="MsoBodyText">In engineering everything is either a system or an
+      interface between systems. For example a switch can be considered a
+      system. When we interface it to the LaunchPad the switch-LaunchPad
+      combination is a new system. Therefore, we begin by collecting the
+      components required to build the system. We then combine the components
+      and debug the system. As the components are combined we create new more
+      powerful components. When writing software, we can use flowcharts to
+      develop new algorithms. The more we can simulate the system, the more
+      design possibilities we can evaluate, and the quicker we can make changes.
+      Debugging involves both making sure it works, together with satisfying all
+      requirements and constraints.</p>
+    <a name="8_4_1"></a>
+    <h3>3.8.1 Requirements </h3>
+    <p class="MsoBodyText"> First, lets develop a requirements document. The
+      main purpose of a requirements document is to serve as an agreement
+      between you and your clients describing what the system will do. This
+      agreement can become a legally binding contract. Write the document so
+      that it is easy to read and understand by others. It should be <i>unambiguous</i>,
+      <i>complete</i>, <i>verifiable</i>, and <i>modifiable</i>. </p>
+    <p class="MsoBodyText"> The requirements document should not include how the
+      system will be designed. This allows the engineer to make choices during
+      the design to minimize cost and maximize performance. Rather it should
+      describe the problem being solved and what the system actually does. It
+      can include some constraints placed on the development process. Ideally,
+      it is co-written by both the engineers and the non-technical clients.
+      However, it is imperative that both the engineers and the clients
+      understand and agree on the specifics in the document.</p>
+    <!--- Start Ch3_video_5 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/b1nHX5w43NU?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/b1nHX5w43NU"
+
+        target="_blank">Video 3.9. Requirments Document</a></p>
+    <!--- End Ch3_video_5 --->
+    <p class="MsoBodyText"> </p>
+    <h4 style="margin-left: 40px;">Requirements document for the security system</h4>
+    <p></p>
+    <p> </p>
+    <p class="MsoBodyText"> </p>
+    <ol class="MsoBodyText">
+      <ol>
+        <li><small> <b>Overview</b> </small>
+          <ol>
+            <small> </small>
+            <li><small> <i>Objectives</i>: Design a security system with two
+                sensors and one alarm. Contact switches will be used for the
+                sensors. If the window is secure the switch will be pressed, and
+                if the window is open, the switch will be released. The alarm
+                condition will be a flashing LED. The system can be
+                activated/deactivated with a toggle switch. </small></li>
+            <li><small> <i>Process</i>: We will first prototype it on a
+                breadboard using a LaunchPad, two momentary switches, a toggle
+                switch, and an LED. Hardware and software designs will be
+                developed and tested. Once the prototype is tested, the
+                momentary switches can be replaced with switches that fit into
+                the windows and doors, and the flashing LED can be replaced with
+                an audio alarm. The number of sensors will need to be increased
+                to allow one sensor to be placed in each window and door of the
+                house. </small></li>
+            <li><small> <i>Roles and Responsibilities</i>: Dr. Yerraballi will
+                develop the hardware and Dr. Valvano will develop the software,
+                both will test. </small></li>
+            <li><small> <i>Interactions with Existing Systems</i>: We will use
+                a LaunchPad. It will be powered through the USB cable either
+                with AC outlet or stand-alone battery. The components of the
+                prototype will be selected, if possible, from the parts in the
+                lab kit. </small></li>
+            <li><small> <i>Terminology</i>: A momentary switch has a spring,
+                such that if no force is applied the contact will be open.
+                Applying force continuously will close the contact on the
+                momentary switch. A toggle switch can be placed in either the
+                open or closed state, and force is required to change from open
+                to closed or from closed to open.&#160; </small></li>
+            <li><small> <i>Security</i>: The wires between the sensors and the
+                microcontroller will need to be hidden. However, cutting the
+                wires should constitute a breach, setting off the alarm. </small></li>
+          </ol>
+          <small> </small></li>
+        <li><small> <b>Function Description</b> </small>
+          <ol>
+            <small> </small>
+            <li><small> <i> Functionality</i>: There are two contact switches
+                that measure the status of your home. Each contact switch is
+                positioned in the frame of a window or a door. If the switch is
+                closed or pressed the window is secure, but if either switch is
+                open it means the window is open and the home is unsecure. </small></li>
+            <li><small> <i> Scope</i>: The scope of this design will involve
+                hardware/software prototype design, but will not include legal,
+                marketing, or financial aspects. </small></li>
+            <li><small> <i> Prototypes</i>: We will use a breadboard and
+                LaunchPad. </small></li>
+            <li><small> <i> Performance</i>: If either sensor shows the window
+                is insecure and the system is activated the alarm should occur.
+                The performance is defined as functionally correct. There is no
+                particular specification for the minimum response time between
+                the arrival of an insecure state and the alarm signal. </small></li>
+            <li><small> <i> Usability</i>: There is also a toggle switch with
+                which the user can use to activate or deactivate the alarm. If
+                the alarm is activated, the LED will flash at 5 Hz if either
+                switch is not pressed. </small></li>
+            <li><small> <i> Safety</i>: No concerns </small></li>
+          </ol>
+        </li>
+        <li>
+          <div><small><b> Deliverables </b></small></div>
+          <ol>
+            <li><small> <i>Reports</i>: Videos will be recorded and converted
+                to a design chapter in the MOOC Embedded Systems &#8211; Shape
+                the World. </small></li>
+            <li><small> <i>Audits</i>: None </small></li>
+            <li> <small><i>Outcomes</i>: We will create a prototype system</small>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </ol>
+    <a name="8_4_2"></a>
+    <h3>3.8.2 Components </h3>
+    <p class="MsoBodyText">Before we get into the actual design of the Security
+      system, lets take stock of the components we will use in building the
+      prototype. </p>
+    <!--- Start Ch3_video_6 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/zKY3R7_Jl_8?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/zKY3R7_Jl_8"
+
+        target="_blank">Video 3.10. Data Flow Graph</a></p>
+    <!--- End Ch3_video_6 ---> <a name="8_4_3"></a>
+    <h3>3.8.3 Hardware Design </h3>
+    <p class="MsoBodyText"> A<span style="font-weight: bold;"> data flow graph</span>
+      is a block diagram of the system, showing the flow of information. Arrows
+      point from source to destination. Notice that a data flow graph looks like
+      a block diagram of the system. In fact we draw a data flow graph by
+      showing how the components are connected together. By visualizing the flow
+      of data we are able to identify the components of the system and the
+      nature of the data they work with. </p>
+    <!--- Start Figure 8.8 --->
+    <p class="MsoNormal" align="left"> </p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/DataflowGraph.jpg"
+
+          height="200" width="400"></span></p>
+    <p></p>
+    <p class="MsoCaption" align="left"><span lang="en-US">Figure </span>3.14<span
+
+        lang="en-US">. Data Flow Graph for Security System</span></p>
+    <!--- End Figure 8.8 --->
+    <p class="MsoBodyText"></p>
+    <!--- Start Ch3_video_7 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/UGaXmUhG3k8?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/UGaXmUhG3k8"
+
+        target="_blank">Video 3.11. Data Flow Graph</a></p>
+    <!--- End Ch3_video_7 --->
+    <p class="MsoBodyText"> The data-flow diagram gives us a blueprint for both
+      the hardware circuit we are going to build and the software we are going
+      to write. Lets first build the circuit: </p>
+    <!--- Start Figure 8.9 --->
+    <p class="MsoNormal" align="left"> </p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/Circuits_Security.jpg"
+
+          height="200" width="500"></span></p>
+    <p></p>
+    <p class="MsoCaption" align="left"><span lang="en-US">Figure </span>3.15<span
+
+        lang="en-US">. Hardware circuit</span></p>
+    <!--- End Figure 8.9 --->
+    <p class="MsoBodyText"></p>
+    <!--- Start Ch3_video_8 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/7XrzA4wlYWg?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/7XrzA4wlYWg"
+
+        target="_blank">Video 3.12. Building the circuit</a></p>
+    <!--- End Ch3_video_8 ---> <a name="8_4_4"></a>
+    <h3>3.8.4 Software Design </h3>
+    <p class="MsoBodyText"> Programs themselves are written in a linear or
+      one-dimensional fashion. In other words, we type one line of software
+      after another in a sequential fashion. Writing programs this way is a
+      natural process, because the computer itself usually executes the program
+      in a top-to-bottom sequential fashion. This one-dimensional format is fine
+      for simple programs, but conditional branching and function calls may
+      create complex behaviors that are not easily observed in a linear fashion.
+      Even the simple systems have multiple software tasks. Furthermore, a
+      complex application will require multiple microcontrollers. Therefore, we
+      need a multi-dimensional way to visualize software behavior. Flowcharts
+      are one way to describe software in a two-dimensional format, specifically
+      providing convenient mechanisms to visualize multi-tasking, branching, and
+      function calls. Flowcharts are very useful in the initial design stage of
+      a software system to define complex algorithms. As an added benefit,
+      flowcharts can be used in the final documentation stage of a project in
+      order to assist in its use or modification. </p>
+    <!--- Start Figure 8.10 --->
+    <p class="MsoNormal" align="left"> </p>
+    <p class="PictureWide"><span lang="en-US"><img src="Ch3_files/flowchart_Security.jpg"
+
+          width="400"></span></p>
+    <p></p>
+    <p class="MsoCaption" align="left"><span lang="en-US">Figure </span>3.16<span
+
+        lang="en-US">. Flowchart for the Software</span></p>
+    <!--- End Figure 8.10 --->
+    <p class="MsoBodyText"></p>
+    <!--- Start Ch3_video_9 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/XOaK2IcmUTg?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/XOaK2IcmUTg"
+
+        target="_blank">Video 3.13. Flowchart design</a></p>
+    <!--- End Ch3_video_9 --->
+    <p class="MsoBodyText"><br>
+    </p>
+    <p class="MsoBodyText">The code that implements the flowchart design
+      described above is given below. This solution uses a friendly approach to
+      accessing Port E. Which implies that we could use the other pins in Port E
+      without changing this code. </p>
+    <p class="MsoNormal" style="text-align: justify;"><b><span style="font-size: 10pt; font-family: 'Courier New';">void
+          delayms(</span></b><b><span style="font-size: 10pt; font-family: 'Courier New';"><b><span
+
+              style="font-size: 10pt; font-family: 'Courier New';">uint32_t</span></b>
+          ms);<br>
+          void EnableInterrupts(void);<br>
+          int main(void){ uint32_t volatile delay;<br>
+        </span></b><b><span style="font-size: 10pt; font-family: 'Courier New';"><b><span
+
+              style="font-size: 10pt; font-family: 'Courier New';">uint32_t
+              arm,sensor;<br>
+            </span></b>&#160; TExaS_Init();&#160; // activate multimeter, 80 MHz<br>
+          &#160; SYSCTL_RCGCGPIO_R |=
+          0x10;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // Port E clock<br>
+          &#160; delay =
+          SYSCTL_RCGCGPIO_R;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // wait
+          3-5 bus cycles<br>
+          &#160; GPIO_PORTE_DIR_R |=
+          0x10;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // PE4 output<br>
+          &#160; GPIO_PORTE_DIR_R &amp;=
+          ~0x07;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // PE2,1,0 input <br>
+          &#160; GPIO_PORTE_DEN_R |=
+          0x17;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; // enable
+          PE4,PE2,PE1,PE0<br>
+          &#160; EnableInterrupts();<br>
+          &#160; while(1){<br>
+          &#160;&#160;&#160; arm = GPIO_PORTE_DATA_R&amp;0x04;&#160;&#160;&#160;
+          // arm 0 if deactivated, 1 if activated<br>
+          &#160;&#160;&#160; sensor = GPIO_PORTE_DATA_R&amp;0x03; // 1 means ok,
+          0 means break in<br>
+          &#160;&#160;&#160; if((arm==0x04)&amp;&amp;(sensor != 0x03)){<br>
+          &#160;&#160;&#160;&#160;&#160; GPIO_PORTE_DATA_R ^= 0x10;&#160;&#160;
+          // toggle output for alarm<br>
+          &#160;&#160;&#160;&#160;&#160; delayms(100);&#160; // 100ms delay
+          makes a 5Hz period<br>
+          &#160;&#160;&#160; }else{<br>
+          &#160;&#160;&#160;&#160;&#160; GPIO_PORTE_DATA_R &amp;=
+          ~0x10;&#160;&#160; // LED off if deactivated<br>
+          &#160;&#160;&#160; }<br>
+          &#160; }<br>
+          } </span></b><b><span style="font-size: 10pt; font-family: 'Courier New';"><br>
+        </span> </b></p>
+    <p class="MsoBodyText"><em>Program 3.6. Software system that flashes the LED
+        if it is armed and if there is an intruder.<br>
+      </em></p>
+    <a name="8_4_5"></a>
+    <h3>3.8.5 Testing </h3>
+    <p class="MsoBodyText"> </p>
+    <p class="MsoBodyText"> As a general practice embedded systems developers
+      start with first testing their solutions in a simulated environment (if
+      possible) before running it on the real board with real hardware. Note
+      that, just because your testing proves successful in simulation it does
+      not mean it will succeed on the real board. However, failure to run in
+      simulation almost always guarantees that it will fail on the real board. </p>
+    <!--- Start Ch3_video_10 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/5m_zvCo1q_s?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" align="left"><a href="http://youtu.be/5m_zvCo1q_s" target="_blank">Video
+        3.14. Testing in Simulation</a></p>
+    <!--- End Ch3_video_10 --->
+    <p class="MsoBodyText"></p>
+    <!--- Start Ch3_video_11 --->
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/3u1jUnvlCSg?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/3u1jUnvlCSg"
+
+        target="_blank">Video 3.15. Testing the Prototype</a></p>
+    <!--- End Ch3_video_11 ---> <a name="8_4_6"></a>
+    <h3>3.8.6 Conclusion </h3>
+    <p class="MsoBodyText"> </p>
+    <p class="MsoBodyText">We have successfully designed, built and tested a
+      Security system. As a last step, we'll look back at the requirements and
+      see if we met the timing specifications. In particular, we will check to
+      see if our calculations used for sizing the resistors in the switch and
+      LED interfaces match actual observations.
+      <!--- Start Ch3_video_12 ---> </p>
+    <p class="MsoNormal" align="left"> <iframe src="http://www.youtube.com/embed/m7MTa6xELZU?feature=player_detailpage"
+
+        allowfullscreen="" height="240" frameborder="0" width="320"></iframe> </p>
+    <p class="MsoCaption" style="text-align: left;" align="left"> <a href="http://youtu.be/m7MTa6xELZU"
+
+        target="_blank">Video 3.16. Conclusion</a></p>
+    <!--- End Ch3_video_12 --->
+    <p></p>
+    <p class="MsoNormal">Reprinted with approval from <a href="https://www.amazon.com/Introduction-Embedded-Systems-Jonathan-Valvano/dp/1537105728">Introduction
+        to Embedded Systems, 2022, ISBN: 978-1537105727</a> </p>
+    <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/deed.en_US"><img
+
+        alt="Creative Commons License" style="border-width: 0pt;" src="http://i.creativecommons.org/l/by-nc-nd/4.0/88x31.png"></a><br>
+    <span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Embedded
+      Systems - Shape the World</span> by <a xmlns:cc="http://creativecommons.org/ns#"
+
+      href="http://users.ece.utexas.edu/%7Evalvano/" property="cc:attributionName"
+
+      rel="cc:attributionURL">Jonathan Valvano and Ramesh Yerraballi</a> is
+    licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc-nd/4.0/deed.en_US">Creative
+Commons
+      Attribution-NonCommercial-NoDerivatives 4.0 International License</a>.<br>
+    Based on a work at <a xmlns:dct="http://purl.org/dc/terms/" href="http://users.ece.utexas.edu/%7Evalvano/arm/outline1.htm"
+
+      rel="dct:source">http://users.ece.utexas.edu/~valvano/arm/outline1.htm</a>.
+  </body>
+</html>

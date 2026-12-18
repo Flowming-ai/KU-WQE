@@ -1,0 +1,9 @@
+{
+  "retrieved": "2026-10-22",
+  "note": "Official online textbook HTML snapshots (10 chapters; images/videos remain external). This online edition is not the 2014 fifth-edition print textbook. PDF files are official tables of contents, not full books.",
+  "sources": {
+    "Valvano_Vol1_5e_Official_TOC.pdf": "https://users.ece.utexas.edu/~valvano/arm/TOC1.pdf",
+    "Valvano_Vol3_4e_Official_TOC.pdf": "https://users.ece.utexas.edu/~valvano/arm/TOC3.pdf",
+    "Valvano_Official_Online_Text/": "https://users.ece.utexas.edu/~valvano/Volume1/IntroToEmbSys/"
+  }
+}
