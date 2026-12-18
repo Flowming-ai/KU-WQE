@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KU WQE 计算机与网络安全（SEC）模拟卷 2 精讲</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:236px; flex:0 0 236px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.8px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:24.5px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.4px}
+header.hero .how{margin-top:13px; padding-top:12px; border-top:1px solid var(--line); font-size:14px}
+
+/* ---------- 考纲映射 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 16px; padding:14px 24px; font-size:19px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{margin:22px 0 10px; font-size:15.8px; padding-left:11px; border-left:4px solid var(--accent)}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:15px 0 6px; font-size:14.8px; color:#111823}
+p{margin:7px 0}
+ul,ol{margin:7px 0; padding-left:21px}
+li{margin:3.5px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片与黄色记忆框 ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:10px 14px; margin:10px 0}
+.f .fm{text-align:center; margin:4px 0 6px; font-size:1.01em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.6}
+.memo, .note{
+  background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0;
+  padding:9px 14px; margin:10px 0; font-size:14px;
+}
+.memo .mt, .note .nt{font-weight:700; color:var(--amber); margin-right:5px}
+
+/* ---------- 题目 / 解析容器 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:14px 0 9px; font-size:14.3px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:11px 15px; margin:9px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:6px;
+}
+.ans p{margin:5px 0}
+.ans .en{font-size:14.4px}
+.idea{font-size:14px; color:#3b4557; margin:7px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏解析，点击上方「显示全部解析」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:10px 0}
+table{border-collapse:collapse; width:100%; font-size:13.6px}
+th,td{border-bottom:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.1px; white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:12px 14px; overflow-x:auto; margin:10px 0; font-size:13px; line-height:1.58}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+
+/* ---------- SVG 图 ---------- */
+figure{margin:13px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:12.8px; color:var(--muted); margin-top:4px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 14px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">SEC 模拟卷 2 目录</div>
+  <a href="#cov"><span class="n">0</span>考纲与题型映射</a>
+  <a href="#p1"><span class="n">1</span>FIPS 199 / X.800 / 设计原则</a>
+  <a href="#p2"><span class="n">2</span>Hill / AES 域算术 / 3DES / 模式</a>
+  <a href="#p3"><span class="n">3</span>RSA-CRT / DH / X.509 撤销</a>
+  <a href="#p4"><span class="n">4</span>生日界 / SHA-3 / HMAC / AEAD</a>
+  <a href="#p5"><span class="n">5</span>防御性内存安全与栈金丝雀</a>
+  <a href="#p6"><span class="n">6</span>Web 防护、XSS/CSRF 与 MAC</a>
+  <a href="#p7"><span class="n">7</span>口令熵、加盐、生物识别与 Kerberos</a>
+  <a href="#p8"><span class="n">8</span>TLS 1.3 与 IPsec ESP 隧道</a>
+  <a href="#p9"><span class="n">9</span>防火墙规则分析与双墙 DMZ</a>
+  <a href="#p10"><span class="n">10</span>IDS/IPS、DDoS、云与 ICS/SCADA</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏解析（自测）</button>
+    <a class="nav-btn primary" href="Security_WQE_notes.html">← 分章复习笔记</a>
+    <a class="nav-btn" href="Security_WQE_串讲精讲.html">模拟卷 1 串讲精讲</a>
+    <a class="nav-btn pdf" href="Security_WQE_Mock_Exam_Set2.pdf">模拟卷 2 PDF（100分/3h）↓</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Computer and Network Security WQE：模拟卷 2 精讲</h1>
+  <p>Khalifa University · CCMS 795 PhD WQE（Mock Exam Set 2 · 10 Problems / 100 Marks / 180 Minutes）· 与 <code>Security_WQE_Mock_Exam_Set2.pdf</code> 1-to-1 同步</p>
+  <div class="how">
+    本指南与 <b>Mock Exam Set 2</b> 试卷完全对齐：每题包含精炼<b>知识精讲</b>、黄色 <code>.memo</code> 核心记忆法则、配图机制解析、原题复现，以及聚焦底层安全机制的英文 <b>CONCEPTUAL GUIDE</b>，支持左侧一键切换自测隐藏模式。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">Set 2 · 100 分 / 180 min</span> 考纲知识点 → 模拟卷 2 映射表</h2>
+  <p class="sub">闭卷无公式表（允许基础非编程科学计算器），严格平衡 <b>50% 计算机安全（COSC 340）</b> 与 <b>50% 网络安全（CCEN 446 / CSEC 601）</b>。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>题号</th><th>核心考纲主题</th><th class="num">分值 / 时长</th><th>跳转</th></tr></thead>
+    <tbody>
+      <tr><td>Problem 1</td><td>FIPS 199 高水位原则、X.800 服务与机制、Saltzer–Schroeder 设计原则</td><td class="num">8 分 / 14 min</td><td><a href="#p1">前往 P1</a></td></tr>
+      <tr><td>Problem 2</td><td>2×2 Hill 密码、AES \(\mathrm{GF}(2^8)\) <code>xtime</code>、3DES-EDE、CBC/CTR/GCM</td><td class="num">12 分 / 22 min</td><td><a href="#p2">前往 P2</a></td></tr>
+      <tr><td>Problem 3</td><td>RSA-CRT 加速、Diffie–Hellman 认证防 MitM、X.509 链路与撤销</td><td class="num">12 分 / 22 min</td><td><a href="#p3">前往 P3</a></td></tr>
+      <tr><td>Problem 4</td><td>生日碰撞界、SHA-256 vs SHA-3 海绵结构、HMAC 与 AEAD 组合</td><td class="num">10 分 / 18 min</td><td><a href="#p4">前往 P4</a></td></tr>
+      <tr><td>Problem 5</td><td>x86 防御性栈帧（Canary）、NX/ASLR 协同、整数溢出与安全 C 重写</td><td class="num">10 分 / 18 min</td><td><a href="#p5">前往 P5</a></td></tr>
+      <tr><td>Problem 6</td><td>Web/DB 信任边界审计与修复、XSS vs CSRF、DAC/MAC/RBAC</td><td class="num">10 分 / 18 min</td><td><a href="#p6">前往 P6</a></td></tr>
+      <tr><td>Problem 7</td><td>口令熵比较、加盐与密钥拉伸、生物识别 FAR/FRR/EER、Kerberos v5</td><td class="num">10 分 / 18 min</td><td><a href="#p7">前往 P7</a></td></tr>
+      <tr><td>Problem 8</td><td>TLS 1.3 (1-RTT / PFS / 0-RTT)、IPsec ESP 隧道、SPD/SAD 与 NAT-T</td><td class="num">10 分 / 18 min</td><td><a href="#p8">前往 P8</a></td></tr>
+      <tr><td>Problem 9</td><td>7 规则防火墙追踪、规则遮蔽、双防火墙 DMZ 与两类 VPN</td><td class="num">10 分 / 18 min</td><td><a href="#p9">前往 P9</a></td></tr>
+      <tr><td>Problem 10</td><td>贝叶斯基率谬误、HIDS/NIDS 与 IDS/IPS、SYN Cookie/BCP 38、云与 ICS</td><td class="num">8 分 / 14 min</td><td><a href="#p10">前往 P10</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ==================== PROBLEM 1 ==================== -->
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> Security Fundamentals, FIPS 199, X.800, and Design Principles <span class="pm">8 分 · 14 分钟</span></h2>
+<div class="tags"><span class="tag">FIPS 199 High-Water Mark</span><span class="tag">X.800 Services vs Mechanisms</span><span class="tag">Saltzer–Schroeder</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<ul>
+  <li><b>FIPS 199 安全分级</b>：围绕 CIA 三要素按失效后果评估为 <em>Low / Moderate / High</em>，系统综合安全等级取三者最大值（\(\max(C, I, A)\)），即<b>高水位原则（High-Water Mark）</b>。</li>
+  <li><b>X.800 服务 vs 机制</b>：<b>服务（Services）</b>定义系统对外承诺的安全属性（如机密性、完整性/认证、访问控制）；<b>机制（Mechanisms）</b>是落实这些属性的具体密码或架构手段（如对称加密、数字签名/MAC、策略执行点）。</li>
+  <li><b>Saltzer–Schroeder 核心原则</b>：聚焦最小权限（Least Privilege）、公开设计（Open Design）、完全中介（Complete Mediation）与故障安全默认（Fail-Safe Defaults），从架构层压缩信任边界。</li>
+</ul>
+<div class="memo"><span class="mt">核心记忆</span>服务答“保什么”，机制答“怎么保”；涉及生命安全的实时医疗系统，只要任意单项达 High，整体即为 High。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+<div class="q"><span class="ql">场景</span>A university hospital operates a real-time telemedicine platform that transmits electronic health records (EHRs), streams remote surgical consultations, and issues automated prescription orders to connected hospital pharmacies.</div>
+
+<h4>(a) FIPS 199 影响分级与高水位原则 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Evaluate this telemedicine platform under the FIPS 199 security categorization framework by assigning an impact level (Low, Moderate, or High) to each of the three CIA objectives—Confidentiality, Integrity, and Availability—with a concise clinical justification for each. Apply the High-Water Mark principle to determine the overall system impact categorization.</div>
+<div class="idea"><span class="il">思路</span>结合临床场景评估病历泄露、处方篡改与远程手术中断的严重性，再取最高级别定级。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>FIPS 199 categorizes each CIA objective by the severity of adverse effects (limited, serious, or severe/catastrophic) on individuals and mission operations. In safety-critical telemedicine, unauthorized alteration of clinical orders or disruption of live consultations can directly endanger patient safety, elevating the affected objectives to the top tier. Under the High-Water Mark rule, the overall system classification equals the maximum rating across confidentiality, integrity, and availability.</p></div></div>
+
+<h4>(b) X.800 安全服务与安全机制辨析 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Using the ITU-T X.800 security architecture, distinguish clearly between security services and security mechanisms. For three core telemedicine protection goals (confidentiality of patient records, integrity/authenticity of prescription orders, and controlled access to clinical records), pair each high-level service with representative cryptographic or architectural mechanisms that implement it.</div>
+<div class="idea"><span class="il">思路</span>区分目标层（Service）与实现层（Mechanism），再围绕机密、完整认证与访问控制三大类配对。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>X.800 separates abstract security objectives (services) from the technical building blocks (mechanisms) engineered to enforce them. Confidentiality services rely on encipherment, integrity and origin authenticity services rely on digital signatures or MACs, and access control services rely on policy enforcement mechanisms such as role-based authorization checks. A single mechanism can support multiple services, while a single service often combines several mechanisms for robustness.</p></div></div>
+
+<h4>(c) 架构缺陷与 Saltzer–Schroeder 原则映射 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>An architecture review uncovers four design flaws in an early prototype of the telemedicine platform: (i) Every clinical microservice connects to the central EHR database using a single shared superuser account. (ii) The proprietary encryption routine used for video streams is kept secret instead of undergoing public cryptographic peer review. (iii) A clinician's access permissions are checked only once at morning login and never re-verified during an 8-hour shift, even after role revocation. (iv) Newly created administrative API routes are accessible by default unless explicitly added to a blocklist. Map each flaw (i)–(iv) to the specific Saltzer–Schroeder security design principle it violates and state the corresponding architectural remedy.</div>
+<div class="idea"><span class="il">思路</span>逐项识别权限过大、算法保密、缓存授权未复验与默认放行所对应的设计原则及最小化整改方向。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Each architectural flaw represents a classic breakdown in privilege scoping, cryptographic transparency, continuous authorization, or default posture. Sound remediation restricts service identities to minimal required rights, adopts vetted open cryptographic standards, revalidates authorization state on every sensitive request, and enforces deny-by-default allowlists on all endpoints.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 2 ==================== -->
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> Classical and Symmetric Cryptography: Hill, AES, 3DES, and Modes <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags"><span class="tag">Hill Cipher mod 26</span><span class="tag">AES GF(2^8) xtime</span><span class="tag">3DES-EDE &amp; MitM</span><span class="tag">CBC / CTR / GCM</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<ul>
+  <li><b>Hill Cipher（模 26 线性代换）</b>：加密为矩阵乘法 \(\mathbf{C} = \mathbf{K}\mathbf{P} \bmod 26\)；矩阵可逆充要条件是 <b>\(\gcd(\det \mathbf{K}, 26) = 1\)</b>，逆矩阵通过伴随矩阵乘以行列式模 26 逆元求得。</li>
+  <li><b>AES \(\mathrm{GF}(2^8)\) 域算术</b>：域加法即按位异或；乘 <code>0x02</code>（<code>xtime</code>）为左移 1 位，若原最高位 \(b_7=1\) 则低 8 位异或 <code>0x1B</code>（对应 \(m(x)=x^8+x^4+x^3+x+1\)）；乘 <code>0x03</code> 拆解为 \((b \otimes \texttt{0x02}) \oplus b\)。</li>
+  <li><b>3DES-EDE 与工作模式</b>：中间用解密阶段实现单 DES 兼容，但三密钥结构在中间相遇分割下有效强度受限于两组密钥复杂度；现代模式中 <b>GCM</b> 将 CTR 并行加密与 GHASH 认证合为一体。</li>
+</ul>
+<div class="memo"><span class="mt">核心记忆</span>Hill 怕已知明文线性求解；AES <code>xtime</code> 仅在 \(b_7=1\) 溢出时异或 <code>0x1B</code>；CBC 要求不可预测随机 IV，CTR/GCM 严禁同密钥复用 Nonce。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) 2×2 Hill Cipher 模 26 运算与线性弱点 [4 marks]</h4>
+<div class="q"><span class="ql">题目</span>Consider a \(2\times 2\) Hill Cipher operating over \(\mathbb{Z}_{26}\) (mapping \(\texttt{A}=0, \texttt{B}=1, \dots, \texttt{Z}=25\)) with key matrix \(\mathbf{K} = \begin{pmatrix} 5 &amp; 2 \\ 3 &amp; 3 \end{pmatrix}\). Verify that \(\mathbf{K}\) is invertible modulo \(26\), encrypt the 4-letter plaintext <code>SAFE</code> using column-vector multiplication \(\mathbf{C} = \mathbf{K}\mathbf{P} \bmod 26\), derive the modular inverse key matrix \(\mathbf{K}^{-1} \bmod 26\), and verify decryption back to <code>SAFE</code>. Briefly explain why the Hill Cipher resists single-letter frequency analysis yet remains vulnerable to a known-plaintext attack.</div>
+<div class="idea"><span class="il">思路</span>先算行列式与 26 互素性，再按双字母列向量做模 26 矩阵乘，并用 \(\det(\mathbf{K})^{-1}\operatorname{adj}(\mathbf{K})\bmod 26\) 验证逆变换。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Invertibility over \(\mathbb{Z}_{26}\) requires \(\gcd(\det \mathbf{K}, 26) = 1\) so that the determinant possesses a modular multiplicative inverse for forming \(\mathbf{K}^{-1} = (\det \mathbf{K})^{-1}\operatorname{adj}(\mathbf{K}) \bmod 26\). Because each ciphertext letter depends linearly on a block of plaintext letters, single-character frequency distributions are masked across digraphs. However, pure linearity lets an observer with enough matching plaintext–ciphertext block pairs invert the plaintext matrix and recover \(\mathbf{K}\) directly.</p></div></div>
+
+<h4>(b) AES \(\mathrm{GF}(2^8)\) 有限域乘法 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>In the AES <code>MixColumns</code> transformation, byte multiplication is performed in the finite field \(\mathrm{GF}(2^8)\) modulo the irreducible polynomial \(m(x) = x^8 + x^4 + x^3 + x + 1\) (<code>0x11B</code>). Using binary shift and conditional reduction (<code>xtime</code>), compute the exact hexadecimal products <code>0x6B ⊗ 0x03</code> and <code>0xD4 ⊗ 0x02</code>, showing all intermediate bit operations.</div>
+<div class="idea"><span class="il">思路</span>转为 8 位二进制检查最高位 \(b_7\) 是否溢出，分别执行 <code>xtime</code> 与异或合并。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Multiplication by <code>0x02</code> corresponds to multiplying a polynomial by \(x\), implemented as a 1-bit left shift followed by XOR with <code>0x1B</code> whenever the original most-significant bit \(b_7\) is set to reduce modulo \(m(x)\). Multiplication by <code>0x03</code> uses the distributive identity \(b \otimes (x + 1) = \mathrm{xtime}(b) \oplus b\), combining one shift-and-reduce step with bitwise XOR.</p></div></div>
+
+<h4>(c) 3DES-EDE 密钥选项与中间相遇分析 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Explain the key-length options (two-key vs. three-key) and structural rationale of Triple DES (3DES-EDE), including why the middle stage performs decryption (\(D_{K_2}\)). Using meet-in-the-middle reasoning, explain why three-key 3DES provides an effective security level of approximately \(2^{112}\) operations rather than \(2^{168}\).</div>
+<div class="idea"><span class="il">思路</span>从向下兼容单 DES 解释 E-D-E，再从双边拆分枚举解释为何有效强度落在一侧两把密钥的量级。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>3DES-EDE supports two-key (112-bit) and three-key (168-bit) keying, using an inner decryption stage so that setting all keys equal reduces transparently to legacy single DES. Under a meet-in-the-middle partition, an analyst splits the three stages into a one-key side and a two-key side, matching intermediate states to reduce search complexity from \(2^{168}\) to roughly \(2^{112}\) operations at substantial memory cost.</p></div></div>
+
+<h4>(d) CBC、CTR 与 GCM 模式对比 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Compare three modern block cipher modes of operation—CBC, CTR, and GCM—across four dimensions: padding requirement, parallelizability of encryption/decryption, built-in integrity/authentication support, and IV/nonce uniqueness requirements. Explain the distinct security failure caused by IV predictability in CBC versus nonce reuse in CTR/GCM.</div>
+<div class="idea"><span class="il">思路</span>对比链式与计数器结构的并行/填充差异，区分 CBC 选明文语义泄露与 CTR/GCM 密钥流复用灾难。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>CBC requires block padding, serializes encryption while parallelizing decryption, and lacks native authentication, whereas CTR and GCM eliminate padding and parallelize both directions, with GCM adding integrated Galois-field authentication (AEAD). A predictable IV in CBC enables chosen-plaintext block-equality distinguishing, whereas reusing a nonce under the same key in CTR or GCM cancels the identical keystream upon XORing ciphertexts and additionally compromises GCM's authentication subkey.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 3 ==================== -->
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> Public-Key Cryptography and PKI: RSA-CRT, Diffie–Hellman, and X.509 <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags"><span class="tag">RSA-CRT</span><span class="tag">Authenticated DH</span><span class="tag">X.509 &amp; OCSP Stapling</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<div class="f">
+  <div class="fm">\[d_p = d \bmod (p-1),\quad d_q = d \bmod (q-1),\quad m_p = C^{d_p}\bmod p,\quad m_q = C^{d_q}\bmod q\]</div>
+  <div class="lg">CRT 重组将模 \(n\) 下的大指数幂拆为两个半比特长度的模 \(p\) 与模 \(q\) 指数运算，利用二次方乘法复杂度使解密耗时降至约 \(2 \times (1/2)^3 = 1/4\)（约 4 倍加速）。</div>
+</div>
+<ul>
+  <li><b>Diffie–Hellman 与主动中间人防护</b>：离散对数困难性保障被动窃听下的密钥协商安全，但协议本身不验证通信对端身份，需通过签名临时公钥（如 STS 或 TLS 证书绑定）阻断中间人。</li>
+  <li><b>X.509 链路与撤销</b>：验证涵盖签名链追溯至受信任根 CA、有效期、域名绑定（SAN/CN）及吊销状态；<b>OCSP Stapling</b> 由服务端附带 CA 签名的短期状态响应，兼顾时效性、隐私性与可用性。</li>
+</ul>
+<div class="memo"><span class="mt">核心记忆</span>RSA-CRT 提速核心是“指数减半 × 模数位宽减半”；CRL 体积大有延迟，直连 OCSP 暴露浏览隐私且依赖 CA 在线，OCSP Stapling 两全其美。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) RSA-CRT 参数推导、重组解密与 4× 加速分析 [5 marks]</h4>
+<div class="q"><span class="ql">题目</span>Consider an RSA key pair generated from primes \(p = 7\) and \(q = 11\) (\(n = 77\)) with public exponent \(e = 7\): (i) Compute Euler's totient \(\phi(n)\) and use the Extended Euclidean Algorithm to determine the private exponent \(d\). (ii) Compute the CRT decryption parameters \(d_p = d \bmod (p-1)\), \(d_q = d \bmod (q-1)\), and \(q_{\mathrm{inv}} = q^{-1} \bmod p\). (iii) Decrypt the ciphertext \(C = 68\) via CRT recombination to recover the plaintext \(M\), showing all intermediate modular reductions. (iv) Explain analytically why CRT-accelerated RSA decryption achieves an approximate \(4\times\) computational speedup over direct exponentiation modulo \(n\).</div>
+<div class="idea"><span class="il">思路</span>先求 \(\phi(n)\) 与 \(d\)，再缩减指数至模 \(p-1, q-1\) 并在小模数下做 Garner 重组，最后按 \(O(k^3)\) 复杂度证明加速比。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>By Fermat's Little Theorem and the Chinese Remainder Theorem, RSA decryption modulo \(n = pq\) decomposes into two independent modular exponentiations modulo \(p\) and \(q\) using reduced exponents \(d_p\) and \(d_q\), followed by Garner's recombination step with \(q^{-1} \bmod p\). Because textbook modular exponentiation over a \(k\)-bit modulus scales cubically as \(O(k^3)\), executing two \((k/2)\)-bit exponentiations costs roughly \(2 \cdot (k/2)^3 = k^3/4\), delivering an approximate \(4\times\) speedup.</p></div></div>
+
+<h4>(b) Diffie–Hellman 数值协商与认证防 MitM [4 marks]</h4>
+<div class="q"><span class="ql">题目</span>Alice and Bob execute a Diffie–Hellman key exchange over the public prime modulus \(p = 29\) and primitive root \(g = 2\). Alice chooses private secret \(a = 5\) and Bob chooses private secret \(b = 9\). Compute their exchanged public values \(A\) and \(B\) and verify that both independently derive the identical shared secret \(K\). Then explain how authenticated Diffie–Hellman (e.g., signing ephemeral public values in the Station-to-Station protocol) prevents active man-in-the-middle interception.</div>
+<div class="idea"><span class="il">思路</span>利用反复平方计算双方公开值与共享密钥，再说明数字签名如何将临时公钥绑定到长期身份。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Each participant raises the public generator \(g\) to a secret exponent modulo \(p\), enabling both sides to reach the identical value \(g^{ab} \bmod p\) via modular commutativity while passive observers face the discrete logarithm problem. Authenticated variants such as Station-to-Station bind the exchanged ephemeral public keys to certified long-term identities using digital signatures, preventing an active intermediary from substituting independent key pairs undetected.</p></div></div>
+
+<h4>(c) X.509 证书链验证与撤销机制对比 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Outline the essential verification checks a client performs during X.509 certificate chain validation from a server's leaf certificate up to a trusted root CA. Compare three certificate revocation mechanisms—CRL, OCSP, and OCSP Stapling—with respect to bandwidth/freshness trade-offs, client privacy, and availability resilience.</div>
+<div class="idea"><span class="il">思路</span>按信任链签名、有效期、域名/用途约束与吊销四步校验，再对比三种吊销方案的实时性与隐私差异。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>X.509 chain validation verifies cryptographic signatures sequentially up to a trusted root anchor while enforcing validity windows, hostname matching (SAN), key-usage constraints, and revocation status. CRLs incur bandwidth and staleness penalties, online OCSP improves freshness at the expense of revealing client browsing behavior and adding CA availability dependencies, and OCSP Stapling lets the server attach a fresh CA-signed proof directly inside the handshake to preserve both privacy and resilience.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 4 ==================== -->
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> Cryptographic Hash Functions, MACs, and Authenticated Encryption <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags"><span class="tag">Birthday Bound</span><span class="tag">SHA-256 vs SHA-3 Sponge</span><span class="tag">HMAC &amp; Length Extension</span><span class="tag">EtM vs MtE vs E&amp;M</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<figure>
+<svg viewBox="0 0 740 215" width="740" height="215" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <!-- Left: Merkle-Damgard -->
+  <rect x="10" y="10" width="340" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="180" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">SHA-256：Merkle–Damgård 迭代压缩</text>
+  <rect x="26" y="88" width="44" height="32" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="48" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">IV</text>
+  <rect x="96" y="84" width="60" height="40" rx="5" fill="#fff6e0" stroke="#d97706"/><text x="126" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Comp f</text>
+  <rect x="182" y="84" width="60" height="40" rx="5" fill="#fff6e0" stroke="#d97706"/><text x="212" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Comp f</text>
+  <rect x="268" y="88" width="66" height="32" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="301" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">Digest</text>
+  <line x1="70" y1="104" x2="94" y2="104" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="156" y1="104" x2="180" y2="104" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="242" y1="104" x2="266" y2="104" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <text x="126" y="58" text-anchor="middle" font-size="11.5" fill="#334155">M₁</text>
+  <line x1="126" y1="64" x2="126" y2="82" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <text x="212" y="58" text-anchor="middle" font-size="11.5" fill="#334155">M₂ || pad</text>
+  <line x1="212" y1="64" x2="212" y2="82" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#ar4)"/>
+  <text x="180" y="160" text-anchor="middle" font-size="11.5" fill="#b42318">输出即最终内部链值 → 朴素 H(K||M) 易受长度扩展</text>
+  <text x="180" y="182" text-anchor="middle" font-size="11" fill="#5d6878">需配合 HMAC 双层嵌套消除状态暴露</text>
+
+  <!-- Right: Keccak Sponge -->
+  <rect x="366" y="10" width="364" height="195" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="548" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">SHA-3：Keccak Sponge（吸收 + 挤出）</text>
+  <!-- State r / c -->
+  <rect x="384" y="68" width="54" height="28" fill="#eef3fe" stroke="#1d4ed8"/><text x="411" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">rate r</text>
+  <rect x="384" y="96" width="54" height="32" fill="#fef3f2" stroke="#b42318"/><text x="411" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">cap c</text>
+  <!-- Permutations -->
+  <rect x="466" y="68" width="52" height="60" rx="5" fill="#fff6e0" stroke="#d97706"/><text x="492" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">f</text>
+  <rect x="548" y="68" width="52" height="60" rx="5" fill="#fff6e0" stroke="#d97706"/><text x="574" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">f</text>
+  <rect x="630" y="68" width="84" height="60" rx="5" fill="#edf8f2" stroke="#0f7a4a"/><text x="672" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">Squeeze</text><text x="672" y="112" text-anchor="middle" font-size="10.5" fill="#0f7a4a">输出 Z₀, Z₁</text>
+  <line x1="438" y1="82" x2="464" y2="82" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="438" y1="112" x2="464" y2="112" stroke="#b42318" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="518" y1="82" x2="546" y2="82" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="518" y1="112" x2="546" y2="112" stroke="#b42318" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="600" y1="98" x2="628" y2="98" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <text x="492" y="54" text-anchor="middle" font-size="11" fill="#1d4ed8">⊕ Pᵢ (仅混入 r)</text>
+  <text x="548" y="160" text-anchor="middle" font-size="11.5" fill="#0f7a4a">隐藏容量 c 从不直接输出 → 天然免疫长度扩展</text>
+  <text x="548" y="182" text-anchor="middle" font-size="11" fill="#5d6878">安全强度由容量 c 决定（碰撞抗性约 c/2 bits）</text>
+</svg>
+<figcaption>图 1：SHA-256（Merkle–Damgård）与 SHA-3（Keccak 海绵）核心结构对比</figcaption>
+</figure>
+<div class="memo"><span class="mt">核心记忆</span>生日碰撞界约为 \(k(k-1)/(2\cdot 2^n)\)；HMAC 通过外层再次哈希隐藏内层状态；通用组合优选 <b>Encrypt-then-MAC (EtM)</b>，接收方先验标签再解密。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) 生日碰撞界与最小哈希位长推导 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>An archival system computes an \(n\)-bit cryptographic digest for each of \(k = 2^{20}\) distinct documents. Using the standard birthday-collision approximation \(P_{\mathrm{coll}} \approx \frac{k(k - 1)}{2 \cdot 2^n}\), derive the minimum integer hash output length \(n\) (in bits) required to ensure that the probability of at least one hash collision across the entire archive remains strictly below \(10^{-6}\). Show your logarithmic derivation clearly.</div>
+<div class="idea"><span class="il">思路</span>将 \(P_{\mathrm{coll}} &lt; 10^{-6}\) 移项取以 2 为底对数并向上取整，注意 \(k(k-1) \approx k^2\) 与 \(2^{n+1}\) 中的分母系数 2。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Rearranging the birthday approximation yields \(2^n &gt; \frac{k(k-1)}{2 P_{\mathrm{max}}}\), so taking \(\log_2\) on both sides and applying the ceiling function gives the smallest integer digest width meeting the risk threshold. Because pair counts grow quadratically with \(k\), every doubling of the archive size demands two additional digest bits to hold collision probability constant.</p></div></div>
+
+<h4>(b) SHA-256 与 SHA-3 海绵结构对比 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Contrast the internal structural designs of SHA-256 (Merkle–Damgård iterated compression) and SHA-3 (Keccak Sponge construction). Specifically describe the absorbing and squeezing phases of the sponge, define its bitrate \(r\) and capacity \(c\), and state how capacity governs security strength.</div>
+<div class="idea"><span class="il">思路</span>对照固定压缩链与置换海绵，明确状态 \(b=r+c\) 中 \(r\) 负责吞吐、\(c\) 决定安全边界。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>SHA-256 iterates a fixed compression function over padded message blocks and outputs the final chaining state, whereas SHA-3 applies a fixed-width permutation across an internal state split into bitrate \(r\) and hidden capacity \(c\). During absorbing, message blocks XOR exclusively into the \(r\)-bit outer portion between permutations; during squeezing, output blocks are read only from the \(r\)-bit portion, leaving \(c\) unexposed so collision resistance scales with \(c/2\) bits.</p></div></div>
+
+<h4>(c) HMAC 嵌套结构与抗长度扩展 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Write the algebraic construction of HMAC, clearly explaining the role of the inner pad (<code>ipad</code>) and outer pad (<code>opad</code>) in its nested two-pass design. Explain why a naive keyed hash \(H(K \parallel M)\) built directly on a Merkle–Damgård hash function is vulnerable to a length-extension attack, and explain why HMAC (as well as SHA-3) prevents this weakness.</div>
+<div class="idea"><span class="il">思路</span>写出 \(\mathrm{HMAC}(K,M)=H((K^+\oplus\texttt{opad})\parallel H((K^+\oplus\texttt{ipad})\parallel M))\)，对比内部状态是否直接暴露给外部。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>HMAC computes \(\mathrm{HMAC}(K, M) = H\bigl((K^+ \oplus \texttt{opad}) \parallel H((K^+ \oplus \texttt{ipad}) \parallel M)\bigr)\), using distinct inner and outer padding constants to derive independent effective keys for two nested hash invocations. A naive Merkle–Damgård construction \(H(K \parallel M)\) leaks its final chaining register directly as the digest, allowing message extensions without knowing \(K\), whereas HMAC's outer keyed pass (and SHA-3's hidden capacity) conceals the internal state.</p></div></div>
+
+<h4>(d) EtM、MtE 与 E&amp;M 组合方式比较 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Compare the three generic approaches for combining symmetric encryption with a Message Authentication Code: Encrypt-then-MAC (EtM), MAC-then-Encrypt (MtE), and Encrypt-and-MAC (E&amp;M). Justify why Encrypt-then-MAC is the strongest general composition in terms of chosen-ciphertext resilience and early rejection of malformed ciphertexts.</div>
+<div class="idea"><span class="il">思路</span>从“先验后解”与“标签是否泄露明文信息”两维度论证 EtM 的通用最优性。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Encrypt-and-MAC computes the MAC over plaintext alongside ciphertext, risking plaintext-equality leakage if the MAC is deterministic, while MAC-then-Encrypt forces the receiver to decrypt untrusted ciphertext before verifying authenticity, exposing decryption oracles. Encrypt-then-MAC authenticates the ciphertext itself so receivers discard tampered packets prior to decryption, providing generic IND-CCA security when backed by an IND-CPA cipher and strongly unforgeable MAC.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 5 ==================== -->
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> Defensive Program Security and Memory Safety <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags"><span class="tag">x86 Stack Frame &amp; Canary</span><span class="tag">NX / DEP &amp; ASLR</span><span class="tag">Integer Overflow &amp; Safe C</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<figure>
+<svg viewBox="0 0 740 240" width="740" height="240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="ar5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b42318"/>
+    </marker>
+  </defs>
+  <text x="115" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">栈向低地址增长 ↓</text>
+  <line x1="115" y1="36" x2="115" y2="210" stroke="#1d4ed8" stroke-width="2" marker-end="url(#ar5)"/>
+  <text x="72" y="48" font-size="11" fill="#5d6878">高地址</text>
+  <text x="72" y="212" font-size="11" fill="#5d6878">低地址</text>
+
+  <!-- Stack frames -->
+  <rect x="190" y="20" width="230" height="34" fill="#f1f5f9" stroke="#334155"/><text x="305" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Caller Arguments</text>
+  <rect x="190" y="54" width="230" height="34" fill="#fef3f2" stroke="#b42318"/><text x="305" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b42318">Saved Return Address</text>
+  <rect x="190" y="88" width="230" height="34" fill="#fff6e0" stroke="#d97706"/><text x="305" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">Saved EBP (← EBP)</text>
+  <rect x="190" y="122" width="230" height="34" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/><text x="305" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Stack Canary（守卫值）</text>
+  <rect x="190" y="156" width="230" height="62" fill="#eef3fe" stroke="#1d4ed8"/><text x="305" y="191" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Local Fixed Buffer (← ESP)</text>
+
+  <text x="485" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">顺序数组写入向高地址推进 ↑</text>
+  <line x1="450" y1="200" x2="450" y2="74" stroke="#b42318" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#ar5r)"/>
+
+  <rect x="520" y="40" width="205" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="622" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">三层内存防御协同</text>
+  <text x="534" y="90" font-size="11.5" fill="#0f7a4a">• Canary：返回前核验边界完整</text>
+  <text x="534" y="116" font-size="11.5" fill="#1d4ed8">• NX/DEP：禁止数据页直接执行</text>
+  <text x="534" y="142" font-size="11.5" fill="#8a5a00">• ASLR：随机化栈/堆/库基址</text>
+  <text x="534" y="168" font-size="11" fill="#5d6878">三者互补，消除单点绕过风险</text>
+</svg>
+<figcaption>图 2：32 位 x86 受保护栈帧概念布局与三层缓解机制协同关系</figcaption>
+</figure>
+<div class="memo"><span class="mt">核心记忆</span>无边界字符串拷贝与未校验乘法分配（<code>count * sizeof(T)</code> 回绕）是典型内存安全隐患；工程修复须采用有界格式化 API（如 <code>snprintf</code>）并在 <code>malloc</code> 前检查 <code>count &gt; SIZE_MAX / sizeof(T)</code>。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+<div class="q"><span class="ql">代码背景</span>Legacy 32-bit x86 clinical telemetry C functions:
+<pre><code>typedef struct {
+    int id;
+    double reading;
+} Record; /* Assume sizeof(Record) == 16 bytes, size_t is 32-bit */
+
+void format_label(const char *tag) {
+    char summary[64];
+    strcpy(summary, tag);
+    printf("Tag: %s\n", summary);
+}
+
+Record *alloc_records(unsigned int count) {
+    return (Record *)malloc(count * sizeof(Record));
+}</code></pre>
+</div>
+
+<h4>(a) 32 位 x86 保护栈帧与金丝雀位置 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Referring to Figure 1, identify Slots 1–5 when compiler stack protection is enabled for <code>format_label</code>, mark the <code>EBP</code> and <code>ESP</code> registers, and indicate the opposing directions of stack allocation and sequential array writes. Explain why placing the stack canary in Slot 4 enables the function epilogue to detect contiguous boundary violations before control returns to the caller.</div>
+<div class="idea"><span class="il">思路</span>沿高地址到低地址排布参数、返回地址、旧帧指针、金丝雀与局部缓冲区，说明返回前校验机制。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>On 32-bit x86, frames grow toward lower addresses while sequential array indexing writes toward higher addresses, placing control metadata (saved frame pointer and return address) above local buffers. Inserting an unpredictable stack canary directly between the local buffer and saved control data ensures that any contiguous out-of-bounds write reaching the return address corrupts the canary first, causing the epilogue's integrity check to abort safely before returning.</p></div></div>
+
+<h4>(b) Stack Canaries、NX/DEP 与 ASLR 协同防御 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Compare the defensive objectives and individual limitations of Stack Canaries, NX / DEP, and ASLR. Explain why modern operating systems enforce all three protections concurrently as a layered memory-safety architecture.</div>
+<div class="idea"><span class="il">思路</span>分别概括三者的保护目标与单点局限，阐述为何需叠加构成纵深防线。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Stack Canaries detect linear stack-frame corruption before function return but do not prevent non-contiguous writes or heap defects; NX/DEP marks writable memory regions non-executable yet can be bypassed by reusing existing executable code; ASLR randomizes virtual address layout yet weakens if pointer disclosure occurs or address entropy is narrow. Deploying all three concurrently forces multiple independent defenses to hold simultaneously, raising reliability barriers against memory corruption.</p></div></div>
+
+<h4>(c) 整数溢出分配缺陷与安全 C 重写原则 [4 marks]</h4>
+<div class="q"><span class="ql">题目</span>Identify the memory-safety defect in <code>alloc_records(unsigned int count)</code> caused by 32-bit arithmetic multiplication before <code>malloc</code>, explaining how wraparound can produce an undersized heap allocation. Then rewrite both <code>format_label</code> (using bounded formatting via <code>snprintf</code>) and <code>alloc_records</code> (incorporating an explicit overflow check prior to allocation) securely in standard C.</div>
+<div class="idea"><span class="il">思路</span>指出无符号乘法模 \(2^{32}\) 回绕导致分配缓冲区过小，修复需加除法上界检查并用 <code>snprintf</code> 显式限长。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Fixed-width unsigned multiplication wraps modulo \(2^{32}\) when the product exceeds the maximum representable size, causing <code>malloc</code> to allocate far fewer bytes than the caller expects for <code>count</code> elements and leading to subsequent heap boundary violations. Defensive C remediation enforces an explicit pre-multiplication bound check (testing <code>count &gt; SIZE_MAX / sizeof(Record)</code> or using <code>calloc</code>) alongside size-bounded string formatting via <code>snprintf</code> with explicit null-termination guarantees and null-pointer checks.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 6 ==================== -->
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> Defensive Web and Database Security <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags"><span class="tag">PreparedStatement</span><span class="tag">Encoding &amp; CSP</span><span class="tag">Canonical Path Check</span><span class="tag">XSS vs CSRF</span><span class="tag">DAC / MAC / RBAC</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<ul>
+  <li><b>三类核心信任边界防护</b>：① <b>查询边界</b>：用参数化查询将 SQL 语法树与数据值彻底隔离；② <b>输出渲染边界</b>：依据上下文执行 HTML 编码并叠加 CSP 限制脚本来源；③ <b>文件系统边界</b>：通过规范化绝对路径与公共根前缀验证约束访问范围。</li>
+  <li><b>XSS vs CSRF</b>：XSS 源于站点向浏览器输出未受控的客户端脚本（破坏用户对站点的信任）；CSRF 源于浏览器跨站自动附带会话凭证（滥用站点对浏览器的信任）。</li>
+  <li><b>三大访问控制模型</b>：DAC 由资源属主自主授权；MAC 由系统基于安全标签强制执行（<b>Bell–LaPadula</b> 保机密性：不上读、不下写；<b>Biba</b> 保完整性：不下读、不上写）；RBAC 通过角色解耦用户与权限。</li>
+</ul>
+<div class="memo"><span class="mt">核心记忆</span><code>HttpOnly</code> 仅隔离脚本读取 Cookie，防不了浏览器自动发包（CSRF）；防 CSRF 靠 <b>Anti-CSRF Token + SameSite Cookie</b>。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) 三段服务端代码信任边界审计与防御性修复 [5 marks]</h4>
+<div class="q"><span class="ql">题目</span>Audit the following three server-side code snippets from a web portal. For each snippet, (i) identify the underlying trust-boundary violation conceptually (without crafting attack inputs), and (ii) write a clean, production-grade defensive fix (applying <code>PreparedStatement</code>, context-aware HTML output encoding plus Content Security Policy, and canonical path validation via <code>os.path.realpath</code> and <code>os.path.commonpath</code>):
+<pre><code>// Snippet 1 (Java JDBC)
+String query = "SELECT title, status FROM reports WHERE owner_id = '"
+               + ownerId + "'";
+ResultSet rs = stmt.executeQuery(query);
+
+# Snippet 2 (HTML Response)
+@app.route("/greet")
+def greet():
+    name = request.args.get("name", "Guest")
+    return f"&lt;h2&gt;Welcome, {name}&lt;/h2&gt;"
+
+# Snippet 3 (File Download)
+BASE_DIR = "/srv/portal/exports"
+@app.route("/download")
+def download():
+    doc = request.args.get("doc", "")
+    target = os.path.join(BASE_DIR, doc)
+    return send_file(target)</code></pre>
+</div>
+<div class="idea"><span class="il">思路</span>分别定位“代码与数据混拼”、“缺失输出编码”与“未规范化路径拼接”三类边界失守，对应给出标准防御 API 设计。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Each snippet mixes untrusted client input directly into an interpreted syntax or path namespace without enforcing a separation boundary. Parameterized queries pre-compile SQL structure independently of bound values, context-aware HTML escaping paired with a restrictive Content Security Policy neutralizes unintended markup interpretation, and canonicalizing both base and resolved paths via <code>os.path.realpath</code> followed by <code>os.path.commonpath</code> ensures resolved files remain strictly inside the permitted export directory.</p></div></div>
+
+<h4>(b) XSS 与 CSRF 的防御机制对比 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Contrast the trust-boundary failure underlying Cross-Site Scripting (XSS) with that of Cross-Site Request Forgery (CSRF). Explain why setting the <code>HttpOnly</code> flag on session cookies mitigates script-based cookie disclosure under XSS yet cannot prevent CSRF, and explain how Anti-CSRF synchronizer tokens and the <code>SameSite</code> cookie attribute protect against CSRF.</div>
+<div class="idea"><span class="il">思路</span>紧扣“谁信任谁被打破”与“脚本读 Cookie vs 浏览器自动携 Cookie”的核心差异。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>XSS violates the browser's trust in content served by a target origin, whereas CSRF exploits the target server's implicit trust in cookies automatically attached by an authenticated browser during cross-origin requests. Because <code>HttpOnly</code> only restricts client-side script access to cookies while still allowing automatic transmission on HTTP requests, preventing CSRF requires unpredictable origin-bound synchronizer tokens and <code>SameSite</code> cookie restrictions.</p></div></div>
+
+<h4>(c) DAC、MAC（BLP / Biba）与 RBAC 访问控制模型 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Compare three foundational database and operating-system access control paradigms: Discretionary Access Control (DAC), Mandatory Access Control (MAC), and Role-Based Access Control (RBAC). Within MAC, contrast the directional read/write rules of the Bell–LaPadula confidentiality model against the Biba integrity model.</div>
+<div class="idea"><span class="il">思路</span>对比授权主体差异（属主/系统标签/岗位角色），并明确 BLP 与 Biba 相反的读写方向约束。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>DAC delegates permission management to resource owners, RBAC maps privileges through organizational job roles to simplify least-privilege administration, and MAC enforces system-wide lattice policies that users cannot override. Within MAC, Bell–LaPadula preserves confidentiality by prohibiting upward reads and downward writes, whereas Biba preserves integrity with the exact dual rules prohibiting downward reads and upward writes.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 7 ==================== -->
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> Authentication, Password Storage, Biometrics, and Kerberos <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags"><span class="tag">Password Entropy</span><span class="tag">Salt &amp; Argon2id</span><span class="tag">FAR / FRR / EER</span><span class="tag">Kerberos v5</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<figure>
+<svg viewBox="0 0 740 205" width="740" height="205" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="ar7g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+  <rect x="30" y="18" width="110" height="34" rx="6" fill="#eef3fe" stroke="#1d4ed8"/><text x="85" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Client (C)</text>
+  <rect x="230" y="18" width="120" height="34" rx="6" fill="#fff6e0" stroke="#d97706"/><text x="290" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">AS (认证服务器)</text>
+  <rect x="410" y="18" width="130" height="34" rx="6" fill="#fff6e0" stroke="#d97706"/><text x="475" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">TGS (票据授予)</text>
+  <rect x="595" y="18" width="120" height="34" rx="6" fill="#edf8f2" stroke="#0f7a4a"/><text x="655" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">App Server (V)</text>
+
+  <line x1="85" y1="52" x2="85" y2="192" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <line x1="290" y1="52" x2="290" y2="192" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <line x1="475" y1="52" x2="475" y2="192" stroke="#94a3b8" stroke-dasharray="4,3"/>
+  <line x1="655" y1="52" x2="655" y2="192" stroke="#94a3b8" stroke-dasharray="4,3"/>
+
+  <!-- Exchange 1 -->
+  <line x1="85" y1="78" x2="286" y2="78" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ar7)"/>
+  <text x="186" y="72" text-anchor="middle" font-size="11" fill="#1c2430">① AS-REQ (IDc, IDtgs)</text>
+  <line x1="290" y1="98" x2="89" y2="98" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#ar7g)"/>
+  <text x="186" y="93" text-anchor="middle" font-size="11" fill="#0f7a4a">E(Kc, K_c,tgs) + TGT</text>
+
+  <!-- Exchange 2 -->
+  <line x1="85" y1="126" x2="471" y2="126" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ar7)"/>
+  <text x="278" y="120" text-anchor="middle" font-size="11" fill="#1c2430">② TGS-REQ (IDv, TGT, Auth{IDc, TS})</text>
+  <line x1="475" y1="146" x2="89" y2="146" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#ar7g)"/>
+  <text x="278" y="141" text-anchor="middle" font-size="11" fill="#0f7a4a">E(K_c,tgs, K_c,v) + Service Ticket</text>
+
+  <!-- Exchange 3 -->
+  <line x1="85" y1="174" x2="651" y2="174" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ar7)"/>
+  <text x="368" y="168" text-anchor="middle" font-size="11" fill="#1c2430">③ AP-REQ (Service Ticket + Encrypted Authenticator{TS}) → 双向认证</text>
+</svg>
+<figcaption>图 3：Kerberos v5 三次协议交换（AS → TGS → V）与时间戳防重放机制</figcaption>
+</figure>
+<div class="memo"><span class="mt">核心记忆</span>搜索空间 \(S = r^L\)、熵 \(H = L\log_2 r\)；加盐防跨用户预计算查表，密钥拉伸（Argon2id/PBKDF2）抬高单次离线猜测成本；生物识别高安全场景调高阈值压低 FAR，便捷场景调低阈值压低 FRR。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) 三种凭证策略的搜索空间与熵比较 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>A security architecture team compares three credential generation policies under uniform random selection: Policy 1 (Random 9-character alphanumeric, \(r=62, L=9\)), Policy 2 (Random 4-word Diceware passphrase from EFF wordlist, \(r=7{,}776, L=4\)), and Policy 3 (Random 128-bit binary symmetric key, \(r=2, L=128\)). Compute the theoretical search space \(S = r^L\) and Shannon entropy \(H = L \log_2 r\) (in bits) for each of Policies 1, 2, and 3. Compare Policy 1 and Policy 2 quantitatively and discuss how increasing passphrase word count affects memorability versus brute-force resistance.</div>
+<div class="idea"><span class="il">思路</span>分别代入 \(r^L\) 与 \(L\log_2 r\) 计算，比较字符集大小与长度指数在熵增长与人类记忆负担上的权衡。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Under uniform selection, search space scales exponentially as \(S = r^L\) and entropy scales linearly with length as \(H = L \log_2 r\). While a random alphanumeric string achieves compact bit density per character, a Diceware passphrase yields roughly \(\log_2(7776) \approx 12.9\) bits per word, so adding a single extra word significantly expands brute-force complexity while remaining far easier for humans to memorize reliably.</p></div></div>
+
+<h4>(b) 加盐（Salt）与密钥拉伸（Argon2id / PBKDF2）分工 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Explain why storing unsalted fast cryptographic hashes (such as bare SHA-256) of user passwords is inadequate if a credential database is disclosed. Describe the distinct defensive roles of (i) a unique random per-user salt and (ii) deliberate key stretching using memory-hard or iterative functions such as Argon2id or PBKDF2.</div>
+<div class="idea"><span class="il">思路</span>区分防通用预计算查表（Salt）与提高单条记录暴力计算门槛（Key Stretching）两项独立职能。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Fast unsalted digests expose identical passwords across users and enable instant offline lookup against precomputed tables. A unique random salt forces adversaries to recompute guesses individually per account without needing secrecy itself, while deliberate key stretching (especially memory-hard functions such as Argon2id) increases per-guess CPU and RAM cost to throttle hardware-accelerated offline guessing.</p></div></div>
+
+<h4>(c) 生物识别 FAR / FRR / EER 与阈值权衡 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>In biometric authentication systems, define the False Acceptance Rate (FAR), False Rejection Rate (FRR), and Equal Error Rate (EER). Explain how adjusting the similarity decision threshold trades off FAR against FRR, and justify opposite threshold settings for (i) a high-security hospital narcotics vault versus (ii) a low-risk clinical convenience tablet login.</div>
+<div class="idea"><span class="il">思路</span>明确阈值升高使 FAR 下降但 FRR 上升的反向联动关系，并映射到高安全与高可用两类场景。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>FAR measures the rate at which impostors are erroneously admitted, FRR measures legitimate users erroneously denied, and EER marks the operating point where FAR equals FRR as an overall accuracy indicator. Raising the matching threshold tightens security by reducing FAR at the cost of higher FRR (suitable for a narcotics vault), whereas lowering it minimizes user friction via lower FRR when risk is modest (suitable for a low-risk tablet).</p></div></div>
+
+<h4>(d) Kerberos v5 三次交换与时间戳防重放 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Trace the three protocol exchanges of Kerberos v5—Client \(\leftrightarrow\) Authentication Server (AS), Client \(\leftrightarrow\) Ticket Granting Server (TGS), and Client \(\leftrightarrow\) Application Server (V)—identifying the tickets and session keys established at each stage. Explain how encrypted authenticators containing fresh timestamps prevent credential replay without transmitting plaintext passwords over the network.</div>
+<div class="idea"><span class="il">思路</span>梳理 TGT 与 Service Ticket 的逐级签发及会话密钥绑定，说明加密认证子中时间戳与时钟窗口的防重放原理。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Kerberos v5 uses a trusted Key Distribution Center to separate initial user authentication (AS issuing a TGT and client–TGS session key), service authorization (TGS issuing a service ticket and client–server session key), and final service access (V verifying the ticket). Passwords never traverse the wire; instead, the client proves key possession by sending an encrypted authenticator carrying a fresh timestamp validated against a tight clock-skew window and replay cache.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 8 ==================== -->
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> Transport and Network Protocols: TLS 1.3 and IPsec <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags"><span class="tag">TLS 1.3 (1-RTT / PFS / 0-RTT)</span><span class="tag">IPsec ESP Tunnel</span><span class="tag">SPD / SAD / SA 3-Tuple</span><span class="tag">NAT-T (UDP 4500)</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<figure>
+<svg viewBox="0 0 740 205" width="740" height="205" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="ar8g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+  <!-- Left: TLS 1.3 1-RTT -->
+  <rect x="10" y="10" width="340" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="180" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">TLS 1.3（1-RTT 完整握手）</text>
+  <text x="58" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Client</text>
+  <text x="302" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">Server</text>
+  <line x1="58" y1="60" x2="58" y2="180" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <line x1="302" y1="60" x2="302" y2="180" stroke="#94a3b8" stroke-dasharray="3,3"/>
+  <line x1="58" y1="82" x2="298" y2="82" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ar8)"/>
+  <text x="180" y="76" text-anchor="middle" font-size="10.8" fill="#1c2430">ClientHello + key_share (ECDHE)</text>
+  <line x1="302" y1="118" x2="62" y2="118" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#ar8g)"/>
+  <text x="180" y="106" text-anchor="middle" font-size="10.5" fill="#0f7a4a">ServerHello + key_share</text>
+  <text x="180" y="131" text-anchor="middle" font-size="10.3" fill="#0f7a4a">{EncryptedExt, Cert, CertVerify, Finished}</text>
+  <line x1="58" y1="162" x2="298" y2="162" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ar8)"/>
+  <text x="180" y="156" text-anchor="middle" font-size="10.8" fill="#1d4ed8">{Finished} + Encrypted App Data (1-RTT)</text>
+
+  <!-- Right: IPsec SPD/SAD & NAT-T -->
+  <rect x="366" y="10" width="364" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="548" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">IPsec 核心数据库与 NAT-T 概念</text>
+  <rect x="386" y="50" width="146" height="54" rx="6" fill="#eef3fe" stroke="#1d4ed8"/>
+  <text x="459" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">SPD（策略库）</text>
+  <text x="459" y="92" text-anchor="middle" font-size="10.5" fill="#334155">DISCARD / BYPASS / PROTECT</text>
+  <rect x="562" y="50" width="148" height="54" rx="6" fill="#edf8f2" stroke="#0f7a4a"/>
+  <text x="636" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">SAD（关联状态库）</text>
+  <text x="636" y="92" text-anchor="middle" font-size="10.5" fill="#334155">(SPI, Dest IP, Proto) + 密钥</text>
+  <line x1="532" y1="77" x2="560" y2="77" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ar8)"/>
+  <rect x="386" y="122" width="324" height="58" rx="6" fill="#fff6e0" stroke="#d97706"/>
+  <text x="548" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">NAT 穿越差异：ESP (UDP 4500) vs AH</text>
+  <text x="548" y="165" text-anchor="middle" font-size="10.8" fill="#334155">ESP 不认证外层 IP 头 → 兼容 NAT；AH 覆盖外层 IP → NAT 改址失效</text>
+</svg>
+<figcaption>图 4：TLS 1.3 单往返握手与 IPsec 策略/状态库及 NAT-T 兼容机制</figcaption>
+</figure>
+<div class="memo"><span class="mt">核心记忆</span>TLS 1.3 强制临时 ECDHE（保障 PFS）与 AEAD、淘汰静态 RSA/RC4/SHA-1；0-RTT 早发数据缺乏抗重放保证，仅限幂等只读操作。IPsec 单向 SA 由 <code>(SPI, Dest IP, Protocol)</code> 唯一标识。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) TLS 1.3 (1-RTT) 握手演进与 0-RTT 重放警示 [4 marks]</h4>
+<div class="q"><span class="ql">题目</span>Trace the message flow of a standard TLS 1.3 (1-RTT) full handshake from <code>ClientHello</code> to encrypted application data. Contrast TLS 1.3 with TLS 1.2 across four architectural improvements: mandatory ephemeral ECDHE key exchange (defining Perfect Forward Secrecy), mandatory AEAD cipher suites, removal of legacy cryptographic primitives, and early encryption of handshake metadata. Finally, explain the replay-attack caveat associated with TLS 1.3 0-RTT early data and state which operations must not be permitted in 0-RTT.</div>
+<div class="idea"><span class="il">思路</span>按单次往返捎带 <code>key_share</code> 梳理消息流，归纳 PFS、AEAD 与精简算法族收益，并界定 0-RTT 幂等性约束。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>TLS 1.3 cuts full-handshake latency to 1-RTT by sending ephemeral Diffie–Hellman key shares inside <code>ClientHello</code>, allowing the server to derive handshake traffic keys immediately and encrypt certificates and extensions thereafter. Enforcing ephemeral key exchange guarantees Perfect Forward Secrecy (past sessions remain confidential even if a long-term signing key is later compromised), while mandating AEAD removes fragile legacy ciphers. Because 0-RTT early data lacks a fresh server challenge, it is replayable and must be restricted strictly to idempotent operations rather than state-mutating transactions.</p></div></div>
+
+<h4>(b) IPsec ESP 隧道模式封装结构与保护范围 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>Figure 2 illustrates the structural layout of an IPsec ESP Tunnel Mode packet traversing an untrusted public network between two security gateways. Identify Fields A–G in order, and indicate precisely which contiguous span of fields is covered by ESP Encryption and which span is covered by ESP Integrity / Authentication.</div>
+<div class="idea"><span class="il">思路</span>按外层路由头、ESP 头、被封装的原始 IP 分组、ESP 尾与认证标签顺序定位，并区分加密域与认证域起点差异。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>In ESP Tunnel Mode, the entire original IP packet (inner IP header, transport header, and payload) is encapsulated inside a new outer IP header and ESP framing so internal endpoint addresses stay hidden across public networks. Confidentiality covers the encapsulated inner packet plus the ESP trailer (padding and next-header metadata), whereas integrity authentication extends one field further to include the cleartext ESP header (SPI and sequence number) while leaving the outer IP header unauthenticated.</p></div></div>
+
+<h4>(c) SPD / SAD、SA 三元组与 NAT-T 穿越分析 [3 marks]</h4>
+<div class="q"><span class="ql">题目</span>In the IPsec architecture, distinguish between the Security Policy Database (SPD) and the Security Association Database (SAD), and state the unique 3-tuple that identifies a unidirectional Security Association (SA). Explain why IPsec ESP traverses Network Address Translation (NAT) gateways cleanly via NAT-T (UDP port 4500), whereas AH fails when outer IP headers are rewritten by NAT.</div>
+<div class="idea"><span class="il">思路</span>区分策略匹配表（SPD）与活动密钥参数表（SAD），从“外层 IP 头是否纳入完整性校验”解释 NAT 兼容性。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>The SPD maps traffic selectors to high-level actions (discard, bypass, or protect), while the SAD holds active cryptographic parameters, keys, and anti-replay counters for each unidirectional SA uniquely keyed by <code>(SPI, Destination IP, IPsec Protocol)</code>. Because ESP omits the outer IP header from its integrity check and can be encapsulated inside UDP port 4500 (NAT-T), NAT address/port rewriting succeeds seamlessly, whereas AH authenticates immutable outer IP header fields and therefore invalidates upon NAT translation.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 9 ==================== -->
+<section class="prob" id="p9">
+<h2 class="ph"><span class="pn">Problem 9</span> Enterprise Firewall Rules and Dual-Firewall DMZ <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags"><span class="tag">Top-Down First-Match</span><span class="tag">Stateful Inspection</span><span class="tag">Rule Shadowing</span><span class="tag">Dual-Firewall DMZ &amp; VPN</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<figure>
+<svg viewBox="0 0 740 215" width="740" height="215" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <ellipse cx="75" cy="70" rx="56" ry="30" fill="#fef3f2" stroke="#b42318" stroke-width="1.5"/>
+  <text x="75" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">Untrusted</text>
+  <text x="75" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">Internet</text>
+
+  <rect x="165" y="42" width="84" height="56" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="207" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">FW-1</text>
+  <text x="207" y="84" text-anchor="middle" font-size="10.2" fill="#334155">外部边界过滤</text>
+
+  <rect x="285" y="34" width="136" height="72" rx="7" fill="#fff6e0" stroke="#d97706" stroke-dasharray="5,3" stroke-width="1.6"/>
+  <text x="353" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">Public DMZ</text>
+  <text x="353" y="82" text-anchor="middle" font-size="10.5" fill="#334155">对外公开服务隔离区</text>
+
+  <rect x="456" y="42" width="84" height="56" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="498" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">FW-2</text>
+  <text x="498" y="84" text-anchor="middle" font-size="10.2" fill="#334155">内部纵深隔离</text>
+
+  <rect x="576" y="34" width="146" height="72" rx="7" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="649" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">Protected Core</text>
+  <text x="649" y="82" text-anchor="middle" font-size="10.5" fill="#334155">核心应用与数据库内网</text>
+
+  <line x1="131" y1="70" x2="163" y2="70" stroke="#334155" stroke-width="1.6"/>
+  <line x1="249" y1="70" x2="283" y2="70" stroke="#334155" stroke-width="1.6"/>
+  <line x1="421" y1="70" x2="454" y2="70" stroke="#334155" stroke-width="1.6"/>
+  <line x1="540" y1="70" x2="574" y2="70" stroke="#334155" stroke-width="1.6"/>
+
+  <!-- VPN bottom conceptual nodes -->
+  <rect x="35" y="152" width="160" height="44" rx="6" fill="#f8fafc" stroke="#1d4ed8"/>
+  <text x="115" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Site-to-Site IPsec VPN</text>
+  <text x="115" y="188" text-anchor="middle" font-size="10" fill="#5d6878">网关到网关常驻加密互联</text>
+
+  <rect x="275" y="152" width="180" height="44" rx="6" fill="#f8fafc" stroke="#0f7a4a"/>
+  <text x="365" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">Remote-Access VPN</text>
+  <text x="365" y="188" text-anchor="middle" font-size="10" fill="#5d6878">移动终端按需认证接入</text>
+
+  <path d="M115,152 L115,122 L192,122 L192,100" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ar9)"/>
+  <path d="M365,152 L365,134 L222,134 L222,100" fill="none" stroke="#0f7a4a" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#ar9)"/>
+</svg>
+<figcaption>图 5：双防火墙 DMZ 分段隔离与两类企业 VPN 架构示意</figcaption>
+</figure>
+<div class="memo"><span class="mt">核心记忆</span>防火墙按<b>自顶向下首次匹配（Top-Down First-Match）</b>执行，特例拒绝规则必须置于宽泛放行规则之前防遮蔽（Shadowing）；末尾固定配置显式 <b>Default-Deny</b>。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+<div class="q"><span class="ql">规则表与测试包</span>Border firewall mediating untrusted Internet, DMZ (<code>172.20.10.0/24</code>, Web at <code>172.20.10.20</code>), and internal LAN (<code>10.20.30.0/24</code>, DB at <code>10.20.30.50</code>), using top-down first-match evaluation:
+<div class="tw">
+<table>
+<thead><tr><th>Rule</th><th>Dir</th><th>Proto</th><th>Source IP : Port</th><th>Dest IP : Port</th><th>Flags</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>In</td><td>TCP</td><td><code>203.0.113.77</code> : any</td><td><code>172.20.10.20</code> : <code>443</code></td><td>any</td><td>DENY</td></tr>
+<tr><td>2</td><td>In</td><td>TCP</td><td>any : <code>&gt;1023</code></td><td><code>172.20.10.20</code> : <code>443</code></td><td>any</td><td>ALLOW</td></tr>
+<tr><td>3</td><td>In</td><td>TCP</td><td>any : any</td><td><code>172.20.10.0/24</code> : <code>22</code></td><td>any</td><td>DENY</td></tr>
+<tr><td>4</td><td>Out</td><td>TCP</td><td><code>10.20.30.0/24</code> : <code>&gt;1023</code></td><td>any : <code>443</code></td><td>any</td><td>ALLOW</td></tr>
+<tr><td>5</td><td>In</td><td>TCP</td><td>any : <code>443</code></td><td><code>10.20.30.0/24</code> : <code>&gt;1023</code></td><td><code>ACK=1</code></td><td>ALLOW</td></tr>
+<tr><td>6</td><td>Out</td><td>UDP</td><td><code>10.20.30.0/24</code> : <code>&gt;1023</code></td><td>any : <code>53</code></td><td>any</td><td>ALLOW</td></tr>
+<tr><td>7</td><td>Any</td><td>Any</td><td>any : any</td><td>any : any</td><td>any</td><td>DENY</td></tr>
+</tbody>
+</table>
+</div>
+Test packets (no prior outbound session exists for P4):
+<ul>
+  <li><b>P1:</b> Inbound TCP, <code>203.0.113.77:50410</code> → <code>172.20.10.20:443</code>, <code>SYN=1, ACK=0</code>.</li>
+  <li><b>P2:</b> Inbound TCP, <code>192.0.2.45:51200</code> → <code>172.20.10.20:443</code>, <code>SYN=1, ACK=0</code>.</li>
+  <li><b>P3:</b> Outbound UDP, <code>10.20.30.15:53420</code> → <code>198.51.100.80:53</code>.</li>
+  <li><b>P4:</b> Inbound TCP, <code>192.0.2.45:443</code> → <code>10.20.30.15:52100</code>, <code>SYN=0, ACK=1</code>.</li>
+  <li><b>P5:</b> Inbound TCP, <code>192.0.2.45:54000</code> → <code>10.20.30.50:5432</code>, <code>SYN=1, ACK=0</code>.</li>
+</ul>
+</div>
+
+<h4>(a) 逐包规则追踪与有状态检测优势 [4 marks]</h4>
+<div class="q"><span class="ql">题目</span>Trace Packets P1–P5 against Table 2, reporting the matched rule number and final decision (<code>ALLOW</code> or <code>DENY</code>) for each packet. Referring specifically to Packet P4 and Rule 5, explain how a stateful inspection firewall improves upon a stateless packet filter.</div>
+<div class="idea"><span class="il">思路</span>逐条校验方向、协议、IP/端口与标志位命中首条规则，再指出无状态过滤仅查 <code>ACK=1</code> 标志而缺乏会话表上下文的盲区。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Evaluating packets under top-down first-match checks direction, protocol, address/port tuples, and flag criteria sequentially until the first matching entry terminates evaluation. A stateless filter relying on static <code>ACK=1</code> return rules cannot verify whether an inbound segment belongs to a genuinely initiated outbound flow, whereas a stateful inspection firewall tracks active connection tuples in a dynamic state table and drops unsolicited segments lacking a matching session.</p></div></div>
+
+<h4>(b) 规则遮蔽与默认拒绝原则 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Explain the rule-shadowing defect that arises if Rules 1 and 2 are accidentally swapped, and justify why ending Table 2 with an explicit default-deny rule (Rule 7) upholds fail-safe security design.</div>
+<div class="idea"><span class="il">思路</span>分析更宽泛的放行规则前置如何截获原本应被拦截的特定源流量，并关联 Fail-Safe Defaults 原则。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Rule shadowing occurs when a broader preceding rule intercepts packets intended for a more specific subsequent rule, silently neutralizing the targeted block for standard ephemeral-port connections. Placing an explicit default-deny catch-all at the bottom enforces fail-safe defaults by ensuring any unclassified or newly exposed service port is blocked unless deliberately authorized.</p></div></div>
+
+<h4>(c) 双防火墙 DMZ 分段与 VPN 架构映射 [4 marks]</h4>
+<div class="q"><span class="ql">题目</span>Using Figure 3, design a Dual-Firewall DMZ perimeter: assign the Public Web Server and the Internal App/DB Zone to Zone A or Zone B, specify the distinct traffic-filtering rules enforced by FW-1 and FW-2 (preventing direct Internet-to-DB access), and map Site-to-Site IPsec VPN versus Remote-Access VPN to Tunnels 1 and 2 with operational justifications.</div>
+<div class="idea"><span class="il">思路</span>将公网服务置于外内双墙之间的缓冲区，由 FW-1 控外网入口、FW-2 严控至数据库内网的受限通道，并按固定分支网关 vs 移动单机区分 VPN 类型。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>A dual-firewall DMZ isolates externally reachable servers between an outer firewall (restricting public ingress strictly to exposed service ports) and an inner firewall (blocking all direct Internet-to-core flows and permitting only narrowly scoped application-to-database queries). Site-to-Site IPsec VPN establishes transparent gateway-to-gateway encrypted tunnels for fixed partner offices, whereas Remote-Access VPN authenticates individual roaming endpoints on demand into protected corporate resources.</p></div></div>
+</section>
+
+<!-- ==================== PROBLEM 10 ==================== -->
+<section class="prob" id="p10">
+<h2 class="ph"><span class="pn">Problem 10</span> Intrusion Detection, DDoS Mitigation, Cloud, and ICS/SCADA Security <span class="pm">8 分 · 14 分钟</span></h2>
+<div class="tags"><span class="tag">Bayes Base-Rate Fallacy</span><span class="tag">HIDS / NIDS &amp; IDS / IPS</span><span class="tag">SYN Cookies &amp; BCP 38</span><span class="tag">Cloud &amp; Purdue ICS</span></div>
+
+<h3 class="sh">知识精讲</h3>
+<figure>
+<svg viewBox="0 0 740 195" width="740" height="195" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, PingFang SC, sans-serif">
+  <!-- Left: Purdue Model -->
+  <rect x="10" y="10" width="350" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="185" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">ICS/SCADA Purdue 分层隔离</text>
+  <rect x="30" y="46" width="310" height="28" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="185" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Enterprise IT（企业办公网）</text>
+  <rect x="30" y="80" width="310" height="28" rx="4" fill="#fff6e0" stroke="#d97706" stroke-dasharray="4,2"/><text x="185" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Industrial DMZ（工业缓冲区 / 单向闸机）</text>
+  <rect x="30" y="114" width="310" height="28" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="185" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">OT Supervisory（SCADA / HMI 监控层）</text>
+  <rect x="30" y="148" width="310" height="28" rx="4" fill="#fef3f2" stroke="#b42318"/><text x="185" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">Field Control（PLC / 物理执行器 · A&amp;Safety &gt; I &gt; C）</text>
+
+  <!-- Right: Cloud Shared Responsibility -->
+  <rect x="376" y="10" width="354" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="553" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">云安全共担模型（IaaS / PaaS / SaaS）</text>
+  <text x="435" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">IaaS</text>
+  <text x="553" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">PaaS</text>
+  <text x="671" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">SaaS</text>
+  <!-- Tenant (blue) vs Provider (green) -->
+  <rect x="395" y="62" width="80" height="74" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="435" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">租户：数据</text><text x="435" y="112" text-anchor="middle" font-size="10" fill="#1d4ed8">IAM/OS/App</text>
+  <rect x="395" y="136" width="80" height="36" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="435" y="158" text-anchor="middle" font-size="10.5" fill="#0f7a4a">云商：硬件/虚拟化</text>
+
+  <rect x="513" y="62" width="80" height="50" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="553" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">租户：数据</text><text x="553" y="100" text-anchor="middle" font-size="10" fill="#1d4ed8">IAM/App</text>
+  <rect x="513" y="112" width="80" height="60" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="553" y="146" text-anchor="middle" font-size="10.5" fill="#0f7a4a">云商：OS/运行时</text>
+
+  <rect x="631" y="62" width="80" height="34" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="671" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">租户：数据/IAM</text>
+  <rect x="631" y="96" width="80" height="76" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="671" y="138" text-anchor="middle" font-size="10.5" fill="#0f7a4a">云商：全栈应用</text>
+</svg>
+<figcaption>图 6：ICS/SCADA Purdue 分层隔离与云服务共担责任边界</figcaption>
+</figure>
+<div class="memo"><span class="mt">核心记忆</span>基率谬误公式 \(P(I\mid A)=\frac{P(A\mid I)P(I)}{P(A\mid I)P(I)+P(A\mid \neg I)(1-P(I))}\)；SYN Cookies 用加密 ISN 消除半开状态；BCP 38 在边缘入口过滤伪造源 IP；云租户始终对数据、身份与配置负责。</div>
+
+<h3 class="sh g">题目与机制精讲</h3>
+
+<h4>(a) 贝叶斯基率谬误与告警研判影响 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>An intrusion detection sensor operates with true-positive rate \(\mathrm{TPR} = P(A \mid I) = 0.98\) and false-positive rate \(\mathrm{FPR} = P(A \mid \neg I) = 0.005\) in a network where true intrusions occur with base rate \(P(I) = 0.002\). Using Bayes' theorem, compute the exact posterior probability \(P(I \mid A)\) that an alert corresponds to a genuine intrusion, and explain how this base-rate fallacy affects security operations.</div>
+<div class="idea"><span class="il">思路</span>代入全概率公式计算后验概率，解释低入侵基率如何使绝大多数触发告警仍为误报。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>By Bayes' theorem, when true intrusions are rare relative to benign traffic, even a small false-positive rate multiplied by the large benign prior \(1 - P(I)\) generates far more false alerts than true detections in the denominator. Consequently, most alerts represent false positives, driving analyst alert fatigue and making aggressive automated blocking hazardous without secondary corroboration.</p></div></div>
+
+<h4>(b) HIDS vs NIDS 与 IDS vs IPS 权衡 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Compare Host-based IDS (HIDS) versus Network-based IDS (NIDS) with respect to deployment placement, visibility into encrypted traffic, and system-call/file-integrity insight. Then contrast passive IDS monitoring against inline IPS enforcement in terms of response latency and availability risk under false positives.</div>
+<div class="idea"><span class="il">思路</span>分别对比端点可见性与网络全局覆盖、旁路监测零阻断与串行拦截高可用风险。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>HIDS agents run directly on endpoints with full visibility into system calls, file integrity, and post-decryption payloads, whereas NIDS sensors inspect aggregate wire traffic across segments without host overhead but face blind spots under end-to-end encryption. Passive IDS monitors traffic out-of-band without disrupting availability, while inline IPS blocks threats in real time at the risk of self-inflicted denial of service when false positives drop legitimate flows.</p></div></div>
+
+<h4>(c) SYN Cookies 与 BCP 38 入口过滤 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Explain how SYN Cookies defend TCP servers against half-open connection queue exhaustion during a SYN flood without maintaining per-request server state. Then explain how BCP 38 ingress filtering addresses the source-address spoofing prerequisite behind reflection and amplification DDoS attacks.</div>
+<div class="idea"><span class="il">思路</span>阐述将连接参数编码进初始序列号 ISN 的无状态握手机制，以及运营商边缘路由校验源前缀的治本逻辑。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>SYN Cookies eliminate server-side backlog allocation upon receiving a <code>SYN</code> by encoding connection parameters and a keyed cryptographic digest into the server's initial sequence number (ISN), instantiating state only if the client returns a valid <code>ACK</code> proving bidirectional reachability. BCP 38 enforces network ingress filtering at edge routers to drop outbound packets whose source IP falls outside the customer's assigned prefix, cutting off the IP spoofing required to redirect amplified reflector responses onto victims.</p></div></div>
+
+<h4>(d) 云共担责任模型与 ICS/SCADA 安全分层 [2 marks]</h4>
+<div class="q"><span class="ql">题目</span>Compare the Shared Responsibility Model across IaaS, PaaS, and SaaS cloud deployments, highlighting the security duties that always remain with the cloud customer. Finally, explain why ICS/SCADA environments invert conventional enterprise CIA priorities to Availability &amp; Safety &gt; Integrity &gt; Confidentiality, and describe how Purdue Model network segmentation protects operational technology (OT) zones from corporate IT exposure.</div>
+<div class="idea"><span class="il">思路</span>说明基础设施责任随 IaaS→PaaS→SaaS 向云商转移但数据/IAM 永归租户；再从物理安全后果与工业 DMZ 隔离阐述 ICS 防护逻辑。</div>
+<div class="ans"><span class="al">CONCEPTUAL GUIDE</span><div class="en"><p>Moving from IaaS to PaaS to SaaS shifts lower-layer infrastructure, operating-system, and runtime maintenance toward the cloud provider, yet the customer permanently retains accountability for data governance, identity/access management, and endpoint/configuration hygiene. Because ICS/SCADA directly governs physical machinery where downtime or command corruption causes physical harm, availability and safety supersede integrity and confidentiality, motivating Purdue Model segmentation that inserts a tightly monitored industrial DMZ between corporate IT networks and real-time OT control layers.</p></div></div>
+</section>
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示解析自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部解析' : '隐藏解析（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

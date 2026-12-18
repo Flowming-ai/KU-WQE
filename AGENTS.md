@@ -10,16 +10,19 @@
 
 各科目录结构统一为 `<Dir>/<Short>_WQE_notes.html` + `<Dir>/notes/{assets/{katex,hljs}, img/<BOOK>/fig_<ch>.<num>.png}`。
 
-| 科目 | 笔记文件 | 对标课程 | 主要教材（配图目录） | 章节 | `localStorage` 键 |
+| 科目 | 笔记文件 | 对标课程 | 主要教材 | 官方考纲模块 | `localStorage` 键 |
 | --- | --- | --- | --- | --- | --- |
-| Software Engineering | `Software-Engineering/SE_WQE_notes.html` | COSC 336 | Sommerville 10e (`SOM/`), Valente | `c01`–`c12` | `wqe-se-zh` |
-| Artificial Intelligence | `Artificial-Intelligence/AI_WQE_notes.html` | COSC 330, 434 | AIMA 4e (`AIMA/`), Lindholm (`LIND/`) | `c01`–`c13` | `wqe-ai-zh` |
-| Operating Systems | `Operating-Systems/OS_WQE_notes.html` | COSC 354 | Silberschatz OSC 10e (`OSC/`) | `c01`–`c07` | `wqe-os-zh` |
-| Algorithms | `Algorithms/Algorithms_WQE_notes.html` | COSC 312 | CLRS 4e (`CLRS/`) | `c01`–`c21` | `wqe-alg-zh` |
-| Security | `Computer-and-Network-Security/Security_WQE_notes.html` | COSC 340, CCEN 446 | Stallings CSPP 5e (`CSPP/`), CNS 8e (`CNS/`) | `c01`–`c24` | `wqe-sec-zh` |
-| Computer Architecture | `Computer-Architecture/CA_WQE_notes.html` | ECCE 350, ECCE 450 | Hennessy & Patterson 5e, Valvano Vol. 1 5e | `c01`–`c04` | `wqe-ca-zh` |
+| Software Engineering | `Software-Engineering/SE_WQE_notes.html` | COSC 336 | Sommerville 10e, Valente | `t01`–`t12` | `wqe-se-lang` |
+| Artificial Intelligence | `Artificial-Intelligence/AI_WQE_notes.html` | COSC 330, 434 | AIMA 4e, Lindholm + Frontier AI | `t01`–`t09` | `wqe-ai-lang` |
+| Operating Systems | `Operating-Systems/OS_WQE_notes.html` | COSC 354 | Silberschatz OSC 10e | `t01`–`t07` | `wqe-os-lang` |
+| Algorithms | `Algorithms/Algorithms_WQE_notes.html` | COSC 312 | CLRS 4e | `t01`–`t10` | `wqe-alg-lang` |
+| Security | `Computer-and-Network-Security/Security_WQE_notes.html` | COSC 340, CCEN 446 | Stallings CSPP 5e, CNS 8e | `t01`–`t10` | `wqe-sec-lang` |
+| Computer Architecture | `Computer-Architecture/CA_WQE_notes.html` | ECCE 350, ECCE 450 | Hennessy & Patterson 5e, Valvano Vol. 1 5e | `t01`–`t04` | `wqe-ca-lang` |
 
-考试规则：6 科均闭卷且允许基础科学计算器；仅 **AI** 额外允许携带 1 张双面 A4 纯公式纸。每科均配备三件套：分章四模式复习笔记（`<Short>_WQE_notes.html`，支持中英双语 / 纯英文 / 纯中文 / 中讲英答切换）、COSC738 风格大纲串讲题精讲（`<Short>_WQE_串讲精讲.html`，含 `#fine-details` 考场高频细粒度速查）、100 分 / 3h 纯英文 LaTeX 模拟试卷 PDF（`<Short>_WQE_Mock_Exam.pdf`），以及 `WQE-Syllabus-*.pdf`、`textbooks/`、`reference_materials/`。
+考试规则：6 科均闭卷且允许基础科学计算器；仅 **AI** 额外允许携带 1 张双面 A4 纯公式纸。每科均配备完整复习套件：
+- **大纲精编三模式笔记（`<Short>_WQE_notes.html`）**：严格按官方考纲重构（去冗余、低密度），支持 **`中英对照` / `纯中文` / `纯英文`** 三模式一键切换（含目录与例题同步切换）。
+- **多套模拟试卷 PDF 与精讲（共 13 套）**：每科 2 套 100 分 / 3h 纯英文 LaTeX 模拟卷 PDF（`*_WQE_Mock_Exam.pdf`、`*_WQE_Mock_Exam_Set2.pdf`）+ 1-to-1 配套中文精讲与英文满分答案 HTML（`*_WQE_串讲精讲.html` 含 `#fine-details`、`*_WQE_模拟卷2精讲.html`）；**AI** 额外配备第 3 套 2024–2026 前沿 AI 专题模拟卷（`AI_WQE_Mock_Exam_Set3.pdf` + `AI_WQE_模拟卷3精讲.html`）。
+- **考纲、教材与整理资料**：`WQE-Syllabus-*.pdf`、`textbooks/`、`reference_materials/`。
 
 ## 语言表达与可读性准则（重点）
 
@@ -36,7 +39,7 @@
 
 ## HTML 与格式底线
 
-- **双语结构**：正文、例题与答案以英文为主；中文译文统一放在对应块级元素（`<p>`、`<li>`、`<td>`、`<th>`、`<h1-h4>`、`<figcaption>`、`<summary>`）末尾的 `<span class="zh" lang="zh-CN">...</span>` 内，保证四模式语言切换（`中英双语` / `纯英文` / `纯中文` / `中讲英答`）生效。英文首次出现核心术语可括注中文，如 `<strong>software process</strong>（软件过程）`。
+- **三模式双语结构**：块级正文采用 `<div class="bi"><div class="en">...</div><div class="zh">...</div></div>`，行内标题/目录/表头/标签采用 `<span class="en">...</span><span class="zh">...</span>`；公式卡、代码块与 SVG 图置于 `.en`/`.zh` 外侧以免双语模式下重复渲染，保证 **`中英对照` / `纯中文` / `纯英文`** 三模式 100% 无残留切换。
 - **公式（KaTeX）**：行内 `<span class="math">\(...\)</span>`，块级 `<p><span class="math display">\[...\]</span></p>`。**严禁 `$...$` / `$$...$$`**；公式内 `<`、`>`、`&` 须转义为 `&lt;`、`&gt;`、`&amp;`。
 - **代码、表格与配图**：代码用 `<pre><code class="language-xxx">`（伪代码用 `language-text`）；表格外包 `<div class="tw">`；配图用 `.figs.n1`（单图）/ `.figs.n2`（双图）+ `<a class="zoom" href="...">` + `<figcaption>`。
 

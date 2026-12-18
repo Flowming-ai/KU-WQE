@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS WQE 模拟卷 2 全题精讲与考场范答 — Khalifa University</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:236px; flex:0 0 236px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.8px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:25px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.5px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 考纲全覆盖映射 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19.5px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片与黄色记忆法则 .memo ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.memo,.note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0; font-size:14.3px}
+.memo .mt,.note .nt{font-weight:700; color:var(--amber); margin-right:5px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:4px}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.hl td{background:#edf8f2; font-weight:600}
+tr.bad td{background:#fef3f2}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:13px 15px; overflow-x:auto; margin:11px 0; font-size:13.2px; line-height:1.6}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+pre .c{color:#8fa3bf}
+pre b{background:none; padding:0; color:#ffd479}
+.ans pre{margin:10px 0}
+.q code,.ans code,table code{font-size:.88em}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">OS WQE · 模拟卷 2 精讲</div>
+  <a href="#cov"><span class="n">0</span>考纲与分值映射表</a>
+  <a href="#p1"><span class="n">1</span>进程树、Zombie/Orphan 与 IPC</a>
+  <a href="#p2"><span class="n">2</span>线程模型、TLS 与 Amdahl</a>
+  <a href="#p3"><span class="n">3</span>SRTF / 抢占优先级 / RR / 实时</a>
+  <a href="#p4"><span class="n">4</span>临界区证明、CAS/ABA 与锁</a>
+  <a href="#p5"><span class="n">5</span>读者写者管程与 Mesa/Hoare</a>
+  <a href="#p6"><span class="n">6</span>双多实例 RAG 与 5×4 银行家</a>
+  <a href="#p7"><span class="n">7</span>48 位 4 级页表、IPT 与 TLB</a>
+  <a href="#p8"><span class="n">8</span>Belady 异常、增强时钟与抖动</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="OS_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn" href="OS_WQE_串讲精讲.html">↺ 模拟卷 1 串讲精讲</a>
+    <a class="nav-btn pdf" href="OS_WQE_Mock_Exam_Set2.pdf">模拟卷 2 纯英 PDF ↓</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Operating Systems WQE 模拟卷 2 全题精讲与考场范答</h1>
+  <p>Khalifa University · CCMS 795 / COSC 354 (Silberschatz OSC 10e) · 8 题 / 100 分 / 180 分钟 · 与《模拟卷 1》零数值重叠的全新真题级套卷</p>
+  <div class="how">
+    本精讲与纯英文打印试卷 <a href="OS_WQE_Mock_Exam_Set2.pdf"><code>OS_WQE_Mock_Exam_Set2.pdf</code></a> <b>1:1 逐题逐分值精确对应</b>：每道题均包含<b>中文核心知识精讲 + 黄色 <code>.memo</code> 考场必背法则</b> → <b>完整原题与小问</b> → <b>中文解题思路 + 可直接落笔的英文 <code>ANSWER</code> 范答</b>，全卷所有数值均经 Python 与 <code>gcc</code> 双重实测校验。点左侧「隐藏答案（自测）」可立即进入模拟闭卷刷题模式！
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">Set 2 · 100 分全景</span> 考纲主题 → 模拟卷 2 大题对照表</h2>
+  <p class="sub">覆盖 Khalifa University OS WQE 大纲全部 7 个章节（Ch. 3–6, 8–10），题干、代码、矩阵与数字均与 Set 1 彻底独立。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>大纲主题</th><th>模拟卷 2 重点深化与新题型</th><th>题号与分值</th><th>建议用时</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>01 Process Management</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 3</span></td>
+        <td><code>for</code>+<code>if</code> 嵌套 <code>fork()</code>/<code>execlp()</code>/<code>wait()</code> 进程树与输出实测、Zombie vs Orphan 与 <code>init/systemd</code> 回收、Ordinary vs Named Pipe (FIFO)、Blocking (Rendezvous) vs Non-Blocking 消息传递与共享内存</td>
+        <td><a href="#p1">Problem 1 (12 分)</a></td>
+        <td class="num">22 min</td>
+      </tr>
+      <tr>
+        <td><strong>02 Thread Management</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 4</span></td>
+        <td>8 核场景下 M:1 / 1:1 / M:N 线程模型深度对比、多线程 <code>fork()</code> 锁死风险、Asynchronous vs Deferred Cancellation、Thread-Local Storage (TLS)、Amdahl 定律反算 16 核 \(6\times\) 串行上限</td>
+        <td><a href="#p2">Problem 2 (10 分)</a></td>
+        <td class="num">18 min</td>
+      </tr>
+      <tr>
+        <td><strong>03 CPU Scheduling</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 5</span></td>
+        <td>新 5 进程表：<b>SRTF</b>、<b>Preemptive Priority</b>、<b>RR (\(q=3\))</b> 完整 Gantt 图与 CT/TAT/WT/RT 手算；指数平均 \(\tau_1\text{--}\tau_4\) 与 \(\alpha=0,1\) 边界；MLFQ Aging 防饥饿；\(T_1(40,20), T_2(60,25)\) 的 RMS 违约 vs EDF 全周期可调度</td>
+        <td><a href="#p3">Problem 3 (15 分)</a></td>
+        <td class="num">27 min</td>
+      </tr>
+      <tr>
+        <td><strong>04 Synchronization (I)</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 6</span></td>
+        <td>缺 <code>turn</code> 双标志锁的临界区三性质形式化证伪（互斥成立、进展死锁；调换两行后破坏互斥）；原子 <b>CAS</b> 锁与无锁栈 <b>ABA 问题</b> + Tagged Pointer 修复；Spinlock 单核 vs 多核；Mutex（所有权！）vs Binary/Counting Semaphore</td>
+        <td><a href="#p4">Problem 4 (13 分)</a></td>
+        <td class="num">23 min</td>
+      </tr>
+      <tr>
+        <td><strong>04 Synchronization (II)</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 6 &amp; 7.1</span></td>
+        <td>Mesa 语义下<b>写者优先 Readers–Writers 管程</b>完整设计 + <b>FIFO Ticket 无饥饿公平升级</b>；Hoare (<code>if</code>) vs Mesa (<code>while</code>) 根本原因；三写者 <code>W1, W2, W3</code> <b>Stolen Wake-up</b> 并发写破环追踪；<code>broadcast</code> vs <code>signal</code> 与虚假唤醒</td>
+        <td><a href="#p5">Problem 5 (12 分)</a></td>
+        <td class="num">22 min</td>
+      </tr>
+      <tr>
+        <td><strong>05 Deadlock</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 8</span></td>
+        <td>对比两张多实例 RAG（仅差 1 条边 \(P_4 \to R_3\)：Graph A 有环无死锁 vs Graph B 有环全死锁）；全新 <b>5 进程 × 4 资源 (A,B,C,D) 银行家算法</b>（<code>Need</code>、安全序列、1 个安全批准请求 + 1 个不安全拒绝请求）；Coffman 四条件</td>
+        <td><a href="#p6">Problem 6 (14 分)</a></td>
+        <td class="num">25 min</td>
+      </tr>
+      <tr>
+        <td><strong>06 Main Memory</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 9</span></td>
+        <td>5 洞 4 请求 First/Best/Worst-Fit 与外部碎片；<b>48 位虚拟地址 + 4 KiB 页 + 8B PTE → 4 级页表 (9,9,9,9,12)</b>（512 GiB 扁平 vs 44 KiB 4 级）+ 16 进制地址拆解；16 GiB RAM 反置页表 IPT（64 MiB）与共享内存困境；2 级/4 级页表 TLB EAT（95% 命中：90 ns / 98 ns）与 ASID</td>
+        <td><a href="#p7">Problem 7 (12 分)</a></td>
+        <td class="num">22 min</td>
+      </tr>
+      <tr>
+        <td><strong>07 Virtual Memory</strong><br><span style="color:var(--muted);font-size:12.5px">Silberschatz Ch. 10</span></td>
+        <td>全新 14 步 Belady 序列 <code>3,1,4,2,3,1,5,3,1,4,2,5,4,2</code>：FIFO 3 帧 (9 缺页) vs 4 帧 (10 缺页) + OPT &amp; LRU 栈包含性证明；<b>Enhanced Second-Chance (R,M)</b> 4 类与 2 连缺页扫表；含脏页写回概率的缺页 EAT 与 \(p_{\max}\)；Working-Set \(\Delta=4\) 与 PFF 抖动控制</td>
+        <td><a href="#p8">Problem 8 (12 分)</a></td>
+        <td class="num">21 min</td>
+      </tr>
+      <tr class="hl">
+        <td colspan="2"><strong>全卷合计（与纯英文 PDF 试卷 1:1 完全对齐）</strong></td>
+        <td><strong>100 分</strong></td>
+        <td class="num"><strong>180 min</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 1 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> 进程树、<code>fork()</code>/<code>exec()</code>/<code>wait()</code>、Zombie/Orphan 与 IPC <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 01 · Ch. 3</span>
+  <span class="tag">Nested fork + exec + wait</span>
+  <span class="tag">Zombie vs Orphan</span>
+  <span class="tag">Ordinary vs Named Pipe</span>
+  <span class="tag">Rendezvous &amp; Shared Memory</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="mt">必背法则 1 · fork / exec / wait 追踪铁律</span>
+  ① <code>fork()</code> 返回两次：<b>父进程得子 PID (&gt;0)</b>，<b>子进程得 0</b>；父子拥有<b>彼此独立的虚拟地址空间（Copy-on-Write）</b>，任何变量修改互不影响！<br>
+  ② <code>execlp()</code> 成功时<b>用新程序镜像彻底覆盖当前进程的地址空间（PID 不变）且永不返回</b>——其后所有 <code>printf</code>、循环与 <code>fork</code> 全部作废！<br>
+  ③ <code>wait(NULL)</code> 令父进程阻塞至一个子进程终止并回收其 PCB；凡是有 <code>fork()</code> 却漏配 <code>wait()</code> 的子进程，先死变 <b>Zombie</b>，后死变 <b>Orphan</b>！
+</div>
+
+<ul>
+  <li><b>Zombie（僵尸进程）vs. Orphan（孤儿进程）</b>：
+    <ul>
+      <li><b>Zombie</b>：子进程已经 <code>exit()</code>，用户态内存已释放，但父进程<b>尚未调用 <code>wait()</code></b> 读取其退出码，因此内核仍保留它的 <b>PCB 与 PID 槽位</b>（大量僵尸会耗尽进程表 PID！）。</li>
+      <li><b>Orphan</b>：<b>父进程先于子进程退出</b>，仍在运行的子进程立刻被 <b><code>init</code> / <code>systemd</code>（PID 1）自动收养</b>，由 PID 1 定期调用 <code>wait()</code> 完成善后回收。</li>
+    </ul>
+  </li>
+  <li><b>Ordinary Pipe（匿名管道）vs. Named Pipe / FIFO（命名管道）</b>：匿名管道仅存于内核缓冲区、<b>只能用于有亲缘关系（父子/兄弟）的进程</b>、单向半双工（双向需两条管道）、进程全部关闭即销毁；FIFO 在文件系统中拥有路径名、<b>允许无亲缘关系的任意进程通信</b>、可支持多读/多写者且持久化到显式 <code>unlink()</code>。使用匿名管道时，读端进程必须 <code>close(fd[1])</code>、写端必须 <code>close(fd[0])</code>，否则读端永远收不到 <code>EOF</code>（因为仍有写端引用计数 &gt; 0）！</li>
+  <li><b>消息传递同步语义与队列容量</b>：
+    <ul>
+      <li><b>Blocking send + Blocking receive = Rendezvous（会合同步）</b>，对应 <b>Zero-capacity queue（容量 0，无缓冲）</b>；</li>
+      <li><b>Non-blocking send</b> 发送方投递后立即继续（配 Bounded 满时阻塞或 Unbounded 永不阻塞队列）；<b>Non-blocking receive</b> 立即返回有效消息或 <code>NULL</code>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">题干</span>Consider the following C program executed on a POSIX/Linux system. Assume that all <code>fork()</code> and <code>execlp()</code> system calls succeed and that standard output is line-buffered (flushed on every newline).</div>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+int main(void) {
+    int v = 5;
+    for (int i = 0; i &lt; 2; i++) {
+        pid_t pid = <b>fork()</b>;                <span class="c">// Fork A (i = 0), Fork B (i = 1)</span>
+        if (pid == 0) {
+            v += 2;
+            if (i == 1) {
+                <b>execlp</b>("/bin/echo", "echo", "BOOT", NULL);
+                printf("AFTER:%d\n", v);
+            }
+        } else {
+            <b>wait</b>(NULL);
+            v += 1;
+        }
+    }
+    if (v % 2 == 0) {
+        pid_t q = <b>fork()</b>;                  <span class="c">// Fork C</span>
+        if (q == 0) v *= 2;
+    }
+    printf("END:%d\n", v);
+    return 0;
+}</code></pre>
+
+<h4>(a) 进程树、进程总数与精确输出行追踪 [5 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) Draw the complete process creation tree (labeling the initial process \(P_0\) and each child in creation order) and determine the exact total number of processes that exist during execution, including \(P_0\). (ii) List every exact output line printed by the program together with how many times each line appears, and determine the total number of printed lines. Explain why <code>AFTER:...</code> is never printed and why \(P_0\) does not execute <code>Fork C</code> whereas its first child does.</div>
+<div class="idea"><span class="il">思路</span>按 <code>i = 0</code> → <code>i = 1</code> 逐步追踪局部变量 <code>v</code>：<code>P0</code> 先在 <code>i=0</code> 生出 <code>P1</code>（<code>v=7</code>），并阻塞在 <code>wait(NULL)</code> 等 <code>P1</code> 彻底退出；<code>P1</code> 进入 <code>i=1</code> 生出 <code>P2</code>（<code>exec</code> 打印 <code>BOOT</code> 并终止），<code>P1</code> 等完 <code>P2</code> 后 <code>v=8</code>（偶数！）触发 <code>Fork C</code> 生出 <code>P3</code>（<code>v=16</code>）；随后 <code>P0</code> 醒来 <code>v=6</code> 进入 <code>i=1</code> 生出 <code>P4</code>（<code>exec</code> 打印 <code>BOOT</code>），<code>P0</code> 等完 <code>P4</code> 后 <code>v=7</code>（奇数！）跳过 <code>Fork C</code>。总共 5 个进程、5 行输出！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 285" width="760" height="285" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="p1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="p1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#b42318"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="285" fill="#fff"/>
+  <text x="380" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Exact Process Creation Tree &amp; Output Trace (5 Total Processes, 5 Printed Lines)</text>
+
+  <!-- P0 -->
+  <rect x="235" y="38" width="290" height="50" rx="8" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="380" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">P0 (initial parent, v = 5)</text>
+  <text x="380" y="77" text-anchor="middle" font-size="11.5" fill="#334155">wait(P1)→v=6; wait(P4)→v=7 (odd, skip C) → "END:7"</text>
+
+  <!-- P0 -> P1 -->
+  <path d="M310,88 L200,130" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#p1a)"/>
+  <text x="235" y="106" text-anchor="end" font-size="11.2" font-weight="600" fill="#1d4ed8">Fork A (i=0)</text>
+
+  <!-- P0 -> P4 -->
+  <path d="M450,88 L585,130" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#p1a)"/>
+  <text x="530" y="106" text-anchor="start" font-size="11.2" font-weight="600" fill="#1d4ed8">Fork B2 (i=1)</text>
+
+  <!-- P1 -->
+  <rect x="55" y="132" width="290" height="50" rx="8" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+  <text x="200" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">P1 (child of P0, v = 7 → 8)</text>
+  <text x="200" y="171" text-anchor="middle" font-size="11.5" fill="#334155">wait(P2)→v=8 (even!) → Fork C (no wait) → "END:8"</text>
+
+  <!-- P4 -->
+  <rect x="465" y="132" width="245" height="50" rx="8" fill="#fef3f2" stroke="#b42318" stroke-width="2"/>
+  <text x="587" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#b42318">P4 (child of P0, v = 8 → exec)</text>
+  <text x="587" y="171" text-anchor="middle" font-size="11.5" fill="#334155">execlp("echo","BOOT") → "BOOT" &amp; exit</text>
+
+  <!-- P1 -> P2 -->
+  <path d="M150,182 L118,220" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#p1a)"/>
+  <text x="122" y="203" text-anchor="end" font-size="11.2" font-weight="600" fill="#1d4ed8">Fork B1 (i=1)</text>
+
+  <!-- P1 -> P3 -->
+  <path d="M250,182 L322,220" fill="none" stroke="#b42318" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#p1r)"/>
+  <text x="298" y="203" text-anchor="start" font-size="11.2" font-weight="600" fill="#b42318">Fork C (no wait!)</text>
+
+  <!-- P2 -->
+  <rect x="18" y="222" width="215" height="50" rx="8" fill="#fef3f2" stroke="#b42318" stroke-width="2"/>
+  <text x="125" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b42318">P2 (child of P1, v = 9 → exec)</text>
+  <text x="125" y="261" text-anchor="middle" font-size="11.2" fill="#334155">execlp("echo","BOOT") → "BOOT" &amp; exit</text>
+
+  <!-- P3 -->
+  <rect x="262" y="222" width="278" height="50" rx="8" fill="#fff6e0" stroke="#b45309" stroke-width="2"/>
+  <text x="401" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">P3 (child of P1, v = 8×2 = 16)</text>
+  <text x="401" y="261" text-anchor="middle" font-size="11.2" fill="#334155">prints "END:16" (may briefly be ORPHAN!)</text>
+</svg>
+<figcaption>图 1-1：Problem 1(a) 完整 5 进程创建树（已通过 <code>gcc</code> 实际编译运行 3 次验证，恒定输出 5 行）。</figcaption>
+</figure>
+
+<p><b>(i) Process Creation Tree &amp; Total Process Count:</b></p>
+<ul>
+  <li><b>\(P_0\)</b> starts with <code>v = 5</code>. At <code>i = 0</code> (<b>Fork A</b>), \(P_0\) spawns <b>\(P_1\)</b> and blocks on <code>wait(NULL)</code> until \(P_1\) exits.</li>
+  <li><b>\(P_1\)</b> sets <code>v = 5 + 2 = 7</code> and proceeds to <code>i = 1</code> (<b>Fork B1</b>), spawning <b>\(P_2\)</b>, and waits for \(P_2\).</li>
+  <li><b>\(P_2\)</b> sets <code>v = 7 + 2 = 9</code>, sees <code>i == 1</code>, invokes <code>execlp("/bin/echo", "echo", "BOOT", NULL)</code>, prints <code>BOOT</code>, and terminates.</li>
+  <li>After reaping \(P_2\), <b>\(P_1\)</b> increments <code>v = 7 + 1 = 8</code> and exits the loop. Because <code>8 % 2 == 0</code> is true, \(P_1\) executes <b>Fork C</b>, spawning <b>\(P_3\)</b> (without calling <code>wait()</code>). \(P_3\) computes <code>v = 8 * 2 = 16</code>, prints <code>END:16</code>, and exits; \(P_1\) prints <code>END:8</code> and exits.</li>
+  <li>Once \(P_1\) terminates, <b>\(P_0\)</b> resumes from <code>wait(NULL)</code>, increments <code>v = 5 + 1 = 6</code>, and enters <code>i = 1</code> (<b>Fork B2</b>), spawning <b>\(P_4\)</b>.</li>
+  <li><b>\(P_4\)</b> sets <code>v = 6 + 2 = 8</code>, invokes <code>execlp(...)</code>, prints <code>BOOT</code>, and exits.</li>
+  <li>After reaping \(P_4\), <b>\(P_0\)</b> increments <code>v = 6 + 1 = 7</code>, exits the loop, skips <code>if (v % 2 == 0)</code> (since 7 is odd), prints <code>END:7</code>, and terminates.</li>
+  <li><b>Total processes: 5</b> (\(P_0, P_1, P_2, P_3, P_4\) — 1 initial parent plus 4 created children).</li>
+</ul>
+
+<p><b>(ii) Exact Output Lines &amp; Explanations:</b></p>
+<ul>
+  <li><b>Total printed lines: 5</b>, consisting of: <code>BOOT</code> (<b>2 times</b>: once by \(P_2\), once by \(P_4\)), <code>END:8</code> (<b>1 time</b>, by \(P_1\)), <code>END:16</code> (<b>1 time</b>, by \(P_3\)), and <code>END:7</code> (<b>1 time</b>, by \(P_0\)).</li>
+  <li><b>Why <code>AFTER:...</code> is never printed:</b> On success, <code>execlp()</code> completely replaces the calling process's address space (text, data, heap, and stack) with the <code>/bin/echo</code> binary image and <b>never returns</b> to the original program; therefore, <code>printf("AFTER:%d\n", v)</code> is unreachable in both \(P_2\) and \(P_4\).</li>
+  <li><b>Why \(P_1\) executes Fork C while \(P_0\) does not:</b> After <code>fork()</code>, parent and child maintain independent private copies of <code>v</code>. \(P_1\) takes the child branch at <code>i = 0</code> (<code>+2</code>) and the parent branch at <code>i = 1</code> (<code>+1</code>), finishing the loop with \(v = 5 + 2 + 1 = 8\) (even, entering <code>if (v % 2 == 0)</code>). \(P_0\) takes the parent branch in both iterations (<code>+1</code> twice), finishing with \(v = 5 + 1 + 1 = 7\) (odd, skipping Fork C).</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) Zombie vs. Orphan 与 <code>init</code>/<code>systemd</code> 回收 [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Define and distinguish a <em>zombie process</em> and an <em>orphan process</em>. (i) Identify which process may briefly become an orphan and explain how <code>init</code>/<code>systemd</code> (PID 1) handles and reaps it. (ii) Explain what resource-management problem would arise if <code>wait(NULL)</code> in the <code>else</code> branch were removed and the initial parent remained alive executing a long-running loop instead of exiting.</div>
+<div class="idea"><span class="il">思路</span>精准区分「子先死父未收尸 = Zombie（留 PCB/PID）」与「父先死子尚存 = Orphan（PID 1 收养）」；锁定 <code>P3</code>（因为 <code>P1</code> 在 Fork C 后没有 <code>wait()</code>）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>Zombie vs. Orphan:</b> A <b>zombie process</b> has already terminated (<code>exit()</code>) and released its user-space memory, but its parent has <b>not yet called <code>wait()</code></b>, so its PCB and PID entry remain allocated in the kernel process table to preserve its exit status. An <b>orphan process</b> is a still-running child whose <b>parent has already terminated</b> without waiting for it.</li>
+  <li><b>(i) Orphan in this program:</b> <b>\(P_3\)</b> may briefly become an orphan because \(P_1\) does not invoke <code>wait()</code> after Fork C and may print <code>END:8</code> and exit before \(P_3\) finishes printing <code>END:16</code>. When \(P_1\) exits, the kernel automatically reparents \(P_3\) to <b><code>init</code>/<code>systemd</code> (PID 1)</b> (or a designated subreaper), which periodically executes <code>wait()</code> to collect \(P_3\)'s exit status and free its PCB once \(P_3\) terminates.</li>
+  <li><b>(ii) Removing <code>wait(NULL)</code> while \(P_0\) runs indefinitely:</b> The terminated children (\(P_1\) and \(P_4\), as well as \(P_2\) if \(P_1\) also skips <code>wait</code>) would become <b>zombie processes</b> because \(P_0\) never reaps them nor exits to hand them to <code>init</code>. Each zombie continues occupying a <b>PCB and PID slot</b> in the finite kernel process table; in a long-running server repeatedly forking without reaping, this leaks process-table entries until the system exhausts PIDs and subsequent <code>fork()</code> calls fail.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 匿名管道 vs. 命名管道（FIFO）与关闭无用端 [2 分]</h4>
+<div class="q"><span class="ql">问题</span>Compare <em>ordinary (anonymous) pipes</em> and <em>named pipes (FIFOs)</em> along three dimensions: required process relationship, lifetime/filesystem persistence, and concurrent reader/writer access. In addition, explain why each process using an ordinary UNIX pipe should explicitly <code>close()</code> its unused file descriptor end.</div>
+<div class="idea"><span class="il">思路</span>三维度表格式精准对照，最后必答「释放写端引用计数，读端才能收到 EOF；写端若遇无读端可收到 <code>SIGPIPE</code>/<code>EPIPE</code>，并避免文件描述符泄漏」。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead><tr><th>Dimension</th><th>Ordinary (Anonymous) Pipe</th><th>Named Pipe (FIFO)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Process relationship</b></td><td>Requires a <b>parent–child (or common-ancestor) relationship</b> via inherited file descriptors after <code>fork()</code>.</td><td><b>No parent–child relationship required</b>; any unrelated processes with filesystem permissions may open it by path name.</td></tr>
+    <tr><td><b>Lifetime &amp; persistence</b></td><td>Exists only in kernel memory; automatically destroyed when all open file descriptors referencing it close.</td><td>Persists as a special entry in the filesystem (created via <code>mkfifo()</code>) until explicitly removed (<code>unlink()</code>).</td></tr>
+    <tr><td><b>Direction &amp; access</b></td><td>Strictly unidirectional (half-duplex; two pipes needed for two-way communication), typically one producer and one consumer.</td><td>Supports half-duplex (and multiple concurrent writers/readers opening the same path name).</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Why unused ends must be closed:</b> In UNIX, a reader receives <b>EOF (0 bytes)</b> from <code>read()</code> only when <em>every</em> write-end file descriptor across all processes is closed. If the reader fails to close its inherited copy of the write end (<code>fd[1]</code>), <code>read()</code> will block forever waiting for data even after the writer exits. Similarly, closing the unused read end in the writer avoids file-descriptor leaks and ensures the writer receives <code>SIGPIPE</code>/<code>EPIPE</code> if the reader terminates early.</p>
+</div>
+</div>
+
+<h4>(d) 消息传递（阻塞/Rendezvous vs. 非阻塞）与共享内存对比 [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) Define the four combinations of blocking and non-blocking <code>send()</code> and <code>receive()</code>, explicitly identifying which combination constitutes a <em>rendezvous</em>, and briefly distinguish zero-capacity, bounded-capacity, and unbounded-capacity message queues. (ii) Contrast message passing with shared memory with respect to kernel involvement, communication throughput, synchronization responsibility, and suitability for distributed systems.</div>
+<div class="idea"><span class="il">思路</span>四个组合说清每一种的行为，重点标红 <code>Blocking send + Blocking receive = Rendezvous</code>，再用 4 个核心维度对比 Message Passing 与 Shared Memory。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Synchronous vs. Asynchronous Message Passing &amp; Queue Capacities:</b></p>
+<ul>
+  <li><b>Blocking send:</b> Sender blocks until the message is received by the receiver (or placed into the mailbox). <b>Non-blocking send:</b> Sender transmits the message and immediately resumes execution.</li>
+  <li><b>Blocking receive:</b> Receiver blocks until a message is available. <b>Non-blocking receive:</b> Receiver immediately retrieves either a valid message or a null/empty indicator.</li>
+  <li><b>Four combinations:</b> (1) <em>Blocking send + Blocking receive</em> — known as a <b>rendezvous</b>, where sender and receiver synchronize directly at message handoff; (2) <em>Blocking send + Non-blocking receive</em>; (3) <em>Non-blocking send + Blocking receive</em> (most common in client–server/producer–consumer workflows); (4) <em>Non-blocking send + Non-blocking receive</em> (fully asynchronous).</li>
+  <li><b>Buffering capacities:</b> <b>Zero-capacity</b> (no queued messages; sender must block until receiver arrives — requires rendezvous); <b>Bounded-capacity</b> (finite buffer of \(n\) messages; sender blocks only when full); <b>Unbounded-capacity</b> (virtually infinite queue; sender never blocks).</li>
+</ul>
+<p><b>(ii) Message Passing vs. Shared Memory:</b></p>
+<ul>
+  <li><b>Kernel involvement:</b> Shared memory invokes the kernel <em>only once</em> to establish the shared region, after which accesses proceed directly in user space; message passing requires a kernel system call and memory copy on <em>every</em> <code>send()</code>/<code>receive()</code>.</li>
+  <li><b>Throughput:</b> Shared memory achieves raw memory-bus speeds and excels for large data transfers; message passing has higher per-message overhead and is suited to smaller control/data exchanges.</li>
+  <li><b>Synchronization responsibility:</b> Shared memory places synchronization entirely on application programmers (mutexes, semaphores) to avoid race conditions; message passing provides implicit synchronization inside the OS kernel.</li>
+  <li><b>Distributed systems:</b> Shared memory requires physically shared RAM (or expensive DSM emulation) on a single host, whereas message passing generalizes cleanly across networked nodes in distributed systems.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 2 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 多线程模型、多线程 <code>fork()</code>/取消、TLS 与 Amdahl 定律 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 02 · Ch. 4</span>
+  <span class="tag">M:1 / 1:1 / M:N</span>
+  <span class="tag">fork() Mutex Hazard</span>
+  <span class="tag">Deferred Cancellation</span>
+  <span class="tag">TLS &amp; Amdahl's Law</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\text{Speedup}(N) \le \frac{1}{S + \dfrac{1 - S}{N}}, \qquad \lim_{N \to \infty}\text{Speedup}(N) = \frac{1}{S}\]</div>
+  <div class="lg">
+    <div>\(S \in [0, 1]\) 为串行部分占比，\(1 - S\) 为可并行部分占比，\(N\) 为 CPU 核心数。<b>反求串行上限：</b>若需在 \(N\) 核上达到 \(K\times\) 加速，解 \(S + \frac{1-S}{N} \le \frac{1}{K} \implies S \le \frac{N/K - 1}{N - 1}\)。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="mt">必背法则 2 · 多线程三大系统编程高频陷阱</span>
+  ① <b>多线程 <code>fork()</code></b>：若紧跟 <code>exec()</code>，只需<b>复制调用线程</b>（复制全部线程纯属浪费）；若<b>不调用 <code>exec()</code></b> 且仅复制调用线程，另一未被复制的线程可能正持有某个全局互斥锁（如 <code>malloc</code> 堆锁），导致子进程中该锁<b>永远被锁住而死锁</b>！<br>
+  ② <b>线程取消（Cancellation）</b>：<b>Deferred（延迟取消，默认）</b>等目标线程到达安全<b>Cancellation Point</b> 释放锁与资源后退出；<b>Asynchronous（异步取消）</b>立刻强杀，极易泄露内存或留下损坏的共享数据结构。<br>
+  ③ <b>TLS（Thread-Local Storage）</b>：拥有<b>静态/全局生命周期（跨函数调用持续存在）</b>，但<b>每个线程各自独立一份副本</b>（典型如 POSIX <code>errno</code>、线程池每线程事务 ID）。
+</div>
+
+<figure>
+<svg viewBox="0 0 760 225" width="760" height="225" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="225" fill="#fff"/>
+  <text x="380" y="21" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Multithreading Models (Left) &amp; Amdahl's Law Speedup Curves for Problem 2(d) (Right)</text>
+
+  <!-- Left panel: M:1, 1:1, M:N -->
+  <rect x="14" y="34" width="376" height="178" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="74" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">M:1 (No multicore)</text>
+  <text x="200" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">1:1 (Linux/Win)</text>
+  <text x="326" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">M:N (Hybrid)</text>
+
+  <!-- M:1 -->
+  <circle cx="44" cy="80" r="10" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <circle cx="74" cy="80" r="10" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <circle cx="104" cy="80" r="10" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <line x1="44" y1="90" x2="74" y2="146" stroke="#b42318" stroke-width="1.5"/>
+  <line x1="74" y1="90" x2="74" y2="146" stroke="#b42318" stroke-width="1.5"/>
+  <line x1="104" y1="90" x2="74" y2="146" stroke="#b42318" stroke-width="1.5"/>
+  <rect x="59" y="148" width="30" height="22" rx="4" fill="#b42318"/>
+  <text x="74" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">K1</text>
+  <text x="74" y="192" text-anchor="middle" font-size="10.3" fill="#5d6878">1 syscall blocks ALL</text>
+
+  <!-- 1:1 -->
+  <circle cx="170" cy="80" r="10" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <circle cx="200" cy="80" r="10" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <circle cx="230" cy="80" r="10" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <line x1="170" y1="90" x2="170" y2="146" stroke="#0f7a4a" stroke-width="1.6"/>
+  <line x1="200" y1="90" x2="200" y2="146" stroke="#0f7a4a" stroke-width="1.6"/>
+  <line x1="230" y1="90" x2="230" y2="146" stroke="#0f7a4a" stroke-width="1.6"/>
+  <rect x="158" y="148" width="24" height="22" rx="4" fill="#0f7a4a"/><text x="170" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">K1</text>
+  <rect x="188" y="148" width="24" height="22" rx="4" fill="#0f7a4a"/><text x="200" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">K2</text>
+  <rect x="218" y="148" width="24" height="22" rx="4" fill="#0f7a4a"/><text x="230" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">K3</text>
+  <text x="200" y="192" text-anchor="middle" font-size="10.3" fill="#5d6878">Full 8-core + Pool</text>
+
+  <!-- M:N -->
+  <circle cx="294" cy="80" r="10" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <circle cx="326" cy="80" r="10" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <circle cx="358" cy="80" r="10" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="294" y1="90" x2="310" y2="146" stroke="#1d4ed8" stroke-width="1.4"/>
+  <line x1="326" y1="90" x2="310" y2="146" stroke="#1d4ed8" stroke-width="1.4"/>
+  <line x1="326" y1="90" x2="344" y2="146" stroke="#1d4ed8" stroke-width="1.4"/>
+  <line x1="358" y1="90" x2="344" y2="146" stroke="#1d4ed8" stroke-width="1.4"/>
+  <rect x="296" y="148" width="28" height="22" rx="4" fill="#1d4ed8"/><text x="310" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">K1</text>
+  <rect x="330" y="148" width="28" height="22" rx="4" fill="#1d4ed8"/><text x="344" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">K2</text>
+  <text x="326" y="192" text-anchor="middle" font-size="10.3" fill="#5d6878">Complex runtime</text>
+
+  <line x1="22" y1="118" x2="382" y2="118" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+  <text x="378" y="114" text-anchor="end" font-size="9.5" fill="#64748b">User / Kernel</text>
+
+  <!-- Right panel: Amdahl Speedup Chart -->
+  <rect x="404" y="34" width="342" height="178" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <!-- Axes: x in [445, 725] (N=1..64 log or scaled), y in [186, 52] (Speedup 0..10) -->
+  <line x1="448" y1="186" x2="728" y2="186" stroke="#334155" stroke-width="1.5"/>
+  <line x1="448" y1="186" x2="448" y2="48" stroke="#334155" stroke-width="1.5"/>
+  <!-- Y ticks: 0 at 186, 5 at 121, 9 at 69, 10 at 56 (13px per unit) -->
+  <line x1="448" y1="121" x2="726" y2="121" stroke="#b42318" stroke-dasharray="4,3" stroke-width="1.1"/>
+  <text x="443" y="125" text-anchor="end" font-size="10" fill="#b42318" font-weight="700">5×</text>
+  <line x1="448" y1="69" x2="726" y2="69" stroke="#0f7a4a" stroke-dasharray="4,3" stroke-width="1.1"/>
+  <text x="443" y="73" text-anchor="end" font-size="10" fill="#0f7a4a" font-weight="700">9×</text>
+  <line x1="448" y1="56" x2="726" y2="56" stroke="#94a3b8" stroke-dasharray="2,3" stroke-width="1"/>
+  <text x="443" y="60" text-anchor="end" font-size="10" fill="#64748b">10×</text>
+  <text x="443" y="190" text-anchor="end" font-size="10" fill="#334155">0</text>
+  <!-- X ticks: N=1 (456), N=4 (516), N=16 (596), N=64 (676), inf (720) -->
+  <text x="456" y="200" text-anchor="middle" font-size="10" fill="#334155">1</text>
+  <text x="516" y="200" text-anchor="middle" font-size="10" fill="#334155">4</text>
+  <text x="596" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">16</text>
+  <text x="676" y="200" text-anchor="middle" font-size="10" fill="#334155">64</text>
+  <text x="720" y="200" text-anchor="middle" font-size="10" fill="#334155">∞</text>
+  <text x="588" y="210" text-anchor="middle" font-size="9.5" fill="#64748b">Number of Cores (N)</text>
+
+  <!-- Curve 1: S=0.20: N=1->1(173), N=4->2.5(153.5), N=16->4.0(134), N=64->4.7(124.8), inf->5.0(121) -->
+  <path d="M456,173 Q500,158 516,153.5 T596,134 T676,125 L722,122" fill="none" stroke="#b42318" stroke-width="2.2"/>
+  <circle cx="516" cy="153.5" r="3.5" fill="#b42318"/>
+  <circle cx="596" cy="134" r="3.5" fill="#b42318"/>
+  <text x="604" y="148" font-size="10" font-weight="700" fill="#b42318">S=20%: (16, 4.0×)</text>
+
+  <!-- Curve 2: S'=1/9: N=1->1(173), N=4->3.0(147), N=16->6.0(108), N=64->8.0(82), inf->9.0(69) -->
+  <path d="M456,173 Q498,154 516,147 T596,108 T676,82 L722,72" fill="none" stroke="#0f7a4a" stroke-width="2.4"/>
+  <circle cx="596" cy="108" r="4.2" fill="#0f7a4a"/>
+  <text x="596" y="99" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f7a4a">S'=1/9: (16, 6.0×)</text>
+  <text x="688" y="65" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f7a4a">Limit 9× &lt; 10×</text>
+</svg>
+<figcaption>图 2-1：左：M:1、1:1、M:N 线程映射对比；右：Problem 2(d) Amdahl 定律曲线（\(S=20\%\) 上限 \(5\times\)；\(S'=1/9\) 在 16 核正好达 \(6\times\)，极限 \(9\times\) 永不可达 \(10\times\)）。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 8 核混合负载下的 M:1、1:1 与 M:N 线程模型对比 [3 分]</h4>
+<div class="q"><span class="ql">问题</span>Compare the <em>Many-to-One</em> (\(M{:}1\)), <em>One-to-One</em> (\(1{:}1\)), and <em>Many-to-Many</em> (\(M{:}N\)) multithreading models on an 8-core CPU running a mixed workload of compute-intensive and blocking-I/O tasks, discussing: (i) true multicore parallelism, (ii) the effect of a single blocking system call, and (iii) kernel-thread overhead, scalability limits, and real-world OS adoption.</div>
+<div class="idea"><span class="il">思路</span>三维度表格式对比，点出为什么 Linux/Windows 最终全部拥抱 1:1 模型（廉价内核线程 + 线程池限流），而 M:N 仅留在用户态协程/运行时（如 Go goroutines）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead><tr><th>Criterion</th><th>Many-to-One (\(M{:}1\))</th><th>One-to-One (\(1{:}1\))</th><th>Many-to-Many (\(M{:}N\))</th></tr></thead>
+  <tbody>
+    <tr><td><b>(i) 8-core parallelism</b></td><td><b>None:</b> only one thread can enter the kernel at a time, utilizing at most 1 of the 8 cores.</td><td><b>Full parallelism:</b> the OS schedules up to 8 (or more) kernel threads concurrently across all 8 cores.</td><td><b>True parallelism</b> up to \(\min(N, 8)\) cores (the number of underlying kernel threads).</td></tr>
+    <tr><td><b>(ii) Blocking system call</b></td><td><b>Blocks the entire process:</b> one blocking I/O call stalls all user threads mapped to the single kernel thread.</td><td><b>No global stall:</b> only the calling thread blocks; all other threads continue executing on remaining cores.</td><td><b>No global stall:</b> the kernel schedules another kernel thread (often via scheduler activations/upcalls).</td></tr>
+    <tr><td><b>(iii) Overhead, limits &amp; adoption</b></td><td>Very low user-space switching overhead, but unusable on modern multicores; largely obsolete at OS level.</td><td>Higher kernel-thread creation/memory cost (mitigated by <b>thread pools</b> to cap thread count); <b>dominant in modern Linux (NPTL), Windows, macOS</b>.</td><td>Avoids unbounded kernel threads while retaining concurrency, but requires complex user/kernel coordination; dropped by Solaris/Windows kernels, now mostly seen in language runtimes (e.g., Go \(M{:}N\) goroutines).</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(b) 多线程 <code>fork()</code> 语义与锁死风险、异步 vs. 延迟取消 [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) Explain whether <code>fork()</code> in a multithreaded process should duplicate all threads or only the calling thread when <code>exec()</code> is called immediately versus when <code>exec()</code> is <em>not</em> called, and describe one mutex synchronization hazard when duplicating only the calling thread without <code>exec()</code>. (ii) Contrast asynchronous vs. deferred cancellation, cancellation points, and why deferred is the POSIX default.</div>
+<div class="idea"><span class="il">思路</span>① 紧跟 <code>exec()</code> 只需复制调用线程；不跟 <code>exec()</code> 若只复制调用线程，其它线程持有的锁在子进程中永不释放（如 <code>malloc</code> 锁死锁）；② 异步取消强杀易损共享状态，延迟取消在安全 cancellation point 清理。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Multithreaded <code>fork()</code> semantics &amp; mutex hazard:</b></p>
+<ul>
+  <li><b>When <code>exec()</code> is called immediately:</b> Duplicating <b>only the calling thread</b> is optimal, because <code>exec()</code> will immediately overwrite the entire child address space; duplicating all other threads would waste CPU and memory only to destroy them right away.</li>
+  <li><b>When <code>exec()</code> is NOT called:</b> The child continues running the original program and may logically expect other worker threads—or at least consistent shared state—to exist. Duplicating only the calling thread (which POSIX <code>fork()</code> does) creates a serious <b>locked-mutex deadlock hazard</b>: if another thread \(T_2\) held a mutex \(M\) (e.g., the internal heap lock inside <code>malloc()</code>) at the instant \(T_1\) called <code>fork()</code>, the child inherits \(M\) in the <em>locked</em> state while \(T_2\) does not exist in the child to ever unlock it. If the child subsequently tries to acquire \(M\), it <b>deadlocks permanently</b> (mitigated by <code>pthread_atfork()</code> or calling only async-signal-safe functions before <code>exec()</code>).</li>
+</ul>
+<p><b>(ii) Asynchronous vs. Deferred Cancellation:</b></p>
+<ul>
+  <li><b>Asynchronous cancellation</b> terminates the target thread immediately at any instruction boundary. If the thread currently holds a mutex, updates a shared data structure, or owns allocated resources, abrupt termination leaves locks permanently held, data corrupted, and memory leaked.</li>
+  <li><b>Deferred cancellation</b> sets a pending cancellation flag; the target thread continues executing until it reaches a designated <b>cancellation point</b> (e.g., blocking calls like <code>read()</code>, <code>pthread_cond_wait()</code>, or explicit <code>pthread_testcancel()</code>) where cleanup handlers run and resources/locks are safely released. This safety guarantee is why <b>deferred cancellation is the POSIX Pthreads default</b>.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) Thread-Local Storage (TLS) 的定义、对比与实战场景 [1.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Define <em>Thread-Local Storage (TLS)</em>. Clearly distinguish TLS variables from both (i) ordinary local variables allocated on a thread's stack and (ii) process-wide global/static variables, and provide one concrete systems-programming use case.</div>
+<div class="idea"><span class="il">思路</span>抓两个维度：<b>生命周期（函数级 vs 线程全周期）</b>与<b>可见性/隔离性（单线程私有 vs 进程全局共享）</b>，举 POSIX <code>errno</code> 或线程池每线程事务 ID。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Thread-Local Storage (TLS)</b> is a storage class (e.g., C11 <code>_Thread_local</code>, GCC <code>__thread</code>, Java <code>ThreadLocal</code>) that gives each thread its own <b>private, independent instance</b> of a variable that persists across function invocations for the entire lifetime of that thread.</p>
+<ul>
+  <li><b>vs. Local stack variables:</b> Stack variables exist only during a single function call (destroyed on return), whereas TLS variables remain visible and retain their value <b>across multiple function calls</b> within the same thread.</li>
+  <li><b>vs. Global/static variables:</b> Global/static variables have a single shared copy accessible by all threads (requiring locks to avoid races), whereas TLS creates a separate per-thread copy requiring <b>no synchronization</b>.</li>
+  <li><b>Concrete use case:</b> POSIX <b><code>errno</code></b> is implemented via TLS so that a failed system call in Thread A does not overwrite the error code being inspected by Thread B; similarly, worker threads in a <b>thread pool</b> store per-request <b>transaction IDs</b> or database handles in TLS without passing them through every function parameter.</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) Amdahl 定律正算、反算 16 核 \(6\times\) 串行上限与极限判定 [3 分]</h4>
+<div class="q"><span class="ql">问题</span>A parallel analytics engine currently has \(S = 0.20\) (20% serial, 80% parallel). (i) Calculate theoretical speedup on \(N = 4\), \(N = 16\), and \(N \to \infty\). (ii) Determine the exact upper bound on the refactored serial fraction \(S'\) required to achieve at least a <b>\(6\times\) speedup on \(N = 16\) cores</b>. (iii) At exactly this upper bound \(S'\), can the application ever reach \(10\times\) speedup with arbitrarily many cores?</div>
+<div class="idea"><span class="il">思路</span>代入 Amdahl 公式即可：\(S=0.20 \implies 2.50\times, 4.00\times, 5.00\times\)；反解 \(\frac{1}{S' + (1-S')/16} \ge 6\) 得 \(S' \le \frac{1}{9} \approx 11.11\%\)；极限为 \(1/(1/9) = 9\times &lt; 10\times\)，永不可达！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>By Amdahl's Law, \(\text{Speedup}(N) \le \dfrac{1}{S + (1 - S)/N}\).</p>
+<ol>
+  <li><b>With \(S = 0.20\):</b>
+    <ul>
+      <li>\(N = 4\): \(\text{Speedup}(4) = \dfrac{1}{0.20 + 0.80/4} = \dfrac{1}{0.40} = \mathbf{2.50\times}\).</li>
+      <li>\(N = 16\): \(\text{Speedup}(16) = \dfrac{1}{0.20 + 0.80/16} = \dfrac{1}{0.25} = \mathbf{4.00\times}\).</li>
+      <li>\(N \to \infty\): \(\lim_{N \to \infty}\text{Speedup}(N) = \dfrac{1}{0.20} = \mathbf{5.00\times}\).</li>
+    </ul>
+  </li>
+  <li><b>Required serial fraction upper bound \(S'\) for \(6\times\) speedup on \(N = 16\) cores:</b>
+    \[\frac{1}{S' + \frac{1 - S'}{16}} \ge 6 \iff \frac{15S' + 1}{16} \le \frac{1}{6} \iff 15S' \le \frac{16}{6} - 1 = \frac{5}{3} \iff S' \le \frac{5}{45} = \mathbf{\frac{1}{9} \approx 11.11\%}.\]
+    <em>Verification:</em> At \(S' = 1/9\) and \(N = 16\), \(S' + (1-S')/16 = 1/9 + (8/9)/16 = 1/9 + 1/18 = 3/18 = 1/6 \implies \text{Speedup} = 6.00\times\).
+  </li>
+  <li><b>Can \(10\times\) speedup ever be achieved at \(S' = 1/9\)?</b> <b>No.</b> Even with infinitely many cores (\(N \to \infty\)), the parallel portion time approaches 0, leaving the irreducible serial bound
+    \[\lim_{N \to \infty}\text{Speedup}(N) = \frac{1}{S'} = \frac{1}{1/9} = \mathbf{9\times} &lt; 10\times.\]
+    Achieving \(10\times\) speedup would strictly require \(S' &lt; 1/10 = 10\%\).
+  </li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 3 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> CPU 调度（SRTF / 抢占优先级 / RR）、指数平均、MLFQ 与 RMS/EDF <span class="pm">15 分 · 27 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 03 · Ch. 5</span>
+  <span class="tag">SRTF</span>
+  <span class="tag">Preemptive Priority</span>
+  <span class="tag">RR (q=3)</span>
+  <span class="tag">Exponential Averaging</span>
+  <span class="tag">MLFQ Aging &amp; RMS vs EDF</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\text{TAT} = CT - AT, \qquad \text{WT} = \text{TAT} - BT, \qquad \text{RT} = t_{\text{first\_run}} - AT\]</div>
+  <div class="fm">\[\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n, \qquad U = \sum_{i=1}^{n}\frac{t_i}{p_i}, \qquad U_{\text{RMS}}(n) = n(2^{1/n} - 1)\]</div>
+  <div class="lg">
+    <div><b>RT（响应时间）vs. WT（等待时间）</b>：非抢占算法中 \(RT = WT\)；但在 <b>SRTF / 抢占优先级 / RR</b> 等抢占算法中，进程首次上 CPU 后若再次被抢占，\(WT &gt; RT\)！</div>
+    <div><b>实时调度</b>：\(n=2\) 时 RMS 充分条件 \(U \le 2(\sqrt{2}-1) \approx 82.84\%\)（超过该界<b>未必失败，必须画调度验证</b>！）；单核 EDF 充要条件为 <b>\(U \le 100\%\)</b>。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="mt">必背法则 3 · 调度三大易错点</span>
+  ① <b>RR 时间片到期与新进程同时到达</b>：按 Silberschatz 约定与题干规则，<b>新到达进程先入就绪队列尾，刚用完时间片被抢占的进程后入队尾</b>！（本题 \(t=3\) 时 <code>P3</code> 到达且 <code>P1</code> 到期，队列为 <code>[P2, P3, P1]</code>；\(t=6\) 时 <code>P5</code> 到达且 <code>P2</code> 到期，队列为 <code>[P3, P1, P4, P5, P2]</code>！）<br>
+  ② <b>指数平均两边界</b>：\(\alpha = 0 \implies \tau_{n+1} = \tau_n\)（完全忽略新历史）；\(\alpha = 1 \implies \tau_{n+1} = t_n\)（只看最近一次实测突发）。<br>
+  ③ <b>MLFQ 饥饿治理</b>：短交互作业不断进入 \(Q_0\) 会让 \(Q_2\) 中的 CPU 密集作业永远挨饿；通过 <b>Aging（老化/周期性优先级提升 Priority Boost）</b>将久候作业升回高队列即可根治。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">综合题干</span>Five processes arrive at a single-core CPU (smaller priority number = <b>higher priority</b>, <code>1 = highest</code>). Tie-breaking: SRTF preempts only on strictly smaller remaining burst (ties by earlier \(AT\)); Preemptive Priority preempts only on strictly smaller priority number (ties by FCFS); Round Robin (\(q = 3\)) enqueues a newly arriving process <em>before</em> re-enqueueing a preempted process arriving at the same instant.</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Process</th><th class="num">Arrival Time (\(AT\))</th><th class="num">Burst Time (\(BT\))</th><th class="num">Priority (\(1=\text{highest}\))</th></tr></thead>
+  <tbody>
+    <tr><td><code>P1</code></td><td class="num">0</td><td class="num">7</td><td class="num">3</td></tr>
+    <tr><td><code>P2</code></td><td class="num">2</td><td class="num">4</td><td class="num">2</td></tr>
+    <tr><td><code>P3</code></td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
+    <tr><td><code>P4</code></td><td class="num">5</td><td class="num">6</td><td class="num">1</td></tr>
+    <tr><td><code>P5</code></td><td class="num">6</td><td class="num">3</td><td class="num">2</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>(a) 三大调度算法完整 Gantt 图（\(t = 0\) 至 \(22\)）[6 分]</h4>
+<div class="q"><span class="ql">问题</span>Draw the complete Gantt chart (marking every execution interval and transition timestamp from \(t = 0\) to \(t = 22\)) for: (i) SRTF (Preemptive SJF), (ii) Preemptive Priority Scheduling, and (iii) Round Robin (\(q = 3\)).</div>
+<div class="idea"><span class="il">思路</span>总工作量 \(7+4+2+6+3 = 22\)，全程无空闲。注意三个算法画出的 Gantt 图截然不同：SRTF 在 \(t=2\) 用 P2 抢 P1、\(t=3\) 用 P3 抢 P2；抢占优先级在 \(t=5\) 用最高优先级的 P4 抢 P2、把最低优先级的 P3 拖到最后 \(t=20\text{--}22\)；RR 则按时间片 \(q=3\) 严格维护 FIFO 就绪队列！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 278" width="760" height="278" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="278" fill="#fff"/>
+  <text x="380" y="21" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Problem 3(a): Exact Gantt Charts (t = 0 to 22; 1 unit = 29 px)</text>
+  <!-- Legend -->
+  <g font-size="11" font-weight="700">
+    <rect x="195" y="30" width="14" height="12" rx="2" fill="#dbeafe" stroke="#1d4ed8"/><text x="213" y="40" fill="#1d4ed8">P1</text>
+    <rect x="255" y="30" width="14" height="12" rx="2" fill="#dcfce7" stroke="#0f7a4a"/><text x="273" y="40" fill="#0f7a4a">P2</text>
+    <rect x="315" y="30" width="14" height="12" rx="2" fill="#fef3c7" stroke="#b45309"/><text x="333" y="40" fill="#8a5a00">P3</text>
+    <rect x="375" y="30" width="14" height="12" rx="2" fill="#fee2e2" stroke="#b42318"/><text x="393" y="40" fill="#b42318">P4</text>
+    <rect x="435" y="30" width="14" height="12" rx="2" fill="#ede9fe" stroke="#6d28d9"/><text x="453" y="40" fill="#6d28d9">P5</text>
+  </g>
+
+  <!-- Scale: x0 = 96, u = 29 => t=22 at 96+638 = 734 -->
+  <!-- Row 1: SRTF (y=58..92) -->
+  <text x="12" y="79" font-size="12" font-weight="700" fill="#1c2430">(i) SRTF</text>
+  <!-- [0-2]P1, [2-3]P2, [3-5]P3, [5-8]P2, [8-11]P5, [11-16]P1, [16-22]P4 -->
+  <rect x="96"  y="56" width="58"  height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="125" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="154" y="56" width="29"  height="34" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="168.5" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">P2</text>
+  <rect x="183" y="56" width="58"  height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="212" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">P3</text>
+  <rect x="241" y="56" width="87"  height="34" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="284.5" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">P2</text>
+  <rect x="328" y="56" width="87"  height="34" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/><text x="371.5" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">P5</text>
+  <rect x="415" y="56" width="145" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="487.5" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="560" y="56" width="174" height="34" fill="#fee2e2" stroke="#b42318" stroke-width="1.4"/><text x="647" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P4</text>
+  <g font-size="10.8" fill="#334155" text-anchor="middle">
+    <text x="96" y="104">0</text><text x="154" y="104">2</text><text x="183" y="104">3</text>
+    <text x="241" y="104">5</text><text x="328" y="104">8</text><text x="415" y="104">11</text>
+    <text x="560" y="104">16</text><text x="734" y="104">22</text>
+  </g>
+
+  <!-- Row 2: Preemptive Priority (y=130..164) -->
+  <text x="12" y="147" font-size="11.5" font-weight="700" fill="#1c2430">(ii) Preempt.</text>
+  <text x="12" y="161" font-size="11.5" font-weight="700" fill="#1c2430">Priority</text>
+  <!-- [0-2]P1, [2-5]P2, [5-11]P4, [11-12]P2, [12-15]P5, [15-20]P1, [20-22]P3 -->
+  <rect x="96"  y="130" width="58"  height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="125" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="154" y="130" width="87"  height="34" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="197.5" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">P2</text>
+  <rect x="241" y="130" width="174" height="34" fill="#fee2e2" stroke="#b42318" stroke-width="1.4"/><text x="328" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P4</text>
+  <rect x="415" y="130" width="29"  height="34" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="429.5" y="151" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">P2</text>
+  <rect x="444" y="130" width="87"  height="34" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/><text x="487.5" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">P5</text>
+  <rect x="531" y="130" width="145" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="603.5" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="676" y="130" width="58"  height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="705" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">P3</text>
+  <g font-size="10.8" fill="#334155" text-anchor="middle">
+    <text x="96" y="178">0</text><text x="154" y="178">2</text><text x="241" y="178">5</text>
+    <text x="415" y="178">11</text><text x="444" y="178">12</text><text x="531" y="178">15</text>
+    <text x="676" y="178">20</text><text x="734" y="178">22</text>
+  </g>
+
+  <!-- Row 3: RR (q=3) (y=204..238) -->
+  <text x="12" y="221" font-size="11.5" font-weight="700" fill="#1c2430">(iii) RR</text>
+  <text x="12" y="235" font-size="11.5" font-weight="700" fill="#1c2430">(q = 3)</text>
+  <!-- [0-3]P1, [3-6]P2, [6-8]P3, [8-11]P1, [11-14]P4, [14-17]P5, [17-18]P2, [18-19]P1, [19-22]P4 -->
+  <rect x="96"  y="204" width="87" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="139.5" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="183" y="204" width="87" height="34" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="226.5" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">P2</text>
+  <rect x="270" y="204" width="58" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/><text x="299"   y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">P3</text>
+  <rect x="328" y="204" width="87" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="371.5" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="415" y="204" width="87" height="34" fill="#fee2e2" stroke="#b42318" stroke-width="1.4"/><text x="458.5" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P4</text>
+  <rect x="502" y="204" width="87" height="34" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/><text x="545.5" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">P5</text>
+  <rect x="589" y="204" width="29" height="34" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="603.5" y="225" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">P2</text>
+  <rect x="618" y="204" width="29" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="632.5" y="225" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1d4ed8">P1</text>
+  <rect x="647" y="204" width="87" height="34" fill="#fee2e2" stroke="#b42318" stroke-width="1.4"/><text x="690.5" y="225" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P4</text>
+  <g font-size="10.8" fill="#334155" text-anchor="middle">
+    <text x="96" y="252">0</text><text x="183" y="252">3</text><text x="270" y="252">6</text>
+    <text x="328" y="252">8</text><text x="415" y="252">11</text><text x="502" y="252">14</text>
+    <text x="589" y="252">17</text><text x="618" y="252">18</text><text x="647" y="252">19</text>
+    <text x="734" y="252">22</text>
+  </g>
+</svg>
+<figcaption>图 3-1：Problem 3(a) 三种调度算法的精确 Gantt 图（SRTF、抢占优先级、RR \(q=3\)）。</figcaption>
+</figure>
+
+<ul>
+  <li><b>(i) SRTF:</b> <code>[0–2] P1</code> (rem 5) → <code>[2–3] P2</code> (4 &lt; 5, rem 3) → <code>[3–5] P3</code> (2 &lt; 3, finishes) → <code>[5–8] P2</code> (3 &lt; 5 &lt; 6; at \(t=6\), P5 arrives with rem 3 vs P2 rem 2, no preemption; finishes) → <code>[8–11] P5</code> (3 &lt; 5 &lt; 6, finishes) → <code>[11–16] P1</code> (5 &lt; 6, finishes) → <code>[16–22] P4</code> (finishes).</li>
+  <li><b>(ii) Preemptive Priority:</b> <code>[0–2] P1</code> (prio 3) → <code>[2–5] P2</code> (prio 2 &lt; 3; at \(t=3\), P3 prio 4 waits) → <code>[5–11] P4</code> (prio 1 preempts P2; at \(t=6\), P5 prio 2 waits; finishes) → <code>[11–12] P2</code> (prio 2, arrived at 2 before P5 at 6, finishes) → <code>[12–15] P5</code> (prio 2, finishes) → <code>[15–20] P1</code> (prio 3, finishes) → <code>[20–22] P3</code> (prio 4, finishes).</li>
+  <li><b>(iii) Round Robin (\(q = 3\)):</b>
+    <ul>
+      <li><code>[0–3] P1</code> (rem 4). At \(t=2\) P2 arrives; at \(t=3\) P3 arrives <em>before</em> P1 is re-enqueued → queue <code>[P2, P3, P1]</code>.</li>
+      <li><code>[3–6] P2</code> (rem 1). At \(t=5\) P4 arrives; at \(t=6\) P5 arrives <em>before</em> P2 is re-enqueued → queue <code>[P3, P1, P4, P5, P2]</code>.</li>
+      <li><code>[6–8] P3</code> (finishes in 2) → <code>[8–11] P1</code> (rem 1; re-enqueued behind P2) → <code>[11–14] P4</code> (rem 3; re-enqueued behind P1) → <code>[14–17] P5</code> (finishes) → <code>[17–18] P2</code> (finishes) → <code>[18–19] P1</code> (finishes) → <code>[19–22] P4</code> (finishes).</li>
+    </ul>
+  </li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 各进程 CT / TAT / WT / RT 与均值汇总 [3.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Compute \(CT\), \(TAT\), \(WT\), \(RT\) per process and average \(TAT\), \(WT\), \(RT\) for all three algorithms. Identify which minimizes average waiting time, why <code>P3</code> suffers under Preemptive Priority, and the RR quantum \(q\) trade-off.</div>
+<div class="idea"><span class="il">思路</span>逐行套用 \(TAT = CT - AT\)、\(WT = TAT - BT\)、\(RT = t_{\text{first}} - AT\)，检查 5 项和除以 5 是否精确吻合。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th>Proc (\(AT, BT\))</th>
+      <th class="num">SRTF (CT/TAT/WT/RT)</th>
+      <th class="num">Preempt. Prio (CT/TAT/WT/RT)</th>
+      <th class="num">RR \(q=3\) (CT/TAT/WT/RT)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>P1</code> (0, 7)</td><td class="num">16 / 16 / 9 / 0</td><td class="num">20 / 20 / 13 / 0</td><td class="num">19 / 19 / 12 / 0</td></tr>
+    <tr><td><code>P2</code> (2, 4)</td><td class="num">8 / 6 / 2 / 0</td><td class="num">12 / 10 / 6 / 0</td><td class="num">18 / 16 / 12 / 1</td></tr>
+    <tr><td><code>P3</code> (3, 2)</td><td class="num">5 / 2 / 0 / 0</td><td class="num">22 / 19 / 17 / 17</td><td class="num">8 / 5 / 3 / 3</td></tr>
+    <tr><td><code>P4</code> (5, 6)</td><td class="num">22 / 17 / 11 / 11</td><td class="num">11 / 6 / 0 / 0</td><td class="num">22 / 17 / 11 / 6</td></tr>
+    <tr><td><code>P5</code> (6, 3)</td><td class="num">11 / 5 / 2 / 2</td><td class="num">15 / 9 / 6 / 6</td><td class="num">17 / 11 / 8 / 8</td></tr>
+    <tr class="hl">
+      <td><b>Average</b></td>
+      <td class="num"><b>TAT=9.20, WT=4.80, RT=2.60</b></td>
+      <td class="num"><b>TAT=12.80, WT=8.40, RT=4.60</b></td>
+      <td class="num"><b>TAT=13.60, WT=9.20, RT=3.60</b></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>Minimum average waiting time:</b> <b>SRTF</b> achieves the provably optimal minimum average waiting time (\(\mathbf{4.80}\)) and average turnaround time (\(\mathbf{9.20}\)) by always running the job with the smallest remaining CPU burst.</li>
+  <li><b>Why <code>P3</code> suffers under Preemptive Priority:</b> Although <code>P3</code> has the shortest burst (2 units), it holds the lowest priority (4), so every higher-priority job (<code>P1, P2, P4, P5</code>) executes ahead of it, inflating its waiting and response time to <b>17 units</b> (illustrating how static priority can cause <b>starvation</b>).</li>
+  <li><b>RR quantum \(q\) trade-off:</b> If \(q\) is too <em>small</em>, frequent context switches dominate CPU time (high overhead); if \(q\) is too <em>large</em>, RR degenerates into FCFS with poor interactive response times. Rule of thumb: 80% of CPU bursts should be shorter than \(q\) (typically \(10\text{--}100\text{ ms}\)), and \(q \gg t_{\text{cs}}\).</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) SJF 指数平均预测与 \(\alpha = 0, 1\) 边界 [2 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) Given \(\tau_0 = 12\text{ ms}\), \(\alpha = 0.5\), and observed bursts \(t_0 = 8, t_1 = 14, t_2 = 6, t_3 = 12\text{ ms}\), compute \(\tau_1, \tau_2, \tau_3, \tau_4\). (ii) Explain boundary cases \(\alpha = 0\) and \(\alpha = 1\).</div>
+<div class="idea"><span class="il">思路</span>逐步套用 \(\tau_{n+1} = 0.5 t_n + 0.5 \tau_n\)：\(10.0 \to 12.0 \to 9.0 \to 10.5\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Exponential averaging predictions (\(\alpha = 0.5\)):</b></p>
+<ul>
+  <li>\(\tau_1 = 0.5(8) + 0.5(12) = \mathbf{10.0\text{ ms}}\)</li>
+  <li>\(\tau_2 = 0.5(14) + 0.5(10.0) = \mathbf{12.0\text{ ms}}\)</li>
+  <li>\(\tau_3 = 0.5(6) + 0.5(12.0) = \mathbf{9.0\text{ ms}}\)</li>
+  <li>\(\tau_4 = 0.5(12) + 0.5(9.0) = \mathbf{10.5\text{ ms}}\)</li>
+</ul>
+<p><b>(ii) Boundary cases:</b> When <b>\(\alpha = 0\)</b>, \(\tau_{n+1} = \tau_n = \tau_0\) forever—recent execution history has zero effect and the estimate never adapts. When <b>\(\alpha = 1\)</b>, \(\tau_{n+1} = t_n\)—only the most recent actual CPU burst matters, ignoring all older history and making predictions overly sensitive to transient spikes.</p>
+</div>
+</div>
+
+<h4>(d) MLFQ 队列饥饿与 Aging 机制 [1.5 分]</h4>
+<div class="q"><span class="ql">问题</span>In a three-level MLFQ (\(Q_0 \to Q_1 \to Q_2\)), explain how starvation can occur in \(Q_2\) and how <em>aging</em> (or periodic priority boost) prevents starvation without sacrificing interactive responsiveness.</div>
+<div class="idea"><span class="il">思路</span>高优先级 \(Q_0, Q_1\) 不断涌入短交互作业 → 低优先级 \(Q_2\) 的长作业永无出头之日；老化/周期提升让久候进程重返高队列拿到时间片，随后若仍为 CPU 密集型会迅速再次降级，不影响短交互作业响应。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>Because a strict-priority MLFQ always dispatches from \(Q_0\) before \(Q_1\), and \(Q_1\) before \(Q_2\), a continuous stream of newly arriving short or I/O-bound interactive jobs in \(Q_0\) and \(Q_1\) can permanently prevent CPU-bound processes demoted to \(Q_2\) from receiving any CPU time (<b>starvation</b>). <b>Aging</b> resolves this by gradually promoting any process that waits longer than a threshold in a lower queue up to a higher-priority queue—or via a <b>periodic priority boost</b> moving all jobs back to \(Q_0\) every period \(S\). Interactive responsiveness is preserved because promoted CPU-bound jobs execute for at most one short quantum in \(Q_0\) before being demoted again, while genuine interactive jobs remain in \(Q_0\) by blocking for I/O before their quantum expires.</p>
+</div>
+</div>
+
+<h4>(e) 硬实时调度 RMS vs. EDF 全超周期 \([0, 120]\text{ ms}\) 判定 [2 分]</h4>
+<div class="q"><span class="ql">问题</span>Two periodic tasks: \(T_1(p_1 = 40\text{ ms}, t_1 = 20\text{ ms})\) and \(T_2(p_2 = 60\text{ ms}, t_2 = 25\text{ ms})\). Compute \(U\), compare with RMS and EDF utilization bounds, and trace exact intervals over \([0, 120]\text{ ms}\) to determine schedulability under both RMS and EDF.</div>
+<div class="idea"><span class="il">思路</span>\(U = 20/40 + 25/60 = 11/12 \approx 91.67\%\)。RMS 界 82.84% 且实测 \(T_2\) 在 \(t=60\) 还剩 5 ms 没跑完（<b>违约！</b>）；EDF 因 \(U \le 100\%\) 且在 \(t=40\) 时 \(T_2\) 截止期 60 &lt; \(T_1\) 截止期 80 不抢占，整个超周期 \([0,120]\) 全部准时完成还剩 10 ms 空闲！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 198" width="760" height="198" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="198" fill="#fff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Problem 3(e): RMS (Misses T2 Deadline at t=60!) vs. EDF (Schedulable over [0, 120] ms)</text>
+  <!-- x0=84, scale: 5.4px per ms => 120ms = 648px => x_end = 732 -->
+  <!-- Row 1: RMS y=46..78 -->
+  <text x="12" y="66" font-size="12" font-weight="700" fill="#b42318">RMS</text>
+  <rect x="84"  y="46" width="108" height="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="138" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">T1 (20)</text>
+  <rect x="192" y="46" width="108" height="32" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="246" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">T2 (20/25)</text>
+  <rect x="300" y="46" width="108" height="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="354" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">T1 (20)</text>
+  <!-- Miss marker at t=60 => x=408 -->
+  <line x1="408" y1="36" x2="408" y2="92" stroke="#b42318" stroke-width="2.4" stroke-dasharray="4,2"/>
+  <rect x="412" y="46" width="142" height="32" fill="#fef3f2" stroke="#b42318" stroke-dasharray="4,3"/>
+  <text x="483" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">MISS! T2 needs 5 ms more</text>
+  <g font-size="10.5" fill="#334155" text-anchor="middle">
+    <text x="84" y="92">0</text><text x="192" y="92">20</text><text x="300" y="92">40</text>
+    <text x="408" y="102" fill="#b42318" font-weight="700">60 (D2!)</text>
+  </g>
+
+  <!-- Row 2: EDF y=122..154 -->
+  <text x="12" y="142" font-size="12" font-weight="700" fill="#0f7a4a">EDF</text>
+  <!-- [0-20]T1, [20-45]T2, [45-65]T1, [65-80]T2, [80-100]T1, [100-110]T2, [110-120]IDLE -->
+  <rect x="84"  y="122" width="108" height="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="138" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">T1 (d=40)</text>
+  <rect x="192" y="122" width="135" height="32" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="259.5" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">T2 (d=60, 25)</text>
+  <rect x="327" y="122" width="108" height="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="381" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">T1 (d=80)</text>
+  <rect x="435" y="122" width="81"  height="32" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="475.5" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">T2 (15)</text>
+  <rect x="516" y="122" width="108" height="32" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4"/><text x="570" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">T1 (d=120)</text>
+  <rect x="624" y="122" width="54"  height="32" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.4"/><text x="651" y="142" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f7a4a">T2(10)</text>
+  <rect x="678" y="122" width="54"  height="32" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/><text x="705" y="142" text-anchor="middle" font-size="10.5" fill="#64748b">IDLE</text>
+  <g font-size="10.5" fill="#334155" text-anchor="middle">
+    <text x="84" y="169">0</text><text x="192" y="169">20</text><text x="327" y="169">45</text>
+    <text x="435" y="169">65</text><text x="516" y="169">80</text><text x="624" y="169">100</text>
+    <text x="678" y="169">110</text><text x="732" y="169">120</text>
+  </g>
+  <text x="380" y="188" text-anchor="middle" font-size="11" fill="#0f7a4a" font-weight="600">At t=40, T2's deadline (60) &lt; T1's new deadline (80), so EDF does NOT preempt T2 — all deadlines met!</text>
+</svg>
+<figcaption>图 3-2：超周期 \([0, 120]\text{ ms}\) 内的 RMS 与 EDF 调度对比。</figcaption>
+</figure>
+
+<ul>
+  <li><b>CPU Utilization:</b> \(U = \dfrac{20}{40} + \dfrac{25}{60} = 0.50 + 0.4167 = \dfrac{11}{12} \approx \mathbf{91.67\%}\).</li>
+  <li><b>RMS verdict — NOT schedulable:</b> The Liu–Layland sufficient bound for \(n = 2\) is \(2(2^{1/2} - 1) \approx \mathbf{82.84\%}\). Because \(U = 91.67\% &gt; 82.84\%\), schedulability is not guaranteed and we trace exact intervals with fixed priority \(T_1 &gt; T_2\) (since \(p_1 = 40 &lt; p_2 = 60\)):
+    <ul>
+      <li><code>[0, 20]</code>: \(T_1\) completes job 1 (deadline 40).</li>
+      <li><code>[20, 40]</code>: \(T_2\) runs for 20 ms (5 ms remaining).</li>
+      <li><code>[40, 60]</code>: \(T_1\)'s second job arrives at \(t = 40\), preempts \(T_2\), and executes until \(t = 60\).</li>
+      <li>At <b>\(t = 60\text{ ms}\)</b>, \(T_2\)'s first deadline arrives with <b>5 ms still unfinished</b> → <b>RMS misses \(T_2\)'s deadline!</b></li>
+    </ul>
+  </li>
+  <li><b>EDF verdict — SCHEDULABLE:</b> For preemptive single-core EDF, \(U \le 100\%\) is both necessary and sufficient, and \(91.67\% \le 100\%\). Tracing the hyperperiod \(\operatorname{lcm}(40, 60) = 120\text{ ms}\):
+    <code>[0, 20] T1</code> (\(d=40\), done) → <code>[20, 45] T2</code> (\(d=60 &lt; 80\), NOT preempted at \(t=40\), done at \(45 \le 60\)) → <code>[45, 65] T1</code> (\(d=80\), done at \(65 \le 80\)) → <code>[65, 80] T2</code> (\(d=120\), 15 ms done) → <code>[80, 100] T1</code> (\(d=120\), done at \(100 \le 120\)) → <code>[100, 110] T2</code> (remaining 10 ms done at \(110 \le 120\)) → <code>[110, 120] IDLE</code>. (Not preempting \(T_2\) on the \(d=120\) tie at \(t=80\) also completes both by \(t=110\).) <b>Every deadline is met!</b></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 4 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 临界区证明、原子 CAS/ABA 问题、自旋锁与互斥锁/信号量 <span class="pm">13 分 · 23 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04 · Ch. 6</span>
+  <span class="tag">Critical Section Proofs</span>
+  <span class="tag">CAS Spinlock</span>
+  <span class="tag">ABA Problem &amp; Tagged Pointer</span>
+  <span class="tag">Spinlock vs Mutex vs Semaphore</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="mt">必背法则 4 · 临界区三性质、ABA 漏洞与锁选型黄金准则</span>
+  ① <b>缺 <code>turn</code> 双标志协议</b>：先置标志再等待（<code>flag[i]=true; while(flag[j]);</code>）<b>满足互斥</b>，但两人同时置 <code>true</code> 后<b>互相干等死锁（违反 Progress 与 Bounded Waiting）</b>；若把两行颠倒（先查再置），则两人同时看到 <code>false</code> 一起闯入临界区，直接<b>破坏 Mutual Exclusion</b>！<br>
+  ② <b>ABA 问题</b>：CAS 只比对「当前值是否等于期望值 <code>A</code>」，却不知其间已历经 <b><code>A → B → A</code></b>（如无锁栈节点 <code>A</code> 被弹出、释放、复用再压栈，但 <code>A-&gt;next</code> 已变！）；解法为 <b>Tagged Pointer（指针 + 单调递增版本号，用双字 DWCAS 原子比对）</b>。<br>
+  ③ <b>Spinlock 单核 vs 多核</b>：单核上自旋白烧时间片且阻止持锁者运行；多核上持锁者在别核并发执行，只要临界区耗时 <b>\(&lt; 2 t_{\text{cs}}\)</b>（两次上下文切换开销），自旋锁就比阻塞互斥锁更快！<br>
+  ④ <b>Mutex（严格所有权！）vs Semaphore（无所有权！）</b>：Mutex 只能由<b>加锁线程亲自解锁</b>（因而内核知道持锁者，可实施 <b>Priority Inheritance</b>）；Semaphore 任意线程皆可 <code>signal()</code>，适合跨线程事件通知与资源池计数！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 缺 <code>turn</code> 双标志软件锁的临界区三性质形式化证伪 [4 分]</h4>
+<div class="q"><span class="ql">问题</span>Two processes \(P_0, P_1\) share <code>bool flag[2]</code> (initialized to <code>false</code>, no <code>turn</code> variable):
+<pre><code>flag[i] = true;                 <span class="c">// Line 1</span>
+while (flag[j]) ;               <span class="c">// Line 2 (busy wait)</span>
+/* critical section */
+flag[i] = false;                <span class="c">// Line 3</span></code></pre>
+Assume sequential consistency. (i) Formally prove or disprove <em>Mutual Exclusion</em>, <em>Progress</em>, and <em>Bounded Waiting</em> (giving an explicit interleaving for any violated property). (ii) If Line 1 and Line 2 are swapped, which requirement is violated? Demonstrate with an interleaving.</div>
+<div class="idea"><span class="il">思路</span>(i) 互斥用反证法（利用顺序一致性与操作偏序）；Progress 用「\(P_0\) 执行 Line 1 → 切换 → \(P_1\) 执行 Line 1」立刻导出死锁；Bounded Waiting 因饥饿/死锁自然不满足。(ii) 调换两行后，两人都在 Line 1 看到 <code>false</code>，双双进入临界区！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Evaluation of the original protocol (under sequential consistency):</b></p>
+<ul>
+  <li><b>Mutual Exclusion — SATISFIED (Proof by contradiction):</b> Suppose both \(P_0\) and \(P_1\) are in the critical section (CS) simultaneously. To enter CS, \(P_0\) must have set <code>flag[0] = true</code> before reading <code>flag[1] == false</code>, and \(P_1\) must have set <code>flag[1] = true</code> before reading <code>flag[0] == false</code>. Under sequential consistency, one of the two writes occurred first; without loss of generality, suppose \(P_0\)'s write <code>flag[0] = true</code> preceded \(P_1\)'s write <code>flag[1] = true</code>. Because \(P_0\) keeps <code>flag[0] == true</code> until leaving CS, \(P_1\)'s subsequent read of <code>flag[0]</code> must observe <code>true</code>, contradicting that \(P_1\) exited its <code>while</code> loop and entered CS. Hence mutual exclusion holds.</li>
+  <li><b>Progress — VIOLATED (Deadlock counterexample):</b> Consider the interleaving:
+    <ol>
+      <li>\(P_0\) executes Line 1: <code>flag[0] = true</code>.</li>
+      <li>Context switch to \(P_1\); \(P_1\) executes Line 1: <code>flag[1] = true</code>.</li>
+      <li>\(P_0\) evaluates Line 2: sees <code>flag[1] == true</code> → spins forever.</li>
+      <li>\(P_1\) evaluates Line 2: sees <code>flag[0] == true</code> → spins forever.</li>
+    </ol>
+    Neither process is inside CS, both wish to enter, yet selection of who enters next is postponed indefinitely (deadlock). Adding Peterson's tie-breaker <code>turn = j</code> is required to break this symmetry.
+  </li>
+  <li><b>Bounded Waiting — VIOLATED:</b> In the same interleaving above, once \(P_0\) requests entry it never enters CS (waiting time is unbounded/infinite).</li>
+</ul>
+<p><b>(ii) Swapping Line 1 and Line 2 (<code>while (flag[j]); flag[i] = true;</code>):</b></p>
+<p><b>Mutual Exclusion is VIOLATED.</b> Concrete interleaving: (1) \(P_0\) checks <code>while (flag[1])</code>, observes <code>false</code>, and exits the loop; (2) before \(P_0\) executes <code>flag[0] = true</code>, a context switch occurs to \(P_1\); (3) \(P_1\) checks <code>while (flag[0])</code>, also observes <code>false</code>, sets <code>flag[1] = true</code>, and enters CS; (4) \(P_0\) resumes, sets <code>flag[0] = true</code>, and enters CS simultaneously with \(P_1\).</p>
+</div>
+</div>
+
+<h4>(b) 原子 CAS 自旋锁、ABA 问题与版本号指针修复 [4 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) Using <code>int lock = 0;</code> and <code>compare_and_swap(&amp;lock, 0, 1)</code>, write <code>acquire()</code> and <code>release()</code> and state whether bounded waiting holds. (ii) Explain the <b>ABA problem</b> on a lock-free stack whose top initially points to node <code>A</code>, and explain how <em>tagged pointers (version counters)</em> resolve it.</div>
+<div class="idea"><span class="il">思路</span>(i) <code>while (compare_and_swap(&amp;lock, 0, 1) != 0) ;</code>，不满足有限等待；(ii) 写清栈 <code>A → B → C</code> 中 T1 读出 <code>old_top=A, next=B</code> 后暂停，T2 弹 A、弹 B、复压 A（此时 <code>A-&gt;next = C</code>），T1 醒来 CAS 误判成功导致栈指向已被释放的 <code>B</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Basic CAS Spinlock:</b></p>
+<pre><code>void acquire(int *lock) {
+    while (compare_and_swap(lock, 0, 1) != 0)
+        ;   // busy wait until lock transitions atomically 0 -&gt; 1
+}
+void release(int *lock) {
+    *lock = 0;   // atomic store with release barrier
+}</code></pre>
+<p><b>Bounded waiting:</b> <b>NOT guaranteed.</b> Because CAS arbitrates purely by timing/cache-coherence luck, an unlucky waiting thread can repeatedly lose the CAS race to newly arriving threads and starve indefinitely.</p>
+
+<p><b>(ii) The ABA Problem &amp; Tagged-Pointer Fix:</b></p>
+<p>Suppose a lock-free stack initially has <code>top -&gt; A -&gt; B -&gt; C</code>, and <code>pop()</code> reads <code>old = top</code>, reads <code>next = old-&gt;next</code>, and executes <code>CAS(&amp;top, old, next)</code>:</p>
+<ol>
+  <li><b>Thread T1</b> begins <code>pop()</code>: reads <code>old = A</code> and <code>next = B</code>, then is preempted right before executing <code>CAS(&amp;top, A, B)</code>.</li>
+  <li><b>Thread T2</b> pops <code>A</code> (stack becomes <code>B -&gt; C</code>), pops and frees <code>B</code> (stack becomes <code>C</code>), and pushes <code>A</code> back (or allocates a new node reused at the exact memory address <code>A</code>), leaving <code>top -&gt; A -&gt; C</code>.</li>
+  <li><b>Thread T1</b> resumes and runs <code>CAS(&amp;top, A, B)</code>. Because <code>top</code> still holds address <code>A</code>, <b>CAS mistakenly succeeds</b> and sets <code>top = B</code>—pointing the stack head to the <b>already freed/corrupted node <code>B</code></b> and losing <code>C</code>!</li>
+</ol>
+<p><b>Resolution via Tagged Pointers (Version Counters):</b> Pair every pointer with a monotonically increasing version tag <code>(ptr, version)</code> and update both atomically via double-width CAS (DWCAS / <code>cmpxchg16b</code>) or unused upper pointer bits. Now T1 reads <code>(A, v=1)</code>; after T2 pops and re-pushes <code>A</code>, <code>top</code> holds <code>(A, v=3)</code>. T1's <code>CAS(&amp;top, (A, 1), (B, 2))</code> sees \(3 \ne 1\) and <b>cleanly fails</b>, forcing T1 to retry with fresh stack state.</p>
+</div>
+</div>
+
+<h4>(c) 自旋锁在单核 vs. 多核上的性能本质与定量阈值 [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Explain why a spinlock wastes CPU cycles on a <b>single-core</b> processor yet can outperform a blocking mutex on a <b>multicore</b> processor for very short critical sections. State the quantitative rule-of-thumb relating critical-section duration to context-switch time \(t_{\text{cs}}\).</div>
+<div class="idea"><span class="il">思路</span>单核无法并行，自旋者在持锁者之前霸占 CPU 纯浪费时间片；多核持锁者在另一核运行，若持锁等待时间 \(&lt; 2 t_{\text{cs}}\)（免去睡前切出 + 醒后切入两次上下文切换），自旋胜出！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>Single-core penalty:</b> On a single core, only one thread runs at a time. If Thread B spins waiting for a lock held by Thread A, Thread A <b>cannot execute to release the lock</b> until Thread B burns its entire scheduling quantum and is preempted. Spinning therefore produces 100% wasted CPU cycles (and can even deadlock under strict fixed-priority scheduling if B has higher priority than A!).</li>
+  <li><b>Multicore advantage:</b> On a multicore CPU, Thread A executes its critical section <b>concurrently on another core</b> while Thread B spins. Blocking a thread on a mutex requires <b>two context switches</b> (putting B to sleep + waking and redispatching B later), plus cache/TLB disruption.</li>
+  <li><b>Quantitative rule-of-thumb:</b> A spinlock outperforms a blocking lock on a multicore system whenever the expected lock-hold (critical-section) duration is <b>strictly less than two context-switch times</b> (\(t_{\text{hold}} &lt; 2\,t_{\text{cs}}\)).</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) Mutex vs. Binary Semaphore vs. Counting Semaphore [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Contrast a <em>mutex lock</em>, a <em>binary semaphore</em>, and a <em>counting semaphore</em> along three dimensions: lock ownership, cross-thread signaling / resource-pool counting, and priority inheritance. Give one concrete scenario where a semaphore is natural and a mutex is inappropriate.</div>
+<div class="idea"><span class="il">思路</span>表格式三维度对比，最核心的考点是 <b>Ownership（所有权）</b>——没有所有权就无法对持锁者实施优先级继承，但恰恰因为没有所有权才能跨线程唤醒！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead><tr><th>Dimension</th><th>Mutex Lock</th><th>Binary Semaphore (\(\{0,1\}\))</th><th>Counting Semaphore (\(\mathbb{Z}\))</th></tr></thead>
+  <tbody>
+    <tr><td><b>Lock ownership</b></td><td><b>Strict ownership:</b> only the thread that called <code>acquire()</code> may call <code>release()</code>.</td><td><b>No ownership:</b> any thread can execute <code>signal()</code> regardless of who called <code>wait()</code>.</td><td><b>No ownership:</b> any thread can increment (<code>signal</code>) or decrement (<code>wait</code>).</td></tr>
+    <tr><td><b>Signaling &amp; counting</b></td><td>Strictly for mutual exclusion of a single critical section; cannot count resources or signal across threads safely.</td><td>Supports both mutual exclusion and <b>cross-thread event signaling</b> (e.g., <code>init=0</code>).</td><td>Manages a <b>pool of \(N\) identical resources</b> (e.g., \(N\) buffer slots or DB connections) and event counting.</td></tr>
+    <tr><td><b>Priority inheritance</b></td><td><b>Supported:</b> because the OS knows the exact owner thread, it can temporarily boost the owner's priority to prevent priority inversion.</td><td><b>Not generally supported:</b> without a single defined owner, the kernel does not know which thread will call <code>signal()</code>.</td><td><b>Not supported</b> for the same lack-of-ownership reason.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Concrete scenario where a semaphore is required (mutex inappropriate):</b> Enforcing execution ordering so that statement <code>A</code> in Thread \(T_1\) strictly precedes statement <code>B</code> in Thread \(T_2\) using a semaphore <code>synch = 0</code> (\(T_1\) runs <code>A; signal(synch);</code> while \(T_2\) runs <code>wait(synch); B;</code>), or controlling access to a pool of 4 identical I/O channels (<code>counting semaphore = 4</code>). A mutex cannot be locked by \(T_2\) and unlocked by \(T_1\) due to ownership enforcement, nor can it track 4 concurrent slots.</p>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 5 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 读者写者管程（写者优先 + FIFO 公平）与 Mesa/Hoare 语义 <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04 · Ch. 6 &amp; 7.1</span>
+  <span class="tag">Readers–Writers Monitor</span>
+  <span class="tag">FIFO Ticket Fairness</span>
+  <span class="tag">Mesa vs Hoare Semantics</span>
+  <span class="tag">Stolen &amp; Spurious Wake-Up</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="mt">必背法则 5 · 管程条件变量与 Mesa vs. Hoare 死穴</span>
+  ① <b>管程（Monitor）保证同一时刻至多 1 个线程在管程内部执行</b>；条件变量（Condition Variable）<b>无计数器记忆</b>——若无人等待时调用 <code>x.signal()</code>，该信号直接<b>空操作消失</b>（区别于信号量的 <code>signal(S)</code> 会自增 <code>S.value</code>！）。<br>
+  ② <b>Mesa 语义（Signal-and-Continue，POSIX/Java/C++ 现实标准）</b>：唤醒方继续持有管程锁直到退出，被唤醒方只进入入口队列排队——中途可能被<b>插队线程（Barger）偷走条件</b>或遭遇 <b>Spurious Wake-up（虚假唤醒）</b>，因此必须死守 <b><code>while (!cond) wait();</code></b>！<br>
+  ③ <b>Hoare 语义（Signal-and-Wait，理论模型）</b>：唤醒方立刻交出管程锁并挂起，被唤醒方立即无缝接管执行，条件百分百仍为真，故允许写 <code>if (!cond) wait();</code>。<br>
+  ④ <b>写者优先 vs. 完全无饥饿</b>：写者优先让 <code>start_read()</code> 见到 <code>waiting_writers &gt; 0</code> 就等待，能消除写者饥饿，但连续写者仍会<b>饿死读者</b>；引入 <b>FIFO 取号（<code>next_ticket / now_serving</code>）</b>且让读者进场后立刻放行下一个同批读者，既保持并发读，又严格实现<b>读写双无饥饿</b>！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">题干</span>Consider the classical <b>Readers–Writers problem</b>, in which multiple reader threads may access a shared database concurrently, whereas a writer thread requires exclusive access.</div>
+
+<h4>(a) Mesa 语义下的写者优先 Readers–Writers 管程 [5 分]</h4>
+<div class="q"><span class="ql">问题</span>Design a complete, deadlock-free <b>Writer-Preference Readers–Writers Monitor</b> under <b>Mesa (signal-and-continue)</b> semantics. Declare all state variables and condition variables (<code>can_read</code>, <code>can_write</code>), and write <code>start_read()</code>, <code>end_read()</code>, <code>start_write()</code>, and <code>end_write()</code> so that once a writer waits, no newly arriving reader may enter ahead of it.</div>
+<div class="idea"><span class="il">思路</span>三个状态变量 <code>active_readers, active_writers, waiting_writers</code> + 两个条件变量 <code>can_read, can_write</code>。核心精髓：<code>start_read()</code> 检查 <code>while (active_writers &gt; 0 || waiting_writers &gt; 0)</code>；<code>start_write()</code> 先 <code>waiting_writers++</code> 再 <code>while (active_readers &gt; 0 || active_writers &gt; 0)</code>，醒来后再 <code>waiting_writers--</code> 与 <code>active_writers = 1</code>；<code>end_write()</code> 优先 <code>can_write.signal()</code>，无等待写者时才 <code>can_read.broadcast()</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<pre><code>monitor ReadersWriters_WriterPref {
+    int active_readers  = 0;
+    int active_writers  = 0;     <span class="c">// 0 or 1</span>
+    int waiting_writers = 0;
+    condition can_read, can_write;
+
+    void <b>start_read()</b> {
+        <b>while</b> (active_writers &gt; 0 || waiting_writers &gt; 0)
+            can_read.wait();
+        active_readers++;
+    }
+
+    void <b>end_read()</b> {
+        active_readers--;
+        if (active_readers == 0 &amp;&amp; waiting_writers &gt; 0)
+            can_write.signal();
+    }
+
+    void <b>start_write()</b> {
+        waiting_writers++;
+        <b>while</b> (active_readers &gt; 0 || active_writers &gt; 0)
+            can_write.wait();
+        waiting_writers--;
+        active_writers = 1;
+    }
+
+    void <b>end_write()</b> {
+        active_writers = 0;
+        if (waiting_writers &gt; 0)
+            can_write.signal();   <span class="c">// strict writer preference</span>
+        else
+            can_read.broadcast(); <span class="c">// wake ALL queued readers</span>
+    }
+}</code></pre>
+<p><b>Correctness &amp; Deadlock-Freedom:</b> Mutual exclusion holds because a writer enters only when <code>active_readers == 0 &amp;&amp; active_writers == 0</code>, and readers enter only when <code>active_writers == 0</code>. Writer preference holds because any waiting writer sets <code>waiting_writers &gt; 0</code>, blocking all new readers in <code>start_read()</code>. Deadlock cannot occur because whenever the last active reader calls <code>end_read()</code> or an active writer calls <code>end_write()</code>, a waiting writer is signaled if <code>waiting_writers &gt; 0</code>, otherwise all waiting readers are broadcast-woken.</p>
+</div>
+</div>
+
+<h4>(b) 读者饥饿剖析与 FIFO Ticket 无饥饿公平升级 [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Explain why the strict Writer-Preference monitor in (a) can still suffer from <b>reader starvation</b> under a continuous stream of writers, and show how to modify it (e.g., via FIFO tickets <code>next_ticket</code> and <code>now_serving</code> while preserving concurrent reader execution) to be both deadlock-free and starvation-free for both readers and writers under Mesa semantics.</div>
+<div class="idea"><span class="il">思路</span>写者源源不断到达 → <code>waiting_writers</code> 永远 &gt; 0 → <code>end_write()</code> 每次都只唤醒下一个写者，<code>can_read.broadcast()</code> 永远不执行，读者饥饿！用 FIFO 取号法：读者等到自己的号且无活跃写者时进场并<b>立刻 <code>now_serving++</code></b>（让后面紧挨着的同批读者也并发进场！）；写者等到自己的号且无活跃读写者才进场，写完再 <code>now_serving++</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Why reader starvation occurs in (a):</b> If new writers keep arriving before the current writer finishes, <code>waiting_writers</code> remains strictly positive indefinitely. Every <code>end_write()</code> takes the <code>if (waiting_writers &gt; 0)</code> branch and wakes another writer, while waiting readers stay blocked on <code>can_read</code> forever.</p>
+<p><b>Deadlock-Free &amp; Starvation-Free FIFO Ticket Monitor (Mesa-Safe):</b></p>
+<pre><code>monitor FairReadersWriters {
+    int active_readers = 0, active_writers = 0;
+    unsigned long next_ticket = 0, now_serving = 0;
+    condition turn_cv;
+
+    void <b>start_read()</b> {
+        unsigned long my_ticket = next_ticket++;
+        <b>while</b> (my_ticket != now_serving || active_writers &gt; 0)
+            turn_cv.wait();
+        active_readers++;
+        now_serving++;            <span class="c">// immediately admit adjacent queued readers!</span>
+        turn_cv.broadcast();
+    }
+    void <b>end_read()</b> {
+        active_readers--;
+        if (active_readers == 0)
+            turn_cv.broadcast();  <span class="c">// wake next queued writer if waiting</span>
+    }
+    void <b>start_write()</b> {
+        unsigned long my_ticket = next_ticket++;
+        <b>while</b> (my_ticket != now_serving || active_readers &gt; 0 || active_writers &gt; 0)
+            turn_cv.wait();
+        active_writers = 1;       <span class="c">// holds now_serving until write finishes</span>
+    }
+    void <b>end_write()</b> {
+        active_writers = 0;
+        now_serving++;
+        turn_cv.broadcast();
+    }
+}</code></pre>
+<p><b>Why it guarantees both fairness and concurrent reading:</b> Every thread receives a strictly ordered FIFO ticket, so neither readers nor writers can be bypassed indefinitely (<b>bounded waiting / starvation-freedom</b>). When consecutive readers hold adjacent tickets (e.g., 0, 1, 2), each reader increments <code>now_serving</code> upon entry and broadcasts, admitting all consecutive readers concurrently; once a writer holds ticket 3, it waits for <code>active_readers == 0</code> while holding <code>now_serving == 3</code>, preventing later readers (ticket 4+) from barging ahead of it.</p>
+</div>
+</div>
+
+<h4>(c) Mesa vs. Hoare 语义与三写者 Stolen Wake-up 并发写破坏追踪 [3 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) Explain precisely why <b>Mesa (signal-and-continue)</b> semantics requires <code>while (!cond) wait();</code> whereas <b>Hoare (signal-and-wait)</b> semantics allows <code>if (!cond) wait();</code>. (ii) If <code>while</code> is replaced by <code>if</code> inside <code>start_write()</code> of part (a), trace a concrete <b>stolen wake-up</b> interleaving involving three writers (<code>W1, W2, W3</code>) proving that two writers can enter the database simultaneously.</div>
+<div class="idea"><span class="il">思路</span>画清 <code>W1</code> 写完发信号唤醒 <code>W2</code> 并退锁 → <code>W3</code> 抢在 <code>W2</code> 重新拿到管程锁前「插队」进场把 <code>active_writers</code> 设为 1 → <code>W2</code> 醒来若用 <code>if</code> 不复检条件，直接把 <code>active_writers</code> 覆写/进入写区，与 <code>W3</code> <b>同时写数据库导致数据毁损</b>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Mesa vs. Hoare semantics:</b></p>
+<ul>
+  <li>Under <b>Hoare (signal-and-wait)</b> semantics, calling <code>x.signal()</code> immediately suspends the signaling thread and atomically transfers monitor ownership directly to the awakened thread. No intervening thread can enter the monitor, so the predicate established by the signaler is guaranteed still true when the waiter resumes—making <code>if (!cond) wait();</code> safe.</li>
+  <li>Under <b>Mesa (signal-and-continue)</b> semantics, calling <code>x.signal()</code> merely moves the waiting thread from the condition queue into the monitor's ready/entry queue while the signaler continues holding the lock until it exits. Between the signaler's exit and the awakened thread's lock reacquisition, a <b>newly arriving barging thread</b> can enter the monitor first and invalidate the condition—making <b><code>while (!cond) wait();</code> mandatory</b> to re-test the invariant upon waking.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 760 218" width="760" height="218" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="218" fill="#fff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Problem 5(c)(ii): Mesa Stolen Wake-Up Trace (Why "if" Causes Concurrent Writers!)</text>
+  <!-- Timeline lanes -->
+  <text x="16" y="64"  font-size="12.5" font-weight="700" fill="#1d4ed8">W1</text>
+  <text x="16" y="122" font-size="12.5" font-weight="700" fill="#b42318">W2</text>
+  <text x="16" y="180" font-size="12.5" font-weight="700" fill="#8a5a00">W3</text>
+  <line x1="48" y1="60"  x2="740" y2="60"  stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="48" y1="118" x2="740" y2="118" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="48" y1="176" x2="740" y2="176" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Step 1: W1 writing -->
+  <rect x="54" y="42" width="175" height="36" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="141.5" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">1. Writing (active_w=1)</text>
+  <text x="141.5" y="72" text-anchor="middle" font-size="10.2" fill="#334155">end_write(): active_w=0</text>
+
+  <!-- Step 2: W2 blocks -->
+  <rect x="92" y="100" width="140" height="36" rx="5" fill="#fef3f2" stroke="#b42318" stroke-width="1.5"/>
+  <text x="162" y="115" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b42318">2. Sees active_w=1</text>
+  <text x="162" y="130" text-anchor="middle" font-size="10.2" fill="#334155">blocks on can_write</text>
+
+  <!-- Step 3: W1 signals W2 & exits -->
+  <rect x="242" y="42" width="136" height="36" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.5"/>
+  <text x="310" y="57" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f7a4a">3. can_write.signal()</text>
+  <text x="310" y="72" text-anchor="middle" font-size="10.2" fill="#334155">exits monitor lock</text>
+  <path d="M310,78 L310,98" stroke="#0f7a4a" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <rect x="255" y="100" width="115" height="36" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-dasharray="4,2"/>
+  <text x="312.5" y="115" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Woken → waits</text>
+  <text x="312.5" y="130" text-anchor="middle" font-size="10" fill="#64748b">for monitor lock</text>
+
+  <!-- Step 4: W3 barges in! -->
+  <rect x="386" y="158" width="180" height="36" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="2"/>
+  <text x="476" y="173" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">4. BARGES IN FIRST!</text>
+  <text x="476" y="188" text-anchor="middle" font-size="10.2" fill="#334155">sees 0 → sets active_w=1, WRITES</text>
+
+  <!-- Step 5: W2 resumes without rechecking -->
+  <rect x="540" y="100" width="196" height="36" rx="5" fill="#fee2e2" stroke="#b42318" stroke-width="2.2"/>
+  <text x="638" y="115" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b42318">5. Resumes after "if"!</text>
+  <text x="638" y="130" text-anchor="middle" font-size="10.2" fill="#b42318">NO re-check → WRITES with W3!</text>
+  <!-- W3 still writing -->
+  <rect x="572" y="158" width="164" height="36" rx="5" fill="#fee2e2" stroke="#b42318" stroke-width="2"/>
+  <text x="654" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">CONCURRENT WRITE BUG!</text>
+</svg>
+<figcaption>图 5-1：Mesa 语义下的「被窃唤醒（Stolen Wake-up）」时序图——若改用 <code>while</code>，第 5 步中 <code>W2</code> 重新检测到 <code>active_writers == 1</code> 并安全继续睡眠。</figcaption>
+</figure>
+
+<p><b>(ii) Concrete Stolen Wake-Up Interleaving (if <code>while</code> is replaced with <code>if</code> in <code>start_write()</code>):</b></p>
+<ol>
+  <li><b><code>W1</code></b> is actively writing (<code>active_writers = 1, active_readers = 0</code>).</li>
+  <li><b><code>W2</code></b> calls <code>start_write()</code>, increments <code>waiting_writers = 1</code>, tests <code>if (active_readers &gt; 0 || active_writers &gt; 0)</code> (true), and blocks on <code>can_write.wait()</code> (releasing the monitor lock).</li>
+  <li><b><code>W1</code></b> finishes and enters <code>end_write()</code>: sets <code>active_writers = 0</code>, sees <code>waiting_writers == 1 &gt; 0</code>, calls <code>can_write.signal()</code> (moving <code>W2</code> to the monitor entry queue), and releases the monitor lock.</li>
+  <li>Before <code>W2</code> reacquires the monitor lock, a newly arriving writer <b><code>W3</code></b> enters <code>start_write()</code> first! <code>W3</code> increments <code>waiting_writers = 2</code>, tests <code>active_readers &gt; 0 || active_writers &gt; 0</code> (both 0 → <b>false!</b>), decrements <code>waiting_writers = 1</code>, sets <code>active_writers = 1</code>, exits the monitor, and <b>begins writing the database</b>.</li>
+  <li>Next, <b><code>W2</code></b> finally acquires the monitor lock and resumes immediately after <code>can_write.wait()</code>. Because <code>if</code> does <b>not re-check</b> <code>active_writers &gt; 0</code>, <code>W2</code> decrements <code>waiting_writers = 0</code>, sets <code>active_writers = 1</code>, exits the monitor, and <b>writes concurrently with <code>W3</code></b>, violating mutual exclusion and corrupting shared data! Using <code>while</code> forces <code>W2</code> to see <code>active_writers == 1</code> and sleep again safely.</li>
+</ol>
+</div>
+</div>
+
+<h4>(d) <code>broadcast()</code> vs. <code>signal()</code> 与 POSIX 虚假唤醒 [1.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Explain (i) why <code>end_write()</code> should broadcast on <code>can_read</code> rather than calling a single <code>signal()</code> when no writers are waiting, (ii) why <code>end_read()</code> only needs <code>can_write.signal()</code> when the last active reader exits, and (iii) what a <em>spurious wake-up</em> is in POSIX Pthreads (<code>pthread_cond_wait</code>).</div>
+<div class="idea"><span class="il">思路</span>(i) 写完后可放行全部等待读者并发读，只 <code>signal()</code> 一个会让其余读者白等；(ii) 写者互斥，一次只需唤醒一个写者（避免惊群）；(iii) OS 信号/底层调度允许 <code>pthread_cond_wait</code> 无故提前返回，再次强制 <code>while</code> 复检。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(i) <code>can_read.broadcast()</code> in <code>end_write()</code>:</b> Multiple readers are allowed to read concurrently. If <code>end_write()</code> called only a single <code>can_read.signal()</code>, only one queued reader would wake while all other queued readers remained needlessly blocked until that reader finished (or unless readers cascaded signals). Broadcasting wakes all queued readers to exploit full read concurrency.</li>
+  <li><b>(ii) <code>can_write.signal()</code> in <code>end_read()</code>:</b> Only <b>one</b> writer may access the database at a time. Calling <code>signal()</code> wakes exactly one waiting writer and avoids a <em>thundering herd</em> of multiple writers waking up only to immediately go back to sleep.</li>
+  <li><b>(iii) Spurious wake-up:</b> In POSIX Pthreads (and Java/C++), <code>pthread_cond_wait()</code> is legally permitted to return even when <b>no thread called <code>signal()</code> or <code>broadcast()</code></b> (e.g., due to OS signals or multiprocessor futex optimizations). Therefore, application code must always wrap condition waits in a <b><code>while (!cond)</code></b> loop to re-verify the predicate.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 6 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> 死锁、双多实例 RAG 对比与 5×4 银行家算法 <span class="pm">14 分 · 25 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 05 · Ch. 8</span>
+  <span class="tag">Multi-Instance RAG</span>
+  <span class="tag">5×4 Banker's Algorithm</span>
+  <span class="tag">Grant vs Deny Requests</span>
+  <span class="tag">Coffman Conditions</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="mt">必背法则 6 · RAG 判死锁与银行家算法三步走</span>
+  ① <b>RAG 判死锁铁律</b>：<b>单实例</b>系统中 <b>有环 \(\iff\) 死锁</b>（充要）；<b>多实例</b>系统中 <b>有环是死锁的必要非充分条件</b>——必须看环外是否有无请求边（或可满足）的进程能先结束并释放一个资源实例来打破环！<br>
+  ② <b>银行家算法 3 步检查（面对 \(\text{Request}_i\)）</b>：<br>
+  &nbsp;&nbsp;Step 1：检查 \(\text{Request}_i \le \text{Need}_i\)（越界则报错 <b>Error/Reject</b>）；<br>
+  &nbsp;&nbsp;Step 2：检查 \(\text{Request}_i \le \text{Available}\)（资源不足则 <b>Wait</b>）；<br>
+  &nbsp;&nbsp;Step 3：<b>假装分配</b>（\(\text{Avail}' = \text{Avail} - \text{Req}\)，\(\text{Alloc}'_i = \text{Alloc}_i + \text{Req}\)，\(\text{Need}'_i = \text{Need}_i - \text{Req}\)），再跑 <b>Safety Algorithm</b>！安全才真正批准（<b>Grant</b>），不安全则<b>撤销假分配并拒绝/令其等待（Deny/Wait）</b>！<br>
+  ③ <b>Safe vs. Unsafe</b>：Safe 必不死锁；<b>Unsafe 不等于已经死锁</b>，只代表 OS 无法保证未来一定不会死锁（若进程不再申请其剩余 <code>Need</code>，仍可能平安结束）。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 双多实例 RAG 对比（Graph A 有环无死锁 vs. Graph B 有环全死锁）[4 分]</h4>
+<div class="q"><span class="ql">问题</span>In both RAGs below, \(R_1\) and \(R_2\) each have 2 instances, and \(R_3\) has 1 instance. (i) For <b>Graph A</b>, identify a cycle and prove whether it is deadlocked (exhibit a full finishing order if not). (ii) For <b>Graph B</b> (adding only \(P_4 \to R_3\)), identify at least two directed cycles and determine the exact deadlocked process set. (iii) Summarize single-instance vs. multi-instance RAG cycle rules.</div>
+<div class="idea"><span class="il">思路</span>看图立刻秒杀：Graph A 中 <code>P4</code> 没有任何虚线请求边！它直接完成并释放持有的 \(R_1\) → 满足 \(P_2\) → 释放 \(R_2, R_3\) → \(P_1, P_3\) 全部通关！而 Graph B 仅仅多画了一条虚线边 \(P_4 \to R_3\)，把唯一出口堵死，四个进程全部卡死！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 272" width="760" height="272" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#16324f"/></marker>
+    <marker id="rq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="272" fill="#fff"/>
+  <line x1="380" y1="12" x2="380" y2="260" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- GRAPH A (Left, center=190) -->
+  <text x="190" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">Graph A: Cycle Exists, NOT Deadlocked</text>
+  <!-- R1, R2, R3 -->
+  <rect x="78"  y="40" width="84" height="44" rx="4" fill="#eef3fe" stroke="#16324f" stroke-width="1.8"/>
+  <text x="120" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">R1</text>
+  <circle cx="102" cy="71" r="4.5" fill="#16324f"/><circle cx="138" cy="71" r="4.5" fill="#16324f"/>
+
+  <rect x="218" y="40" width="84" height="44" rx="4" fill="#eef3fe" stroke="#16324f" stroke-width="1.8"/>
+  <text x="260" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">R2</text>
+  <circle cx="242" cy="71" r="4.5" fill="#16324f"/><circle cx="278" cy="71" r="4.5" fill="#16324f"/>
+
+  <rect x="158" y="196" width="64" height="44" rx="4" fill="#eef3fe" stroke="#16324f" stroke-width="1.8"/>
+  <text x="190" y="211" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">R3</text>
+  <circle cx="190" cy="227" r="4.5" fill="#16324f"/>
+
+  <!-- Processes A -->
+  <circle cx="58"  cy="154" r="19" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2.2"/><text x="58"  y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">P4</text>
+  <circle cx="138" cy="136" r="19" fill="#fff" stroke="#16324f" stroke-width="1.8"/><text x="138" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#16324f">P1</text>
+  <circle cx="242" cy="136" r="19" fill="#fff" stroke="#16324f" stroke-width="1.8"/><text x="242" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#16324f">P2</text>
+  <circle cx="322" cy="154" r="19" fill="#fff" stroke="#16324f" stroke-width="1.8"/><text x="322" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#16324f">P3</text>
+
+  <!-- Assignments A -->
+  <line x1="100" y1="76" x2="67"  y2="135" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="138" y1="76" x2="138" y2="115" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="242" y1="76" x2="242" y2="115" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="280" y1="76" x2="313" y2="135" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="193" y1="222" x2="232" y2="155" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <!-- Requests A -->
+  <line x1="154" y1="126" x2="216" y2="85" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <line x1="226" y1="126" x2="164" y2="85" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <path d="M312,171 Q282,216 225,218" fill="none" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <text x="190" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">P4 has NO request → finishes first: ⟨P4, P2, P3, P1⟩</text>
+
+  <!-- GRAPH B (Right, center=570, dx=+380) -->
+  <text x="570" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#b42318">Graph B: + (P4 → R3) ⇒ ALL 4 DEADLOCKED!</text>
+  <rect x="458" y="40" width="84" height="44" rx="4" fill="#eef3fe" stroke="#16324f" stroke-width="1.8"/>
+  <text x="500" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">R1</text>
+  <circle cx="482" cy="71" r="4.5" fill="#16324f"/><circle cx="518" cy="71" r="4.5" fill="#16324f"/>
+
+  <rect x="598" y="40" width="84" height="44" rx="4" fill="#eef3fe" stroke="#16324f" stroke-width="1.8"/>
+  <text x="640" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">R2</text>
+  <circle cx="622" cy="71" r="4.5" fill="#16324f"/><circle cx="658" cy="71" r="4.5" fill="#16324f"/>
+
+  <rect x="538" y="196" width="64" height="44" rx="4" fill="#eef3fe" stroke="#16324f" stroke-width="1.8"/>
+  <text x="570" y="211" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">R3</text>
+  <circle cx="570" cy="227" r="4.5" fill="#16324f"/>
+
+  <!-- Processes B -->
+  <circle cx="438" cy="154" r="19" fill="#fef3f2" stroke="#b42318" stroke-width="2"/><text x="438" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P4</text>
+  <circle cx="518" cy="136" r="19" fill="#fef3f2" stroke="#b42318" stroke-width="2"/><text x="518" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P1</text>
+  <circle cx="622" cy="136" r="19" fill="#fef3f2" stroke="#b42318" stroke-width="2"/><text x="622" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P2</text>
+  <circle cx="702" cy="154" r="19" fill="#fef3f2" stroke="#b42318" stroke-width="2"/><text x="702" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">P3</text>
+
+  <!-- Assignments B -->
+  <line x1="480" y1="76" x2="447" y2="135" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="518" y1="76" x2="518" y2="115" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="622" y1="76" x2="622" y2="115" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="660" y1="76" x2="693" y2="135" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <line x1="573" y1="222" x2="612" y2="155" stroke="#16324f" stroke-width="1.7" marker-end="url(#ag)"/>
+  <!-- Requests B -->
+  <line x1="534" y1="126" x2="596" y2="85" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <line x1="606" y1="126" x2="544" y2="85" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <path d="M692,171 Q662,216 605,218" fill="none" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <!-- Extra edge P4 -> R3 -->
+  <path d="M448,171 Q478,216 535,218" fill="none" stroke="#b42318" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#rq)"/>
+  <text x="570" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">0 free instances &amp; every process blocked ⇒ {P1,P2,P3,P4} deadlocked</text>
+</svg>
+<figcaption>图 6-1：Problem 6(a) 双多实例 RAG 对比（实线为分配边 \(R \to P\)，虚线为请求边 \(P \to R\)）。</figcaption>
+</figure>
+
+<ul>
+  <li><b>(i) Graph A — Cycle exists, NOT deadlocked:</b> Directed cycle: \(P_1 \to R_2 \to P_2 \to R_1 \to P_1\). However, <b>\(P_4\) has no outgoing request edge</b>, so \(P_4\) completes and releases its instance of \(R_1\). That free \(R_1\) is granted to \(P_2\), which then completes and releases its instances of \(R_2\) and \(R_3\). Finally, \(P_1\) (acquiring \(R_2\)) and \(P_3\) (acquiring \(R_3\)) both finish. Valid completion order: \(\mathbf{\langle P_4, P_2, P_3, P_1 \rangle}\) (or \(\langle P_4, P_2, P_1, P_3 \rangle\)).</li>
+  <li><b>(ii) Graph B — DEADLOCKED (\(\{P_1, P_2, P_3, P_4\}\)):</b> Adding \(P_4 \to R_3\) creates two directed cycles:
+    (1) \(P_1 \to R_2 \to P_2 \to R_1 \to P_1\) and (2) \(P_2 \to R_1 \to P_4 \to R_3 \to P_2\).
+    Available instances are \((R_1, R_2, R_3) = (0, 0, 0)\), and every single process has an unsatisfied request (\(P_1\) needs \(R_2\), \(P_2\) needs \(R_1\), \(P_3\) needs \(R_3\), \(P_4\) needs \(R_3\)). Zero processes can finish; the exact deadlocked set is \(\mathbf{\{P_1, P_2, P_3, P_4\}}\).</li>
+  <li><b>(iii) General RAG rule:</b> If every resource type has only a <b>single instance</b>, a cycle is <b>both necessary and sufficient</b> for deadlock (\(\text{cycle} \iff \text{deadlock}\)). If any resource type has <b>multiple instances</b>, a cycle is <b>necessary but NOT sufficient</b> for deadlock (as proven by Graph A vs. Graph B).</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 5 进程 × 4 资源银行家算法：<code>Need</code>、总资源与安全序列 [4.5 分]</h4>
+<div class="q"><span class="ql">问题</span>Five processes \(P_0\text{--}P_4\), four resources \((A, B, C, D)\), \(\text{Available} = (2, 2, 1, 2)\). (i) Compute the complete <code>Need</code> matrix and total instances of \((A, B, C, D)\). (ii) Run the Safety Algorithm step by step to find a valid safe sequence.</div>
+<div class="idea"><span class="il">思路</span>先逐行算 \(\text{Need} = \text{Max} - \text{Allocation}\)，再加总各列 + Available 得 Total = \((8, 6, 7, 7)\)。起手 <code>Work = (2,2,1,2)</code>，逐个比对发现<b>只有 \(P_3\) 的 Need \((1,2,1,1) \le (2,2,1,2)\)</b>！释放 \(P_3\) 后 Work 变 \((2,3,3,4)\)，随后 \(P_1 \to P_2 \to P_4 \to P_0\) 全员安全完成，最终 Work 精确回到 Total \((8, 6, 7, 7)\)（完美自检！）！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) <code>Need</code> Matrix (\(\text{Max} - \text{Allocation}\)) &amp; Total System Resources:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Process</th><th class="num">Allocation \((A,B,C,D)\)</th><th class="num">Max \((A,B,C,D)\)</th><th class="num">Need \((A,B,C,D)\)</th></tr></thead>
+  <tbody>
+    <tr><td><code>P0</code></td><td class="num">\((1, 0, 2, 1)\)</td><td class="num">\((4, 2, 3, 2)\)</td><td class="num"><b>\((3, 2, 1, 1)\)</b></td></tr>
+    <tr><td><code>P1</code></td><td class="num">\((2, 1, 0, 1)\)</td><td class="num">\((3, 3, 2, 2)\)</td><td class="num"><b>\((1, 2, 2, 1)\)</b></td></tr>
+    <tr><td><code>P2</code></td><td class="num">\((1, 2, 1, 0)\)</td><td class="num">\((2, 2, 4, 2)\)</td><td class="num"><b>\((1, 0, 3, 2)\)</b></td></tr>
+    <tr><td><code>P3</code></td><td class="num">\((0, 1, 2, 2)\)</td><td class="num">\((1, 3, 3, 3)\)</td><td class="num"><b>\((1, 2, 1, 1)\)</b></td></tr>
+    <tr><td><code>P4</code></td><td class="num">\((2, 0, 1, 1)\)</td><td class="num">\((5, 2, 3, 4)\)</td><td class="num"><b>\((3, 2, 2, 3)\)</b></td></tr>
+    <tr class="hl">
+      <td><b>Sum / Total</b></td>
+      <td class="num">Allocated \(= (6, 4, 6, 5)\)</td>
+      <td class="num">Available \(= (2, 2, 1, 2)\)</td>
+      <td class="num"><b>Total \(= (8, 6, 7, 7)\)</b></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><b>(ii) Banker's Safety Algorithm Trace (Initial \(\text{Work} = (2, 2, 1, 2)\)):</b></p>
+<ol>
+  <li><b>Step 1 — Run <code>P3</code>:</b> \(\text{Need}_3 = (1, 2, 1, 1) \le (2, 2, 1, 2)\) (unique starting choice). New \(\text{Work} = (2,2,1,2) + (0,1,2,2) = \mathbf{(2, 3, 3, 4)}\); \(\text{Finish}[3] = \text{true}\).</li>
+  <li><b>Step 2 — Run <code>P1</code>:</b> \(\text{Need}_1 = (1, 2, 2, 1) \le (2, 3, 3, 4)\). New \(\text{Work} = (2,3,3,4) + (2,1,0,1) = \mathbf{(4, 4, 3, 5)}\); \(\text{Finish}[1] = \text{true}\).</li>
+  <li><b>Step 3 — Run <code>P2</code>:</b> \(\text{Need}_2 = (1, 0, 3, 2) \le (4, 4, 3, 5)\). New \(\text{Work} = (4,4,3,5) + (1,2,1,0) = \mathbf{(5, 6, 4, 5)}\); \(\text{Finish}[2] = \text{true}\).</li>
+  <li><b>Step 4 — Run <code>P4</code>:</b> \(\text{Need}_4 = (3, 2, 2, 3) \le (5, 6, 4, 5)\). New \(\text{Work} = (5,6,4,5) + (2,0,1,1) = \mathbf{(7, 6, 5, 6)}\); \(\text{Finish}[4] = \text{true}\).</li>
+  <li><b>Step 5 — Run <code>P0</code>:</b> \(\text{Need}_0 = (3, 2, 1, 1) \le (7, 6, 5, 6)\). New \(\text{Work} = (7,6,5,6) + (1,0,2,1) = \mathbf{(8, 6, 7, 7)} = \text{Total}\); \(\text{Finish}[0] = \text{true}\).</li>
+</ol>
+<p><b>Verdict:</b> All 5 processes finish → the system is <b>SAFE</b> with valid safe sequence \(\mathbf{\langle P_3, P_1, P_2, P_4, P_0 \rangle}\) (note: \(\langle P_3, P_1, P_0, P_2, P_4 \rangle\) and similar valid permutations also work).</p>
+</div>
+</div>
+
+<h4>(c) 两个动态资源请求独立判定（1 个安全批准 vs. 1 个不安全拒绝）[4 分]</h4>
+<div class="q"><span class="ql">问题</span>Evaluate both requests <b>independently from the initial state in part (b)</b>: (i) \(P_3\) requests \((1, 1, 0, 1)\); (ii) \(P_2\) requests \((1, 0, 1, 1)\).</div>
+<div class="idea"><span class="il">思路</span>两个请求都先通过 Step 1（\(\le \text{Need}\)）和 Step 2（\(\le \text{Available}\)），真正考验 Step 3 安全性检验！请求 (i) 给 \(P_3\) 后 <code>Work'=(1,1,1,1)</code> 恰好仍满足 \(\text{Need}'_3=(0,1,1,0)\)，释放后回到 \((2,3,3,4)\) 安全批准！请求 (ii) 给 \(P_2\) 后 <code>Work'=(1,2,0,1)</code> 把资源 \(C\) 抽干成 <b>0</b>，而所有 5 个进程都至少还需要 1 个 \(C\)，一个都跑不了 → <b>不安全，拒绝！</b></div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) \(P_3\) requests \(\text{Request}_3 = (1, 1, 0, 1)\) — VERDICT: GRANT (SAFE)</b></p>
+<ol>
+  <li><b>Check \(\text{Request}_3 \le \text{Need}_3\):</b> \((1,1,0,1) \le (1,2,1,1)\) ✓</li>
+  <li><b>Check \(\text{Request}_3 \le \text{Available}\):</b> \((1,1,0,1) \le (2,2,1,2)\) ✓</li>
+  <li><b>Tentative State Update:</b> \(\text{Available}' = (2,2,1,2) - (1,1,0,1) = (1,1,1,1)\); \(\text{Alloc}'_3 = (1,2,2,3)\); \(\text{Need}'_3 = (0,1,1,0)\) (all other rows unchanged).</li>
+  <li><b>Safety Trace from \(\text{Work} = (1, 1, 1, 1)\):</b>
+    <ul>
+      <li><code>P3</code>: \(\text{Need}'_3 = (0,1,1,0) \le (1,1,1,1) \implies \text{Work} = (1,1,1,1) + (1,2,2,3) = (2,3,3,4)\).</li>
+      <li><code>P1</code>: \((1,2,2,1) \le (2,3,3,4) \implies \text{Work} = (4,4,3,5)\).</li>
+      <li><code>P2</code>: \((1,0,3,2) \le (4,4,3,5) \implies \text{Work} = (5,6,4,5)\).</li>
+      <li><code>P4</code>: \((3,2,2,3) \le (5,6,4,5) \implies \text{Work} = (7,6,5,6)\).</li>
+      <li><code>P0</code>: \((3,2,1,1) \le (7,6,5,6) \implies \text{Work} = (8,6,7,7)\).</li>
+    </ul>
+    Resulting state is <b>SAFE</b> with sequence \(\mathbf{\langle P_3, P_1, P_2, P_4, P_0 \rangle}\) → <b>Request is GRANTED immediately.</b>
+  </li>
+</ol>
+
+<p><b>(ii) \(P_2\) requests \(\text{Request}_2 = (1, 0, 1, 1)\) — VERDICT: DENY / WAIT (UNSAFE)</b></p>
+<ol>
+  <li><b>Check \(\text{Request}_2 \le \text{Need}_2\):</b> \((1,0,1,1) \le (1,0,3,2)\) ✓</li>
+  <li><b>Check \(\text{Request}_2 \le \text{Available}\):</b> \((1,0,1,1) \le (2,2,1,2)\) ✓</li>
+  <li><b>Tentative State Update:</b> \(\text{Available}' = (2,2,1,2) - (1,0,1,1) = \mathbf{(1, 2, 0, 1)}\); \(\text{Alloc}'_2 = (2,2,2,1)\); \(\text{Need}'_2 = (0,0,2,1)\).</li>
+  <li><b>Safety Check from \(\text{Work} = (1, 2, 0, 1)\):</b> Inspect the \(C\)-component of every process's remaining Need:
+    \(\text{Need}_{0,C}=1,\; \text{Need}_{1,C}=2,\; \text{Need}'_{2,C}=2,\; \text{Need}_{3,C}=1,\; \text{Need}_{4,C}=2\).
+    Every single process strictly requires at least <b>1 unit of resource \(C\)</b>, yet \(\text{Work}_C = \mathbf{0}\)! Therefore, <b>no process satisfies \(\text{Need}_i \le \text{Work}\)</b>, no safe sequence exists, and the tentative state is <b>UNSAFE</b>. The OS restores the prior state and <b>DENIES the request (\(P_2\) must wait)</b>.</li>
+</ol>
+</div>
+</div>
+
+<h4>(d) Coffman 四必要条件、三大处理策略与 Unsafe 状态辨析 [1.5 分]</h4>
+<div class="q"><span class="ql">问题</span>List the four Coffman necessary conditions for deadlock, distinguish Prevention, Avoidance, and Detection &amp; Recovery, and explain why an unsafe state is not necessarily already deadlocked.</div>
+<div class="idea"><span class="il">思路</span>四条件一字不差背出：Mutual Exclusion、Hold and Wait、No Preemption、Circular Wait；三策略按「事前破条件 / 实时保安全 / 事后查杀恢复」区分。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>Four Coffman necessary conditions:</b> (1) <b>Mutual Exclusion</b> (at least one non-sharable resource), (2) <b>Hold and Wait</b> (holding \(\ge 1\) resource while waiting for more), (3) <b>No Preemption</b> (resources released only voluntarily), and (4) <b>Circular Wait</b> (closed waiting chain \(P_0 \to P_1 \to \dots \to P_0\)).</li>
+  <li><b>Prevention vs. Avoidance vs. Detection &amp; Recovery:</b> <b>Prevention</b> statically ensures at least one Coffman condition can never hold (e.g., global lock ordering breaks Circular Wait); <b>Avoidance</b> dynamically checks advance max-claim info (Banker's) to grant requests only if the system stays in a safe state; <b>Detection &amp; Recovery</b> allows deadlocks to occur, detects them periodically via cycle/matrix checks, and recovers by terminating processes or preempting resources.</li>
+  <li><b>Why unsafe \(\ne\) deadlocked:</b> An unsafe state merely means the OS cannot <em>guarantee</em> a safe completion order if every process demands its full remaining <code>Max</code> claim. If processes actually release resources earlier or never request their full declared maximum, the system can still finish without ever deadlocking.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 7 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 连续分配、48 位 4 级页表、反置页表 IPT 与 TLB EAT <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 06 · Ch. 9</span>
+  <span class="tag">First / Best / Worst Fit</span>
+  <span class="tag">48-Bit 4-Level Paging</span>
+  <span class="tag">Inverted Page Table</span>
+  <span class="tag">TLB EAT &amp; ASID</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\text{EAT}_{k\text{-level}} = \alpha\,(t_{\text{TLB}} + t_{\text{mem}}) + (1 - \alpha)\,\bigl(t_{\text{TLB}} + (k + 1)\,t_{\text{mem}}\bigr)\]</div>
+  <div class="lg">
+    <div>TLB 命中（概率 \(\alpha\)）：查 TLB + 1 次数据访存；TLB 缺失（概率 \(1-\alpha\)）：查 TLB + <b>\(k\) 次页表遍历 + 1 次数据访存</b>！</div>
+    <div>48 位虚拟地址 + 4 KiB 页（\(d = 12\) 位）+ 8 B PTE：每张 4 KiB 页表正好存 \(4096 / 8 = 512 = 2^9\) 项 → 每级 <b>9 位</b>，共 \((48 - 12)/9 = \mathbf{4\text{ 级}}\) → 经典 x86-64 位切分 <b>\((9, 9, 9, 9, 12)\)</b>！</div>
+  </div>
+</div>
+
+<div class="memo"><span class="mt">必背法则 7 · 页表大小、IPT 共享内存困境与 ASID</span>
+  ① <b>单级页表 vs. 4 级页表</b>：48 位地址空间单级页表每进程须占 \(2^{36} \times 8\text{ B} = \mathbf{512\text{ GiB}}\)（彻底不可行！）；4 级页表仅按需分配活跃子树，16 MiB 连续空间仅需 \(1 + 1 + 1 + 8 = 11\) 页 = <b>44 KiB</b>！<br>
+  ② <b>Inverted Page Table（反置页表 IPT）大小只取决于物理内存</b>（每物理帧 1 项），全系统仅 1 张表极省空间；但正因为每个物理帧仅存<b>唯一一对 <code>(PID, VPN)</code></b>，所以<b>天然破坏标准共享内存映射</b>（无法将同一物理帧直接映射到两个不同进程的虚拟页），且须借助哈希表避免 \(O(\text{frames})\) 线性扫描！<br>
+  ③ <b>ASID（Address-Space Identifier）</b>：给每条 TLB 项打上进程标签，<b>上下文切换时无需 Flush 清空整个 TLB</b>，大幅避免切换后的冷启动 TLB 缺失风暴！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 连续内存分配（First-Fit / Best-Fit / Worst-Fit）与外部碎片 [3 分]</h4>
+<div class="q"><span class="ql">问题</span>Five free holes in address order: <code>[160, 480, 220, 350, 550] KB</code>. Four requests arrive sequentially: <code>200 KB, 380 KB, 140 KB, 450 KB</code>. Trace First-Fit, Best-Fit, and Worst-Fit step by step, identify which satisfy all four, quantify wasted free memory on failure, name the fragmentation phenomenon, and state two OS remedies.</div>
+<div class="idea"><span class="il">思路</span>逐步追踪每步剩余洞列表：First-Fit 和 Worst-Fit 在第 4 个请求 <code>450 KB</code> 处全军覆没，尽管此时总空闲高达 <b>1040 KB</b>（经典 External Fragmentation！）；唯有 <b>Best-Fit</b> 精准保住 <code>550 KB</code> 大洞，成功满足全部 4 个请求！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead><tr><th>Request</th><th>First-Fit (Remaining Holes)</th><th>Best-Fit (Remaining Holes)</th><th>Worst-Fit (Remaining Holes)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Init</b></td><td><code>[160, 480, 220, 350, 550]</code></td><td><code>[160, 480, 220, 350, 550]</code></td><td><code>[160, 480, 220, 350, 550]</code></td></tr>
+    <tr><td><b>1: 200 KB</b></td><td>H2 (480) → <code>[160, <b>280</b>, 220, 350, 550]</code></td><td>H3 (220) → <code>[160, 480, <b>20</b>, 350, 550]</code></td><td>H5 (550) → <code>[160, 480, 220, 350, <b>350</b>]</code></td></tr>
+    <tr><td><b>2: 380 KB</b></td><td>H5 (550) → <code>[160, 280, 220, 350, <b>170</b>]</code></td><td>H2 (480) → <code>[160, <b>100</b>, 20, 350, 550]</code></td><td>H2 (480) → <code>[160, <b>100</b>, 220, 350, 350]</code></td></tr>
+    <tr><td><b>3: 140 KB</b></td><td>H1 (160) → <code>[<b>20</b>, 280, 220, 350, 170]</code></td><td>H1 (160) → <code>[<b>20</b>, 100, 20, 350, 550]</code></td><td>H4 (350) → <code>[160, 100, 220, <b>210</b>, 350]</code></td></tr>
+    <tr><td><b>4: 450 KB</b></td><td style="color:var(--red)"><b>FAIL!</b> (max hole = 350 KB; total free = 1040 KB)</td><td style="color:var(--green)"><b>H5 (550) → <code>[20, 100, 20, 350, <b>100</b>]</code> ✓</b></td><td style="color:var(--red)"><b>FAIL!</b> (max hole = 350 KB; total free = 1040 KB)</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>Verdict:</b> Only <b>Best-Fit</b> satisfies all four requests (leaving 590 KB free). Both <b>First-Fit</b> and <b>Worst-Fit</b> fail on the 450 KB request even though <b>1,040 KB</b> of total free memory remains scattered across five non-contiguous holes.</li>
+  <li><b>Phenomenon &amp; two OS remedies:</b> This is <b>external fragmentation</b>. Two remedies: (1) <b>Memory compaction</b> (relocating occupied partitions dynamically to merge free holes into one contiguous block, requiring dynamic runtime relocation), and (2) <b>Paging</b> (non-contiguous allocation into fixed-size physical frames, completely eliminating external fragmentation).</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 48 位虚拟地址 4 级页表设计、内存对比与 16 进制地址翻译 [4 分]</h4>
+<div class="q"><span class="ql">问题</span>48-bit virtual address, 4 KiB (\(2^{12}\) B) pages, 8-byte PTEs. (i) Find \(d\), \(p\), and single-level flat page table size. (ii) Design a hierarchical page table where each table occupies exactly one 4 KiB page; give number of levels and bit split. (iii) Compute total hierarchical page-table memory for a contiguous 16 MiB process starting at <code>0x000000000000</code>. (iv) Decompose <code>0x008140607A2C</code> into level indices and offset; if mapped to frame <code>0x3F21</code>, give the hexadecimal physical address.</div>
+<div class="idea"><span class="il">思路</span>48 位 = 12 位页内偏移 + 36 位 VPN；每页 512 项（9 位）→ 恰好 \(36/9 = 4\) 级 <b>\((9, 9, 9, 9, 12)\)</b>！解 <code>0x008140607A2C</code> 最稳的做法是按每 3 个十六进制位（12 bit）或完整 48 bit 二进制切分：低 12 位直接就是 <code>0xA2C</code>，往上每 9 位依次得 <code>L4=7, L3=3, L2=5, L1=1</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 202" width="760" height="202" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="202" fill="#fff"/>
+  <text x="380" y="21" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Problem 7(b): 48-Bit 4-Level Virtual Address Split &amp; Translation of 0x008140607A2C</text>
+  <!-- 5 fields: L1(9), L2(9), L3(9), L4(9), Offset(12) -->
+  <rect x="34"  y="40" width="128" height="46" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="98"  y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">L1 (9 bits)</text>
+  <text x="98"  y="76" text-anchor="middle" font-size="11" fill="#334155">bits 47..39 → <tspan font-weight="700">1</tspan> (0x001)</text>
+
+  <rect x="162" y="40" width="128" height="46" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="226" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">L2 (9 bits)</text>
+  <text x="226" y="76" text-anchor="middle" font-size="11" fill="#334155">bits 38..30 → <tspan font-weight="700">5</tspan> (0x005)</text>
+
+  <rect x="290" y="40" width="128" height="46" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="354" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">L3 (9 bits)</text>
+  <text x="354" y="76" text-anchor="middle" font-size="11" fill="#334155">bits 29..21 → <tspan font-weight="700">3</tspan> (0x003)</text>
+
+  <rect x="418" y="40" width="128" height="46" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="482" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">L4 (9 bits)</text>
+  <text x="482" y="76" text-anchor="middle" font-size="11" fill="#334155">bits 20..12 → <tspan font-weight="700">7</tspan> (0x007)</text>
+
+  <rect x="546" y="40" width="180" height="46" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="636" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">Page Offset d (12 bits)</text>
+  <text x="636" y="76" text-anchor="middle" font-size="11" fill="#334155">bits 11..0 → 0xA2C (2604)</text>
+
+  <!-- Bracket for 36-bit VPN -> Frame 0x3F21 -->
+  <path d="M34,94 L34,104 L546,104 L546,94" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+  <line x1="290" y1="104" x2="290" y2="128" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="298" y="121" font-size="11" font-weight="600" fill="#1d4ed8">4-level PT walk (or TLB hit) → Physical Frame 0x3F21</text>
+
+  <!-- Offset carried straight down -->
+  <line x1="636" y1="86" x2="636" y2="132" stroke="#0f7a4a" stroke-width="1.8" stroke-dasharray="4,2"/>
+
+  <!-- Physical Address box -->
+  <rect x="200" y="132" width="346" height="42" fill="#fff6e0" stroke="#b45309" stroke-width="1.8"/>
+  <text x="373" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">Physical Frame Number: 0x3F21</text>
+  <rect x="546" y="132" width="180" height="42" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="636" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Offset: 0xA2C</text>
+
+  <text x="463" y="193" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Resulting Physical Address = 0x3F21A2C (concatenation of frame 0x3F21 and 12-bit offset 0xA2C)</text>
+</svg>
+<figcaption>图 7-1：48 位虚拟地址 <code>0x008140607A2C</code> 按 \((9,9,9,9,12)\) 切分并翻译为物理地址 <code>0x3F21A2C</code>。</figcaption>
+</figure>
+
+<ol>
+  <li><b>Flat page table:</b> Page offset \(d = \log_2(4096) = \mathbf{12\text{ bits}}\); VPN width \(p = 48 - 12 = \mathbf{36\text{ bits}}\) (\(2^{36}\) virtual pages). Single-level page table size per process \(= 2^{36} \times 8\text{ B} = 2^{39}\text{ B} = \mathbf{512\text{ GiB}}\) (completely infeasible).</li>
+  <li><b>Hierarchical page-table design:</b> Each 4 KiB page holds \(\dfrac{4096\text{ B}}{8\text{ B}} = 512 = 2^9\) PTEs → <b>9 index bits per level</b>. Number of levels \(= 36 / 9 = \mathbf{4\text{ levels}}\). Exact bit split: \(\mathbf{(L_1=9,\; L_2=9,\; L_3=9,\; L_4=9,\; d=12)}\).</li>
+  <li><b>Footprint for a contiguous 16 MiB region from <code>0x000000000000</code>:</b>
+    <ul>
+      <li>Pages needed \(= \dfrac{16\text{ MiB}}{4\text{ KiB}} = 4{,}096\) pages.</li>
+      <li>Each leaf (L4) page table maps \(512 \times 4\text{ KiB} = 2\text{ MiB}\), so 16 MiB requires \(16 / 2 = \mathbf{8\text{ L4 tables}}\).</li>
+      <li>One L3 table covers \(512 \times 2\text{ MiB} = 1\text{ GiB} \ge 16\text{ MiB}\) → <b>1 L3 table</b>, <b>1 L2 table</b>, and <b>1 root L1 table</b>.</li>
+      <li>Total tables \(= 1 + 1 + 1 + 8 = \mathbf{11\text{ tables}} \implies 11 \times 4\text{ KiB} = \mathbf{44\text{ KiB}}\) — over \(12\text{ million}\times\) smaller than the 512 GiB flat table!</li>
+    </ul>
+  </li>
+  <li><b>Decomposition of <code>0x008140607A2C</code>:</b> In 48-bit binary (12 hex digits):
+    <code>0000 0000 1 | 000 0001 01 | 00 0000 011 | 0 0000 0111 | 1010 0010 1100</code>:
+    <ul>
+      <li>\(L_1\) (bits 47..39) \(= \texttt{0x001} = \mathbf{1}\); \(L_2\) (bits 38..30) \(= \texttt{0x005} = \mathbf{5}\); \(L_3\) (bits 29..21) \(= \texttt{0x003} = \mathbf{3}\); \(L_4\) (bits 20..12) \(= \texttt{0x007} = \mathbf{7}\);</li>
+      <li>Offset \(d\) (bits 11..0) \(= \texttt{0xA2C} = 10\times 256 + 2\times 16 + 12 = \mathbf{2{,}604}\).</li>
+      <li>Mapped to physical frame <code>0x3F21</code>: Physical Address \(= (\texttt{0x3F21} \ll 12) \mid \texttt{0xA2C} = \mathbf{\texttt{0x3F21A2C}}\).</li>
+    </ul>
+  </li>
+</ol>
+</div>
+</div>
+
+<h4>(c) 16 GiB RAM 反置页表（IPT）大小与共享内存困境 [2 分]</h4>
+<div class="q"><span class="ql">问题</span>16 GiB physical RAM, 4 KiB pages, Inverted Page Table with 16-byte entries. (i) Compute total system-wide IPT memory size. (ii) Explain why IPT complicates shared memory and requires hashing.</div>
+<div class="idea"><span class="il">思路</span>物理帧数 \(= 2^{34}/2^{12} = 2^{22}\)，乘以 \(2^4 = 16\text{ B}\) 得 \(2^{26}\text{ B} = \mathbf{64\text{ MiB}}\)！共享内存困境：一个物理帧在 IPT 中只对应唯一槽位，只能记录一对 <code>(PID, VPN)</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(i) Total IPT size:</b> Number of physical frames \(= \dfrac{16\text{ GiB}}{4\text{ KiB}} = \dfrac{2^{34}}{2^{12}} = 2^{22} = 4{,}194{,}304\) frames. With 16-byte entries, total system-wide IPT size \(= 2^{22} \times 16\text{ B} = 2^{26}\text{ B} = \mathbf{64\text{ MiB}}\) (fixed across the entire OS regardless of the number of processes).</li>
+  <li><b>(ii) Shared memory &amp; hashing:</b> Because an IPT has strictly <b>one entry <code>(PID, VPN)</code> per physical frame</b>, a single physical frame cannot simultaneously store two virtual-to-physical mappings belonging to different processes—making standard shared memory hard (requiring secondary alias tables or allowing only one active mapping at a time). Moreover, because the IPT is indexed by <em>physical frame number</em> rather than virtual page number, translating a virtual address would require an \(O(2^{22})\) linear search without a <b>hash table</b> on <code>(PID, VPN)</code> to achieve \(O(1)\) average lookup.</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) 2 级与 4 级页表 TLB EAT 精算与 ASID 优势 [3 分]</h4>
+<div class="q"><span class="ql">问题</span>\(t_{\text{TLB}} = 2\text{ ns}\), \(t_{\text{mem}} = 80\text{ ns}\), TLB hit ratio \(\alpha = 95\%\). (i) Compute exact EAT for a <b>2-level</b> page table and compare with the <b>4-level</b> page table in (b). (ii) Explain how ASIDs reduce context-switch overhead.</div>
+<div class="idea"><span class="il">思路</span>2 级缺失需 \(2+1=3\) 次访存 → \(0.95\times 82 + 0.05\times 242 = 77.9 + 12.1 = \mathbf{90.0\text{ ns}}\)；4 级缺失需 \(4+1=5\) 次访存 → \(77.9 + 0.05\times 402 = 77.9 + 20.1 = \mathbf{98.0\text{ ns}}\)（高命中率下 4 级仅慢 8 ns！）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(i) Exact TLB Effective Access Time (EAT):</b>
+    <ul>
+      <li><b>TLB hit time:</b> \(t_{\text{TLB}} + t_{\text{mem}} = 2 + 80 = 82\text{ ns}\).</li>
+      <li><b>2-level page table (miss = 2 PT accesses + 1 data access = 3 memory accesses):</b>
+        \[\text{EAT}_{2\text{-level}} = 0.95(2 + 80) + 0.05(2 + 3 \times 80) = 0.95(82) + 0.05(242) = 77.9 + 12.1 = \mathbf{90.0\text{ ns}}.\]
+      </li>
+      <li><b>4-level page table (miss = 4 PT accesses + 1 data access = 5 memory accesses):</b>
+        \[\text{EAT}_{4\text{-level}} = 0.95(82) + 0.05(2 + 5 \times 80) = 77.9 + 0.05(402) = 77.9 + 20.1 = \mathbf{98.0\text{ ns}}.\]
+      </li>
+      <li><b>Comparison:</b> Thanks to the 95% TLB hit ratio, doubling the page-table depth from 2 to 4 levels increases average access time by only \(8.0\text{ ns}\) (+8.9%), making 4-level 48-bit paging practical in real hardware.</li>
+    </ul>
+  </li>
+  <li><b>(ii) Address-Space Identifiers (ASIDs):</b> Without ASIDs, the OS must <b>flush the entire TLB on every context switch</b> so one process cannot match another process's cached virtual-to-physical translations—causing a burst of expensive cold-start TLB misses after every switch. Tagging each TLB entry with its owning process's <b>ASID</b> allows multiple processes' entries to safely coexist in the TLB simultaneously, avoiding flushes and preserving warm TLB hit rates across context switches.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 8 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> 虚拟内存、Belady 异常、增强二次机会时钟与抖动控制 <span class="pm">12 分 · 21 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 07 · Ch. 10</span>
+  <span class="tag">Belady's Anomaly (FIFO 3 vs 4)</span>
+  <span class="tag">OPT &amp; LRU Stack Property</span>
+  <span class="tag">Enhanced Second-Chance (R,M)</span>
+  <span class="tag">Dirty Demand-Paging EAT &amp; PFF</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[t_{\text{pf}} = (1 - d)\,t_{\text{clean}} + d\,t_{\text{dirty}}, \qquad \text{EAT} = (1 - p)\,t_{\text{ma}} + p\,t_{\text{pf}}\]</div>
+  <div class="lg">
+    <div>当被淘汰的页为<b>脏页（Dirty，概率 \(d\)）</b>时必须先写回磁盘再换入新页；对性能上限 \(\text{EAT} \le T_{\max}\)，解得 \(p \le \dfrac{T_{\max} - t_{\text{ma}}}{t_{\text{pf}} - t_{\text{ma}}}\)。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="mt">必背法则 8 · 栈算法免疫 Belady + Enhanced Second-Chance 4 类扫表铁律</span>
+  ① <b>栈算法包含性质（Stack Inclusion Property）</b>：若在任意时刻 \(t\)，分配 \(m\) 帧时的驻留页集合恒为分配 \(m+1\) 帧时的子集（\(S(t, m) \subseteq S(t, m+1)\)），则增加帧数<b>绝不可能增加缺页率</b>！<b>OPT 与 LRU 均满足栈性质</b>，免疫 Belady 异常；<b>FIFO 不满足</b>！<br>
+  ② <b>Enhanced Second-Chance (R, M) 四类优先级（由最佳淘汰到最差淘汰）</b>：<br>
+  &nbsp;&nbsp;<b><code>(0, 0)</code>（未近用且干净，最佳！）&lt; <code>(0, 1)</code>（未近用但脏，需写回）&lt; <code>(1, 0)</code>（近用但干净）&lt; <code>(1, 1)</code>（近用且脏，最差！）</b><br>
+  &nbsp;&nbsp;<b>四轮扫描规则</b>：Pass 1 找 <code>(0,0)</code>（<b>不清 <code>R</code>！</b>）→ Pass 2 找 <code>(0,1)</code>（<b>每跳过一帧把 <code>R: 1→0</code>！</b>）→ Pass 3 再找 <code>(0,0)</code>（原 <code>(1,0)</code> 已变 <code>(0,0)</code>！）→ Pass 4 再找 <code>(0,1)</code>（原 <code>(1,1)</code> 已变 <code>(0,1)</code>！）！<br>
+  ③ <b>Thrashing（抖动）与 PFF</b>：总工作集需求 \(\sum \text{WSS}_i &gt; m\) 时进程疯狂缺页、CPU 利用率断崖暴跌；<b>PFF（Page-Fault Frequency）</b>设上下阈值：缺页率 &gt; 上限则增帧（若无空闲帧则挂起换出一个进程），缺页率 &lt; 下限则回收多余帧！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 全新 14 步序列的 Belady 异常（FIFO 3 vs 4 帧）与 OPT/LRU 栈性质 [4 分]</h4>
+<div class="q"><span class="ql">问题</span>Reference string (14 references, initially empty frames): <code>3, 1, 4, 2, 3, 1, 5, 3, 1, 4, 2, 5, 4, 2</code>. (i) Trace FIFO with 3 frames and 4 frames to exhibit <b>Belady's anomaly</b>. (ii) Trace OPT and LRU with 3 frames (also report their 4-frame fault counts), define the <em>stack-algorithm inclusion property</em>, and prove why OPT and LRU never suffer from Belady's anomaly.</div>
+<div class="idea"><span class="il">思路</span>逐步建表：FIFO(3) = <b>9 次缺页</b>，FIFO(4) 反而上升到 <b>10 次缺页</b>（在 \(t=7\text{--}12\) 连续 6 步全缺页，展示最鲜明的 Belady 异常！）；而 OPT 从 <b>7 → 6</b>、LRU 从 <b>10 → 8</b> 严格单调下降！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 198" width="760" height="198" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="198" fill="#fff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Problem 8(a): Page-Fault Comparison (3 Frames vs. 4 Frames) on 14-Ref String</text>
+  <!-- Axes baseline y=144, scale 10px per fault -->
+  <line x1="70" y1="144" x2="700" y2="144" stroke="#334155" stroke-width="1.4"/>
+  <!-- FIFO group -->
+  <rect x="120" y="54" width="46" height="90" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="143" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">9</text>
+  <rect x="176" y="44" width="46" height="100" rx="3" fill="#fee2e2" stroke="#b42318" stroke-width="2"/>
+  <text x="199" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">10 ↑</text>
+  <text x="171" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">FIFO (Belady! +1)</text>
+
+  <!-- OPT group -->
+  <rect x="335" y="74" width="46" height="70" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="358" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">7</text>
+  <rect x="391" y="84" width="46" height="60" rx="3" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="414" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">6 ↓</text>
+  <text x="386" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">OPT (Stack Alg.)</text>
+
+  <!-- LRU group -->
+  <rect x="550" y="44" width="46" height="100" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="573" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">10</text>
+  <rect x="606" y="64" width="46" height="80" rx="3" fill="#dcfce7" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="629" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">8 ↓</text>
+  <text x="601" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">LRU (Stack Alg.)</text>
+
+  <!-- Legend -->
+  <rect x="195" y="176" width="12" height="10" rx="2" fill="#dbeafe" stroke="#1d4ed8"/><text x="212" y="185" font-size="10.5" fill="#334155">3 frames</text>
+  <rect x="290" y="176" width="12" height="10" rx="2" fill="#fee2e2" stroke="#b42318"/><text x="307" y="185" font-size="10.5" fill="#b42318">4 frames (Anomaly ↑)</text>
+  <rect x="455" y="176" width="12" height="10" rx="2" fill="#dcfce7" stroke="#0f7a4a"/><text x="472" y="185" font-size="10.5" fill="#0f7a4a">4 frames (Monotonic ↓)</text>
+</svg>
+<figcaption>图 8-1：3 帧（蓝）vs. 4 帧（红/绿）缺页数柱状对比——FIFO 呈现 Belady 异常（9 → 10），OPT/LRU 均严格单调下降。</figcaption>
+</figure>
+
+<p><b>(i) FIFO with 3 Frames (9 Faults) vs. 4 Frames (10 Faults — Belady's Anomaly):</b></p>
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th>Step / Ref</th>
+      <th class="num">1: 3</th><th class="num">2: 1</th><th class="num">3: 4</th><th class="num">4: 2</th><th class="num">5: 3</th><th class="num">6: 1</th><th class="num">7: 5</th>
+      <th class="num">8: 3</th><th class="num">9: 1</th><th class="num">10: 4</th><th class="num">11: 2</th><th class="num">12: 5</th><th class="num">13: 4</th><th class="num">14: 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>FIFO (3f)</b><br><b>9 faults</b></td>
+      <td class="num">3<br><b>F</b></td><td class="num">3,1<br><b>F</b></td><td class="num">3,1,4<br><b>F</b></td><td class="num">2,1,4<br><b>F</b></td><td class="num">2,3,4<br><b>F</b></td><td class="num">2,3,1<br><b>F</b></td><td class="num">5,3,1<br><b>F</b></td>
+      <td class="num">5,3,1<br>hit</td><td class="num">5,3,1<br>hit</td><td class="num">5,4,1<br><b>F</b></td><td class="num">5,4,2<br><b>F</b></td><td class="num">5,4,2<br>hit</td><td class="num">5,4,2<br>hit</td><td class="num">5,4,2<br>hit</td>
+    </tr>
+    <tr class="bad">
+      <td><b>FIFO (4f)</b><br><b>10 faults</b></td>
+      <td class="num">3<br><b>F</b></td><td class="num">3,1<br><b>F</b></td><td class="num">3,1,4<br><b>F</b></td><td class="num">3,1,4,2<br><b>F</b></td><td class="num">3,1,4,2<br>hit</td><td class="num">3,1,4,2<br>hit</td><td class="num">5,1,4,2<br><b>F</b></td>
+      <td class="num">5,3,4,2<br><b>F</b></td><td class="num">5,3,1,2<br><b>F</b></td><td class="num">5,3,1,4<br><b>F</b></td><td class="num">2,3,1,4<br><b>F</b></td><td class="num">2,5,1,4<br><b>F</b></td><td class="num">2,5,1,4<br>hit</td><td class="num">2,5,1,4<br>hit</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>Increasing physical memory from 3 frames to 4 frames causes FIFO page faults to <b>increase from 9 to 10</b>—exhibiting <b>Belady's anomaly</b> (notice at \(t=7\), 3-frame FIFO holds \(\{5,3,1\}\) while 4-frame FIFO holds \(\{5,1,4,2\}\), violating set inclusion because page 3 is in 3f but NOT in 4f!).</p>
+
+<p><b>(ii) OPT (3f: 7 Faults; 4f: 6 Faults) &amp; LRU (3f: 10 Faults; 4f: 8 Faults) + Stack-Algorithm Proof:</b></p>
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th>Step / Ref</th>
+      <th class="num">1: 3</th><th class="num">2: 1</th><th class="num">3: 4</th><th class="num">4: 2</th><th class="num">5: 3</th><th class="num">6: 1</th><th class="num">7: 5</th>
+      <th class="num">8: 3</th><th class="num">9: 1</th><th class="num">10: 4</th><th class="num">11: 2</th><th class="num">12: 5</th><th class="num">13: 4</th><th class="num">14: 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>OPT (3f)</b><br><b>7 faults</b></td>
+      <td class="num">3<br><b>F</b></td><td class="num">3,1<br><b>F</b></td><td class="num">3,1,4<br><b>F</b></td><td class="num">3,1,2<br><b>F</b></td><td class="num">3,1,2<br>hit</td><td class="num">3,1,2<br>hit</td><td class="num">3,1,5<br><b>F</b></td>
+      <td class="num">3,1,5<br>hit</td><td class="num">3,1,5<br>hit</td><td class="num">4,1,5<br><b>F</b></td><td class="num">4,2,5<br><b>F</b></td><td class="num">4,2,5<br>hit</td><td class="num">4,2,5<br>hit</td><td class="num">4,2,5<br>hit</td>
+    </tr>
+    <tr>
+      <td><b>LRU (3f)</b><br><b>10 faults</b></td>
+      <td class="num">3<br><b>F</b></td><td class="num">3,1<br><b>F</b></td><td class="num">3,1,4<br><b>F</b></td><td class="num">2,1,4<br><b>F</b></td><td class="num">2,3,4<br><b>F</b></td><td class="num">2,3,1<br><b>F</b></td><td class="num">5,3,1<br><b>F</b></td>
+      <td class="num">5,3,1<br>hit</td><td class="num">5,3,1<br>hit</td><td class="num">4,3,1<br><b>F</b></td><td class="num">4,2,1<br><b>F</b></td><td class="num">4,2,5<br><b>F</b></td><td class="num">4,2,5<br>hit</td><td class="num">4,2,5<br>hit</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>4-frame counts:</b> OPT drops from <b>7 → 6 faults</b> (faults at \(t=1,2,3,4,7,11\)); LRU drops from <b>10 → 8 faults</b> (faults at \(t=1,2,3,4,7,10,11,12\)).</li>
+  <li><b>Stack-algorithm proof:</b> A replacement algorithm is a <b>stack algorithm</b> if, at every step \(t\) and for every frame count \(m\), the set of resident pages with \(m\) frames is always a subset of the resident pages with \(m+1\) frames: \(S(t, m) \subseteq S(t, m+1)\). Whenever a reference \(r_t\) is a hit with \(m\) frames (\(r_t \in S(t-1, m)\)), inclusion immediately guarantees \(r_t \in S(t-1, m+1)\), so it is <em>also</em> a hit with \(m+1\) frames. Consequently, total faults can never increase when adding frames. Both <b>LRU</b> (top \(m\) most-recently-used pages) and <b>OPT</b> (top \(m\) soonest-needed pages) define total priority orderings independent of \(m\) and therefore strictly obey inclusion—making both provably immune to Belady's anomaly.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 增强二次机会（Enhanced Second-Chance <code>(R, M)</code>）四类优先级与连续双缺页追踪 [3 分]</h4>
+<div class="q"><span class="ql">问题</span>Initial 4-frame clock ring (hand at Frame 0): <code>F0: P12 (1,1)</code>, <code>F1: P18 (1,0)</code>, <code>F2: P25 (0,1)</code>, <code>F3: P31 (1,0)</code>. (i) List the four \((R, M)\) priority classes from best to worst victim and state the multi-pass scan rule. (ii) Trace <b>Fault 1</b> (load <code>P40</code> for read: \(R=1, M=0\)) and <b>Fault 2</b> (load <code>P44</code> for write: \(R=1, M=1\)).</div>
+<div class="idea"><span class="il">思路</span>紧盯 Pass 1 <b>绝不清 R</b>、Pass 2 <b>一边找 <code>(0,1)</code> 一边清 R</b>！Fault 1：Pass 1 全扫无 <code>(0,0)</code> → Pass 2 扫 F0 清为 <code>(0,1)</code>、扫 F1 清为 <code>(0,0)</code>、命中 F2 <code>(0,1)</code> 淘汰脏页 <code>P25</code>（需写回！），指针进至 F3！Fault 2：从 F3 开始 Pass 1 找 <code>(0,0)</code>，跳过 F3 <code>(1,0)</code>、跳过 F0 <code>(0,1)</code>，<b>直接命中刚被清成 <code>(0,0)</code> 的 F1（干净页 <code>P18</code>，免写回！）</b>，指针进至 F2！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Four \((R, M)\) Priority Classes (Best Victim → Worst Victim) &amp; Scanning Rule:</b></p>
+<ol>
+  <li><b><code>(0, 0)</code></b> — neither recently used nor modified (<b>best victim</b>; clean, no disk write-back).</li>
+  <li><b><code>(0, 1)</code></b> — not recently used, but modified (requires disk write-back before eviction).</li>
+  <li><b><code>(1, 0)</code></b> — recently used, clean (likely needed soon, but cheap to evict).</li>
+  <li><b><code>(1, 1)</code></b> — recently used and modified (<b>worst victim</b>; likely needed soon AND requires disk write-back).</li>
+</ol>
+<p><b>Multi-pass scan rule:</b> <b>Pass 1</b> scans for the first <code>(0, 0)</code> <em>without</em> modifying any \(R\) bits. If none is found, <b>Pass 2</b> scans for the first <code>(0, 1)</code> while <b>clearing \(R: 1 \to 0\)</b> on every frame passed over. If still none is found, <b>Pass 3</b> repeats Pass 1 for <code>(0, 0)</code> (now catching former <code>(1,0)</code> frames), and if needed <b>Pass 4</b> repeats Pass 2 for <code>(0, 1)</code> (catching former <code>(1,1)</code> frames).</p>
+
+<figure>
+<svg viewBox="0 0 760 198" width="760" height="198" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="198" fill="#fff"/>
+  <text x="380" y="19" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">Problem 8(b): Enhanced Second-Chance Clock Evolution (Initial → Fault 1 → Fault 2)</text>
+
+  <!-- Panel 1: Initial -->
+  <rect x="14" y="30" width="232" height="156" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="130" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#16324f">Initial (Hand → F0)</text>
+  <rect x="26" y="58"  width="208" height="24" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="130" y="74" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8a5a00">▶ F0: P12 (R=1, M=1)</text>
+  <rect x="26" y="88"  width="208" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="130" y="104" text-anchor="middle" font-size="11.2" fill="#1c2430">F1: P18 (R=1, M=0)</text>
+  <rect x="26" y="118" width="208" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="130" y="134" text-anchor="middle" font-size="11.2" fill="#1c2430">F2: P25 (R=0, M=1)</text>
+  <rect x="26" y="148" width="208" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="130" y="164" text-anchor="middle" font-size="11.2" fill="#1c2430">F3: P31 (R=1, M=0)</text>
+
+  <!-- Panel 2: After Fault 1 -->
+  <rect x="264" y="30" width="232" height="156" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="380" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">After Fault 1 (Evict P25 dirty!)</text>
+  <rect x="276" y="58"  width="208" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="380" y="74" text-anchor="middle" font-size="11.2" fill="#1c2430">F0: P12 (R=<tspan font-weight="700" fill="#b42318">0</tspan>, M=1) [cleared]</text>
+  <rect x="276" y="88"  width="208" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="380" y="104" text-anchor="middle" font-size="11.2" fill="#0f7a4a">F1: P18 (R=<tspan font-weight="700">0</tspan>, M=0) [cleared!]</text>
+  <rect x="276" y="118" width="208" height="24" rx="4" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/><text x="380" y="134" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b42318">F2: P40 (R=1, M=0) [NEW]</text>
+  <rect x="276" y="148" width="208" height="24" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="380" y="164" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8a5a00">▶ F3: P31 (R=1, M=0) [Hand]</text>
+
+  <!-- Panel 3: After Fault 2 -->
+  <rect x="514" y="30" width="232" height="156" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="630" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">After Fault 2 (Evict P18 clean)</text>
+  <rect x="526" y="58"  width="208" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="630" y="74" text-anchor="middle" font-size="11.2" fill="#1c2430">F0: P12 (R=0, M=1)</text>
+  <rect x="526" y="88"  width="208" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="630" y="104" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">F1: P44 (R=1, M=1) [NEW]</text>
+  <rect x="526" y="118" width="208" height="24" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="630" y="134" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8a5a00">▶ F2: P40 (R=1, M=0) [Hand]</text>
+  <rect x="526" y="148" width="208" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="630" y="164" text-anchor="middle" font-size="11.2" fill="#1c2430">F3: P31 (R=1, M=0)</text>
+</svg>
+<figcaption>图 8-2：Enhanced Second-Chance 两次连续缺页的帧表与时钟指针（▶）演变全追踪。</figcaption>
+</figure>
+
+<p><b>(ii) Step-by-Step Trace of Fault 1 and Fault 2:</b></p>
+<ul>
+  <li><b>Fault 1 — Load <code>P40</code> (read → \(R=1, M=0\)), starting at <code>F0</code>:</b>
+    <ul>
+      <li><b>Pass 1 (search <code>(0,0)</code>, no clearing):</b> Checks <code>F0 (1,1)</code>, <code>F1 (1,0)</code>, <code>F2 (0,1)</code>, <code>F3 (1,0)</code> → no <code>(0,0)</code> found.</li>
+      <li><b>Pass 2 (search <code>(0,1)</code>, clear \(R\)):</b>
+        <code>F0 (1,1)</code> → skip &amp; clear \(R\) to <b><code>(0,1)</code></b>;
+        <code>F1 (1,0)</code> → skip &amp; clear \(R\) to <b><code>(0,0)</code></b>;
+        <code>F2 (0,1)</code> → <b>MATCH!</b></li>
+      <li><b>Action:</b> Evict <b><code>P25</code> in Frame 2</b>. Because \(M=1\) (<b>dirty</b>), a <b>disk write-back IS required</b>. Load <code>P40 (1,0)</code> into Frame 2, and advance clock hand to <b>Frame 3</b>.</li>
+      <li><b>Resulting state:</b> <code>F0: P12 (0,1)</code>, <code>F1: P18 (0,0)</code>, <code>F2: P40 (1,0)</code>, <code>F3: P31 (1,0)</code>; <b>Hand = Frame 3</b>.</li>
+    </ul>
+  </li>
+  <li><b>Fault 2 — Load <code>P44</code> (write → \(R=1, M=1\)), starting at <code>F3</code>:</b>
+    <ul>
+      <li><b>Pass 1 (search <code>(0,0)</code>, no clearing):</b> Checks <code>F3 (1,0)</code> skip → <code>F0 (0,1)</code> skip → <code>F1 (0,0)</code> → <b>MATCH!</b> (No \(R\) bits modified during Pass 1.)</li>
+      <li><b>Action:</b> Evict <b><code>P18</code> in Frame 1</b>. Because \(M=0\) (<b>clean</b>), <b>NO disk write-back is required</b>. Load <code>P44 (1,1)</code> into Frame 1, and advance clock hand to <b>Frame 2</b>.</li>
+      <li><b>Final state:</b> <code>F0: P12 (0,1)</code>, <code>F1: P44 (1,1)</code>, <code>F2: P40 (1,0)</code>, <code>F3: P31 (1,0)</code>; <b>Hand = Frame 2</b>.</li>
+    </ul>
+  </li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 含脏页写回概率的按需分页 EAT 与最大缺页率 \(p_{\max}\) [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>\(t_{\text{ma}} = 100\text{ ns}\), \(t_{\text{clean}} = 6\text{ ms}\), \(t_{\text{dirty}} = 16\text{ ms}\), dirty-eviction probability \(d = 40\%\). (i) Compute \(t_{\text{pf}}\) and EAT for \(p = 2 \times 10^{-5}\). (ii) Find \(p_{\max}\) so overhead \(\le 20\%\) (\(\text{EAT} \le 120\text{ ns}\)).</div>
+<div class="idea"><span class="il">思路</span>先加权算平均缺页时间 \(t_{\text{pf}} = 0.6(6) + 0.4(16) = 3.6 + 6.4 = \mathbf{10.0\text{ ms}} = 10^7\text{ ns}\)，再统一换算成 ns 算 EAT（\(299.998 \approx 300\text{ ns}\)）和 \(p_{\max}\)（\(2.00 \times 10^{-6}\)）！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Average page-fault service time &amp; EAT at \(p = 2 \times 10^{-5}\):</b>
+    \[t_{\text{pf}} = (1 - 0.40)(6\text{ ms}) + 0.40(16\text{ ms}) = 3.6 + 6.4 = \mathbf{10.0\text{ ms}} = 10{,}000{,}000\text{ ns}.\]
+    \[\text{EAT} = (1 - p)\,t_{\text{ma}} + p\,t_{\text{pf}} = (1 - 2\times 10^{-5})(100) + (2\times 10^{-5})(10^7) = 99.998 + 200 = \mathbf{299.998\text{ ns} \approx 300\text{ ns}}.\]
+    Even at a tiny fault rate of 1 per 50,000 accesses, effective memory access is slowed down by <b>\(3.00\times\)</b>!
+  </li>
+  <li><b>Maximum fault rate \(p_{\max}\) for \(\le 20\%\) overhead (\(\text{EAT} \le 120\text{ ns}\)):</b>
+    \[100 + p\,(10{,}000{,}000 - 100) \le 120 \implies p \le \frac{20}{9{,}999{,}900} \approx \mathbf{2.00 \times 10^{-6}}\]
+    (i.e., fewer than <b>1 page fault per 500,000 memory accesses</b>).
+  </li>
+</ol>
+</div>
+</div>
+
+<h4>(d) Working-Set \(W(t, \Delta=4)\) 计算与 PFF 抖动控制 [2.5 分]</h4>
+<div class="q"><span class="ql">问题</span>(i) On the 14-ref string from part (a) with \(\Delta = 4\), find \(W(t, 4)\) and \(\text{WSS}(t)\) at 1-indexed times \(t = 4, 8, 11, 14\). (ii) Define <em>thrashing</em> and explain how <b>Page-Fault Frequency (PFF)</b> controls it.</div>
+<div class="idea"><span class="il">思路</span>每个时间点 \(t\) 向前数 4 个（含自身）取去重集合！\(t=4\) 对应下标 1..4，\(t=8\) 对应 5..8，\(t=11\) 对应 8..11，\(t=14\) 对应 11..14；WSS 依次为 4, 3, 4, 3！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Working Sets \(W(t, \Delta=4)\) on <code>3, 1, 4, 2, 3, 1, 5, 3, 1, 4, 2, 5, 4, 2</code>:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th class="num">Time \(t\)</th><th>4-Reference Window</th><th>Working Set \(W(t, 4)\)</th><th class="num">\(\text{WSS}(t)\)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">\(t = 4\)</td><td><code>[3, 1, 4, 2]</code></td><td><b>\(\{1, 2, 3, 4\}\)</b></td><td class="num"><b>4</b></td></tr>
+    <tr><td class="num">\(t = 8\)</td><td><code>[3, 1, 5, 3]</code></td><td><b>\(\{1, 3, 5\}\)</b></td><td class="num"><b>3</b></td></tr>
+    <tr><td class="num">\(t = 11\)</td><td><code>[3, 1, 4, 2]</code></td><td><b>\(\{1, 2, 3, 4\}\)</b></td><td class="num"><b>4</b></td></tr>
+    <tr><td class="num">\(t = 14\)</td><td><code>[2, 5, 4, 2]</code></td><td><b>\(\{2, 4, 5\}\)</b></td><td class="num"><b>3</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Thrashing &amp; Page-Fault Frequency (PFF) Control:</b></p>
+<ul>
+  <li><b>Thrashing</b> is a severe paging collapse in which the sum of active processes' working sets exceeds total available physical frames (\(\sum \text{WSS}_i &gt; m\)), causing processes to spend more time servicing page faults (swapping pages in and out) than executing useful instructions, so CPU utilization plummets dramatically.</li>
+  <li><b>Page-Fault Frequency (PFF)</b> directly monitors each process's fault rate against an <b>upper bound</b> and a <b>lower bound</b>:
+    <ul>
+      <li>If a process's page-fault rate rises <b>above the upper bound</b>, it has too few frames → the OS allocates additional free frames to it. If <b>no free frames remain</b>, the OS <b>suspends (swaps out)</b> a process and redistributes its reclaimed frames to the remaining active processes, lowering the degree of multiprogramming until thrashing stops.</li>
+      <li>If a process's page-fault rate falls <b>below the lower bound</b>, it holds more frames than its locality requires → the OS reclaims excess frames and returns them to the global free-frame pool.</li>
+    </ul>
+  </li>
+</ul>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

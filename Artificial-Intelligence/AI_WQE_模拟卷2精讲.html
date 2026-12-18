@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI WQE 模拟卷 2 精讲（经典变体与高频手算版）· Khalifa University</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:236px; flex:0 0 236px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.2px;
+}
+nav.toc .t{font-weight:700; font-size:12.3px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.7px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:24.5px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.4px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 映射总表 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19.2px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片 ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.memo,.note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0; font-size:14.3px}
+.memo .nt,.note .nt{font-weight:700; color:var(--amber); margin-right:5px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:5px}
+
+/* ---------- 模板 / 算法卡片 ---------- */
+.api{border:1px solid #d7deeb; border-radius:9px; margin:12px 0; background:#fbfcfe; overflow:hidden}
+.api .sig{
+  background:#eaf0fd; border-bottom:1px solid #d7deeb; padding:8px 13px;
+  font-family:var(--mono); font-size:13.1px; color:#17305e; line-height:1.6; overflow-wrap:anywhere;
+}
+.api .sig b{background:#ffe9a8; padding:0 2px; border-radius:2px}
+.api .bd{padding:8px 13px 10px}
+.api .use{font-size:14px; margin:0 0 6px}
+.api .pl{font-size:13.6px; line-height:1.72; margin:3px 0; padding-left:15px; text-indent:-15px}
+.api .pl > code:first-child{color:#8a3b00; background:#fdf0e3}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.q p{margin:6px 0}
+.q ol,.q ul{margin:6px 0}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.ln{margin:4px 0 4px 2px; line-height:1.8}
+.ln .lb{font-weight:700; color:#15466b; margin-right:6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+table.kv td:first-child{width:26%; font-weight:600}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+table.compact{width:auto; min-width:52%; margin:8px auto}
+table.compact th,table.compact td{text-align:center; padding:6px 12px}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">AI WQE · 模拟卷 2 精讲</div>
+  <a href="#cov"><span class="n">0</span>经典变体考点地图</a>
+  <a href="#p1"><span class="n">1</span>高频理论与边界快问快答</a>
+  <a href="#p2"><span class="n">2</span>不一致 A*、图/树搜索与 IDA*</a>
+  <a href="#p3"><span class="n">3</span>模拟退火、遗传算法与束搜索</a>
+  <a href="#p4"><span class="n">4</span>Expectimax 与有界剪枝</a>
+  <a href="#p5"><span class="n">5</span>高斯朴素贝叶斯与宏/微 F1</a>
+  <a href="#p6"><span class="n">6</span>Gini 连续分裂与 AdaBoost</a>
+  <a href="#p7"><span class="n">7</span>Softmax 梯度与 1x1 瓶颈 CNN</a>
+  <a href="#p8"><span class="n">8</span>Ridge 闭式解与软间隔 SVM KKT</a>
+  <a href="#p9"><span class="n">9</span>PCA 特征分解、层次聚类与轮廓系数</a>
+  <a href="#p10"><span class="n">10</span>经典兜底：AC-3、贝叶斯网、MDP</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="AI_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn" href="AI_WQE_串讲精讲.html">切换：模拟卷 1 串讲精讲</a>
+    <a class="nav-btn pdf" href="AI_WQE_Mock_Exam_Set2.pdf">模拟卷 2 纯英文 PDF ↓</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Artificial Intelligence WQE 模拟卷 2 精讲：经典变体与高强度手算专项</h1>
+  <p>Khalifa University · CCMS 795 PhD Written Qualifying Exam · Mock Exam Set 2 (1-to-1 配对纯英文试卷 PDF) · 10 题 / 100 分 / 180 分钟 · 与卷 1 零数据重叠</p>
+  <div class="how">
+    本卷精准补齐<b>模拟卷 1 未手算的全部 KU AI WQE 经典题型与高频变体</b>（贴合 KU 2024 Fall 高题量“理论诊断 + 完整手算”风格）：每道题包含<b>知识精讲</b>（考场公式与黄色 <b>MEMO 必背规则</b>）→ <b>1-to-1 原题与配图</b>（与 <code>AI_WQE_Mock_Exam_Set2.pdf</code> 逐字一致）→ <b>解题思路 + 英文考场标准答案</b>。点击左侧「隐藏答案（自测）」可整套闭卷计时演练。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">Set 2 经典变体全覆盖</span> 模拟卷 2 十大题型与核心手算清单</h2>
+  <p class="sub">所有数值、图结构与数据集均为全新独立设计（与模拟卷 1 零重叠），全部计算经 Python 精确复核。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>题号</th><th>考核专题（卷 1 互补变体）</th><th>核心手算与推导任务</th><th>分值</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#p1">Problem 1</a></td><td><b>高频理论与边界快问快答</b></td><td>PEAS + 半动态环境、UCS/A* 弹出测目标反例、CV 缩放数据泄漏、1% 不平衡 PR vs ROC、RF 36.8% OOB 与特征去相关</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p2">Problem 2</a></td><td><b>启发式搜索进阶变体</b></td><td>可采纳但不一致 \(h\)、图搜索 A*（不重开）次优反例 vs 树搜索 A* 最优恢复、单点修复一致性证明、IDA* 阈值迭代</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p3">Problem 3</a></td><td><b>局部搜索与遗传算法</b></td><td>最小化模拟退火 \(P=\exp(-\Delta C/T)\) 双温度计算、4 染色体遗传算法 1 代手算（轮盘选择/单点交叉/位翻转变异）、束搜索 vs 随机重启</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p4">Problem 4</a></td><td><b>随机对抗搜索：Expectimax</b></td><td>MAX–MIN–CHANCE 三层博弈树手算、正仿射 \(2u+5\) 保序证明 vs \(u^3\) 决策翻转实证、有界效用 \([0,10]\) 剪枝上界证明</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p5">Problem 5</a></td><td><b>高斯朴素贝叶斯 &amp; 多分类 F1</b></td><td>10 样本 2 维连续特征 MLE 均值/方差与后验计算、等/不等方差线性 vs 二次边界推导、3 类不平衡混淆矩阵 Macro-\(F_1\) vs Micro-\(F_1\)</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p6">Problem 6</a></td><td><b>Gini 连续属性分裂 &amp; AdaBoost</b></td><td>6 样本连续特征排序与类边界中点 Gini 增益筛选、5 样本 AdaBoost 首轮 \(\varepsilon_1, \alpha_1, Z_1, w_i^{(2)}\) 完整推演与 0.5 不变量验证</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p7">Problem 7</a></td><td><b>多分类 Softmax &amp; 1×1 瓶颈 CNN</b></td><td>3 类 Softmax 概率、CE 损失、\(\nabla_{\mathbf{z}}\mathcal{L}=\mathbf{p}-\mathbf{y}\) 推导与 1 步参数更新；\(5\times 5\) vs 双 \(3\times 3\) vs \(1\times 1\) 瓶颈参数压缩比与感受野</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p8">Problem 8</a></td><td><b>Ridge 闭式解 &amp; 软间隔 SVM KKT</b></td><td>不惩罚截距 \(\theta_0\) 的 Ridge \((\mathbf{X}^\top\mathbf{X}+\lambda\mathbf{I}')^{-1}\mathbf{X}^\top\mathbf{y}\) 与均值不变性、Lasso 几何稀疏性、SVM 四类 KKT 点判定与自由 SV 求 \(b\)</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p9">Problem 9</a></td><td><b>PCA 手算 &amp; 层次聚类 + 轮廓系数</b></td><td>4 居中 2D 点协方差矩阵 \(\boldsymbol{\Sigma}\)、特征值/特征向量、PC1 方差占比与 1D 投影验证；Single vs Complete Linkage 合并过程与 \(s(B)\) 计算</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p10">Problem 10</a></td><td><b>经典 AIMA 边界兜底三联</b></td><td>(a) 3 变量 CSP 弧相容 AC-3 队列推演；(b) 3 节点贝叶斯网对撞结构（解释消除）精确推理；(c) 2 状态 MDP 两轮值迭代与收缩收敛性</td><td class="num">10 分</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 1                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> 高频 AI/ML 理论与边界条件快问快答（5 × 2 分） <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">PEAS &amp; Semidynamic</span>
+  <span class="tag">UCS/A* Goal Test</span>
+  <span class="tag">CV Data Leakage</span>
+  <span class="tag">PR-AUC vs ROC-AUC</span>
+  <span class="tag">Random Forest OOB</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">MEMO · 考场五条秒杀规则</span>
+  1. <b>Semidynamic（半动态）判定：</b>思考期间世界状态<b>不变</b>，但智能体的<b>性能得分随时间流逝下降</b>（如带棋钟的国际象棋、限时在线考试）。<br>
+  2. <b>UCS / A* 目标测试铁律：</b>必须在节点从优先队列<b>弹出（pop / expansion）</b>时测目标，绝不能在生成（generation）时提前终止，否则可能错过队列中更短路径。<br>
+  3. <b>交叉验证防泄漏原则：</b>任何依赖数据统计量的预处理（<code>StandardScaler</code>、<code>MinMaxScaler</code>、PCA、特征选择、SMOTE）都必须在<b>每个训练折内部 <code>fit</code></b>，再用该参数 <code>transform</code> 验证折。<br>
+  4. <b>极端不平衡（如 1% 正例）看 PR-AUC：</b>\(\text{FPR}=\frac{FP}{FP+TN}\) 分母被海量 \(TN\) 稀释，导致 ROC 曲线虚假乐观；\(\text{Precision}=\frac{TP}{TP+FP}\) 不含 \(TN\)，直接暴露误报灾难。<br>
+  5. <b>随机森林双引擎：</b>Bootstrap 抽样每棵树天然留出 \((1-1/N)^N \to e^{-1}\approx \mathbf{36.8\%}\) 的 <b>OOB</b> 免费验证样本；分裂时随机抽 \(m\approx\sqrt{p}\) 个特征可把树间相关性 \(\rho\) 压低，突破装袋方差下界 \(\rho\sigma^2\)。
+</div>
+
+<div class="f">
+  <div class="fm">\[\operatorname{Var}\!\left(\frac{1}{B}\sum_{b=1}^{B} f_b(\mathbf{x})\right) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2, \qquad \lim_{N\to\infty}\left(1 - \frac{1}{N}\right)^N = e^{-1} \approx 0.3679\]</div>
+  <div class="lg">
+    <div>当 \(B\to\infty\) 时第二项 \(\frac{1-\rho}{B}\sigma^2 \to 0\)，但第一项 \(\rho\sigma^2\) 不会消失——因此<b>降低树间相关性 \(\rho\)</b> 是 Random Forest 优于普通 Bagging 的数学本质。</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 1 [10 marks]</span>
+  Answer each of the following five independent diagnostic questions concisely and rigorously.
+</div>
+
+<h4>(a) PEAS &amp; Semidynamic Environments [2 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>An <b>Automated Online Chess Tournament Engine</b> plays classical two-player chess against human grandmasters under strict chess-clock time controls (each player loses immediately if their clock reaches zero). Provide a concise <b>PEAS</b> specification for this agent, classify its task environment on <b>Observability</b>, <b>Deterministic vs. Stochastic</b>, <b>Discrete vs. Continuous</b>, and <b>Static vs. Dynamic vs. Semidynamic</b>, and explain precisely why the chess clock makes the environment <b>semidynamic</b> rather than static or dynamic.</div>
+<div class="idea"><span class="il">思路</span>PEAS 写全四行；环境四维依次为 Fully Observable、Deterministic（或 Strategic：下棋动作后果确定，仅对手动作未知，在无随机骰子语境下属 Deterministic/Strategic）、Discrete（棋盘状态与合法着法离散；注意若考虑连续棋钟时间则时间连续、棋步状态离散，注明即可得满分）、<b>Semidynamic</b>（强调“棋盘状态不变但性能分数/超时判负随思考时间变化”）。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<ul>
+  <li><b>PEAS Specification:</b>
+    <b>P</b>erformance measure: game outcome (win = 1, draw = 0.5, loss = 0), tournament Elo rating, and avoiding time forfeit;
+    <b>E</b>nvironment: 8×8 chessboard, legal chess rules, human grandmaster opponent, online server, and chess clocks;
+    <b>A</b>ctuators: transmitting chosen legal move (or resignation/draw offer) to the tournament server;
+    <b>S</b>ensors: board-state feed (opponent's move notation) and remaining clock time for both players.</li>
+  <li><b>Environment Classification:</b>
+    (1) <b>Fully Observable</b> (the entire board state and remaining clock times are visible);
+    (2) <b>Deterministic</b> (often called <em>strategic</em> in multi-agent chess: each action deterministically transforms the board, with uncertainty coming solely from the opponent's move);
+    (3) <b>Discrete</b> (finite board positions and discrete legal moves, though elapsed clock time can be modeled as continuous/discretized ticks);
+    (4) <b>Semidynamic</b>.</li>
+  <li><b>Why Semidynamic:</b> While the engine deliberates on its turn, the <b>board configuration itself does not change</b> (ruling out <em>dynamic</em>), yet the engine's <b>performance score degrades over time</b> because its chess clock ticks down toward an automatic loss on time (ruling out purely <em>static</em>).</li>
+</ul>
+</div></div>
+
+<h4>(b) Goal-Test Timing in UCS and A* [2 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>Explain rigorously why Uniform-Cost Search (UCS) and A* must perform the goal test when a node is <b>popped (expanded)</b> from the priority queue rather than when the node is first <b>generated</b>. Support your explanation with a minimal 3-node weighted directed counterexample (with explicit edge weights and \(h=0\)) showing the exact suboptimal path returned if the goal test occurs upon generation.</div>
+<div class="idea"><span class="il">思路</span>写清核心原因（最先生成目标的路径未必代价最小，队列中可能存在更低 \(g\) 或 \(f\) 的节点能通向更便宜的目标），再给一个极简 3 节点三角图：\(S\xrightarrow{10}G\)、\(S\xrightarrow{1}A\xrightarrow{1}G\)（\(h=0\)），立刻一针见血！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>Why goal testing must occur on pop (expansion):</b> Generating a goal node merely proves that <em>some</em> path to \(G\) exists, not that it is the cheapest path. Another frontier node with smaller \(g(n)\) (in UCS) or smaller \(f(n)=g(n)+h(n)\) (in A* with an admissible heuristic) may lead to \(G\) with a strictly lower total cost. Waiting until \(G\) is <b>popped</b> from the min-priority queue guarantees that every remaining frontier node satisfies \(f(n) \ge f(G) = g(G)\) (since \(h(G)=0\)), certifying optimality (assuming non-negative edge costs \(c \ge \epsilon \gt 0\) and admissible/consistent \(h\)).</p>
+<p><b>Minimal 3-node counterexample (\(h \equiv 0\)):</b> Consider nodes \(\{S, A, G\}\) with directed edges \(S \xrightarrow{10} G\), \(S \xrightarrow{1} A\), and \(A \xrightarrow{1} G\). When expanding \(S\), both \(A\;(g=1)\) and \(G\;(g=10)\) are generated. Testing the goal upon generation immediately returns the <b>suboptimal path \(S \to G\) (cost 10)</b>. Testing on pop expands \(A\;(g=1)\) first, generates \(G\;(g=2)\), and pops \(G\) with the <b>optimal path \(S \to A \to G\) (cost 2)</b>.</p>
+</div></div>
+
+<h4>(c) Data Leakage in Cross-Validation [2 marks]</h4>
+<div class="q"><span class="ql">原题 (c)</span>A researcher applies <code>MinMaxScaler</code> to an entire dataset of \(N = 600\) records before splitting into 10-fold cross-validation, observes 94.2% CV accuracy, and later sees only 83.5% accuracy on fresh production data. Name this methodological flaw, specify exactly what information crosses the train/validation boundary, explain its directional bias on CV accuracy, and state the corrected leak-free CV protocol.</div>
+<div class="idea"><span class="il">思路</span>点名 <b>Data Leakage（数据泄漏）</b>；精准指出泄漏的是验证折的全局最小值/最大值（\(x_{\min}, x_{\max}\)）；方向是使 CV 准确率<b>向上乐观偏置（optimistically / upward biased）</b>；修正方案是把 scaler 放进 CV 循环内（<code>Pipeline</code>），每折只用 9 个训练折（540 条）fit，再 transform 验证折（60 条）。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<ul>
+  <li><b>Methodological Flaw:</b> <b>Data leakage</b> (specifically, preprocessing leakage prior to cross-validation splitting).</li>
+  <li><b>What Leaks Across the Boundary:</b> Fitting <code>MinMaxScaler</code> on all \(N=600\) records computes global feature bounds \((x_{\min,j}, x_{\max,j})\) using samples from every validation fold; these validation-fold range/outlier statistics directly alter the scaled training features and guarantee that validation features fall cleanly within \([0,1]\).</li>
+  <li><b>Directional Bias:</b> It introduces an <b>optimistic (upward) bias</b> in the 10-fold CV accuracy (inflated to 94.2%), masking distribution shift and extreme values that occur in unseen production data (83.5%).</li>
+  <li><b>Corrected Leak-Free Protocol:</b> Split the raw \(N=600\) dataset into 10 folds first (or wrap preprocessing in a CV pipeline). Inside each fold \(k=1,\dots,10\), <code>fit</code> <code>MinMaxScaler</code> strictly on the 9 training folds (540 records) to learn \((x_{\min}^{(k)}, x_{\max}^{(k)})\), then <code>transform</code> both the training folds and the held-out validation fold (60 records) using only those training-fold statistics. After selecting the model, refit the scaler and model on the full training set for deployment.</li>
+</ul>
+</div></div>
+
+<h4>(d) PR-AUC vs. ROC-AUC Under 1% Imbalance [2 marks]</h4>
+<div class="q"><span class="ql">原题 (d)</span>On a credit-card fraud benchmark with \(10{,}000\) transactions (1% fraud: \(P = 100\) positives, \(N = 9{,}900\) negatives), Model M yields \(TP = 80\), \(FN = 20\), \(FP = 495\), and \(TN = 9{,}405\). Compute Model M's <b>TPR (Recall)</b>, <b>FPR</b>, and <b>Precision</b>. Explain mathematically why ROC-AUC can appear deceptively high while PR-AUC exposes the operational false-alarm failure.</div>
+<div class="idea"><span class="il">思路</span>先精准算出 \(\text{TPR}=0.80\)、\(\text{FPR}=0.05\)、\(\text{Precision}=80/575 \approx 0.1391\)；再对比分母结构——\(TN=9405\) 把 FPR 压成只有 5%，看起来像绝佳分类器，但每 100 次警报里超过 86 次都是误报！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<ul>
+  <li><b>Exact Metrics:</b>
+    \[
+      \text{TPR (Recall)} = \frac{TP}{TP+FN} = \frac{80}{100} = \mathbf{0.8000}\;(80.0\%), \qquad
+      \text{FPR} = \frac{FP}{FP+TN} = \frac{495}{9{,}900} = \mathbf{0.0500}\;(5.0\%),
+    \]
+    \[
+      \text{Precision} = \frac{TP}{TP+FP} = \frac{80}{80 + 495} = \frac{80}{575} = \frac{16}{115} \approx \mathbf{0.1391}\;(13.91\%).
+    \]
+  </li>
+  <li><b>Why ROC-AUC Misleads vs. PR-AUC:</b> The ROC curve plots \(\text{TPR}\) against \(\text{FPR} = \frac{FP}{FP+TN}\). Under 1% prevalence, \(TN = 9{,}405\) dominates the denominator of FPR, so even \(495\) false alarms produce a tiny \(\text{FPR} = 0.05\), placing Model M near the top-left corner \((0.05, 0.80)\) and yielding a deceptively high ROC-AUC. In contrast, the Precision–Recall curve plots \(\text{Precision} = \frac{TP}{TP+FP}\) (which <b>excludes \(TN\)</b>) against Recall: Precision collapses to \(13.91\%\) (over \(86\%\) of flagged alerts are false positives), so PR-AUC immediately exposes the severe false-alarm cost.</li>
+</ul>
+</div></div>
+
+<h4>(e) Random Forest OOB Fraction &amp; Feature Decorrelation [2 marks]</h4>
+<div class="q"><span class="ql">原题 (e)</span>(i) Derive the asymptotic fraction of training examples omitted from a single bootstrap sample of size \(N\) drawn with replacement as \(N \to \infty\), and state how these out-of-bag (OOB) samples are used. (ii) For an ensemble average of \(B\) identically distributed trees each with variance \(\sigma^2\) and pairwise correlation \(\rho\), write the ensemble variance \(\operatorname{Var}(\bar{f})\) and explain why Random Forest samples a random subset of \(m \approx \sqrt{p}\) features at each split instead of considering all \(p\) features.</div>
+<div class="idea"><span class="il">思路</span>(i) 单次抽样不中概率 \(1-1/N\)，独立抽 \(N\) 次不中 \((1-1/N)^N \to e^{-1}\approx 36.8\%\)，用于免划分的 OOB 泛化误差估计；(ii) 写出 \(\operatorname{Var}(\bar{f})=\rho\sigma^2 + \frac{1-\rho}{B}\sigma^2\)，说明全特征 Bagging 会让强特征每次都在根节点被选中导致 \(\rho\) 偏高，而随机选 \(m\approx\sqrt{p}\) 特征打散了树结构、直接降低 \(\rho\)。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Asymptotic Out-of-Bag (OOB) Fraction:</b> In a bootstrap sample of size \(N\) drawn uniformly with replacement from \(N\) training instances, the probability that a fixed instance \(i\) is <em>not</em> selected in a single draw is \(1 - \frac{1}{N}\). Across \(N\) independent draws, the probability that instance \(i\) is omitted from the tree's training set is:</p>
+\[
+  P(i \notin \text{Bootstrap}_b) = \left(1 - \frac{1}{N}\right)^N \xrightarrow{N \to \infty} e^{-1} \approx \mathbf{0.3679}\;(36.8\%).
+\]
+<p><b>Use of OOB samples:</b> Each training example \(i\) can be predicted using the majority vote (or average) of only the ~36.8% of trees that did <em>not</em> train on \(i\); aggregating these predictions yields an unbiased <b>OOB validation error</b> estimate without needing a separate held-out validation split.</p>
+<p><b>(ii) Ensemble Variance &amp; Feature Subsampling:</b> For \(B\) identically distributed trees with variance \(\sigma^2\) and average pairwise correlation \(\rho\):</p>
+\[
+  \operatorname{Var}(\bar{f}) = \operatorname{Var}\!\left(\frac{1}{B}\sum_{b=1}^{B} f_b\right) = \rho\sigma^2 + \frac{1-\rho}{B}\sigma^2.
+\]
+<p>Increasing \(B\) shrinks only the second term \(\frac{1-\rho}{B}\sigma^2 \to 0\), leaving an irreducible variance floor of \(\rho\sigma^2\). In plain Bagging (considering all \(p\) features), a few dominant predictors repeatedly win top splits across bootstrap samples, keeping \(\rho\) high. By restricting each split to a random subset of \(m \approx \sqrt{p}\) features (classification), Random Forest forces trees to explore diverse predictors, <b>decorrelating trees (reducing \(\rho\))</b> and substantially lowering ensemble variance.</p>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 2                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 启发式搜索变体：不一致 \(h\)、图/树 A* 对比与 IDA* <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Admissible vs Consistent</span>
+  <span class="tag">Graph-Search A* Suboptimality</span>
+  <span class="tag">Tree-Search A*</span>
+  <span class="tag">IDA* Thresholds</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\text{Admissible: } 0 \le h(n) \le h^*(n) \quad\text{vs.}\quad \text{Consistent (Monotone): } h(u) \le c(u,v) + h(v),\; h(G)=0\]</div>
+  <div class="lg">
+    <div><b>核心定理：</b>一致性 \(\Rightarrow\) 沿任意路径 \(f(n)=g(n)+h(n)\) <b>单调非递减</b> \(\Rightarrow\) 节点第一次从优先队列弹出时就已经拿到最优 \(g^*(n)\)。</div>
+    <div><b>反方向不成立！</b>可采纳但不一致的 \(h\) 会导致某个中间节点 \(C\) 先沿着一条<b>更贵路径</b>被弹出并放进 <code>CLOSED</code>（因为 \(h(C)\) 极度低估拉低了 \(f(C)\)），随后更便宜的路径到达 \(C\) 时，<b>不重开已关闭节点的 Graph-Search A* 会直接丢弃它</b>，从而返回次优解！</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · A* 变体最优性与复杂度速记</span>
+  • <b>Tree-Search A*：</b>只要 \(h\) <b>可采纳（Admissible）</b>即保证最优（因为没有 <code>CLOSED</code> 集合，便宜路径会再次展开 \(C\)）。<br>
+  • <b>Graph-Search A*（不重开）：</b>必须要求 \(h\) <b>一致（Consistent）</b>才保证最优；若不一致则需允许 <em>re-opening</em> <code>CLOSED</code> 节点。<br>
+  • <b>IDA*（迭代加深 A*）：</b>用当前 <code>f-limit</code> 做深度优先搜索，初值 \(= h(S)\)，每轮剪掉 \(f(n) \gt \text{limit}\) 的分支，下一轮阈值更新为<b>本轮所有被剪节点中最小的 \(f\) 值</b>；空间从 A* 的指数级 \(O(b^d)\) 骤降为线性 <b>\(O(bd)\)</b>！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 2 [10 marks]</span>
+  Consider the weighted directed state-space graph below with start state \(S\), goal state \(G\), positive edge weights, and initial heuristic values \(h(n)\) shown beside each node. Break all priority-queue and DFS child-ordering ties in <b>alphabetical order</b>.
+</div>
+
+<figure>
+  <svg viewBox="0 0 640 230" width="640" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weighted directed graph for Problem 2">
+    <defs>
+      <marker id="arr-p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- Edges -->
+    <line x1="88" y1="106" x2="196" y2="62" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <line x1="88" y1="124" x2="196" y2="168" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <line x1="236" y1="59" x2="379" y2="82" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <line x1="234" y1="166" x2="381" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <line x1="236" y1="176" x2="378" y2="176" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <line x1="420" y1="90" x2="550" y2="112" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <line x1="420" y1="170" x2="551" y2="124" stroke="#475569" stroke-width="2" marker-end="url(#arr-p2)"/>
+    <!-- Edge costs -->
+    <g font-family="sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">
+      <rect x="131" y="72" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="141" y="85" fill="#1c2430">1</text>
+      <rect x="131" y="137" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="141" y="150" fill="#1c2430">2</text>
+      <rect x="298" y="61" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="308" y="74" fill="#1c2430">1</text>
+      <rect x="298" y="121" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="308" y="134" fill="#1c2430">3</text>
+      <rect x="298" y="167" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="308" y="180" fill="#1c2430">1</text>
+      <rect x="476" y="92" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="486" y="105" fill="#1c2430">6</text>
+      <rect x="476" y="138" width="20" height="18" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="486" y="151" fill="#1c2430">9</text>
+    </g>
+    <!-- Nodes -->
+    <g font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <circle cx="70" cy="115" r="20" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.5"/><text x="70" y="115" fill="#1d4ed8">S</text>
+      <circle cx="216" cy="54" r="20" fill="#fff" stroke="#334155" stroke-width="2"/><text x="216" y="54" fill="#1c2430">A</text>
+      <circle cx="216" cy="176" r="20" fill="#fff" stroke="#334155" stroke-width="2"/><text x="216" y="176" fill="#1c2430">B</text>
+      <circle cx="400" cy="86" r="20" fill="#fff" stroke="#334155" stroke-width="2"/><text x="400" y="86" fill="#1c2430">C</text>
+      <circle cx="400" cy="176" r="20" fill="#fff" stroke="#334155" stroke-width="2"/><text x="400" y="176" fill="#1c2430">D</text>
+      <circle cx="570" cy="115" r="20" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2.5"/><text x="570" y="115" fill="#0f7a4a">G</text>
+    </g>
+    <!-- Heuristic Tags -->
+    <g font-family="sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">
+      <rect x="48" y="143" width="44" height="19" rx="5" fill="#eef3fe" stroke="#93b4f6"/><text x="70" y="156" fill="#1d4ed8">h = 5</text>
+      <rect x="194" y="11" width="44" height="19" rx="5" fill="#eef3fe" stroke="#93b4f6"/><text x="216" y="24" fill="#1d4ed8">h = 7</text>
+      <rect x="194" y="203" width="44" height="19" rx="5" fill="#eef3fe" stroke="#93b4f6"/><text x="216" y="216" fill="#1d4ed8">h = 3</text>
+      <rect x="378" y="43" width="44" height="19" rx="5" fill="#fef3f2" stroke="#f5b0aa"/><text x="400" y="56" fill="#b42318">h = 1</text>
+      <rect x="378" y="203" width="44" height="19" rx="5" fill="#eef3fe" stroke="#93b4f6"/><text x="400" y="216" fill="#1d4ed8">h = 4</text>
+      <rect x="548" y="143" width="44" height="19" rx="5" fill="#edf8f2" stroke="#7dd3a9"/><text x="570" y="156" fill="#0f7a4a">h = 0</text>
+    </g>
+  </svg>
+  <figcaption>图 2-1：Problem 2 加权有向图与初始启发式 \(h(n)\)（其中 \(h(C)=1\) 造成边 \(A\to C\) 违反一致性）。</figcaption>
+</figure>
+
+<h4>(a) 计算真实最短剩余代价 \(h^*(n)\)、验证可采纳性与一致性，并证明唯一修复值 \(h'(C)\) [3 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>Compute the exact optimal remaining cost \(h^*(n)\) for every node \(n \in \{S, A, B, C, D, G\}\). Verify that \(h\) is <b>admissible</b> everywhere, then test the consistency (triangle) inequality \(h(u) \le c(u, v) + h(v)\) on every directed edge to identify all inconsistent edges. Prove algebraically that changing <b>only</b> \(h(C)\) to a unique integer value \(h'(C)\) restores full consistency across the entire graph while preserving admissibility.</div>
+<div class="idea"><span class="il">思路</span>从 \(G\) 反向算每个点的 \(h^*\)；逐条检查 7 条有向边的不等式 \(h(u) \le c(u,v)+h(v)\)，会发现<b>仅 \(A\to C\) 违例</b>（\(7 \gt 1+1\)）；若只改 \(h'(C)\)，由边 \(A\to C\) 得 \(h'(C)\ge 6\)，由边 \(C\to G\) 得 \(h'(C)\le 6\)，夹逼出<b>唯一解 \(h'(C)=6\)</b>！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>1. Optimal Remaining Costs \(h^*(n)\) and Admissibility Check:</b></p>
+<div class="tw">
+<table class="compact">
+  <thead><tr><th>Node \(n\)</th><th>Optimal path to \(G\)</th><th>\(h^*(n)\)</th><th>\(h(n)\)</th><th>Admissible (\(0 \le h \le h^*\))?</th></tr></thead>
+  <tbody>
+    <tr><td>\(G\)</td><td>\(G\)</td><td class="num">0</td><td class="num">0</td><td>Yes (\(0 \le 0\))</td></tr>
+    <tr><td>\(C\)</td><td>\(C \to G\)</td><td class="num">6</td><td class="num">1</td><td>Yes (\(1 \le 6\))</td></tr>
+    <tr><td>\(D\)</td><td>\(D \to G\)</td><td class="num">9</td><td class="num">4</td><td>Yes (\(4 \le 9\))</td></tr>
+    <tr><td>\(A\)</td><td>\(A \to C \to G\)</td><td class="num">7</td><td class="num">7</td><td>Yes (\(7 \le 7\))</td></tr>
+    <tr><td>\(B\)</td><td>\(B \to C \to G\) (cost 9 vs. \(B\to D\to G\) cost 10)</td><td class="num">9</td><td class="num">3</td><td>Yes (\(3 \le 9\))</td></tr>
+    <tr><td>\(S\)</td><td>\(S \to A \to C \to G\) (cost 8 vs. \(S\to B\to C\to G\) cost 11)</td><td class="num">8</td><td class="num">5</td><td>Yes (\(5 \le 8\))</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Since \(0 \le h(n) \le h^*(n)\) holds for every node, \(h\) is <b>admissible</b>.</p>
+
+<p><b>2. Edge-by-Edge Consistency Check (\(h(u) \le c(u,v) + h(v)\)):</b></p>
+<ul>
+  <li>\(S \to A\): \(5 \le 1 + 7 = 8\) (OK) &nbsp;|&nbsp; \(S \to B\): \(5 \le 2 + 3 = 5\) (OK)</li>
+  <li><b>\(A \to C\): \(h(A) = 7 \gt c(A,C) + h(C) = 1 + 1 = 2\) — VIOLATED!</b></li>
+  <li>\(B \to C\): \(3 \le 3 + 1 = 4\) (OK) &nbsp;|&nbsp; \(B \to D\): \(3 \le 1 + 4 = 5\) (OK)</li>
+  <li>\(C \to G\): \(1 \le 6 + 0 = 6\) (OK) &nbsp;|&nbsp; \(D \to G\): \(4 \le 9 + 0 = 9\) (OK)</li>
+</ul>
+<p>Hence \(h\) is <b>inconsistent</b>, with \(A \to C\) as the sole violating edge.</p>
+
+<p><b>3. Algebraic Proof of Unique Repair \(h'(C) = 6\):</b> Changing only \(h(C)\) to \(h'(C)\) affects the three edges incident to \(C\):</p>
+<ul>
+  <li>Edge \(A \to C\): \(h(A) \le c(A,C) + h'(C) \implies 7 \le 1 + h'(C) \implies h'(C) \ge 6\).</li>
+  <li>Edge \(B \to C\): \(h(B) \le c(B,C) + h'(C) \implies 3 \le 3 + h'(C) \implies h'(C) \ge 0\).</li>
+  <li>Edge \(C \to G\): \(h'(C) \le c(C,G) + h(G) \implies h'(C) \le 6 + 0 = 6\) (which also enforces admissibility \(h'(C) \le h^*(C) = 6\)).</li>
+</ul>
+<p>Combining \(h'(C) \ge 6\) and \(h'(C) \le 6\) forces the <b>unique value \(h'(C) = 6\)</b>. All other edges do not involve \(C\) and already satisfy consistency, so setting \(h'(C) = 6\) restores full consistency and preserves admissibility everywhere.</p>
+</div></div>
+
+<h4>(b) 使用原始 \(h\) 完整手推 Graph-Search A*（不重开）与 Tree-Search A* [4 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>Using the <b>original</b> heuristic \(h\) (with \(h(C) = 1\)), perform full step-by-step traces (showing popped node \((n, g, f)\) and frontier after each step) for: (i) <b>Graph-Search A* without re-opening closed nodes</b> (a generated node already in <code>CLOSED</code> is discarded), showing explicitly why it returns a suboptimal path; (ii) <b>Tree-Search A*</b> (no <code>CLOSED</code> set), showing how it recovers the optimal path. State the expansion order, returned path, and total cost for both algorithms.</div>
+<div class="idea"><span class="il">思路</span>关键瞬间在 Step 5：\(B\) 和 \(C\)（经 \(S\to B\to C\)，\(g=5, f=6\)）因为 \(f \lt f(A)=8\) 抢先弹出并进入 <code>CLOSED</code>；等 \(A(g=1, f=8)\) 弹出生成更便宜的 \(C(g=2, f=3)\) 时，图搜索把它扔掉了，只能弹出 \(G(11)\)；树搜索不扔 \(C\)，紧接着弹出 \(C(g=2, f=3)\) 生成 \(G(8)\) 反超成功！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Graph-Search A* without re-opening (original \(h\), \(h(C)=1\)):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>Popped \((n, g, f)\)</th><th>Generated Successors</th><th><code>CLOSED</code></th><th>Frontier (sorted by \(f\), then alpha)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td>—</td><td>—</td><td>\(\emptyset\)</td><td>\([(S, 0, 5)]\)</td></tr>
+    <tr><td class="num">1</td><td>\((S, 0, 5)\)</td><td>\(A(1, 8),\; B(2, 5)\)</td><td>\(\{S\}\)</td><td>\([(B, 2, 5),\; (A, 1, 8)]\)</td></tr>
+    <tr><td class="num">2</td><td>\((B, 2, 5)\)</td><td>\(C(5, 6),\; D(3, 7)\)</td><td>\(\{S, B\}\)</td><td>\([(C, 5, 6),\; (D, 3, 7),\; (A, 1, 8)]\)</td></tr>
+    <tr><td class="num">3</td><td>\((C, 5, 6)\)</td><td>\(G(11, 11)\)</td><td>\(\{S, B, C\}\)</td><td>\([(D, 3, 7),\; (A, 1, 8),\; (G, 11, 11)]\)</td></tr>
+    <tr><td class="num">4</td><td>\((D, 3, 7)\)</td><td>\(G(12, 12)\)</td><td>\(\{S, B, C, D\}\)</td><td>\([(A, 1, 8),\; (G, 11, 11),\; (G, 12, 12)]\)</td></tr>
+    <tr><td class="num">5</td><td>\((A, 1, 8)\)</td><td>\(C(2, 3)\) — <b>DISCARDED</b> (\(C \in \texttt{CLOSED}\))</td><td>\(\{S, B, C, D, A\}\)</td><td>\([(G, 11, 11),\; (G, 12, 12)]\)</td></tr>
+    <tr><td class="num">6</td><td>\((G, 11, 11)\) — <b>Goal!</b></td><td>Terminate</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="ln"><span class="lb">Graph-Search A* Result:</span>Expansion order \(S \to B \to C \to D \to A \to G\); returns <b>suboptimal path \(S \to B \to C \to G\) with cost 11</b>. Failure cause: inconsistent \(h\) let \(C\) enter <code>CLOSED</code> prematurely via \(S\to B\to C\) (\(g=5, f=6\)) before \(A\) (\(f=8\)) could reveal the cheaper path \(S\to A\to C\) (\(g=2, f=3\)).</div>
+
+<p><b>(ii) Tree-Search A* (no <code>CLOSED</code> set, original \(h\)):</b></p>
+<p>Steps 0–4 are identical to Graph-Search A* (popping \(S \to B \to C \to D\)). At Step 5, when \(A(1, 8)\) is popped, \(C(2, 3)\) is <b>not discarded</b> and is pushed onto the frontier:</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>Popped \((n, g, f)\)</th><th>Generated Successors</th><th>Frontier after step</th></tr></thead>
+  <tbody>
+    <tr><td class="num">5</td><td>\((A, 1, 8)\)</td><td>\(C(2, 3)\) via \(S\to A\to C\)</td><td>\([(C, 2, 3),\; (G, 11, 11),\; (G, 12, 12)]\)</td></tr>
+    <tr><td class="num">6</td><td>\((C, 2, 3)\)</td><td>\(G(8, 8)\) via \(S\to A\to C\to G\)</td><td>\([(G, 8, 8),\; (G, 11, 11),\; (G, 12, 12)]\)</td></tr>
+    <tr><td class="num">7</td><td>\((G, 8, 8)\) — <b>Goal!</b></td><td>Terminate</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="ln"><span class="lb">Tree-Search A* Result:</span>Expansion order \(S \to B \to C \to D \to A \to C \to G\); returns <b>optimal path \(S \to A \to C \to G\) with cost 8</b>.</div>
+</div></div>
+
+<h4>(c) 用修复后的一致启发式 \(h'\) 手推 IDA* 迭代与空间复杂度对比 [3 marks]</h4>
+<div class="q"><span class="ql">原题 (c)</span>Using the <b>repaired consistent heuristic</b> \(h'\) from part (a), trace <b>Iterative-Deepening A* (IDA*)</b> from start \(S\) to goal \(G\) (exploring children in alphabetical order). For every threshold iteration, report: (i) the current \(f\)-limit, (ii) all visited nodes with their \((g, f)\) values, (iii) all \(f\)-limit pruned nodes, and (iv) the next threshold value. Briefly compare the space complexity of IDA* against standard A*.</div>
+<div class="idea"><span class="il">思路</span>修复后 \(h' = \{S:5, A:7, B:3, C:6, D:4, G:0\}\)。首轮阈值 \(=f(S)=5\)，每轮按字母序做深度优先搜索（先看 \(A\) 再看 \(B\)），把超阈值的节点剪掉并记下最小超限 \(f\) 值，正好三轮：\(\text{limit}=5 \to 7 \to 8\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p>With \(h' = \{S:5,\; A:7,\; B:3,\; C:6,\; D:4,\; G:0\}\) and alphabetical child order:</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Iteration</th><th>\(f\)-limit</th><th>Visited Nodes \((n, g, f)\)</th><th>Pruned Branches (\(f \gt \text{limit}\))</th><th>Next \(f\)-limit</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="num"><b>1</b></td><td class="num"><b>5</b></td>
+      <td>\((S,0,5) \to (B,2,5)\)</td>
+      <td>\(S\to A\;(f=1+7=\mathbf{8})\);<br>\(S\to B\to C\;(f=5+6=\mathbf{11})\);<br>\(S\to B\to D\;(f=3+4=\mathbf{7})\)</td>
+      <td class="num">\(\min\{8, 11, 7\} = \mathbf{7}\)</td>
+    </tr>
+    <tr>
+      <td class="num"><b>2</b></td><td class="num"><b>7</b></td>
+      <td>\((S,0,5) \to (B,2,5) \to (D,3,7)\)</td>
+      <td>\(S\to A\;(f=\mathbf{8})\);<br>\(S\to B\to C\;(f=\mathbf{11})\);<br>\(S\to B\to D\to G\;(f=12+0=\mathbf{12})\)</td>
+      <td class="num">\(\min\{8, 11, 12\} = \mathbf{8}\)</td>
+    </tr>
+    <tr>
+      <td class="num"><b>3</b></td><td class="num"><b>8</b></td>
+      <td>\((S,0,5) \to (A,1,8) \to (C,2,8) \to (G,8,8)\) — <b>Goal!</b></td>
+      <td>None (goal reached along first branch)</td>
+      <td class="num"><b>FOUND (cost 8)</b></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p><b>Returned Path:</b> \(S \to A \to C \to G\) with optimal total cost <b>8</b>.</p>
+<p><b>Space Complexity Comparison:</b> Standard A* stores all generated nodes in its frontier and <code>CLOSED</code> sets, requiring exponential memory \(O(b^d)\) and often running out of RAM before time. Because IDA* performs depth-first searches bounded by an \(f\)-limit without storing a global frontier, it stores only the current path from the root to the active node, reducing space complexity to linear <b>\(O(bd)\)</b> (while remaining optimal for admissible \(h\), at the cost of re-expanding earlier contours when many distinct \(f\)-values exist).</p>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 3                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> 局部搜索（模拟退火、局部束搜索）与遗传算法 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Simulated Annealing (Minimization)</span>
+  <span class="tag">Genetic Algorithm</span>
+  <span class="tag">Local Beam Search</span>
+  <span class="tag">Stochastic Beam Search</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\text{SA Minimization: } P(\text{accept } s') = \begin{cases} 1 & E(s') \le E(s) \\ \exp\!\left(-\dfrac{E(s') - E(s)}{T}\right) = \exp\!\left(\dfrac{\Delta E}{T}\right) & E(s') \gt E(s) \end{cases}\]</div>
+  <div class="lg">
+    <div><b>符号千万别弄反！</b>最小化问题里：恶化移动的代价增量 \(\Delta C = E(s') - E(s) \gt 0\)，或者把“改善量”写作 \(\Delta E = E(s) - E(s') \lt 0\)，两种写法指数都必须是<b>负数</b>，确保 \(P \in (0, 1)\)！</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · 遗传算法（GA）与束搜索（Beam Search）必考对比</span>
+  1. <b>GA 单代四步流水线：</b>编码解码 \(\to\) 适应度评估 \(f_i\) \(\to\) <b>轮盘赌选择</b> \(p_i = f_i / \sum_j f_j\) \(\to\) <b>交叉（Crossover）</b>（重组高适应度模式 / building blocks） \(\to\) <b>变异（Mutation）</b>（恢复丢失的基因位、防止早熟收敛）。<br>
+  2. <b>Local Beam Search \(\ne\) \(k\) 次独立随机重启：</b>随机重启的 \(k\) 条路径<b>互不通信</b>；Local Beam Search 在每一步把 \(k\) 个状态的所有后继放进<b>同一个公共池</b>挑全局前 \(k\) 名，相当于“信息共享”——好区域会迅速把算力从差区域吸走！<br>
+  3. <b>确定性束搜索的致命伤：</b>所有 \(k\) 个状态可能很快挤进同一个局部峰值附近（多样性崩溃），改用<b>Stochastic Beam Search</b>按适应度概率抽样选 \(k\) 个后继即可缓解。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Simulated Annealing (Minimization) [3 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>A VLSI floorplanner uses Simulated Annealing to <b>minimize</b> a wirelength cost function \(E(s)\). From the current layout \(s\) with cost \(E(s) = 18\), the algorithm randomly proposes a neighbor \(s'\) with higher (worse) cost \(E(s') = 21\). (i) Write the Metropolis acceptance probability formula for minimization in terms of \(\Delta E = E(s) - E(s')\) (or \(\Delta C = E(s') - E(s)\)) and temperature \(T \gt 0\), and compute the exact acceptance probability at \(T_1 = 6.0\) and \(T_2 = 1.5\). (ii) State the acceptance probability if a proposed neighbor \(s''\) has cost \(E(s'') = 15\), and explain the practical trade-off between cooling \(T\) too rapidly versus too slowly.</div>
+<div class="idea"><span class="il">思路</span>最小化问题中 \(s'\) 更差（\(21 \gt 18\)），\(\Delta C = 3\)（\(\Delta E = -3\)），代入 \(e^{-3/6}=e^{-0.5}\approx 0.6065\) 和 \(e^{-3/1.5}=e^{-2}\approx 0.1353\)；而 \(s''\) 成本 \(15 \lt 18\) 更优，必然以概率 \(1\) 接受。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Metropolis Acceptance Formula &amp; Values:</b> For minimizing cost \(E(s)\), let \(\Delta C = E(s') - E(s)\) (equivalently \(\Delta E = E(s) - E(s') = -\Delta C\)). A worse neighbor (\(\Delta C \gt 0\)) is accepted with probability:</p>
+\[
+  P(\text{accept}) = \exp\!\left(\frac{\Delta E}{T}\right) = \exp\!\left(-\frac{\Delta C}{T}\right).
+\]
+<p>Here \(E(s) = 18\) and \(E(s') = 21\), so \(\Delta C = 21 - 18 = 3\) (\(\Delta E = -3\)):</p>
+<ul>
+  <li>At \(T_1 = 6.0\): \(P_1 = e^{-3 / 6.0} = e^{-0.5} \approx \mathbf{0.6065}\) (60.65%).</li>
+  <li>At \(T_2 = 1.5\): \(P_2 = e^{-3 / 1.5} = e^{-2.0} \approx \mathbf{0.1353}\) (13.53%).</li>
+</ul>
+<p><b>(ii) Improving Move &amp; Cooling Schedule Trade-Off:</b> Because \(E(s'') = 15 \lt 18 = E(s)\) strictly improves (lowers) the cost, it is accepted deterministically with probability <b>\(P = 1\)</b>. Regarding the cooling schedule: cooling \(T\) <b>too rapidly</b> (quenching) causes the algorithm to lose its ability to accept uphill escapes early, reducing it to greedy hill climbing that freezes in poor local minima; cooling \(T\) <b>too slowly</b> wastes excessive computational iterations behaving like a random walk at high temperatures before converging.</p>
+</div></div>
+
+<h4>(b) Genetic Algorithm: 1-Generation Numeric Trace [4 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>Consider maximizing the fitness function \(f(x) = x^2\) over 4-bit unsigned binary chromosomes \(x \in \{0, 1, \dots, 15\}\). Generation 0 consists of four individuals: \(C_1 = \texttt{0011}\), \(C_2 = \texttt{0100}\), \(C_3 = \texttt{1001}\), \(C_4 = \texttt{1100}\).
+<ol style="list-style-type:lower-roman">
+  <li>Decode each chromosome to its decimal value \(x_i\), evaluate its fitness \(f(x_i)\), compute the Generation 0 total, mean, and maximum fitness, and compute each chromosome's exact <b>fitness-proportionate (roulette-wheel) selection probability</b> \(p_i = f_i / \sum_j f_j\).</li>
+  <li>Suppose selection forms two mating pairs: \((C_4, C_3)\) and \((C_4, C_1)\). Apply <b>single-point crossover after bit 2</b> (between the 2nd and 3rd bits from the left) to both pairs to obtain four offspring \(O_1, O_2, O_3, O_4\).</li>
+  <li>Apply <b>bit-flip mutation</b> to <b>bit 3 of \(O_2\)</b> and <b>bit 1 of \(O_4\)</b> (1-indexed from the left) to produce Generation 1 individuals \(M_1, M_2, M_3, M_4\). Compute each individual's decimal value and fitness, and compare Generation 1's mean and maximum fitness against Generation 0.</li>
+</ol></div>
+<div class="idea"><span class="il">思路</span>四个数 \(3, 4, 9, 12\) 平方和刚好等于 \(250\)，概率全是精准三位小数！交叉在 <code>xx|xx</code> 切开互换后两位；注意 \(O_4=\texttt{0000}\) 交叉后变差，但第 1 位变异把它救回 \(\texttt{1000}\)（\(x=8\)），最终第 1 代平均适应度从 \(62.5\) 暴涨到 \(139.5\)，最大适应度直接命中全局最优 \(225\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Generation 0 Decoding, Fitness &amp; Selection Probabilities:</b></p>
+<div class="tw">
+<table class="compact">
+  <thead><tr><th>Individual</th><th>Binary</th><th>Decimal \(x_i\)</th><th>Fitness \(f(x_i)=x_i^2\)</th><th>Selection Prob \(p_i = f_i / 250\)</th></tr></thead>
+  <tbody>
+    <tr><td>\(C_1\)</td><td><code>0011</code></td><td class="num">3</td><td class="num">9</td><td class="num">\(9/250 = \mathbf{0.036}\) (3.6%)</td></tr>
+    <tr><td>\(C_2\)</td><td><code>0100</code></td><td class="num">4</td><td class="num">16</td><td class="num">\(16/250 = \mathbf{0.064}\) (6.4%)</td></tr>
+    <tr><td>\(C_3\)</td><td><code>1001</code></td><td class="num">9</td><td class="num">81</td><td class="num">\(81/250 = \mathbf{0.324}\) (32.4%)</td></tr>
+    <tr><td>\(C_4\)</td><td><code>1100</code></td><td class="num">12</td><td class="num">144</td><td class="num">\(144/250 = \mathbf{0.576}\) (57.6%)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="ln"><span class="lb">Gen 0 Summary:</span>Total fitness \(= 9+16+81+144 = \mathbf{250}\); Mean fitness \(= 250/4 = \mathbf{62.5}\); Max fitness \(= \mathbf{144}\) (at \(C_4\)).</div>
+
+<p><b>(ii) Single-Point Crossover After Bit 2 (<code>xx|xx</code>):</b></p>
+<ul>
+  <li>Pair 1: \(C_4 = \texttt{11|00} \times C_3 = \texttt{10|01} \implies O_1 = \texttt{1101}\;(x=13,\; f=169),\quad O_2 = \texttt{1000}\;(x=8,\; f=64)\).</li>
+  <li>Pair 2: \(C_4 = \texttt{11|00} \times C_1 = \texttt{00|11} \implies O_3 = \texttt{1111}\;(x=15,\; f=225),\quad O_4 = \texttt{0000}\;(x=0,\; f=0)\).</li>
+</ul>
+
+<p><b>(iii) Bit-Flip Mutation &amp; Generation 1 Evaluation:</b></p>
+<ul>
+  <li>\(M_1 = O_1 = \texttt{1101} \implies x = 13,\; f = \mathbf{169}\) (unchanged).</li>
+  <li>\(M_2\): flip bit 3 of \(O_2 = \texttt{10}\underline{\texttt{0}}\texttt{0} \to \texttt{1010} \implies x = 10,\; f = \mathbf{100}\).</li>
+  <li>\(M_3 = O_3 = \texttt{1111} \implies x = 15,\; f = \mathbf{225}\) (unchanged; global optimum reached!).</li>
+  <li>\(M_4\): flip bit 1 of \(O_4 = \underline{\texttt{0}}\texttt{000} \to \texttt{1000} \implies x = 8,\; f = \mathbf{64}\).</li>
+</ul>
+<div class="ln"><span class="lb">Gen 1 Summary &amp; Comparison:</span>Total fitness \(= 169+100+225+64 = \mathbf{558}\); Mean fitness increased from \(62.5\) to \(558/4 = \mathbf{139.5}\) (\(+123.2\%\)); Max fitness increased from \(144\) to <b>\(225\)</b> (reaching the global maximum \(15^2\)).</div>
+</div></div>
+
+<h4>(c) Local Beam Search vs. \(k\) Random Restarts [3 marks]</h4>
+<div class="q"><span class="ql">原题 (c)</span>(i) Explain clearly why <b>Local Beam Search</b> with beam width \(k\) is fundamentally <b>not</b> equivalent to running \(k\) independent random-restart hill climbs in parallel. (ii) Describe the main failure mode of deterministic Local Beam Search (loss of diversity / premature concentration) and explain how <b>Stochastic Beam Search</b> alleviates it.</div>
+<div class="idea"><span class="il">思路</span>用“信息共享 + 公共后继池”精准区分两者；再用“多样性丧失 + 概率按价值抽样（类比自然选择）”解释随机束搜索。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Local Beam Search vs. \(k\) Independent Random Restarts:</b> Running \(k\) random-restart hill climbs in parallel executes \(k\) completely <em>isolated</em> trajectories that never share information. In contrast, <b>Local Beam Search</b> pools the successors of <em>all</em> \(k\) current states together at every step and selects the global top \(k\) successors overall. Consequently, states pass useful information across threads: if one beam discovers a highly promising region whose successors beat all successors of other beams, it immediately recruits multiple (or all \(k\)) beams to exploit that region while abandoning unproductive regions.</p>
+<p><b>(ii) Diversity Failure Mode &amp; Stochastic Beam Search:</b> Because deterministic Local Beam Search greedily keeps only the strict top \(k\) successors, all \(k\) beams can rapidly collapse into a tiny neighborhood around a single suboptimal peak, losing exploration diversity (degenerating into an expensive single hill climb). <b>Stochastic Beam Search</b> addresses this by selecting the next \(k\) states <em>probabilistically</em>, with each successor's selection probability increasing with its objective value—analogous to natural selection—thereby preserving population diversity while still biasing search toward promising regions.</p>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 4                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 不确定性对抗搜索：Expectimax、效用变换与有界剪枝 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Expectimax (MAX / MIN / CHANCE)</span>
+  <span class="tag">Affine vs Nonlinear Utility</span>
+  <span class="tag">Bounded-Utility Pruning</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[V(s) = \begin{cases} \max_{a} V(\text{Result}(s,a)) & \text{MAX node} \\ \min_{a} V(\text{Result}(s,a)) & \text{MIN node} \\ \sum_{i} P(o_i)\, V(s_i) & \text{CHANCE node} \end{cases}\]</div>
+  <div class="lg">
+    <div><b>线性期望性质：</b>对于任意正仿射变换 \(u' = au + b\;(a \gt 0)\)，均有 \(\mathbb{E}[au+b] = a\mathbb{E}[u] + b\) 且 \(\max/\min\) 也与 \(a\cdot + b\) 可交换，故 <b>Expectimax 决策对正仿射变换完全不变</b>。</div>
+    <div><b>非线性变换（如 \(u^3\)、\(e^u\)）：</b>由 Jensen 不等式，严格凸函数会大幅放大高方差赌局的期望值，导致 <b>Expectimax 最优动作翻转</b>（而纯 Minimax 只看大小次序，任何严格递增变换都不变！）。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · CHANCE 节点为何默认不能 Alpha–Beta 剪枝？什么时候能剪？</span>
+  • <b>无界效用：</b>即使 CHANCE 节点已看过的分支效用极低，剩下哪怕概率只有 \(0.01\) 的未探索叶子也可能藏着 \(+10^9\) 的天价效用，把期望拉高超过阈值——因此<b>无界时无法安全剪枝</b>。<br>
+  • <b>有界效用 \(u \in [u_{\min}, u_{\max}]\)：</b>看完部分分支后，把所有未探索分支的效用全部乐观替换为 \(u_{\max}\)（得期望<b>上界</b> \(U\)）或悲观替换为 \(u_{\min}\)（得期望<b>下界</b> \(L\)）。若上界已低于 MAX 节点的已知保底 \(\alpha\)（\(U \le \alpha\)），即可在 MIN/CHANCE 子树中<b>安全剪枝</b>！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 4 [10 marks]</span>
+  Consider the 3-ply stochastic two-player game tree below: MAX moves at root \(R\) (choosing Action \(A\) or Action \(B\)), MIN responds at depth 1 (\(A\) or \(B\)), CHANCE nodes (\(C_1, C_2, C_3, C_4\)) draw random outcomes at depth 2 with the labeled branch probabilities, and leaves \(L_1, \dots, L_8\) hold MAX's terminal utilities \(u\).
+</div>
+
+<figure>
+  <svg viewBox="0 0 680 285" width="680" height="285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-ply Expectimax game tree for Problem 4">
+    <!-- Level labels -->
+    <g font-family="sans-serif" font-size="11.5" font-weight="700" fill="#5d6878">
+      <text x="14" y="42">MAX</text>
+      <text x="14" y="110">MIN</text>
+      <text x="14" y="178">CHANCE</text>
+      <text x="14" y="250">Leaf (u)</text>
+    </g>
+    <!-- Edges -->
+    <g stroke="#475569" stroke-width="1.8">
+      <line x1="365" y1="45" x2="215" y2="95"/>
+      <line x1="365" y1="45" x2="515" y2="95"/>
+      <line x1="215" y1="117" x2="140" y2="160"/>
+      <line x1="215" y1="117" x2="290" y2="160"/>
+      <line x1="515" y1="117" x2="440" y2="160"/>
+      <line x1="515" y1="117" x2="590" y2="160"/>
+      <line x1="140" y1="192" x2="103" y2="236"/>
+      <line x1="140" y1="192" x2="177" y2="236"/>
+      <line x1="290" y1="192" x2="253" y2="236"/>
+      <line x1="290" y1="192" x2="327" y2="236"/>
+      <line x1="440" y1="192" x2="403" y2="236"/>
+      <line x1="440" y1="192" x2="477" y2="236"/>
+      <line x1="590" y1="192" x2="553" y2="236"/>
+      <line x1="590" y1="192" x2="627" y2="236"/>
+    </g>
+    <text x="273" y="64" font-family="sans-serif" font-size="11" fill="#5d6878" font-weight="600">Left</text>
+    <text x="442" y="64" font-family="sans-serif" font-size="11" fill="#5d6878" font-weight="600">Right</text>
+
+    <!-- Prob badges -->
+    <g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#0f7a4a">
+      <rect x="102" y="205" width="26" height="15" rx="3" fill="#fff"/><text x="115" y="216">0.6</text>
+      <rect x="150" y="205" width="26" height="15" rx="3" fill="#fff"/><text x="163" y="216">0.4</text>
+      <rect x="250" y="205" width="30" height="15" rx="3" fill="#fff"/><text x="265" y="216">0.25</text>
+      <rect x="299" y="205" width="30" height="15" rx="3" fill="#fff"/><text x="314" y="216">0.75</text>
+      <rect x="402" y="205" width="26" height="15" rx="3" fill="#fff"/><text x="415" y="216">0.6</text>
+      <rect x="450" y="205" width="26" height="15" rx="3" fill="#fff"/><text x="463" y="216">0.4</text>
+      <rect x="550" y="205" width="30" height="15" rx="3" fill="#fff"/><text x="565" y="216">0.25</text>
+      <rect x="599" y="205" width="30" height="15" rx="3" fill="#fff"/><text x="614" y="216">0.75</text>
+    </g>
+
+    <!-- MAX Root R -->
+    <polygon points="365,16 385,50 345,50" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="365" y="43" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">R</text>
+
+    <!-- MIN Nodes A, B -->
+    <polygon points="195,92 235,92 215,126" fill="#fff6e0" stroke="#8a5a00" stroke-width="2.2"/>
+    <text x="215" y="108" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#8a5a00" text-anchor="middle">A</text>
+    <polygon points="495,92 535,92 515,126" fill="#fff6e0" stroke="#8a5a00" stroke-width="2.2"/>
+    <text x="515" y="108" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#8a5a00" text-anchor="middle">B</text>
+
+    <!-- CHANCE Nodes C1..C4 -->
+    <g font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <circle cx="140" cy="175" r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2.2"/><text x="140" y="175" fill="#0f7a4a">C1</text>
+      <circle cx="290" cy="175" r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2.2"/><text x="290" y="175" fill="#0f7a4a">C2</text>
+      <circle cx="440" cy="175" r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2.2"/><text x="440" y="175" fill="#0f7a4a">C3</text>
+      <circle cx="590" cy="175" r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2.2"/><text x="590" y="175" fill="#0f7a4a">C4</text>
+    </g>
+
+    <!-- Leaves -->
+    <g font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+      <rect x="86" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="103" y="253" fill="#1c2430">6</text>
+      <rect x="160" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="177" y="253" fill="#1c2430">4</text>
+      <rect x="236" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="253" y="253" fill="#1c2430">4</text>
+      <rect x="310" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="327" y="253" fill="#1c2430">6</text>
+      <rect x="386" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="403" y="253" fill="#1c2430">1</text>
+      <rect x="460" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="477" y="253" fill="#1c2430">8</text>
+      <rect x="536" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="553" y="253" fill="#1c2430">10</text>
+      <rect x="610" y="236" width="34" height="24" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/><text x="627" y="253" fill="#1c2430">2</text>
+    </g>
+    <g font-family="sans-serif" font-size="11" fill="#5d6878" text-anchor="middle">
+      <text x="103" y="275">L1</text><text x="177" y="275">L2</text><text x="253" y="275">L3</text><text x="327" y="275">L4</text>
+      <text x="403" y="275">L5</text><text x="477" y="275">L6</text><text x="553" y="275">L7</text><text x="627" y="275">L8</text>
+    </g>
+  </svg>
+  <figcaption>图 4-1：Problem 4 三层随机对抗博弈树（\(\triangle=\text{MAX},\;\triangledown=\text{MIN},\;\bigcirc=\text{CHANCE}\)）。</figcaption>
+</figure>
+
+<h4>(a) 自底向上计算所有内部节点的 Expectimax 值并确定根节点最优动作 [4 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>Compute the exact <b>Expectimax value</b> of every internal node (\(C_1, C_2, C_3, C_4, A, B, R\)) from bottom to top, and state MAX's optimal action at root \(R\).</div>
+<div class="idea"><span class="il">思路</span>先算四个 CHANCE 期望，再在 MIN 层取 \(\min\)，最后 MAX 根节点取 \(\max\)：\(V(A)=5.2 \gt V(B)=3.8\)，选 <b>Left (\(A\))</b>。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<ul>
+  <li><b>Depth 2 (CHANCE nodes — weighted expectations):</b>
+    <ul>
+      <li>\(V(C_1) = 0.6(6) + 0.4(4) = 3.6 + 1.6 = \mathbf{5.2}\)</li>
+      <li>\(V(C_2) = 0.25(4) + 0.75(6) = 1.0 + 4.5 = \mathbf{5.5}\)</li>
+      <li>\(V(C_3) = 0.6(1) + 0.4(8) = 0.6 + 3.2 = \mathbf{3.8}\)</li>
+      <li>\(V(C_4) = 0.25(10) + 0.75(2) = 2.5 + 1.5 = \mathbf{4.0}\)</li>
+    </ul>
+  </li>
+  <li><b>Depth 1 (MIN nodes):</b>
+    \(V(A) = \min(5.2,\; 5.5) = \mathbf{5.2}\); \quad \(V(B) = \min(3.8,\; 4.0) = \mathbf{3.8}\).</li>
+  <li><b>Depth 0 (MAX root):</b>
+    \(V(R) = \max(5.2,\; 3.8) = \mathbf{5.2}\).</li>
+  <li><b>Optimal Root Action:</b> MAX chooses <b>Left (Action \(A\))</b>.</li>
+</ul>
+</div></div>
+
+<h4>(b) 效用尺度敏感性：\(u' = 2u+5\) 保序 vs. \(u'' = u^3\) 决策翻转 [3 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>(i) Replace every leaf utility \(u\) with the positive affine transformation \(u' = 2u + 5\). Recompute \(C_1, C_2, C_3, C_4, A, B, R\) and prove in one line why <em>every</em> positive affine map \(au+b\;(a\gt 0)\) preserves Expectimax decisions. (ii) Now replace every original leaf utility \(u\) with the strictly increasing nonlinear transformation \(u'' = u^3\). Recompute \(C_1, C_2, C_3, C_4, A, B, R\) to demonstrate numerically that MAX's optimal root action <b>flips</b>, and contrast this behavior with deterministic Minimax.</div>
+<div class="idea"><span class="il">思路</span>立方运算把 \(B\) 子树里的高回报叶子 \(8^3=512\) 与 \(10^3=1000\) 剧烈放大，使 \(V''(B)=205.4\) 反超 \(V''(A)=155.2\)，最优动作直接从 \(A\) 翻成 \(B\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Positive Affine Map \(u' = 2u + 5\):</b> Transformed leaves are \((17, 13),\; (13, 17),\; (7, 21),\; (25, 9)\):</p>
+<ul>
+  <li>\(V'(C_1) = 0.6(17)+0.4(13) = \mathbf{15.4}\); &nbsp; \(V'(C_2) = 0.25(13)+0.75(17) = \mathbf{16.0}\); &nbsp; \(V'(A) = \min(15.4, 16.0) = \mathbf{15.4}\).</li>
+  <li>\(V'(C_3) = 0.6(7)+0.4(21) = \mathbf{12.6}\); &nbsp; \(V'(C_4) = 0.25(25)+0.75(9) = \mathbf{13.0}\); &nbsp; \(V'(B) = \min(12.6, 13.0) = \mathbf{12.6}\).</li>
+  <li>\(V'(R) = \max(15.4, 12.6) = \mathbf{15.4} \implies\) MAX still chooses <b>Left (Action \(A\))</b>.</li>
+  <li><b>One-line proof:</b> Because expectation, \(\max\), and \(\min\) all commute with any positive affine map \(a u + b\;(a \gt 0)\) — specifically \(\sum_i p_i(a u_i + b) = a\sum_i p_i u_i + b\) since \(\sum_i p_i = 1\) — every node value maps as \(V'(n) = aV(n) + b\), preserving all pairwise inequalities and hence the optimal decision.</li>
+</ul>
+<p><b>(ii) Nonlinear Transformation \(u'' = u^3\):</b> Transformed leaves are \((216, 64),\; (64, 216),\; (1, 512),\; (1000, 8)\):</p>
+<ul>
+  <li>\(V''(C_1) = 0.6(216)+0.4(64) = 129.6 + 25.6 = \mathbf{155.2}\); &nbsp; \(V''(C_2) = 0.25(64)+0.75(216) = 16 + 162 = \mathbf{178.0}\); &nbsp; \(V''(A) = \mathbf{155.2}\).</li>
+  <li>\(V''(C_3) = 0.6(1)+0.4(512) = 0.6 + 204.8 = \mathbf{205.4}\); &nbsp; \(V''(C_4) = 0.25(1000)+0.75(8) = 250 + 6 = \mathbf{256.0}\); &nbsp; \(V''(B) = \mathbf{205.4}\).</li>
+  <li>\(V''(R) = \max(155.2, 205.4) = \mathbf{205.4} \implies\) MAX's optimal root action <b>flips from Left (\(A\)) to Right (\(B\))</b>!</li>
+  <li><b>Contrast with Minimax:</b> Deterministic Minimax depends only on ordinal comparisons (\(\max\) and \(\min\)), so <em>any</em> strictly increasing monotonic transformation (including \(u^3\)) preserves the Minimax decision. Expectimax averages utilities across chance outcomes, so nonlinear transforms alter risk preferences (here convex \(u^3\) induces risk-seeking behavior) and can reverse decisions.</li>
+</ul>
+</div></div>
+
+<h4>(c) 有界效用剪枝证明与数值推演 [3 marks]</h4>
+<div class="q"><span class="ql">原题 (c)</span>Explain why standard Alpha–Beta pruning <b>cannot</b> prune children of a CHANCE node when terminal utilities are unbounded. Then suppose we know in advance that every leaf utility in Fig. 2 lies in the bounded interval \([u_{\min}, u_{\max}] = [0, 10]\). Tracing Fig. 2 left to right after evaluating \(A\), show numerically that once leaf \(L_5 = 1\) under \(C_3\) is observed, an upper bound on \(V(C_3)\) allows pruning \(L_6\) and the entire \(C_4\) subtree without changing MAX's root decision.</div>
+<div class="idea"><span class="il">思路</span>评估完 \(A\) 后，MAX 根节点已经握有保底 \(\alpha = V(A) = 5.2\)；进入 \(B \to C_3\) 只看完 \(L_5 = 1\) 后，就算 \(L_6\) 取到最大上界 \(10\)，\(C_3\) 的期望至多也只有 \(0.6(1)+0.4(10) = 4.6 \lt 5.2\)！由于 \(B\) 是 MIN 节点，\(V(B) \le V(C_3) \le 4.6 \lt \alpha\)，直接把 \(L_6\) 和整棵 \(C_4\) 子树一刀剪掉！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>Why Unbounded Utilities Prevent CHANCE Pruning:</b> A CHANCE node's value is a weighted sum over <em>all</em> of its children. If utilities have no finite upper or lower bound, then an unexamined branch with arbitrarily small positive probability \(p \gt 0\) could still hold an arbitrarily large utility (\(+\infty\) or \(-\infty\)), shifting the expectation past any \(\alpha\) or \(\beta\) threshold. Thus no sound cutoff bound can be certified without examining every branch.</p>
+<p><b>Bounded-Utility Pruning Trace with \(u \in [0, 10]\):</b></p>
+<ol>
+  <li>After evaluating the left subtree \(A\), MAX root \(R\) establishes its guaranteed lower bound \(\alpha = V(A) = \mathbf{5.2}\).</li>
+  <li>Descending into MIN node \(B\) and its first child \(C_3\), we evaluate leaf \(L_5 = 1\) (probability \(0.6\)).</li>
+  <li>Because the unseen leaf \(L_6\) (probability \(0.4\)) satisfies \(L_6 \le u_{\max} = 10\), the <b>exact upper bound</b> on \(V(C_3)\) is:
+    \[
+      V(C_3) = 0.6(1) + 0.4\,L_6 \;\le\; 0.6(1) + 0.4(10) = 0.6 + 4.0 = \mathbf{4.6}.
+    \]
+  </li>
+  <li>Because \(B\) is a MIN node, \(V(B) = \min(V(C_3), V(C_4)) \le V(C_3) \le \mathbf{4.6} \lt \mathbf{5.2} = \alpha\).</li>
+  <li><b>Safe Pruning:</b> No matter what values \(L_6, L_7, L_8 \in [0, 10]\) take, MAX at root \(R\) will strictly prefer Action \(A\) (\(5.2\)) over Action \(B\) (\(\le 4.6\)). Therefore, we immediately <b>prune leaf \(L_6\) and the entire \(C_4\) subtree (\(L_7, L_8\))</b> without affecting MAX's optimal root decision.</li>
+</ol>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 5                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 高斯朴素贝叶斯（连续特征）与多分类 Macro-\(F_1\) vs. Micro-\(F_1\) <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Gaussian Naïve Bayes</span>
+  <span class="tag">Linear vs Quadratic Boundary</span>
+  <span class="tag">Macro-F1 vs Micro-F1</span>
+  <span class="tag">Multi-Class Confusion Matrix</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[P(y=c \mid \mathbf{x}) \propto P(y=c)\prod_{j=1}^{d}\frac{1}{\sqrt{2\pi\sigma_{c,j}^2}}\exp\!\left(-\frac{(x_j-\mu_{c,j})^2}{2\sigma_{c,j}^2}\right)\]</div>
+  <div class="lg">
+    <div>取对数得到高斯朴素贝叶斯判别得分：\(\log P(y=c) - \frac{1}{2}\sum_j \ln(2\pi\sigma_{c,j}^2) - \frac{1}{2}\sum_j \frac{(x_j-\mu_{c,j})^2}{\sigma_{c,j}^2}\)。</div>
+    <div><b>千万别丢掉归一化系数 \(\frac{1}{\sqrt{2\pi\sigma_{c,j}^2}}\)（对数里的 \(-\frac{1}{2}\ln\sigma_{c,j}^2\)）！</b>当两类方差不等时，方差更小的类峰值更高、会显著影响后验胜负！</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · Macro-\(F_1\) vs. Micro-\(F_1\) 考场必背对比</span>
+  • <b>Macro-\(F_1\)（宏平均）：</b>先分别算每个类的 \(F_{1,c}\)，再做<b>等权算术平均</b> \(\frac{1}{K}\sum_{c=1}^{K} F_{1,c}\)。对<b>少数类表现极其敏感</b>。<br>
+  • <b>Micro-\(F_1\)（微平均）：</b>先跨所有类把 \(TP, FP, FN\) 各自累加，再算一次总 \(F_1\)。在<b>单标签多分类</b>中，每错分 1 个样本都恰好让真类 \(FN+1\)、预测类 \(FP+1\)，因此 \(\sum_c FP_c = \sum_c FN_c\)，恒有 <b>\(\text{Micro-P} = \text{Micro-R} = \text{Micro-}F_1 = \text{Accuracy}\)</b>，会被多数类主导！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Gaussian Naïve Bayes on 10 Continuous 2D Samples [5 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>You are given \(N = 10\) labeled 2D training examples \((x_1, x_2, y)\) across two classes \(y \in \{0, 1\}\):
+<div class="tw">
+<table class="compact">
+  <thead><tr><th>ID</th><th>\(x_1\)</th><th>\(x_2\)</th><th>Class \(y\)</th><th>ID</th><th>\(x_1\)</th><th>\(x_2\)</th><th>Class \(y\)</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>6</td><td>3</td><td>4</td><td>0</td></tr>
+    <tr><td>2</td><td>1</td><td>1</td><td>0</td><td>7</td><td>3</td><td>3</td><td>1</td></tr>
+    <tr><td>3</td><td>1</td><td>3</td><td>0</td><td>8</td><td>3</td><td>5</td><td>1</td></tr>
+    <tr><td>4</td><td>3</td><td>1</td><td>0</td><td>9</td><td>7</td><td>5</td><td>1</td></tr>
+    <tr><td>5</td><td>3</td><td>3</td><td>0</td><td>10</td><td>7</td><td>7</td><td>1</td></tr>
+  </tbody>
+</table>
+</div>
+Use the <b>maximum-likelihood (MLE) variance</b> \(\hat{\sigma}_{c,j}^2 = \frac{1}{N_c}\sum_{i: y_i = c}(x_{ij} - \hat{\mu}_{c,j})^2\). (i) Compute the class priors \(\hat{P}(y=0), \hat{P}(y=1)\), class-conditional means \(\hat{\mu}_{c,j}\), and MLE variances \(\hat{\sigma}_{c,j}^2\). (ii) Classify \(\mathbf{x}^* = (3, 4)^\top\) by evaluating Gaussian densities \(p(x_j^*\mid y=c)\) (or log-posteriors) and computing the exact normalized posteriors \(P(y=0\mid\mathbf{x}^*)\) and \(P(y=1\mid\mathbf{x}^*)\). (iii) Prove briefly from \(\ln\frac{P(y=1\mid\mathbf{x})}{P(y=0\mid\mathbf{x})} = 0\) why Gaussian NB yields a <b>linear</b> boundary when \(\sigma_{0,j}^2 = \sigma_{1,j}^2\;\forall j\) and a <b>quadratic</b> boundary when class variances differ.</div>
+<div class="idea"><span class="il">思路</span>这道题藏着一个经典考场杀招！\(\mathbf{x}^*=(3,4)\) 的标准距离看似更靠近类 1（\(z^2\) 之和 \(1.5\) vs 类 0 的 \(3.0\)），但因为类 0 <b>先验更高</b>（0.6 vs 0.4）且在 \(x_1\) 方向<b>方差更窄</b>（\(\sigma_{0,1}=1\) vs \(\sigma_{1,1}=2\)，归一化高度翻倍），最终联合概率之比 \(\frac{L_1}{L_0}=\frac{1}{3}e^{0.75}\approx 0.7057 \lt 1\)，<b>Class 0 以 58.63% 胜出</b>！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Priors, Class Means, and MLE Variances:</b></p>
+<ul>
+  <li><b>Class \(y = 0\) (\(N_0 = 6\), prior \(\hat{P}(y=0) = 6/10 = \mathbf{0.6}\)):</b>
+    <ul>
+      <li>Feature \(x_1 \in \{1, 1, 1, 3, 3, 3\}\): \(\hat{\mu}_{0,1} = \frac{12}{6} = \mathbf{2}\), &nbsp; \(\hat{\sigma}_{0,1}^2 = \frac{3(-1)^2 + 3(+1)^2}{6} = \mathbf{1}\) (\(\hat{\sigma}_{0,1}=1\)).</li>
+      <li>Feature \(x_2 \in \{0, 1, 3, 1, 3, 4\}\): \(\hat{\mu}_{0,2} = \frac{12}{6} = \mathbf{2}\), &nbsp; \(\hat{\sigma}_{0,2}^2 = \frac{4+1+1+1+1+4}{6} = \frac{12}{6} = \mathbf{2}\) (\(\hat{\sigma}_{0,2}=\sqrt{2}\)).</li>
+    </ul>
+  </li>
+  <li><b>Class \(y = 1\) (\(N_1 = 4\), prior \(\hat{P}(y=1) = 4/10 = \mathbf{0.4}\)):</b>
+    <ul>
+      <li>Feature \(x_1 \in \{3, 3, 7, 7\}\): \(\hat{\mu}_{1,1} = \frac{20}{4} = \mathbf{5}\), &nbsp; \(\hat{\sigma}_{1,1}^2 = \frac{2(-2)^2 + 2(+2)^2}{4} = \frac{16}{4} = \mathbf{4}\) (\(\hat{\sigma}_{1,1}=2\)).</li>
+      <li>Feature \(x_2 \in \{3, 5, 5, 7\}\): \(\hat{\mu}_{1,2} = \frac{20}{4} = \mathbf{5}\), &nbsp; \(\hat{\sigma}_{1,2}^2 = \frac{4+0+0+4}{4} = \mathbf{2}\) (\(\hat{\sigma}_{1,2}=\sqrt{2}\)).</li>
+    </ul>
+  </li>
+</ul>
+
+<p><b>(ii) Classification of \(\mathbf{x}^* = (3, 4)^\top\):</b></p>
+<ul>
+  <li><b>Class 0 likelihood &amp; joint density:</b>
+    \[
+      p(x_1^*=3\mid y=0) = \frac{1}{\sqrt{2\pi(1)}}e^{-(3-2)^2/2} = \frac{e^{-0.5}}{\sqrt{2\pi}} \approx 0.2420, \qquad
+      p(x_2^*=4\mid y=0) = \frac{1}{\sqrt{2\pi(2)}}e^{-(4-2)^2/4} = \frac{e^{-1}}{\sqrt{4\pi}} \approx 0.1038.
+    \]
+    \[
+      J_0 = \hat{P}(y=0)\,p(3\mid 0)\,p(4\mid 0) = 0.6 \cdot \frac{e^{-1.5}}{2\pi\sqrt{2}} \approx \mathbf{0.01507} \quad (\ln J_0 \approx -4.1953).
+    \]
+  </li>
+  <li><b>Class 1 likelihood &amp; joint density:</b>
+    \[
+      p(x_1^*=3\mid y=1) = \frac{1}{\sqrt{2\pi(4)}}e^{-(3-5)^2/8} = \frac{e^{-0.5}}{2\sqrt{2\pi}} \approx 0.1210, \qquad
+      p(x_2^*=4\mid y=1) = \frac{1}{\sqrt{2\pi(2)}}e^{-(4-5)^2/4} = \frac{e^{-0.25}}{\sqrt{4\pi}} \approx 0.2197.
+    \]
+    \[
+      J_1 = \hat{P}(y=1)\,p(3\mid 1)\,p(4\mid 1) = 0.4 \cdot \frac{e^{-0.75}}{4\pi\sqrt{2}} \approx \mathbf{0.01063} \quad (\ln J_1 \approx -4.5439).
+    \]
+  </li>
+  <li><b>Exact Posterior Ratio &amp; Normalized Posteriors:</b> Notice the common factor \(2\pi\sqrt{2}\) cancels cleanly:
+    \[
+      \frac{J_1}{J_0} = \frac{0.4/2}{0.6/1}\,e^{-0.75 - (-1.5)} = \frac{1}{3}e^{0.75} \approx 0.7057 \lt 1.
+    \]
+    \[
+      P(y=0 \mid \mathbf{x}^*) = \frac{J_0}{J_0 + J_1} = \frac{1}{1 + \frac{1}{3}e^{0.75}} \approx \mathbf{0.5863}, \qquad
+      P(y=1 \mid \mathbf{x}^*) = 1 - 0.5863 = \mathbf{0.4137}.
+    \]
+    <b>Predicted Class: \(\hat{y} = 0\)</b> (despite smaller Mahalanobis distance to Class 1, Class 0's higher prior and narrower \(x_1\)-variance tip the posterior to Class 0).
+  </li>
+</ul>
+
+<p><b>(iii) Linear vs. Quadratic Decision Boundary:</b> Expanding the log-posterior ratio \(\ln\frac{P(y=1\mid\mathbf{x})}{P(y=0\mid\mathbf{x})} = 0\):</p>
+\[
+  \sum_{j=1}^{d}\underbrace{\frac{1}{2}\!\left(\frac{1}{\sigma_{0,j}^2} - \frac{1}{\sigma_{1,j}^2}\right)}_{\text{quadratic coeff.}} x_j^2 + \sum_{j=1}^{d}\!\left(\frac{\mu_{1,j}}{\sigma_{1,j}^2} - \frac{\mu_{0,j}}{\sigma_{0,j}^2}\right) x_j + \text{const} = 0.
+\]
+<p>When \(\sigma_{0,j}^2 = \sigma_{1,j}^2\) for all \(j\), every \(x_j^2\) coefficient vanishes identically, leaving a <b>linear</b> hyperplane in \(\mathbf{x}\) (equivalent to diagonal LDA / logistic form). When variances differ on at least one feature (here \(\sigma_{0,1}^2 = 1 \ne 4 = \sigma_{1,1}^2\)), the \(x_1^2\) term survives with nonzero coefficient \(\frac{1}{2}(1 - \frac{1}{4}) = \frac{3}{8}\), producing a <b>quadratic</b> decision boundary (diagonal QDA).</p>
+</div></div>
+
+<h4>(b) 3-Class Confusion Matrix: Macro-\(F_1\) vs. Micro-\(F_1\) [5 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>A 3-class document classifier is evaluated on an imbalanced test set of 100 documents (60 Class A, 30 Class B, 10 Class C), producing the confusion matrix below (rows = true class, columns = predicted class):
+<div class="tw">
+<table class="compact">
+  <thead><tr><th></th><th>Pred A</th><th>Pred B</th><th>Pred C</th><th>Row Total</th></tr></thead>
+  <tbody>
+    <tr><td><b>True A</b></td><td>54</td><td>4</td><td>2</td><td>60</td></tr>
+    <tr><td><b>True B</b></td><td>14</td><td>14</td><td>2</td><td>30</td></tr>
+    <tr><td><b>True C</b></td><td>4</td><td>2</td><td>4</td><td>10</td></tr>
+    <tr><td><b>Col Total</b></td><td>72</td><td>20</td><td>8</td><td>100</td></tr>
+  </tbody>
+</table>
+</div>
+(i) For each class \(c\in\{A,B,C\}\), compute \(TP_c, FP_c, FN_c\), Precision \(P_c\), Recall \(R_c\), and per-class \(F_{1,c}\). (ii) Compute exact <b>Macro-\(F_1\)</b> and <b>Micro-\(F_1\)</b>, and explain why Macro-\(F_1\) is substantially lower than Micro-\(F_1\) here. (iii) Prove briefly why, in any single-label multi-class classification problem, \(\text{Micro-Precision} = \text{Micro-Recall} = \text{Micro-}F_1 = \text{Overall Accuracy}\).</div>
+<div class="idea"><span class="il">思路</span>对每个类 \(c\)：\(TP_c\) 是对角线元素，\(FP_c\) 是列和减对角线，\(FN_c\) 是行和减对角线。算完三个 \(F_{1,c}\) 分别是 \(9/11,\; 14/25,\; 4/9\)，取均值即 Macro-\(F_1 \approx 0.6075\)；把三个 \(TP\) 加起来得 \(72/100 = 0.7200\) 即 Micro-\(F_1\)。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Per-Class Precision, Recall, and \(F_{1,c}\):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Class \(c\)</th><th>\(TP_c\)</th><th>\(FP_c\)</th><th>\(FN_c\)</th><th>Precision \(P_c = \frac{TP_c}{TP_c+FP_c}\)</th><th>Recall \(R_c = \frac{TP_c}{TP_c+FN_c}\)</th><th>\(F_{1,c} = \frac{2 P_c R_c}{P_c + R_c} = \frac{2 TP_c}{2 TP_c + FP_c + FN_c}\)</th></tr></thead>
+  <tbody>
+    <tr><td><b>A</b></td><td class="num">54</td><td class="num">\(14+4=18\)</td><td class="num">\(4+2=6\)</td><td class="num">\(54/72 = 3/4 = \mathbf{0.7500}\)</td><td class="num">\(54/60 = 9/10 = \mathbf{0.9000}\)</td><td class="num">\(108/132 = 9/11 \approx \mathbf{0.8182}\)</td></tr>
+    <tr><td><b>B</b></td><td class="num">14</td><td class="num">\(4+2=6\)</td><td class="num">\(14+2=16\)</td><td class="num">\(14/20 = 7/10 = \mathbf{0.7000}\)</td><td class="num">\(14/30 = 7/15 \approx \mathbf{0.4667}\)</td><td class="num">\(28/50 = 14/25 = \mathbf{0.5600}\)</td></tr>
+    <tr><td><b>C</b></td><td class="num">4</td><td class="num">\(2+2=4\)</td><td class="num">\(4+2=6\)</td><td class="num">\(4/8 = 1/2 = \mathbf{0.5000}\)</td><td class="num">\(4/10 = 2/5 = \mathbf{0.4000}\)</td><td class="num">\(8/18 = 4/9 \approx \mathbf{0.4444}\)</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Macro-\(F_1\) vs. Micro-\(F_1\):</b></p>
+<ul>
+  <li><b>Macro-\(F_1\):</b> Unweighted average across all 3 classes:
+    \[
+      \text{Macro-}F_1 = \frac{1}{3}\!\left(\frac{9}{11} + \frac{14}{25} + \frac{4}{9}\right) = \frac{4511}{7425} \approx \mathbf{0.6075}\;(60.75\%).
+    \]
+  </li>
+  <li><b>Micro-\(F_1\):</b> Aggregate totals \(\sum TP_c = 54+14+4 = 72\), \(\sum FP_c = 18+6+4 = 28\), \(\sum FN_c = 6+16+6 = 28\):
+    \[
+      \text{Micro-P} = \frac{72}{72+28} = 0.72, \qquad \text{Micro-R} = \frac{72}{72+28} = 0.72 \implies \text{Micro-}F_1 = \mathbf{0.7200}\;(72.00\%).
+    \]
+  </li>
+  <li><b>Why Macro-\(F_1 \ll \text{Micro-}F_1\):</b> Micro-\(F_1\) weights every document equally, so strong performance on the dominant 60-document Class A (\(F_{1,A}=0.8182\)) masks weak performance on Classes B (\(0.5600\)) and C (\(0.4444\)). Macro-\(F_1\) gives equal \(1/3\) weight to every class regardless of support, penalizing poor minority-class accuracy heavily.</li>
+</ul>
+<p><b>(iii) Proof of Single-Label Multi-Class Identity:</b> In single-label classification over \(N\) examples, every correctly classified example adds \(+1\) to exactly one class's \(TP_c\), while every misclassified example (true class \(i\), predicted class \(j \ne i\)) adds \(+1\) to \(FN_i\) and \(+1\) to \(FP_j\). Summing across all classes gives \(\sum_c FP_c = \sum_c FN_c = N - \sum_c TP_c\), so \(\sum_c TP_c + \sum_c FP_c = \sum_c TP_c + \sum_c FN_c = N\). Therefore:</p>
+\[
+  \text{Micro-P} = \frac{\sum_c TP_c}{N} = \text{Micro-R} = \text{Accuracy},
+\]
+<p>and the harmonic mean of two equal quantities equals that same value, yielding \(\text{Micro-}F_1 = \text{Micro-P} = \text{Micro-R} = \text{Accuracy}\).</p>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 6                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> 决策树（Gini 连续属性分裂）与 AdaBoost 单轮完整手算 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">CART Gini Impurity</span>
+  <span class="tag">Continuous Threshold Split</span>
+  <span class="tag">AdaBoost Weight Update</span>
+  <span class="tag">KU 2024 Fall Style</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\text{Gini}(S) = 1 - \sum_{c} p_c^2, \qquad \text{Gini}_{\text{split}}(S, t) = \frac{|S_L|}{|S|}\text{Gini}(S_L) + \frac{|S_R|}{|S|}\text{Gini}(S_R), \qquad \Delta\text{Gini} = \text{Gini}(S) - \text{Gini}_{\text{split}}\]</div>
+  <div class="lg">
+    <div><b>连续属性分裂三步法（KU 真题必考）：</b>① 按特征值 \(x\) <b>升序排序</b>；② 仅在相邻样本<b>类别发生变化（class-transition boundary）</b>处取中点 \(t = \frac{x_{(k)}+x_{(k+1)}}{2}\)（Fayyad–Irani 边界定理保证最优切点必在类变边界上）；③ 计算加权 Gini 最小（等价 Gini Gain 最大）的阈值 \(t^*\)。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · AdaBoost 单轮四公式与 0.5 守恒定律（A4 公式纸必抄！）</span>
+  1. <b>加权误差：</b>\(\varepsilon_t = \sum_{i=1}^N w_i^{(t)} \mathbb{I}[h_t(x_i) \ne y_i]\)（首轮 \(w_i^{(1)} = 1/N\)）。<br>
+  2. <b>弱学习器投票权：</b>\(\alpha_t = \frac{1}{2}\ln\!\left(\frac{1-\varepsilon_t}{\varepsilon_t}\right)\)；由此直接得手算捷径 \(e^{\alpha_t} = \sqrt{\frac{1-\varepsilon_t}{\varepsilon_t}}\)，\(e^{-\alpha_t} = \sqrt{\frac{\varepsilon_t}{1-\varepsilon_t}}\)！<br>
+  3. <b>权重更新与归一化：</b>\(\tilde{w}_i^{(t+1)} = w_i^{(t)} e^{-\alpha_t y_i h_t(x_i)}\)（分错 \(\times e^{+\alpha_t}\) 放大，分对 \(\times e^{-\alpha_t}\) 缩小），归一化常数恒等于 <b>\(Z_t = 2\sqrt{\varepsilon_t(1-\varepsilon_t)}\)</b>，\(w_i^{(t+1)} = \tilde{w}_i^{(t+1)} / Z_t\)。<br>
+  4. <b>强效验算捷径：</b>更新后，<b>所有分错样本的新权重之和必等于 \(0.5\)，所有分对样本的新权重之和也必等于 \(0.5\)</b>（迫使下一轮弱学习器无法复读 \(h_t\)，必须专攻错题）！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Decision Tree Continuous Attribute Split (Gini Impurity) [5 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>A triage model predicts patient risk (\(y \in \{+, -\}\)) from a single continuous biomarker \(x\) using the 6 training records below (given in arbitrary order):
+<div class="tw">
+<table class="compact">
+  <thead><tr><th>Patient ID</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+  <tbody>
+    <tr><td><b>Biomarker \(x\)</b></td><td>26</td><td>10</td><td>38</td><td>16</td><td>32</td><td>22</td></tr>
+    <tr><td><b>Risk Label \(y\)</b></td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(-\)</td></tr>
+  </tbody>
+</table>
+</div>
+(i) Sort the records by \(x\) in ascending order and compute the parent node's <b>Gini impurity</b> \(\text{Gini}(S) = 1 - \sum_c p_c^2\). (ii) List all 5 adjacent midpoints, state the <b>class-transition boundary rule</b> explaining which candidate midpoints can be skipped without loss of optimality, and compute the exact left/right Gini impurities, weighted split Gini, and <b>Gini Gain</b> for every class-transition midpoint. (iii) State the optimal split threshold \(x \le t^*\) and its Gini Gain.</div>
+<div class="idea"><span class="il">思路</span>先排序：<code>(10,-), (16,+), (22,-), (26,-), (32,+), (38,+)</code>！相邻 5 个中点是 \(13, 19, 24, 29, 35\)，其中 \(24\)（都在 \(-\) 之间）和 \(35\)（都在 \(+\) 之间）可跳过，只需算 \(t=13, 19, 29\) 三个类变边界——结果全是精准有限小数，\(x \le 29\) 以加权 Gini \(0.25\)（Gain \(0.25\)）绝对胜出！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Sorted Data &amp; Parent Gini:</b> Sorting by ascending \(x\) yields:</p>
+\[
+  (10, -),\quad (16, +),\quad (22, -),\quad (26, -),\quad (32, +),\quad (38, +).
+\]
+<p>The parent node has \(3\) positives and \(3\) negatives (\(p_+ = p_- = 3/6 = 1/2\)):</p>
+\[
+  \text{Gini}(S) = 1 - \left(\frac{1}{2}\right)^2 - \left(\frac{1}{2}\right)^2 = 1 - \frac{1}{2} = \mathbf{0.5000}.
+\]
+
+<p><b>(ii) Adjacent Midpoints, Boundary Rule &amp; Gini Calculations:</b> The 5 adjacent midpoints are \(13, 19, 24, 29, 35\).</p>
+<ul>
+  <li><b>Class-Transition Boundary Rule:</b> Because Gini impurity (and entropy) is a concave function of class proportions, an optimal split threshold on a continuous attribute can <em>only</em> occur at a midpoint where adjacent sorted examples have <b>different class labels</b>. Hence midpoints \(t = 24\) (between \((22,-)\) and \((26,-)\)) and \(t = 35\) (between \((32,+)\) and \((38,+)\)) can be skipped without loss of optimality; we evaluate the three class-transition boundaries \(t \in \{13, 19, 29\}\):</li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>Split \(x \le t\)</th><th>Left \(S_L\) (\(+, -\))</th><th>\(\text{Gini}(S_L)\)</th><th>Right \(S_R\) (\(+, -\))</th><th>\(\text{Gini}(S_R)\)</th><th>Weighted Gini</th><th>Gini Gain</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="num">\(t = 13\)</td>
+      <td>\(1\): \((0+, 1-)\)</td><td class="num">\(0\)</td>
+      <td>\(5\): \((3+, 2-)\)</td><td class="num">\(1 - \frac{9+4}{25} = \frac{12}{25} = 0.48\)</td>
+      <td class="num">\(\frac{1}{6}(0) + \frac{5}{6}(0.48) = \mathbf{0.4000}\)</td>
+      <td class="num">\(0.50 - 0.40 = \mathbf{0.1000}\)</td>
+    </tr>
+    <tr>
+      <td class="num">\(t = 19\)</td>
+      <td>\(2\): \((1+, 1-)\)</td><td class="num">\(0.50\)</td>
+      <td>\(4\): \((2+, 2-)\)</td><td class="num">\(0.50\)</td>
+      <td class="num">\(\frac{2}{6}(0.5) + \frac{4}{6}(0.5) = \mathbf{0.5000}\)</td>
+      <td class="num">\(0.50 - 0.50 = \mathbf{0.0000}\)</td>
+    </tr>
+    <tr>
+      <td class="num"><b>\(t = 29\)</b></td>
+      <td>\(4\): \((1+, 3-)\)</td><td class="num">\(1 - \frac{1+9}{16} = \frac{3}{8} = 0.375\)</td>
+      <td>\(2\): \((2+, 0-)\)</td><td class="num">\(0\)</td>
+      <td class="num">\(\frac{4}{6}(0.375) + \frac{2}{6}(0) = \mathbf{0.2500}\)</td>
+      <td class="num">\(0.50 - 0.25 = \mathbf{0.2500}\)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p><b>(iii) Optimal Split:</b> The unique optimal split is <b>\(x \le 29\)</b>, achieving minimum weighted Gini <b>\(0.2500\)</b> and maximum Gini Gain <b>\(\Delta\text{Gini} = 0.2500\)</b> (note: for completeness, the skipped non-boundary splits give weighted Gini \(4/9 \approx 0.4444\) at \(t=24\) and \(0.4000\) at \(t=35\), both strictly worse).</p>
+</div></div>
+
+<h4>(b) AdaBoost 1-Iteration Exact Hand-Calculation [5 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>Consider binary classification (\(y_i \in \{-1, +1\}\)) on the \(N = 5\) labeled 1D points \((x_1,y_1)=(1,+1),\; (2,+1),\; (3,-1),\; (4,+1),\; (5,-1)\). In Iteration 1, AdaBoost initializes uniform sample weights \(w_i^{(1)} = 1/N\) and selects the decision stump \(h_1(x) = +1\) if \(x \le 2.5\) else \(-1\).
+<ol style="list-style-type:lower-roman">
+  <li>Evaluate \(h_1(x_i)\) for all 5 points and compute the weighted error \(\varepsilon_1 = \sum_{i=1}^5 w_i^{(1)}\mathbb{I}[h_1(x_i)\ne y_i]\).</li>
+  <li>Compute the exact stump voting weight \(\alpha_1 = \frac{1}{2}\ln\!\left(\frac{1-\varepsilon_1}{\varepsilon_1}\right)\) and exact factors \(e^{\alpha_1}\) and \(e^{-\alpha_1}\).</li>
+  <li>Compute the unnormalized weights \(\tilde{w}_i^{(2)} = w_i^{(1)}\exp(-\alpha_1 y_i h_1(x_i))\), the normalization constant \(Z_1 = \sum_{i=1}^5 \tilde{w}_i^{(2)}\) (verifying \(Z_1 = 2\sqrt{\varepsilon_1(1-\varepsilon_1)}\)), and the normalized updated weights \(w_i^{(2)}\).</li>
+  <li>Verify that the weighted error of \(h_1\) under the new weights \(w_i^{(2)}\) equals exactly \(0.5\), and explain briefly what AdaBoost does if a weak learner yields \(\varepsilon_t = 0.5\) or \(\varepsilon_t \gt 0.5\).</li>
+</ol></div>
+<div class="idea"><span class="il">思路</span>只有第 4 个点 \((x_4=4, y_4=+1)\) 被树桩判成 \(-1\)（出错），故 \(\varepsilon_1 = 0.2\)，\(\frac{1-\varepsilon_1}{\varepsilon_1}=4\)，\(\alpha_1 = \ln 2 \approx 0.6931\)，\(e^{\alpha_1}=2, e^{-\alpha_1}=0.5\)，归一化后错题 \(i=4\) 权重飙升到 \(0.5\)，其余 4 个对题各占 \(0.125\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Predictions &amp; Weighted Error \(\varepsilon_1\):</b> Initial weights are \(w_i^{(1)} = 1/5 = 0.2\) for all \(i=1,\dots,5\). Evaluating \(h_1(x)\):</p>
+<ul>
+  <li>\(i=1\;(x=1)\): \(h_1=+1 = y_1\) (correct); &nbsp; \(i=2\;(x=2)\): \(h_1=+1 = y_2\) (correct); &nbsp; \(i=3\;(x=3)\): \(h_1=-1 = y_3\) (correct);</li>
+  <li><b>\(i=4\;(x=4)\): \(h_1=-1 \ne +1 = y_4\) (MISCLASSIFIED)</b>; &nbsp; \(i=5\;(x=5)\): \(h_1=-1 = y_5\) (correct).</li>
+</ul>
+\[
+  \varepsilon_1 = w_4^{(1)} = \frac{1}{5} = \mathbf{0.2000}.
+\]
+
+<p><b>(ii) Stump Weight \(\alpha_1\) &amp; Exponential Factors:</b></p>
+\[
+  \alpha_1 = \frac{1}{2}\ln\!\left(\frac{1 - 0.2}{0.2}\right) = \frac{1}{2}\ln(4) = \mathbf{\ln 2 \approx 0.6931}.
+\]
+\[
+  e^{\alpha_1} = e^{\ln 2} = \mathbf{2}, \qquad e^{-\alpha_1} = e^{-\ln 2} = \mathbf{0.5}.
+\]
+
+<p><b>(iii) Weight Update Table &amp; Normalization Constant \(Z_1\):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>\(i\)</th><th>\(x_i\)</th><th>\(y_i\)</th><th>\(h_1(x_i)\)</th><th>\(y_i h_1(x_i)\)</th><th>\(w_i^{(1)}\)</th><th>Factor \(e^{-\alpha_1 y_i h_1}\)</th><th>Unnorm \(\tilde{w}_i^{(2)}\)</th><th>Normalized \(w_i^{(2)} = \tilde{w}_i^{(2)}/Z_1\)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">1</td><td class="num">\(+1\)</td><td class="num">\(+1\)</td><td class="num">\(+1\)</td><td class="num">0.2</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">\(0.1/0.8 = \mathbf{0.125}\;(1/8)\)</td></tr>
+    <tr><td class="num">2</td><td class="num">2</td><td class="num">\(+1\)</td><td class="num">\(+1\)</td><td class="num">\(+1\)</td><td class="num">0.2</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">\(0.1/0.8 = \mathbf{0.125}\;(1/8)\)</td></tr>
+    <tr><td class="num">3</td><td class="num">3</td><td class="num">\(-1\)</td><td class="num">\(-1\)</td><td class="num">\(+1\)</td><td class="num">0.2</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">\(0.1/0.8 = \mathbf{0.125}\;(1/8)\)</td></tr>
+    <tr><td class="num"><b>4</b></td><td class="num"><b>4</b></td><td class="num"><b>\(+1\)</b></td><td class="num"><b>\(-1\)</b></td><td class="num"><b>\(-1\)</b></td><td class="num"><b>0.2</b></td><td class="num"><b>2.0</b></td><td class="num"><b>0.4</b></td><td class="num"><b>\(0.4/0.8 = 0.500\;(1/2)\)</b></td></tr>
+    <tr><td class="num">5</td><td class="num">5</td><td class="num">\(-1\)</td><td class="num">\(-1\)</td><td class="num">\(+1\)</td><td class="num">0.2</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">\(0.1/0.8 = \mathbf{0.125}\;(1/8)\)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="ln"><span class="lb">Normalization Check:</span>\(Z_1 = 0.1+0.1+0.1+0.4+0.1 = \mathbf{0.8}\), matching the identity \(2\sqrt{\varepsilon_1(1-\varepsilon_1)} = 2\sqrt{0.2 \times 0.8} = 2(0.4) = \mathbf{0.8}\).</div>
+
+<p><b>(iv) Re-Weighted Error Check &amp; Edge Cases (\(\varepsilon_t = 0.5\) or \(\varepsilon_t \gt 0.5\)):</b> Under \(w^{(2)}\), the only point misclassified by \(h_1\) is \(i=4\), so \(\varepsilon_1^{(2)} = w_4^{(2)} = \mathbf{0.5000}\) (and the 4 correctly classified points also sum to \(4 \times 0.125 = 0.5000\)), confirming that \(h_1\) performs no better than random guessing on the reweighted distribution so iteration 2 must find a complementary weak learner. If a weak learner yields \(\varepsilon_t = 0.5\), then \(\alpha_t = \frac{1}{2}\ln 1 = 0\) (it receives zero vote and leaves weights unchanged, so standard AdaBoost terminates or discards it). If \(\varepsilon_t \gt 0.5\), then \(\alpha_t \lt 0\), which automatically <b>inverts the weak learner's predictions</b> (turning a systematically wrong binary classifier into a better-than-random one with error \(1-\varepsilon_t \lt 0.5\)), though implementations often stop early or explicitly flip \(h_t \leftarrow -h_t\).</p>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 7                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 多分类 Softmax + 交叉熵反向传播与 CNN \(1\times 1\) 瓶颈算术 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Softmax + Cross-Entropy</span>
+  <span class="tag">Gradient p - y</span>
+  <span class="tag">Log-Sum-Exp Stability</span>
+  <span class="tag">1x1 Bottleneck &amp; Receptive Field</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[p_k = \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}} = \frac{e^{z_k - c}}{\sum_{j=1}^K e^{z_j - c}},\qquad \mathcal{L} = -\sum_{k=1}^K y_k \ln p_k, \qquad \nabla_{\mathbf{z}}\mathcal{L} = \mathbf{p} - \mathbf{y}\]</div>
+  <div class="lg">
+    <div>对线性层 \(\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}\)，由链式法则直接写出：\(\nabla_{\mathbf{W}}\mathcal{L} = (\mathbf{p}-\mathbf{y})\mathbf{x}^\top\)，\(\nabla_{\mathbf{b}}\mathcal{L} = \mathbf{p}-\mathbf{y}\)。</div>
+    <div><b>数值稳定（Max-Subtraction）：</b>分子分母同乘 \(e^{-c}\)（取 \(c=\max_k z_k\)）数学上恒等，但保证所有指数参数 \(z_k-c \le 0\)，彻底杜绝 \(e^{z_k}\) 浮点上溢（<code>NaN/Inf</code>）。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · CNN 卷积参数量、1×1 瓶颈与感受野（Receptive Field）</span>
+  • <b>无偏置卷积权重数：</b>\(k_h \times k_w \times C_{\text{in}} \times C_{\text{out}}\)（有偏置再加 \(C_{\text{out}}\)）。<br>
+  • <b>\(1\times 1\) 卷积（Bottleneck）的魔力：</b>空间感受野增量 \((1-1)=0\)，但把通道数从 \(C\) 压到 \(C/4\) 再跑 \(3\times 3\) 空间卷积，计算量与参数量暴降 <b>10× 以上</b>，同时多插了若干 ReLU 非线性层！<br>
+  • <b>通用感受野递推公式（\(r_0 = 1\)）：</b>\(r_\ell = r_{\ell-1} + (k_\ell - 1)\prod_{j=1}^{\ell-1} s_j\)；当所有步长 \(s_j = 1\) 时退化为极简累加：\(r_L = 1 + \sum_{\ell=1}^L (k_\ell - 1)\)！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Multi-Class Softmax + Cross-Entropy Backpropagation &amp; 1-Step Update [5 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>A 3-class linear softmax classifier computes logits \(\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}\) with \(\mathbf{W} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \\ 2 &amp; 1 \end{bmatrix}\), \(\mathbf{b} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}\), input \(\mathbf{x} = (1, -2)^\top\), one-hot label \(\mathbf{y} = (1, 0, 0)^\top\) (true class 1), and learning rate \(\eta = 0.5\).
+<ol style="list-style-type:lower-roman">
+  <li>Compute \(\mathbf{z}\), \(\mathbf{p} = \mathrm{softmax}(\mathbf{z})\), and \(\mathcal{L} = -\sum_{k=1}^3 y_k \ln p_k\).</li>
+  <li>Derive concisely that \(\frac{\partial \mathcal{L}}{\partial z_k} = p_k - y_k\) for all \(k\in\{1,2,3\}\), then evaluate \(\nabla_{\mathbf{z}}\mathcal{L}\), \(\nabla_{\mathbf{W}}\mathcal{L} = (\mathbf{p}-\mathbf{y})\mathbf{x}^\top\), and \(\nabla_{\mathbf{b}}\mathcal{L}\).</li>
+  <li>Perform one gradient descent step (\(\eta = 0.5\)) to obtain \(\mathbf{W}_{\text{new}}\) and \(\mathbf{b}_{\text{new}}\), and explain briefly why subtracting \(c = \max_k z_k\) from \(\mathbf{z}\) before exponentiation preserves \(\mathbf{p}\) mathematically while preventing numerical overflow.</li>
+</ol></div>
+<div class="idea"><span class="il">思路</span>先算 \(\mathbf{z}=(1, 2, 0)^\top\)；当前模型误把 66.52% 的概率给了第 2 类而真类 1 只有 24.47%，故 \(\nabla_{\mathbf{z}}\mathcal{L}=(-0.7553, +0.6652, +0.0900)^\top\)。梯度下降会把第 1 类权重沿 \(+\mathbf{x}\) 方向拉升、把第 2/3 类沿 \(-\mathbf{x}\) 方向压低（验算可知一步后损失从 1.4076 骤降至 0.0653！）。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Forward Pass (Logits, Softmax Probabilities &amp; Loss):</b></p>
+\[
+  \mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \\ 2 &amp; 1 \end{bmatrix}\begin{bmatrix} 1 \\ -2 \end{bmatrix} + \mathbf{0} = \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix}.
+\]
+<p>Exponentiating: \(e^{1} \approx 2.7183,\; e^{2} \approx 7.3891,\; e^{0} = 1.0000\), with denominator \(Z = e^1 + e^2 + 1 \approx \mathbf{11.1073}\):</p>
+\[
+  \mathbf{p} = \begin{bmatrix} 2.7183 / 11.1073 \\ 7.3891 / 11.1073 \\ 1.0000 / 11.1073 \end{bmatrix} \approx \begin{bmatrix} \mathbf{0.2447} \\ \mathbf{0.6652} \\ \mathbf{0.0900} \end{bmatrix}, \qquad
+  \mathcal{L} = -\ln(p_1) = \ln(11.1073) - 1 \approx \mathbf{1.4076}.
+\]
+
+<p><b>(ii) Concise Derivation of \(\frac{\partial \mathcal{L}}{\partial z_k} = p_k - y_k\) &amp; Parameter Gradients:</b> Let \(t\) be the true class (\(y_t = 1\) and \(y_k = 0\) for \(k \ne t\)). Then \(\mathcal{L} = -\ln p_t = -z_t + \ln\!\left(\sum_{j=1}^K e^{z_j}\right)\). Differentiating with respect to any logit \(z_k\):</p>
+\[
+  \frac{\partial \mathcal{L}}{\partial z_k} = -\mathbb{I}[k = t] + \frac{e^{z_k}}{\sum_{j=1}^K e^{z_j}} = -y_k + p_k = \mathbf{p_k - y_k}.
+\]
+<p>Evaluating at our values:</p>
+\[
+  \nabla_{\mathbf{z}}\mathcal{L} = \nabla_{\mathbf{b}}\mathcal{L} = \mathbf{p} - \mathbf{y} \approx \begin{bmatrix} -0.7553 \\ 0.6652 \\ 0.0900 \end{bmatrix}, \qquad
+  \nabla_{\mathbf{W}}\mathcal{L} = (\mathbf{p}-\mathbf{y})\mathbf{x}^\top = \begin{bmatrix} -0.7553 \\ 0.6652 \\ 0.0900 \end{bmatrix}\begin{bmatrix} 1 &amp; -2 \end{bmatrix} \approx \begin{bmatrix} -0.7553 &amp; 1.5105 \\ 0.6652 &amp; -1.3305 \\ 0.0900 &amp; -0.1801 \end{bmatrix}.
+\]
+
+<p><b>(iii) One Gradient Descent Step (\(\eta = 0.5\)) &amp; Max-Subtraction Stability:</b></p>
+\[
+  \mathbf{W}_{\text{new}} = \mathbf{W} - 0.5\,\nabla_{\mathbf{W}}\mathcal{L} \approx \begin{bmatrix} 1.3776 &amp; -0.7553 \\ -0.3326 &amp; -0.3348 \\ 1.9550 &amp; 1.0900 \end{bmatrix}, \qquad
+  \mathbf{b}_{\text{new}} = \mathbf{b} - 0.5\,\nabla_{\mathbf{b}}\mathcal{L} \approx \begin{bmatrix} 0.3776 \\ -0.3326 \\ -0.0450 \end{bmatrix}.
+\]
+<p><b>Numerical Stability:</b> Subtracting \(c = \max_k z_k\) multiplies both numerator and denominator by the positive constant \(e^{-c}\), which cancels identically: \(\frac{e^{z_k - c}}{\sum_j e^{z_j - c}} = \frac{e^{-c}e^{z_k}}{e^{-c}\sum_j e^{z_j}} = p_k\). Because every shifted exponent satisfies \(z_k - c \le 0\), we have \(e^{z_k - c} \in (0, 1]\) with at least one term equal to \(e^0 = 1\), completely preventing floating-point overflow (<code>Inf</code>/<code>NaN</code>) and guaranteeing a denominator \(\ge 1\).</p>
+</div></div>
+
+<h4>(b) CNN \(1\times 1\) Bottleneck, Parameter Savings &amp; Receptive Field [5 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>Consider transforming an intermediate CNN feature map of size \(28 \times 28 \times 256\) into an output volume of identical dimensions \(28 \times 28 \times 256\) using stride \(S = 1\), "same" padding, and <b>no bias terms</b> via the three candidate blocks below:
+<ul>
+  <li><b>Design A:</b> A single \(5\times 5\) convolution (\(256 \to 256,\; P=2\)).</li>
+  <li><b>Design B:</b> Two stacked \(3\times 3\) convolutions (\(256 \to 256 \to 256\), each \(P=1\)).</li>
+  <li><b>Design C (Bottleneck):</b> A \(1\times 1\) squeeze (\(256 \to 64,\; P=0\)), followed by two stacked \(3\times 3\) convolutions (\(64 \to 64 \to 64\), each \(P=1\)), followed by a \(1\times 1\) expansion (\(64 \to 256,\; P=0\)).</li>
+</ul>
+(i) Compute the exact number of learnable weights for Design A, Design B, and Design C (showing each sub-layer of Design C). (ii) Compute the exact percentage parameter reduction and compression factor of Design C relative to Design A and Design B. (iii) Using \(r_\ell = r_{\ell-1} + (k_\ell - 1)\prod_{j=1}^{\ell-1} s_j\) (\(r_0 = 1\)), verify the effective receptive field of all three blocks and state one representational advantage of Design C beyond parameter efficiency.</div>
+
+<figure>
+  <svg viewBox="0 0 680 155" width="680" height="155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CNN Designs A, B, and C bottleneck comparison">
+    <defs>
+      <marker id="arr-p7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- Row A -->
+    <text x="14" y="33" font-family="sans-serif" font-size="12" font-weight="700" fill="#1c2430">Design A:</text>
+    <text x="95" y="33" font-family="sans-serif" font-size="12" font-weight="700" fill="#5d6878" text-anchor="middle">256</text>
+    <line x1="112" y1="29" x2="178" y2="29" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="182" y="14" width="185" height="30" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="274" y="33" font-family="sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">5×5 Conv (256 → 256)</text>
+    <line x1="367" y1="29" x2="430" y2="29" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <text x="450" y="33" font-family="sans-serif" font-size="12" font-weight="700" fill="#5d6878" text-anchor="middle">256</text>
+    <!-- Row B -->
+    <text x="14" y="81" font-family="sans-serif" font-size="12" font-weight="700" fill="#1c2430">Design B:</text>
+    <text x="95" y="81" font-family="sans-serif" font-size="12" font-weight="700" fill="#5d6878" text-anchor="middle">256</text>
+    <line x1="112" y1="77" x2="146" y2="77" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="150" y="62" width="142" height="30" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.8"/>
+    <text x="221" y="81" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#8a5a00" text-anchor="middle">3×3 (256 → 256)</text>
+    <line x1="292" y1="77" x2="326" y2="77" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="330" y="62" width="142" height="30" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.8"/>
+    <text x="401" y="81" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#8a5a00" text-anchor="middle">3×3 (256 → 256)</text>
+    <line x1="472" y1="77" x2="506" y2="77" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <text x="526" y="81" font-family="sans-serif" font-size="12" font-weight="700" fill="#5d6878" text-anchor="middle">256</text>
+    <!-- Row C -->
+    <text x="14" y="129" font-family="sans-serif" font-size="12" font-weight="700" fill="#1c2430">Design C:</text>
+    <text x="95" y="129" font-family="sans-serif" font-size="12" font-weight="700" fill="#5d6878" text-anchor="middle">256</text>
+    <line x1="112" y1="125" x2="132" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="136" y="110" width="110" height="30" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+    <text x="191" y="129" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f7a4a" text-anchor="middle">1×1 (256→64)</text>
+    <line x1="246" y1="125" x2="266" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="270" y="110" width="98" height="30" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+    <text x="319" y="129" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f7a4a" text-anchor="middle">3×3 (64→64)</text>
+    <line x1="368" y1="125" x2="388" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="392" y="110" width="98" height="30" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+    <text x="441" y="129" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f7a4a" text-anchor="middle">3×3 (64→64)</text>
+    <line x1="490" y1="125" x2="510" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <rect x="514" y="110" width="110" height="30" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+    <text x="569" y="129" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f7a4a" text-anchor="middle">1×1 (64→256)</text>
+    <line x1="624" y1="125" x2="644" y2="125" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-p7)"/>
+    <text x="662" y="129" font-family="sans-serif" font-size="12" font-weight="700" fill="#5d6878" text-anchor="middle">256</text>
+  </svg>
+  <figcaption>图 7-1：Problem 7(b) 三种等价 \(5\times 5\) 感受野卷积模块（输入输出均为 \(28\times 28\times 256\)，无偏置）。</figcaption>
+</figure>
+
+<div class="idea"><span class="il">思路</span>三个模块都实现 \(5\times 5\) 感受野，但权重数从 <b>1,638,400</b>（A）\(\to\) <b>1,179,648</b>（B）骤降到 <b>106,496</b>（C），一口气省掉 93.50% 参数（压缩 15.38 倍）！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Exact Learnable Weight Counts (no biases):</b></p>
+<ul>
+  <li><b>Design A (single \(5\times 5\), \(256\to 256\)):</b>
+    \(W_A = 5 \times 5 \times 256 \times 256 = 25 \times 65{,}536 = \mathbf{1{,}638{,}400}\).</li>
+  <li><b>Design B (two \(3\times 3\), \(256\to 256\to 256\)):</b>
+    \(W_B = 2 \times (3 \times 3 \times 256 \times 256) = 18 \times 65{,}536 = \mathbf{1{,}179{,}648}\).</li>
+  <li><b>Design C (\(1\times 1\) Bottleneck + two \(3\times 3\) + \(1\times 1\) Expand):</b>
+    <ul>
+      <li>Layer 1 (\(1\times 1,\; 256 \to 64\)): \(1 \times 1 \times 256 \times 64 = 16{,}384\)</li>
+      <li>Layer 2 (\(3\times 3,\; 64 \to 64\)): \(3 \times 3 \times 64 \times 64 = 36{,}864\)</li>
+      <li>Layer 3 (\(3\times 3,\; 64 \to 64\)): \(3 \times 3 \times 64 \times 64 = 36{,}864\)</li>
+      <li>Layer 4 (\(1\times 1,\; 64 \to 256\)): \(1 \times 1 \times 64 \times 256 = 16{,}384\)</li>
+      <li><b>Total \(W_C\):</b> \(16{,}384 + 36{,}864 + 36{,}864 + 16{,}384 = \mathbf{106{,}496}\).</li>
+    </ul>
+  </li>
+</ul>
+
+<p><b>(ii) Parameter Reduction &amp; Compression Factor of Design C:</b></p>
+<ul>
+  <li><b>Relative to Design A:</b> saves \(1{,}638{,}400 - 106{,}496 = 1{,}531{,}904\) weights, a <b>\(93.50\%\) reduction</b> (\(1 - 106{,}496 / 1{,}638{,}400\)) and a <b>\(15.38\times\) compression factor</b> (\(1{,}638{,}400 / 106{,}496 = 200/13\)).</li>
+  <li><b>Relative to Design B:</b> saves \(1{,}179{,}648 - 106{,}496 = 1{,}073{,}152\) weights, a <b>\(90.97\%\) reduction</b> (\(1 - 106{,}496 / 1{,}179{,}648\)) and an <b>\(11.08\times\) compression factor</b> (\(1{,}179{,}648 / 106{,}496 = 144/13\)).</li>
+</ul>
+
+<p><b>(iii) Receptive Field Verification &amp; Representational Advantage:</b> Since every layer has stride \(s_j = 1\), the cumulative stride product is always \(1\) and \(r_\ell = r_{\ell-1} + (k_\ell - 1)\):</p>
+<ul>
+  <li><b>Design A:</b> \(r_1 = 1 + (5-1) = \mathbf{5}\) (\(5\times 5\)).</li>
+  <li><b>Design B:</b> \(r_1 = 1 + 2 = 3,\; r_2 = 3 + 2 = \mathbf{5}\) (\(5\times 5\)).</li>
+  <li><b>Design C:</b> \(r_1 = 1 + (1-1) = 1,\; r_2 = 1 + (3-1) = 3,\; r_3 = 3 + (3-1) = 5,\; r_4 = 5 + (1-1) = \mathbf{5}\) (\(5\times 5\)).</li>
+</ul>
+<p><b>Advantage beyond parameter efficiency:</b> Placing nonlinear activations (e.g., ReLU + BatchNorm) between the four layers of Design C introduces <b>four stacked nonlinearities</b> (and cross-channel linear projections via \(1\times 1\) convolutions) instead of one in Design A, substantially increasing the block's representational expressiveness while acting as implicit structural regularization.</p>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 8                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> Ridge 闭式解（不惩罚截距）与软间隔 SVM KKT 精准判定 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Ridge Closed-Form (Unpenalized Intercept)</span>
+  <span class="tag">Lasso L1 vs Ridge L2 Geometry</span>
+  <span class="tag">Soft-Margin SVM KKT</span>
+  <span class="tag">Free vs Bounded SV</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\hat{\boldsymbol{\theta}}_{\text{Ridge}} = \bigl(\mathbf{X}^\top\mathbf{X} + \lambda \mathbf{I}'\bigr)^{-1}\mathbf{X}^\top\mathbf{y}, \qquad \mathbf{I}' = \operatorname{diag}(0, 1, \dots, 1)\]</div>
+  <div class="lg">
+    <div><b>为何首项必须是 0（不惩罚截距 \(\theta_0\)）？</b>① 一阶条件 \(\frac{\partial J}{\partial \theta_0}=0\) 给出 \(\sum_{i}(\hat{y}_i - y_i) = 0 \iff \hat{y}(\bar{x}) = \bar{y}\)，保证拟合直线严格穿过样本均值中心，对目标平移 \(y \mapsto y+c\) 保持<b>平移不变性</b>；② 若误用 \(\lambda\mathbf{I}\) 会把截距硬拉向 0，引入系统性均值偏差！</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · 软间隔 SVM 的四类 KKT 样本速查表（\(\alpha_i(y_i f(\mathbf{x}_i)-1+\xi_i)=0,\; (C-\alpha_i)\xi_i=0\)）</span>
+  1. <b>\(\alpha_i = 0,\; \xi_i = 0\)：</b><b>Non-SV</b>，严格在间隔外 \(y_i f(\mathbf{x}_i) \ge 1\)，<b>分类正确</b>，删掉它超平面纹丝不动。<br>
+  2. <b>\(0 \lt \alpha_i \lt C,\; \xi_i = 0\)：</b><b>Free (Unbounded) Margin SV</b>，严格落在间隔边界上 <b>\(y_i f(\mathbf{x}_i) = 1\)</b>，<b>唯一可直接精确反解偏置 \(b = y_i - \mathbf{w}^\top\mathbf{x}_i\) 的点！</b><br>
+  3. <b>\(\alpha_i = C,\; 0 \lt \xi_i \lt 1\)：</b><b>Bounded Inside-Margin SV</b>，落在间隔带内部 \(y_i f(\mathbf{x}_i) = 1-\xi_i \in (0, 1)\)，但<b>依然分类正确</b>！<br>
+  4. <b>\(\alpha_i = C,\; \xi_i \gt 1\)：</b><b>Bounded Misclassified SV</b>，越过决策边界 \(y_i f(\mathbf{x}_i) = 1-\xi_i \lt 0\)，<b>分类错误</b>（\(\xi_i = 1\) 时恰在决策超平面上）。
+</div>
+
+<figure>
+  <svg viewBox="0 0 600 185" width="600" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L1 Lasso diamond vs L2 Ridge circle constraint geometry">
+    <!-- Left: L1 Lasso -->
+    <g transform="translate(145, 96)">
+      <line x1="-100" y1="0" x2="105" y2="0" stroke="#94a3b8" stroke-width="1.3"/>
+      <line x1="0" y1="72" x2="0" y2="-75" stroke="#94a3b8" stroke-width="1.3"/>
+      <text x="108" y="4" font-family="sans-serif" font-size="11" fill="#475569">θ1</text>
+      <text x="6" y="-68" font-family="sans-serif" font-size="11" fill="#475569">θ2</text>
+      <!-- L1 Diamond -->
+      <polygon points="0,-46 46,0 0,46 -46,0" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+      <!-- Elliptical RSS contours centered at (48,-54) touching (0,-46) -->
+      <ellipse cx="38" cy="-58" rx="45" ry="22" transform="rotate(-22, 38, -58)" fill="none" stroke="#b42318" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <ellipse cx="38" cy="-58" rx="26" ry="13" transform="rotate(-22, 38, -58)" fill="none" stroke="#b42318" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <circle cx="38" cy="-58" r="3" fill="#b42318"/>
+      <rect x="44" y="-77" width="44" height="14" rx="2" fill="#fff" fill-opacity="0.9"/>
+      <text x="46" y="-66" font-family="sans-serif" font-size="10.5" fill="#b42318" font-weight="700">θ_OLS</text>
+      <!-- Corner intersection -->
+      <circle cx="0" cy="-46" r="4.5" fill="#0f7a4a"/>
+      <text x="-94" y="-44" font-family="sans-serif" font-size="10.5" fill="#0f7a4a" font-weight="700">θ1 = 0 (sparse!)</text>
+      <text x="0" y="76" font-family="sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Lasso (L1 Diamond): Hits Axis Corner</text>
+    </g>
+    <!-- Right: L2 Ridge -->
+    <g transform="translate(450, 96)">
+      <line x1="-100" y1="0" x2="105" y2="0" stroke="#94a3b8" stroke-width="1.3"/>
+      <line x1="0" y1="72" x2="0" y2="-75" stroke="#94a3b8" stroke-width="1.3"/>
+      <text x="108" y="4" font-family="sans-serif" font-size="11" fill="#475569">θ1</text>
+      <text x="6" y="-68" font-family="sans-serif" font-size="11" fill="#475569">θ2</text>
+      <!-- L2 Circle -->
+      <circle cx="0" cy="0" r="46" fill="#fff6e0" stroke="#8a5a00" stroke-width="2"/>
+      <!-- Elliptical RSS contours tangent at non-zero point -->
+      <ellipse cx="44" cy="-56" rx="34" ry="18" transform="rotate(-22, 44, -56)" fill="none" stroke="#b42318" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <ellipse cx="44" cy="-56" rx="18" ry="10" transform="rotate(-22, 44, -56)" fill="none" stroke="#b42318" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <circle cx="44" cy="-56" r="3" fill="#b42318"/>
+      <rect x="48" y="-76" width="44" height="14" rx="2" fill="#fff" fill-opacity="0.9"/>
+      <text x="50" y="-65" font-family="sans-serif" font-size="10.5" fill="#b42318" font-weight="700">θ_OLS</text>
+      <!-- Smooth tangent point -->
+      <circle cx="19" cy="-42" r="4.5" fill="#8a5a00"/>
+      <text x="-88" y="-44" font-family="sans-serif" font-size="10.5" fill="#8a5a00" font-weight="700">θ1≠0, θ2≠0</text>
+      <text x="0" y="76" font-family="sans-serif" font-size="12" font-weight="700" fill="#8a5a00" text-anchor="middle">Ridge (L2 Circle): Smooth Shrinkage</text>
+    </g>
+  </svg>
+  <figcaption>图 8-1（精讲图）：\(L_1\) Lasso 菱形尖角落在坐标轴上天然产生精确零权重，而 \(L_2\) Ridge 圆球边界光滑通常只将权重平滑压缩。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Closed-Form Ridge Regression (Unpenalized Intercept) vs. Lasso [5 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>Consider \(n = 3\) training observations for 1D linear regression \(\hat{y} = \theta_0 + \theta_1 x\): \((0, 1),\; (1, 2),\; (2, 6)\). Form the \(3\times 2\) design matrix \(\mathbf{X}\) and target vector \(\mathbf{y}\), and define \(\mathbf{I}' = \operatorname{diag}(0, 1)\) so that \(\theta_0\) is <b>not</b> penalized in \(J_{\text{Ridge}}(\boldsymbol{\theta}) = \|\mathbf{X}\boldsymbol{\theta} - \mathbf{y}\|_2^2 + \lambda \theta_1^2\).
+<ol style="list-style-type:lower-roman">
+  <li>Compute \(\mathbf{X}^\top\mathbf{X}\) and \(\mathbf{X}^\top\mathbf{y}\), then solve \(\hat{\boldsymbol{\theta}}_{\text{Ridge}} = (\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I}')^{-1}\mathbf{X}^\top\mathbf{y}\) for \(\lambda = 1\) (leave exact fractions and decimals).</li>
+  <li>Compute the unregularized OLS solution \(\hat{\boldsymbol{\theta}}_{\text{OLS}}\) (\(\lambda=0\)) and verify that <em>both</em> OLS and unpenalized-intercept Ridge satisfy \(\hat{y}(\bar{x}) = \bar{y}\), whereas mistakenly penalizing \(\theta_0\) with \(\lambda\mathbf{I}\) breaks this shift-invariance property.</li>
+  <li>Contrast Ridge (\(L_2\)) against Lasso (\(L_1\)) geometrically to explain why Lasso produces exact zero feature weights while Ridge generally shrinks weights smoothly toward zero without setting them exactly to zero.</li>
+</ol></div>
+<div class="idea"><span class="il">思路</span>\(\mathbf{X}^\top\mathbf{X}=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}\)，加上 \(\mathbf{I}'=\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}\) 后行列式刚好是整整数 9！解出 \(\hat{\boldsymbol{\theta}}_{\text{Ridge}} = (4/3,\; 5/3)^\top\)，与 OLS \((1/2,\; 5/2)^\top\) 相比斜率从 2.5 压低到 1.6667，但两者在 \(\bar{x}=1\) 处都精确等于 \(\bar{y}=3\)；反观误用 \(\lambda\mathbf{I}\) 会得到 \(41/15 \approx 2.733 \ne 3\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Design Matrix &amp; Ridge Closed-Form Solution (\(\lambda = 1\), unpenalized \(\theta_0\)):</b></p>
+\[
+  \mathbf{X} = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}, \qquad
+  \mathbf{y} = \begin{bmatrix} 1 \\ 2 \\ 6 \end{bmatrix} \implies
+  \mathbf{X}^\top\mathbf{X} = \begin{bmatrix} 3 &amp; 3 \\ 3 &amp; 5 \end{bmatrix}, \qquad
+  \mathbf{X}^\top\mathbf{y} = \begin{bmatrix} 9 \\ 14 \end{bmatrix}.
+\]
+<p>Adding \(\lambda \mathbf{I}' = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\) yields \(\mathbf{A} = \mathbf{X}^\top\mathbf{X} + \mathbf{I}' = \begin{bmatrix} 3 &amp; 3 \\ 3 &amp; 6 \end{bmatrix}\) with determinant \(\det(\mathbf{A}) = 18 - 9 = 9\):</p>
+\[
+  \mathbf{A}^{-1} = \frac{1}{9}\begin{bmatrix} 6 &amp; -3 \\ -3 &amp; 3 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 1 \end{bmatrix} \implies
+  \hat{\boldsymbol{\theta}}_{\text{Ridge}} = \frac{1}{3}\begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 1 \end{bmatrix}\begin{bmatrix} 9 \\ 14 \end{bmatrix} = \begin{bmatrix} \mathbf{4/3} \\ \mathbf{5/3} \end{bmatrix} \approx \begin{bmatrix} \mathbf{1.3333} \\ \mathbf{1.6667} \end{bmatrix}.
+\]
+
+<p><b>(ii) OLS Comparison &amp; Mean-Center Shift Invariance:</b> For OLS (\(\lambda=0\)), \(\det(\mathbf{X}^\top\mathbf{X}) = 15 - 9 = 6\):</p>
+\[
+  \hat{\boldsymbol{\theta}}_{\text{OLS}} = \frac{1}{6}\begin{bmatrix} 5 &amp; -3 \\ -3 &amp; 3 \end{bmatrix}\begin{bmatrix} 9 \\ 14 \end{bmatrix} = \frac{1}{6}\begin{bmatrix} 3 \\ 15 \end{bmatrix} = \begin{bmatrix} \mathbf{1/2} \\ \mathbf{5/2} \end{bmatrix} = \begin{bmatrix} \mathbf{0.5000} \\ \mathbf{2.5000} \end{bmatrix}.
+\]
+<p>Here \(\bar{x} = \frac{0+1+2}{3} = 1\) and \(\bar{y} = \frac{1+2+6}{3} = 3\). Notice that Ridge shrinks the slope from \(2.5\) to \(1.6667\), while <b>both</b> models pass exactly through \((\bar{x}, \bar{y}) = (1, 3)\):</p>
+\[
+  \hat{y}_{\text{OLS}}(1) = \frac{1}{2} + \frac{5}{2}(1) = \mathbf{3} = \bar{y}, \qquad
+  \hat{y}_{\text{Ridge}}(1) = \frac{4}{3} + \frac{5}{3}(1) = \mathbf{3} = \bar{y}.
+\]
+<p>If \(\theta_0\) were mistakenly penalized using full \(\lambda\mathbf{I}\), then \(\mathbf{A}_{\text{wrong}} = \begin{bmatrix} 4 &amp; 3 \\ 3 &amp; 6 \end{bmatrix}\) (\(\det=15\)), yielding \(\hat{\boldsymbol{\theta}}_{\text{wrong}} = \bigl(\frac{4}{5},\; \frac{29}{15}\bigr)^\top\) and \(\hat{y}_{\text{wrong}}(1) = \frac{41}{15} \approx 2.7333 \ne 3\), systematically biasing predictions toward zero and violating shift invariance under \(y \mapsto y + c\).</p>
+
+<p><b>(iii) Geometric Contrast — Lasso (\(L_1\)) vs. Ridge (\(L_2\)):</b> In constrained form, minimizing the elliptical RSS contours subject to \(\|\boldsymbol{\theta}_{1:d}\|_1 \le t\) (Lasso) intersects a polytope (a <b>diamond / cross-polytope</b> in 2D) whose sharp <b>corners lie directly on the coordinate axes</b>; expanding RSS ellipses therefore strike an axis vertex with high probability, driving selected feature weights to <b>exact zero</b> (automatic feature selection). By contrast, Ridge constrains weights to a smooth Euclidean <b>circle / hypersphere</b> \(\|\boldsymbol{\theta}_{1:d}\|_2^2 \le t\) with no corners on the axes, so tangency almost always occurs off-axis, shrinking weights smoothly toward zero without setting them exactly to zero.</p>
+</div></div>
+
+<h4>(b) Soft-Margin SVM KKT Classification &amp; Bias Recovery [5 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>A linear soft-margin SVM is trained with \(C = 2.0\), yielding \(\mathbf{w} = (0.5, -0.5)^\top\). Four representative training examples with their optimal \((\alpha_i, \xi_i)\) are: \(\mathbf{x}_1=(6,0)^\top\;(y=+1, \alpha=0, \xi=0)\); \(\mathbf{x}_2=(4,1)^\top\;(y=+1, \alpha=1.2, \xi=0)\); \(\mathbf{x}_3=(2,2)^\top\;(y=-1, \alpha=2.0, \xi=0.5)\); \(\mathbf{x}_4=(4,2)^\top\;(y=-1, \alpha=2.0, \xi=1.5)\).
+(i) Explain why the optimal bias \(b\) can be recovered directly from a <b>free (unbounded)</b> support vector (\(0 \lt \alpha_i \lt C\)) rather than a bounded SV (\(\alpha_i = C\)), and compute the exact value of \(b\) and geometric margin \(\frac{2}{\|\mathbf{w}\|_2}\). (ii) For each of the four points, compute \(f(\mathbf{x}_i)\) and \(y_i f(\mathbf{x}_i)\), verify KKT, classify into its exact KKT category, and state whether it is correctly classified.</div>
+<div class="idea"><span class="il">思路</span>只有 \(\mathbf{x}_2\) 满足 \(0 \lt \alpha_2 = 1.2 \lt 2.0 = C\)，由 \((C-\alpha_2)\xi_2=0\Rightarrow\xi_2=0\) 再由 \(\alpha_2(y_2 f(\mathbf{x}_2)-1+\xi_2)=0\Rightarrow y_2(\mathbf{w}^\top\mathbf{x}_2+b)=1\)，立即算出 \(b = -0.5\)，然后把四个点全部代入验证 KKT！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Recovering Bias \(b\) from a Free Support Vector &amp; Geometric Margin:</b> For a <b>free (unbounded) support vector</b> satisfying \(0 \lt \alpha_i \lt C\), both complementary slackness conditions activate simultaneously: \((C-\alpha_i)\xi_i = 0 \implies \xi_i = 0\), and \(\alpha_i(y_i(\mathbf{w}^\top\mathbf{x}_i + b) - 1 + \xi_i) = 0 \implies y_i(\mathbf{w}^\top\mathbf{x}_i + b) = 1\), uniquely yielding \(b = y_i - \mathbf{w}^\top\mathbf{x}_i\). By contrast, for a bounded SV (\(\alpha_i = C\)), \(C - \alpha_i = 0\) allows arbitrary \(\xi_i \ge 0\), so \(y_i(\mathbf{w}^\top\mathbf{x}_i + b) = 1 - \xi_i\) cannot determine \(b\) unless \(\xi_i\) is already known.</p>
+<p>Using the free SV \(\mathbf{x}_2 = (4, 1)^\top\) (\(y_2 = +1,\; \alpha_2 = 1.2 \in (0, 2.0),\; \xi_2 = 0\)):</p>
+\[
+  \mathbf{w}^\top\mathbf{x}_2 = 0.5(4) - 0.5(1) = 1.5 \implies (+1)(1.5 + b) = 1 \implies \mathbf{b = -0.5}.
+\]
+\[
+  \|\mathbf{w}\|_2 = \sqrt{0.5^2 + (-0.5)^2} = \sqrt{0.5} = \frac{1}{\sqrt{2}} \implies \text{Geometric Margin} = \frac{2}{\|\mathbf{w}\|_2} = \mathbf{2\sqrt{2} \approx 2.8284}.
+\]
+
+<p><b>(ii) Point-by-Point KKT Verification &amp; Classification (\(f(\mathbf{x}) = 0.5 x_1 - 0.5 x_2 - 0.5\)):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Point</th><th>\((\alpha_i, \xi_i)\)</th><th>\(f(\mathbf{x}_i)\)</th><th>\(y_i f(\mathbf{x}_i)\)</th><th>KKT Check</th><th>Exact KKT Category</th><th>Correctly Classified?</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>\(\mathbf{x}_1(6,0),\; y=+1\)</td><td class="num">\((0.0,\; 0.0)\)</td><td class="num">\(+2.5\)</td><td class="num">\(+2.5 \gt 1\)</td>
+      <td>\(\alpha_1=0,\; \xi_1=0,\; y_1 f \ge 1\) ✓</td><td><b>Non-support vector</b> (outside margin)</td><td><b>Yes</b> (\(y_1 f \gt 0\))</td>
+    </tr>
+    <tr>
+      <td>\(\mathbf{x}_2(4,1),\; y=+1\)</td><td class="num">\((1.2,\; 0.0)\)</td><td class="num">\(+1.0\)</td><td class="num">\(+1.0 = 1\)</td>
+      <td>\(0\lt\alpha_2\lt C,\; \xi_2=0,\; y_2 f = 1\) ✓</td><td><b>Free margin support vector</b> (on margin)</td><td><b>Yes</b> (\(y_2 f \gt 0\))</td>
+    </tr>
+    <tr>
+      <td>\(\mathbf{x}_3(2,2),\; y=-1\)</td><td class="num">\((2.0,\; 0.5)\)</td><td class="num">\(-0.5\)</td><td class="num">\(+0.5 = 1 - \xi_3\)</td>
+      <td>\(\alpha_3=C,\; \xi_3\in(0,1),\; y_3 f = 1-\xi_3\) ✓</td><td><b>Bounded inside-margin SV</b> (margin violation)</td><td><b>Yes</b> (\(y_3 f = +0.5 \gt 0\))</td>
+    </tr>
+    <tr>
+      <td>\(\mathbf{x}_4(4,2),\; y=-1\)</td><td class="num">\((2.0,\; 1.5)\)</td><td class="num">\(+0.5\)</td><td class="num">\(-0.5 = 1 - \xi_4\)</td>
+      <td>\(\alpha_4=C,\; \xi_4 \gt 1,\; y_4 f = 1-\xi_4\) ✓</td><td><b>Bounded misclassified SV</b> (wrong side)</td><td><b>No</b> (\(y_4 f = -0.5 \lt 0\))</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 9                                                                -->
+<!-- ======================================================================== -->
+<section class="prob" id="p9">
+<h2 class="ph"><span class="pn">Problem 9</span> PCA 手算、层次聚类（Single vs. Complete Linkage）与轮廓系数 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">PCA Covariance &amp; Eigendecomposition</span>
+  <span class="tag">Agglomerative Clustering</span>
+  <span class="tag">Single vs Complete Linkage</span>
+  <span class="tag">Silhouette Score</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[\boldsymbol{\Sigma} = \frac{1}{N}\sum_{i=1}^N (\mathbf{x}_i - \bar{\mathbf{x}})(\mathbf{x}_i - \bar{\mathbf{x}})^\top, \qquad \boldsymbol{\Sigma}\mathbf{u}_k = \lambda_k \mathbf{u}_k, \qquad \text{EVR}_1 = \frac{\lambda_1}{\lambda_1 + \lambda_2}, \qquad z_i = \mathbf{u}_1^\top \mathbf{x}_i\]</div>
+  <div class="lg">
+    <div><b>2×2 对称矩阵手算秒杀口诀：</b>对 \(\begin{bmatrix} a &amp; c \\ c &amp; a \end{bmatrix}\)（主对角线相等！），特征值直接等于 <b>\(a+c\) 与 \(a-c\)</b>，单位特征向量直接是 <b>\(\frac{1}{\sqrt{2}}(1, 1)^\top\) 与 \(\frac{1}{\sqrt{2}}(1, -1)^\top\)</b>！并且投影后的样本方差 \(\frac{1}{N}\sum z_i^2\) 必然严格等于 \(\lambda_1\)。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">MEMO · 层次聚类 Linkage 差异与轮廓系数（Silhouette）必背公式</span>
+  1. <b>Single-Linkage（单连接）：</b>\(d(C_1, C_2) = \min_{p\in C_1, q\in C_2} d(p,q)\) — 易发生<b>链式效应（Chaining Effect）</b>，靠中间桥接点把远处样本串成细长簇。<br>
+  2. <b>Complete-Linkage（全连接）：</b>\(d(C_1, C_2) = \max_{p\in C_1, q\in C_2} d(p,q)\) — 抑制链式合并，偏好生成直径紧凑的<b>球形簇</b>（对极端离群点较敏感）。<br>
+  3. <b>轮廓系数（Silhouette Score）：</b>\(s(i) = \dfrac{b(i) - a(i)}{\max\{a(i), b(i)\}} \in [-1, +1]\)，其中 \(a(i)\) = 到同簇其他点的平均距离（<b>内聚度</b>），\(b(i)\) = 到最近异簇所有点的平均距离（<b>分离度</b>）。越接近 \(+1\) 聚类越好，\(\approx 0\) 落在簇边界，\(&lt;0\) 可能分错了簇！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 9 [10 marks]</span>
+  <b>(a) Principal Component Analysis (PCA):</b> Consider the \(N = 4\) two-dimensional data points \(\mathbf{x}_1 = (3,3)^\top,\; \mathbf{x}_2 = (1,1)^\top,\; \mathbf{x}_3 = (-1,-3)^\top,\; \mathbf{x}_4 = (-3,-1)^\top\).
+  (i) Verify that the dataset is zero-centered (\(\bar{\mathbf{x}} = \mathbf{0}\)) and compute the \(2\times 2\) MLE sample covariance matrix \(\boldsymbol{\Sigma} = \frac{1}{N}\sum_{i=1}^N \mathbf{x}_i\mathbf{x}_i^\top\).
+  (ii) Solve \(\det(\boldsymbol{\Sigma} - \lambda\mathbf{I}) = 0\) to find the exact eigenvalues \(\lambda_1 \ge \lambda_2\) and unit-length eigenvectors \(\mathbf{u}_1, \mathbf{u}_2\) (\(u_{1,1} \gt 0\)).
+  (iii) Compute the exact fraction of total variance retained by PC1, project all 4 points onto PC1 via \(z_i = \mathbf{u}_1^\top\mathbf{x}_i\), and verify directly that \(\frac{1}{N}\sum_{i=1}^N z_i^2 = \lambda_1\).<br><br>
+  <b>(b) Agglomerative Hierarchical Clustering &amp; Silhouette Score:</b> Four objects \(\{A,B,C,D\}\) have symmetric pairwise distances: \(d(A,B)=2,\; d(A,C)=5,\; d(A,D)=8,\; d(B,C)=3,\; d(B,D)=6,\; d(C,D)=4\).
+  (i) Hand-trace <b>Single-Linkage</b> and <b>Complete-Linkage</b> agglomerative clustering from 4 singletons to 1 cluster, recording every merge step, updated distance matrix, and merge height.
+  (ii) Compare the \(K=2\) clusterings obtained by cutting each dendrogram into two clusters, and explain how this example illustrates Single-Linkage's <b>chaining effect</b> vs. Complete-Linkage's preference for compact clusters.
+  (iii) For the <b>Complete-Linkage \(K=2\) partition</b>, compute the exact <b>Silhouette score</b> \(s(B) = \frac{b(B)-a(B)}{\max\{a(B), b(B)\}}\) for point \(B\), and briefly interpret the Silhouette range \([-1, +1]\).
+</div>
+
+<figure>
+  <svg viewBox="0 0 660 250" width="660" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Problem 9 PCA points with PC1 projection and Side-by-side Dendrograms">
+    <!-- Left panel: PCA points + PC1 axis (solution overlay) -->
+    <g transform="translate(135, 130)">
+      <text x="0" y="-108" font-family="sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">PCA 散点与第一主成分 PC1 (u1)</text>
+      <!-- Grid -->
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="-84" y1="-84" x2="-84" y2="84"/><line x1="-56" y1="-84" x2="-56" y2="84"/><line x1="-28" y1="-84" x2="-28" y2="84"/>
+        <line x1="28" y1="-84" x2="28" y2="84"/><line x1="56" y1="-84" x2="56" y2="84"/><line x1="84" y1="-84" x2="84" y2="84"/>
+        <line x1="-84" y1="-84" x2="84" y2="-84"/><line x1="-84" y1="-56" x2="84" y2="-56"/><line x1="-84" y1="-28" x2="84" y2="-28"/>
+        <line x1="-84" y1="28" x2="84" y2="28"/><line x1="-84" y1="56" x2="84" y2="56"/><line x1="-84" y1="84" x2="84" y2="84"/>
+      </g>
+      <!-- Axes -->
+      <line x1="-96" y1="0" x2="98" y2="0" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="0" y1="96" x2="0" y2="-96" stroke="#64748b" stroke-width="1.5"/>
+      <text x="103" y="4" font-family="sans-serif" font-size="11" fill="#475569">x1</text>
+      <text x="6" y="-92" font-family="sans-serif" font-size="11" fill="#475569">x2</text>
+      <!-- PC1 line y=x -->
+      <line x1="-86" y1="86" x2="86" y2="-86" stroke="#0f7a4a" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="48" y="-94" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f7a4a">PC1 (90% var)</text>
+      <!-- Orthogonal projections of x3(-1,-3) and x4(-3,-1) onto (-2,-2) -->
+      <line x1="-28" y1="84" x2="-56" y2="56" stroke="#b42318" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <line x1="-84" y1="28" x2="-56" y2="56" stroke="#b42318" stroke-width="1.2" stroke-dasharray="2,2"/>
+      <circle cx="-56" cy="56" r="3.5" fill="#0f7a4a"/>
+      <!-- Data points (scale 28px = 1 unit, y inverted) -->
+      <circle cx="84" cy="-84" r="4.5" fill="#1d4ed8"/><text x="72" y="-68" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">x1(3,3)</text>
+      <circle cx="28" cy="-28" r="4.5" fill="#1d4ed8"/><text x="36" y="-24" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">x2(1,1)</text>
+      <circle cx="-28" cy="84" r="4.5" fill="#1d4ed8"/><text x="-84" y="96" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">x3(-1,-3)</text>
+      <circle cx="-84" cy="28" r="4.5" fill="#1d4ed8"/><text x="-112" y="20" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">x4(-3,-1)</text>
+    </g>
+
+    <!-- Middle panel: Single-Linkage Dendrogram -->
+    <g transform="translate(300, 20)">
+      <text x="72" y="8" font-family="sans-serif" font-size="12" font-weight="700" fill="#b42318" text-anchor="middle">Single-Linkage (Chaining)</text>
+      <!-- y-axis: height 0 at y=200, height 8 at y=40 (20px/unit) -->
+      <line x1="12" y1="200" x2="12" y2="38" stroke="#94a3b8" stroke-width="1.2"/>
+      <g font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="end">
+        <text x="8" y="203">0</text><text x="8" y="163">2</text><text x="8" y="143">3</text><text x="8" y="123">4</text><text x="8" y="43">8</text>
+      </g>
+      <!-- Leaves A=32, B=64, C=96, D=128 -->
+      <g font-family="sans-serif" font-size="12" font-weight="700" fill="#1c2430" text-anchor="middle">
+        <text x="32" y="218">A</text><text x="64" y="218">B</text><text x="96" y="218">C</text><text x="128" y="218">D</text>
+      </g>
+      <!-- Merge 1: {A,B} at h=2 (y=160) -->
+      <polyline points="32,200 32,160 64,160 64,200" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <!-- Merge 2: {{A,B},C} at h=3 (y=140) -->
+      <polyline points="48,160 48,140 96,140 96,200" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <!-- Merge 3: {A,B,C,D} at h=4 (y=120) -->
+      <polyline points="72,140 72,120 128,120 128,200" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      <!-- K=2 cut line at h=3.5 (y=130) -->
+      <line x1="16" y1="130" x2="145" y2="130" stroke="#b42318" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="82" y="110" font-family="sans-serif" font-size="10" font-weight="700" fill="#b42318" text-anchor="middle">K=2: {A,B,C} | {D}</text>
+    </g>
+
+    <!-- Right panel: Complete-Linkage Dendrogram -->
+    <g transform="translate(485, 20)">
+      <text x="72" y="8" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f7a4a" text-anchor="middle">Complete-Linkage (Compact)</text>
+      <line x1="12" y1="200" x2="12" y2="38" stroke="#94a3b8" stroke-width="1.2"/>
+      <g font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="end">
+        <text x="8" y="203">0</text><text x="8" y="163">2</text><text x="8" y="123">4</text><text x="8" y="43">8</text>
+      </g>
+      <g font-family="sans-serif" font-size="12" font-weight="700" fill="#1c2430" text-anchor="middle">
+        <text x="32" y="218">A</text><text x="64" y="218">B</text><text x="96" y="218">C</text><text x="128" y="218">D</text>
+      </g>
+      <!-- Merge 1: {A,B} at h=2 (y=160) -->
+      <polyline points="32,200 32,160 64,160 64,200" fill="none" stroke="#0f7a4a" stroke-width="2"/>
+      <!-- Merge 2: {C,D} at h=4 (y=120) -->
+      <polyline points="96,200 96,120 128,120 128,200" fill="none" stroke="#0f7a4a" stroke-width="2"/>
+      <!-- Merge 3: {{A,B},{C,D}} at h=8 (y=40) -->
+      <polyline points="48,160 48,40 112,40 112,120" fill="none" stroke="#0f7a4a" stroke-width="2"/>
+      <!-- K=2 cut line at h=6 (y=80) -->
+      <line x1="16" y1="80" x2="145" y2="80" stroke="#0f7a4a" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="28" y="61" width="106" height="15" rx="3" fill="#fff" fill-opacity="0.95"/>
+      <text x="81" y="72" font-family="sans-serif" font-size="10" font-weight="700" fill="#0f7a4a" text-anchor="middle">K=2: {A,B} | {C,D}</text>
+    </g>
+  </svg>
+  <figcaption>图 9-1（精讲解读图）：左图为 PCA 散点及 PC1 正交投影（\(\lambda_1=9\) 保留 90% 方差）；中、右图并排展示 Single-Linkage 链式合并与 Complete-Linkage 紧凑合并树状图。</figcaption>
+</figure>
+
+<h4>(a) PCA 完整手算解答 [5 marks]</h4>
+<div class="idea"><span class="il">思路</span>四个点中心恰为 \((0,0)\)，协方差矩阵 \(\boldsymbol{\Sigma}=\begin{bmatrix}5&amp;4\\4&amp;5\end{bmatrix}\)，特征值 \(\lambda_1=9,\; \lambda_2=1\)，PC1 保留精确 \(90\%\) 方差，四个 1D 投影的均方值算完正好等于 \(9=\lambda_1\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Zero-Centering &amp; MLE Covariance Matrix \(\boldsymbol{\Sigma}\):</b></p>
+\[
+  \bar{\mathbf{x}} = \frac{1}{4}\begin{bmatrix} 3+1-1-3 \\ 3+1-3-1 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \quad (\text{zero-centered!}).
+\]
+\[
+  \Sigma_{11} = \frac{9+1+1+9}{4} = \mathbf{5}, \qquad
+  \Sigma_{22} = \frac{9+1+9+1}{4} = \mathbf{5}, \qquad
+  \Sigma_{12} = \Sigma_{21} = \frac{9+1+3+3}{4} = \mathbf{4} \implies
+  \boldsymbol{\Sigma} = \begin{bmatrix} 5 &amp; 4 \\ 4 &amp; 5 \end{bmatrix}.
+\]
+
+<p><b>(ii) Eigenvalues &amp; Unit Eigenvectors:</b> Solving \(\det(\boldsymbol{\Sigma} - \lambda\mathbf{I}) = 0\):</p>
+\[
+  (5 - \lambda)^2 - 16 = 0 \implies 5 - \lambda = \pm 4 \implies \mathbf{\lambda_1 = 9}, \qquad \mathbf{\lambda_2 = 1}.
+\]
+<ul>
+  <li>For \(\lambda_1 = 9\): \((\boldsymbol{\Sigma} - 9\mathbf{I})\mathbf{u}_1 = \begin{bmatrix}-4 &amp; 4\\ 4 &amp; -4\end{bmatrix}\mathbf{u}_1 = \mathbf{0} \implies u_{1,1}=u_{1,2} \implies \mathbf{u}_1 = \dfrac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix} \approx \begin{bmatrix} 0.7071 \\ 0.7071 \end{bmatrix}\).</li>
+  <li>For \(\lambda_2 = 1\): \((\boldsymbol{\Sigma} - \mathbf{I})\mathbf{u}_2 = \begin{bmatrix}4 &amp; 4\\ 4 &amp; 4\end{bmatrix}\mathbf{u}_2 = \mathbf{0} \implies u_{2,2}=-u_{2,1} \implies \mathbf{u}_2 = \dfrac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix} \approx \begin{bmatrix} 0.7071 \\ -0.7071 \end{bmatrix}\).</li>
+</ul>
+
+<p><b>(iii) Variance Retained by PC1 &amp; 1D Projections:</b></p>
+\[
+  \text{Variance Retained (PC1)} = \frac{\lambda_1}{\lambda_1 + \lambda_2} = \frac{9}{9 + 1} = \mathbf{0.90}\;(90.0\%).
+\]
+<p>Projecting onto \(\mathbf{u}_1\) via \(z_i = \mathbf{u}_1^\top\mathbf{x}_i = \frac{x_{i1} + x_{i2}}{\sqrt{2}}\):</p>
+\[
+  z_1 = \frac{6}{\sqrt{2}} = \mathbf{3\sqrt{2}} \approx 4.2426,\quad
+  z_2 = \frac{2}{\sqrt{2}} = \mathbf{\sqrt{2}} \approx 1.4142,\quad
+  z_3 = \frac{-4}{\sqrt{2}} = \mathbf{-2\sqrt{2}} \approx -2.8284,\quad
+  z_4 = \frac{-4}{\sqrt{2}} = \mathbf{-2\sqrt{2}} \approx -2.8284.
+\]
+<p><b>Direct Variance Verification:</b> \(\frac{1}{4}\sum_{i=1}^4 z_i^2 = \frac{1}{4}\bigl((3\sqrt{2})^2 + (\sqrt{2})^2 + (-2\sqrt{2})^2 + (-2\sqrt{2})^2\bigr) = \frac{18 + 2 + 8 + 8}{4} = \frac{36}{4} = \mathbf{9 = \lambda_1}\).</p>
+</div></div>
+
+<h4>(b) 层次聚类手算对比与轮廓系数 \(s(B)\) 解答 [5 marks]</h4>
+<div class="idea"><span class="il">思路</span>第一步两者都合 \(\{A,B\}\)（高度 2）；第二步分道扬镳：Single-Linkage 看到 \(d(\{A,B\},C)=\min(5,3)=3 \lt d(C,D)=4\) 把 \(C\) 串进去（链式效应！）；Complete-Linkage 看到 \(d(\{A,B\},C)=\max(5,3)=5 \gt d(C,D)=4\) 改为合并 \(\{C,D\}\)！最后在 Complete-Linkage 的 \(\{A,B\}, \{C,D\}\) 下算 \(s(B) = (4.5-2)/4.5 = 5/9 \approx 0.5556\)。</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>(i) Merge Traces for Single-Linkage vs. Complete-Linkage:</b></p>
+<ul>
+  <li><b>Single-Linkage (\(\min\) inter-cluster distance):</b>
+    <ol>
+      <li><b>Step 1 (height 2):</b> Minimum distance is \(d(A,B)=2 \implies\) merge <b>\(\{A, B\}\)</b>. Updated distances:
+        \(d(\{A,B\}, C) = \min(5, 3) = \mathbf{3}\),\; \(d(\{A,B\}, D) = \min(8, 6) = \mathbf{6}\),\; \(d(C, D) = 4\).</li>
+      <li><b>Step 2 (height 3):</b> Minimum distance is \(d(\{A,B\}, C) = 3 \implies\) merge <b>\(\{A, B, C\}\)</b>. Updated distance:
+        \(d(\{A,B,C\}, D) = \min(8, 6, 4) = \mathbf{4}\).</li>
+      <li><b>Step 3 (height 4):</b> Merge <b>\(\{A, B, C, D\}\)</b> at height \(4\).</li>
+    </ol>
+  </li>
+  <li><b>Complete-Linkage (\(\max\) inter-cluster distance):</b>
+    <ol>
+      <li><b>Step 1 (height 2):</b> Minimum distance is \(d(A,B)=2 \implies\) merge <b>\(\{A, B\}\)</b>. Updated distances:
+        \(d(\{A,B\}, C) = \max(5, 3) = \mathbf{5}\),\; \(d(\{A,B\}, D) = \max(8, 6) = \mathbf{8}\),\; \(d(C, D) = 4\).</li>
+      <li><b>Step 2 (height 4):</b> Minimum distance is \(d(C, D) = 4 \implies\) merge <b>\(\{C, D\}\)</b>. Updated distance:
+        \(d(\{A,B\}, \{C,D\}) = \max(5, 8, 3, 6) = \mathbf{8}\).</li>
+      <li><b>Step 3 (height 8):</b> Merge <b>\(\{A, B, C, D\}\)</b> at height \(8\).</li>
+    </ol>
+  </li>
+</ul>
+
+<p><b>(ii) Comparison at \(K = 2\) (Chaining vs. Compactness):</b> Cutting at \(K = 2\) yields <b>\(\{A, B, C\}\) and \(\{D\}\)</b> under Single-Linkage (cut height \(\in (3, 4)\)), versus <b>\(\{A, B\}\) and \(\{C, D\}\)</b> under Complete-Linkage (cut height \(\in (4, 8)\)). Single-Linkage exhibits the classic <b>chaining effect</b>: point \(B\) bridges \(A\) to \(C\) via the short edge \(d(B,C)=3\), pulling \(C\) into \(\{A,B\}\) even though \(A\) and \(C\) are distant (\(d(A,C)=5\)). Complete-Linkage penalizes the maximum diameter \(d(A,C)=5 \gt d(C,D)=4\), instead forming two balanced, compact clusters \(\{A,B\}\) (diameter 2) and \(\{C,D\}\) (diameter 4).</p>
+
+<p><b>(iii) Exact Silhouette Score \(s(B)\) under Complete-Linkage \(K=2\) (\(\{A,B\}\) and \(\{C,D\}\)):</b></p>
+<ul>
+  <li>Intra-cluster cohesion \(a(B)\): average distance from \(B\) to the other member(s) of \(\{A, B\}\): \(a(B) = d(B, A) = \mathbf{2.0}\).</li>
+  <li>Nearest-cluster separation \(b(B)\): average distance from \(B\) to all members of \(\{C, D\}\): \(b(B) = \frac{d(B, C) + d(B, D)}{2} = \frac{3 + 6}{2} = \mathbf{4.5}\).</li>
+  <li>Silhouette score:
+    \[
+      s(B) = \frac{b(B) - a(B)}{\max\{a(B), b(B)\}} = \frac{4.5 - 2.0}{4.5} = \frac{2.5}{4.5} = \mathbf{\frac{5}{9} \approx 0.5556}.
+    \]
+  </li>
+  <li><b>Interpretation of \([-1, +1]\):</b> \(s(i) \approx +1\) indicates point \(i\) is tightly matched to its own cluster and well-separated from neighboring clusters (\(a \ll b\)); \(s(i) \approx 0\) indicates \(i\) lies near the boundary between two clusters (\(a \approx b\)); \(s(i) \lt 0\) indicates \(i\) is on average closer to another cluster than its own (likely misassigned). Thus \(s(B) = 0.5556\) reflects solid, well-separated cluster membership.</li>
+</ul>
+</div></div>
+</section>
+
+<!-- ======================================================================== -->
+<!-- PROBLEM 10                                                               -->
+<!-- ======================================================================== -->
+<section class="prob" id="p10">
+<h2 class="ph"><span class="pn">Problem 10</span> 经典 AIMA 边界兜底三联：CSP (AC-3)、贝叶斯网与 MDP 值迭代 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">CSP Arc Consistency (AC-3)</span>
+  <span class="tag">Bayesian Network Collider</span>
+  <span class="tag">Explaining Away</span>
+  <span class="tag">MDP Value Iteration</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">MEMO · AIMA 经典三联考场 1 分钟速记</span>
+  1. <b>AC-3 弧相容算法：</b>有向弧 \(X_i \to X_j\) 相容 \(\iff\) 对 \(D_i\) 中每个值 \(v\)，都至少存在一个 \(w \in D_j\) 满足约束。只要从 \(D_i\) 删掉至少 1 个值，就必须把所有指向 \(X_i\) 的邻弧 \((X_k \to X_i),\; X_k \ne X_j\) <b>重新入队</b>！<br>
+  2. <b>贝叶斯网对撞结构（Collider / V-structure \(R \to W \leftarrow S\)）：</b>联合分布按 \(P(R)P(S)P(W\mid R,S)\) 分解；未观测 \(W\) 时 \(R \perp S\) <b>边缘独立</b>，但一旦观测到共同结果 \(W=T\)，路径被激活产生<b>解释消除（Explaining Away）</b>——再得知 \(S=T\) 会压低 \(R=T\) 的后验概率！<br>
+  3. <b>MDP 值迭代（Bellman 最优更新）：</b>\(V_{k+1}(s) = \max_a \sum_{s'} P(s'\mid s,a)[R(s,a,s') + \gamma V_k(s')]\)。只要 \(0 \le \gamma \lt 1\)，Bellman 最优算子 \(\mathcal{T}^*\) 是 \(L_\infty\) 范数下的 <b>\(\gamma\)-压缩映射</b>，由 Banach 不动点定理保证从任意 \(V_0\) 唯一收敛到 \(V^*\)！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 10 [10 marks]</span>
+  The three short independent parts below cover classic AIMA reasoning and sequential-decision foundations depicted in Fig. 10-1.
+</div>
+
+<figure>
+  <svg viewBox="0 0 680 180" width="680" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Problem 10 diagrams: CSP graph, Bayesian Network, and 2-state MDP">
+    <defs>
+      <marker id="arr-p10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+      <marker id="arr-p10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+      </marker>
+      <marker id="arr-p10g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f7a4a"/>
+      </marker>
+      <marker id="arr-p10r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#b42318"/>
+      </marker>
+    </defs>
+
+    <!-- Panel (a): CSP -->
+    <text x="100" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">(a) CSP Graph</text>
+    <line x1="56" y1="88" x2="84" y2="88" stroke="#475569" stroke-width="2"/>
+    <line x1="116" y1="88" x2="144" y2="88" stroke="#475569" stroke-width="2"/>
+    <text x="70" y="79" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">&lt;</text>
+    <text x="130" y="79" font-family="sans-serif" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">&lt;</text>
+    <g font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <circle cx="40" cy="88" r="16" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="40" y="88" fill="#1d4ed8">X</text>
+      <circle cx="100" cy="88" r="16" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="100" y="88" fill="#1d4ed8">Y</text>
+      <circle cx="160" cy="88" r="16" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="160" y="88" fill="#1d4ed8">Z</text>
+    </g>
+    <g font-family="sans-serif" font-size="11" fill="#5d6878" text-anchor="middle">
+      <text x="40" y="122">{1,2,3}</text><text x="100" y="122">{1,2,3}</text><text x="160" y="122">{2,3}</text>
+    </g>
+
+    <!-- Panel (b): Bayesian Network -->
+    <text x="290" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f7a4a" text-anchor="middle">(b) Bayesian Network</text>
+    <line x1="256" y1="82" x2="280" y2="122" stroke="#475569" stroke-width="2" marker-end="url(#arr-p10)"/>
+    <line x1="324" y1="82" x2="300" y2="122" stroke="#475569" stroke-width="2" marker-end="url(#arr-p10)"/>
+    <g font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <circle cx="248" cy="68" r="16" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/><text x="248" y="68" fill="#0f7a4a">R</text>
+      <circle cx="332" cy="68" r="16" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/><text x="332" y="68" fill="#0f7a4a">S</text>
+      <circle cx="290" cy="138" r="16" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/><text x="290" y="138" fill="#0f7a4a">W</text>
+    </g>
+    <text x="248" y="44" font-family="sans-serif" font-size="11" fill="#5d6878" text-anchor="middle">P(R)=0.2</text>
+    <text x="332" y="44" font-family="sans-serif" font-size="11" fill="#5d6878" text-anchor="middle">P(S)=0.5</text>
+
+    <!-- Panel (c): 2-State MDP -->
+    <text x="530" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#8a5a00" text-anchor="middle">(c) 2-State MDP (γ = 0.8)</text>
+    <!-- Transitions -->
+    <path d="M 480 80 Q 530 40 580 80" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-p10b)"/>
+    <text x="530" y="54" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Fast: 0.5, +4</text>
+    <line x1="576" y1="94" x2="484" y2="94" stroke="#b42318" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-p10r)"/>
+    <rect x="498" y="84" width="64" height="14" fill="#fff"/>
+    <text x="530" y="95" font-family="sans-serif" font-size="10" font-weight="700" fill="#b42318" text-anchor="middle">Fast: 0.5, -6</text>
+    <path d="M 580 108 Q 530 148 480 108" fill="none" stroke="#0f7a4a" stroke-width="1.8" marker-end="url(#arr-p10g)"/>
+    <text x="530" y="144" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f7a4a" text-anchor="middle">Charge: 1.0, 0</text>
+    <!-- Self loops -->
+    <path d="M 451 84 C 420 62, 420 126, 451 104" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-p10)"/>
+    <text x="424" y="88" font-family="sans-serif" font-size="9.8" font-weight="700" fill="#334155" text-anchor="end">Fast: 0.5,+6</text>
+    <text x="424" y="102" font-family="sans-serif" font-size="9.8" font-weight="700" fill="#334155" text-anchor="end">Slow: 1.0,+2</text>
+    <path d="M 609 84 C 638 62, 638 126, 609 104" fill="none" stroke="#b42318" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-p10r)"/>
+    <text x="634" y="97" font-family="sans-serif" font-size="9.8" font-weight="700" fill="#b42318" text-anchor="start">Fast:</text>
+    <text x="634" y="109" font-family="sans-serif" font-size="9.8" font-weight="700" fill="#b42318" text-anchor="start">0.5,+4</text>
+    <!-- States H, L -->
+    <g font-family="sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <circle cx="466" cy="94" r="17" fill="#fff6e0" stroke="#8a5a00" stroke-width="2.2"/><text x="466" y="94" fill="#8a5a00">H</text>
+      <circle cx="594" cy="94" r="17" fill="#fff6e0" stroke="#8a5a00" stroke-width="2.2"/><text x="594" y="94" fill="#8a5a00">L</text>
+    </g>
+  </svg>
+  <figcaption>图 10-1：Problem 10 三联图示：(a) 3 变量 CSP；(b) 3 节点贝叶斯网；(c) 2 状态电池 MDP（\(\gamma = 0.8\)）。</figcaption>
+</figure>
+
+<h4>(a) CSP Arc Consistency (AC-3) Trace [3 marks]</h4>
+<div class="q"><span class="ql">原题 (a)</span>Consider three integer variables \(X, Y, Z\) with initial domains \(D_X = \{1, 2, 3\}\), \(D_Y = \{1, 2, 3\}\), and \(D_Z = \{2, 3\}\), subject to the binary constraints \(X \lt Y\) and \(Y \lt Z\). Initialize a duplicate-free FIFO arc queue as \(Q = [(X\!\to\!Y),\; (Y\!\to\!X),\; (Y\!\to\!Z),\; (Z\!\to\!Y)]\). Trace <b>AC-3</b> step by step (showing each popped arc, pruned domain values, re-enqueued arcs, and final domains). Then state briefly why achieving arc consistency does <b>not</b> guarantee a global CSP solution exists in general (give a minimal counterexample).</div>
+<div class="idea"><span class="il">思路</span>按无重复 FIFO 队列逐步出队！高光时刻在第 3 步：处理 \((Y\to Z)\) 时删掉 \(3\) 使 \(D_Y=\{2\}\)，触发将邻居弧 \((X\to Y)\) <b>重新入队</b>，第 5 步重检 \((X\to Y)\) 删掉 \(2\) 得 \(D_X=\{1\}\)，5 步直接锁定唯一解 \((1,2,3)\)！反例用经典 3 变量 2 色图着色 \(K_3\)！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>AC-3 Step-by-Step Trace (duplicate-free FIFO queue):</b> Initial domains \(D_X=\{1,2,3\},\; D_Y=\{1,2,3\},\; D_Z=\{2,3\}\).</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>Popped Arc</th><th>Consistency Check &amp; Pruning</th><th>Updated Domains</th><th>Re-Enqueued / Queue After Step</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="num">1</td><td>\((X \to Y)\)</td>
+      <td>\(x=3\) has no \(y\in\{1,2,3\}\) with \(3\lt y \implies\) remove <b>3</b> from \(D_X\)</td>
+      <td>\(D_X=\{1,2\}\)</td>
+      <td>None (\(X\) has no neighbor \(\ne Y\))<br>\([(Y\!\to\!X), (Y\!\to\!Z), (Z\!\to\!Y)]\)</td>
+    </tr>
+    <tr>
+      <td class="num">2</td><td>\((Y \to X)\)</td>
+      <td>\(y=1\) has no \(x\in\{1,2\}\) with \(x\lt 1 \implies\) remove <b>1</b> from \(D_Y\)</td>
+      <td>\(D_Y=\{2,3\}\)</td>
+      <td>\((Z\!\to\!Y)\) already in \(Q\)<br>\([(Y\!\to\!Z), (Z\!\to\!Y)]\)</td>
+    </tr>
+    <tr>
+      <td class="num">3</td><td>\((Y \to Z)\)</td>
+      <td>\(y=3\) has no \(z\in\{2,3\}\) with \(3\lt z \implies\) remove <b>3</b> from \(D_Y\)</td>
+      <td>\(D_Y=\{2\}\)</td>
+      <td><b>Re-enqueue \((X\!\to\!Y)\)</b><br>\([(Z\!\to\!Y), (X\!\to\!Y)]\)</td>
+    </tr>
+    <tr>
+      <td class="num">4</td><td>\((Z \to Y)\)</td>
+      <td>\(z=2\) has no \(y\in\{2\}\) with \(2\lt 2 \implies\) remove <b>2</b> from \(D_Z\)</td>
+      <td>\(D_Z=\{3\}\)</td>
+      <td>None (\(Z\) has no neighbor \(\ne Y\))<br>\([(X\!\to\!Y)]\)</td>
+    </tr>
+    <tr>
+      <td class="num">5</td><td>\((X \to Y)\)</td>
+      <td>\(x=2\) has no \(y\in\{2\}\) with \(2\lt 2 \implies\) remove <b>2</b> from \(D_X\)</td>
+      <td>\(D_X=\{1\}\)</td>
+      <td>None; \(Q = []\) — <b>Terminate!</b></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="ln"><span class="lb">Final Arc-Consistent Domains:</span>\(D_X = \{1\},\; D_Y = \{2\},\; D_Z = \{3\}\) (unique solution \((X,Y,Z)=(1,2,3)\)).</div>
+<p><b>Why Arc Consistency Does Not Guarantee Global Satisfiability:</b> Arc consistency checks only <em>pairwise</em> (2-consistency) compatibility, not simultaneous consistency across cycles of 3 or more variables. <b>Minimal counterexample:</b> 2-coloring a triangle (\(K_3\)) with variables \(A, B, C\), domains \(\{\text{Red}, \text{Blue}\}\), and pairwise constraints \(A\ne B,\; B\ne C,\; C\ne A\). Every arc is fully arc-consistent (for every color on one node, the other color exists on its neighbor), yet by the pigeonhole principle no valid 2-coloring exists.</p>
+</div></div>
+
+<h4>(b) 3-Node Bayesian Network Exact Inference &amp; Explaining Away [3 marks]</h4>
+<div class="q"><span class="ql">原题 (b)</span>In the 3-node Bayesian Network \(R \to W \leftarrow S\) (Rain \(R\), Sprinkler \(S\), Wet Road \(W\), all binary \(\{T, F\}\)), \(R\) and \(S\) are independent roots with \(P(R=T)=0.2\) and \(P(S=T)=0.5\), and \(P(W=T\mid R,S)\) is \(1.00\) for \((T,T)\), \(0.80\) for \((T,F)\), \(0.75\) for \((F,T)\), and \(0.05\) for \((F,F)\). Compute exact: (i) \(P(W=T)\); (ii) \(P(R=T\mid W=T)\); (iii) \(P(R=T\mid W=T, S=T)\). Name and explain the conditional-dependence phenomenon illustrated by comparing (ii) and (iii).</div>
+<div class="idea"><span class="il">思路</span>四行联合概率全算出来：\(0.10,\; 0.08,\; 0.30,\; 0.02\)，加起来刚好 \(P(W=T)=0.50\)！后验 \(P(R=T\mid W=T)=0.18/0.50=\mathbf{0.36}\)，再得知洒水器开了 \(S=T\) 后骤降到 \(0.10/0.40=\mathbf{0.25}\)——教科书级的<b>解释消除（Explaining Away）</b>！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p>By the Bayesian Network chain rule, \(P(R, S, W) = P(R)\,P(S)\,P(W \mid R, S)\). With \(P(R=F)=0.8\) and \(P(S=F)=0.5\), the four joint entries for \(W = T\) are:</p>
+<ul>
+  <li>\(P(R=T, S=T, W=T) = 0.2 \times 0.5 \times 1.00 = \mathbf{0.10}\)</li>
+  <li>\(P(R=T, S=F, W=T) = 0.2 \times 0.5 \times 0.80 = \mathbf{0.08}\)</li>
+  <li>\(P(R=F, S=T, W=T) = 0.8 \times 0.5 \times 0.75 = \mathbf{0.30}\)</li>
+  <li>\(P(R=F, S=F, W=T) = 0.8 \times 0.5 \times 0.05 = \mathbf{0.02}\)</li>
+</ul>
+<ol style="list-style-type:lower-roman">
+  <li><b>Marginal \(P(W=T)\):</b> Summing over all \((R, S)\):
+    \(P(W=T) = 0.10 + 0.08 + 0.30 + 0.02 = \mathbf{0.50}\).</li>
+  <li><b>Posterior \(P(R=T \mid W=T)\):</b>
+    \(P(R=T, W=T) = 0.10 + 0.08 = 0.18 \implies P(R=T \mid W=T) = \dfrac{0.18}{0.50} = \mathbf{0.36}\) (36%).</li>
+  <li><b>Posterior \(P(R=T \mid W=T, S=T)\):</b>
+    \(P(W=T, S=T) = 0.10 + 0.30 = 0.40 \implies P(R=T \mid W=T, S=T) = \dfrac{0.10}{0.40} = \mathbf{0.25}\) (25%).</li>
+</ol>
+<p><b>Phenomenon — Explaining Away (Induced Collider Dependence):</b> Marginally, \(R\) and \(S\) are independent (\(R \perp S\)) because the V-structure \(R \to W \leftarrow S\) is blocked at the unobserved collider \(W\). However, conditioning on the common effect \(W = T\) <b>unblocks (activates) the collider path</b>, making \(R\) and \(S\) conditionally dependent (\(R \not\perp S \mid W\)): observing \(W=T\) initially raises belief in Rain from \(0.20\) to \(0.36\), but subsequently learning that the Sprinkler was on (\(S=T\)) provides an alternative explanation for the wet road and <b>explains away</b> Rain, lowering its posterior from \(0.36\) down to \(0.25\).</p>
+</div></div>
+
+<h4>(c) 2-State MDP Value Iteration (Iterations 1 &amp; 2) and Convergence [4 marks]</h4>
+<div class="q"><span class="ql">原题 (c)</span>A robot operates in two battery states, \(H\) (High) and \(L\) (Low), with discount factor \(\gamma = 0.8\): from \(H\), <code>Fast</code> goes to \(H\) (0.5, \(+6\)) or \(L\) (0.5, \(+4\)), and <code>Slow</code> stays in \(H\) (1.0, \(+2\)); from \(L\), <code>Fast</code> stays in \(L\) (0.5, \(+4\)) or rescues to \(H\) (0.5, \(-6\)), and <code>Charge</code> transitions to \(H\) (1.0, \(0\)). Starting from \(V_0(H) = 0,\; V_0(L) = 0\), apply the Bellman optimality update \(V_{k+1}(s) = \max_{a \in A(s)} \sum_{s'} P(s'\mid s,a)[R(s,a,s') + \gamma V_k(s')]\) to compute \(Q_k(s,a)\) and \(V_k(s)\) for <b>Iterations 1 and 2</b> (\(V_1\) and \(V_2\)), extract the greedy policy \(\pi_2(s)\), and state briefly why Value Iteration converges uniquely whenever \(0 \le \gamma \lt 1\).</div>
+<div class="idea"><span class="il">思路</span>严格同步更新（先用 \(V_0\) 算出整个 \(V_1=(5, 0)\)，再用 \(V_1\) 算出整个 \(V_2=(7, 4)\)），所有结果全是精准整数！注意在状态 \(L\) 下，第 1 轮 <code>Charge</code> 得 0 分，第 2 轮因为知道充完电回到 \(H\) 值 \(0.8 \times 5 = 4\) 分，直接远超冒险 <code>Fast</code>（1 分）！</div>
+<div class="ans"><span class="al">ANSWER</span><div class="en">
+<p><b>Iteration 1 (using \(V_0(H) = 0,\; V_0(L) = 0,\; \gamma = 0.8\)):</b></p>
+<ul>
+  <li><b>State \(H\):</b>
+    <ul>
+      <li>\(Q_1(H, \texttt{Fast}) = 0.5[6 + 0.8(0)] + 0.5[4 + 0.8(0)] = 3.0 + 2.0 = \mathbf{5.0}\)</li>
+      <li>\(Q_1(H, \texttt{Slow}) = 1.0[2 + 0.8(0)] = \mathbf{2.0}\)</li>
+      <li>\(\implies V_1(H) = \max(5.0,\; 2.0) = \mathbf{5.0}\) (\(\pi_1(H) = \texttt{Fast}\)).</li>
+    </ul>
+  </li>
+  <li><b>State \(L\):</b>
+    <ul>
+      <li>\(Q_1(L, \texttt{Fast}) = 0.5[4 + 0.8(0)] + 0.5[-6 + 0.8(0)] = 2.0 - 3.0 = \mathbf{-1.0}\)</li>
+      <li>\(Q_1(L, \texttt{Charge}) = 1.0[0 + 0.8(0)] = \mathbf{0.0}\)</li>
+      <li>\(\implies V_1(L) = \max(-1.0,\; 0.0) = \mathbf{0.0}\) (\(\pi_1(L) = \texttt{Charge}\)).</li>
+    </ul>
+  </li>
+</ul>
+
+<p><b>Iteration 2 (using \(V_1(H) = 5.0,\; V_1(L) = 0.0,\; \gamma = 0.8\)):</b></p>
+<ul>
+  <li><b>State \(H\):</b>
+    <ul>
+      <li>\(Q_2(H, \texttt{Fast}) = 0.5[6 + 0.8(5.0)] + 0.5[4 + 0.8(0.0)] = 0.5(10.0) + 0.5(4.0) = \mathbf{7.0}\)</li>
+      <li>\(Q_2(H, \texttt{Slow}) = 1.0[2 + 0.8(5.0)] = \mathbf{6.0}\)</li>
+      <li>\(\implies V_2(H) = \max(7.0,\; 6.0) = \mathbf{7.0}\).</li>
+    </ul>
+  </li>
+  <li><b>State \(L\):</b>
+    <ul>
+      <li>\(Q_2(L, \texttt{Fast}) = 0.5[4 + 0.8(0.0)] + 0.5[-6 + 0.8(5.0)] = 0.5(4.0) + 0.5(-2.0) = \mathbf{1.0}\)</li>
+      <li>\(Q_2(L, \texttt{Charge}) = 1.0[0 + 0.8(5.0)] = \mathbf{4.0}\)</li>
+      <li>\(\implies V_2(L) = \max(1.0,\; 4.0) = \mathbf{4.0}\).</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="ln"><span class="lb">Greedy Policy \(\pi_2\) after Iteration 2:</span><b>\(\pi_2(H) = \texttt{Fast}\)</b> (\(7.0 \gt 6.0\)), \quad <b>\(\pi_2(L) = \texttt{Charge}\)</b> (\(4.0 \gt 1.0\)).</div>
+
+<p><b>Why Value Iteration Converges Uniquely for \(0 \le \gamma \lt 1\):</b> The Bellman optimality backup operator \(\mathcal{T}^*\) is a <b>\(\gamma\)-contraction mapping</b> in the max-norm (\(L_\infty\)): for any two value vectors \(U, V\),</p>
+\[
+  \|\mathcal{T}^* U - \mathcal{T}^* V\|_\infty \le \gamma \|U - V\|_\infty.
+\]
+<p>Because \(0 \le \gamma \lt 1\) and \(\mathbb{R}^{|S|}\) is a complete metric space, the <b>Banach Fixed-Point Theorem</b> guarantees that \(\mathcal{T}^*\) has a <b>unique fixed point \(V^*\)</b> (satisfying \(V^* = \mathcal{T}^* V^*\)) and that repeated iteration \(V_{k+1} = \mathcal{T}^* V_k\) converges geometrically (\(\|V_k - V^*\|_\infty \le \gamma^k \|V_0 - V^*\|_\infty \to 0\)) from any finite initialization \(V_0\).</p>
+</div></div>
+</section>
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

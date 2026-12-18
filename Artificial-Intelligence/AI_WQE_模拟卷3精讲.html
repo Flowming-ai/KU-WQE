@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence WQE 模拟卷 3 精讲（Modern &amp; Frontier AI 2024–2026）· Khalifa University</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:240px; flex:0 0 240px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.6px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:24.5px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.4px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 考纲覆盖地图 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片与黄框记忆法则 ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.memo, .note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0; font-size:14.3px}
+.memo .mt, .note .nt{font-weight:700; color:var(--amber); margin-right:5px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:5px}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:13px 15px; overflow-x:auto; margin:11px 0; font-size:13.1px; line-height:1.58}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+pre b{background:none; padding:0; color:#ffd479}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">AI 模拟卷 3 · 前沿精讲</div>
+  <a href="#cov"><span class="n">0</span>前沿考点覆盖地图</a>
+  <a href="#p1"><span class="n">1</span>RNN/BPTT 与 LSTM/GRU</a>
+  <a href="#p2"><span class="n">2</span>缩放点积注意力与因果掩码</a>
+  <a href="#p3"><span class="n">3</span>MHA / GQA / RoPE / KV 缓存</a>
+  <a href="#p4"><span class="n">4</span>自回归解码与困惑度 PPL</a>
+  <a href="#p5"><span class="n">5</span>LoRA / QLoRA 与稀疏 MoE</a>
+  <a href="#p6"><span class="n">6</span>RAG、提示工程与 ReAct 智能体</a>
+  <a href="#p7"><span class="n">7</span>对齐：RLHF (PPO+KL) vs DPO</a>
+  <a href="#p8"><span class="n">8</span>生成模型：VAE vs GAN</a>
+  <a href="#p9"><span class="n">9</span>扩散/LDM/CFG、ViT 与 CLIP</a>
+  <a href="#p10"><span class="n">10</span>GCN、Chinchilla 缩放与 AI 安全</a>
+  <a href="#cheat"><span class="n">★</span>前沿 A4 公式纸速查</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="AI_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn" href="AI_WQE_串讲精讲.html">⇄ 模拟卷 1 全纲精讲（Set 1）</a>
+    <a class="nav-btn pdf" href="AI_WQE_Mock_Exam_Set3.pdf">模拟卷 3 试卷 PDF（100分/3h）↓</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Artificial Intelligence WQE 模拟卷 3 精讲：2024–2026 现代与前沿 AI 专项突破</h1>
+  <p>Khalifa University · CCMS 795 PhD Written Qualifying Exam · Mock Exam Set 3（1-to-1 配对纯英文试卷 PDF）· 闭卷 + 1 张双面 A4 公式纸 + 基础科学计算器 · 10 题 / 100 分 / 180 分钟</p>
+  <div class="how">
+    本卷专项深挖 KU AI WQE 最新前沿扩展区（Ch. 13 全章：序列模型 → Transformer/GQA/RoPE/KV缓存 → 解码与困惑度 → LoRA/QLoRA/MoE → RAG 与 ReAct 智能体 → RLHF/DPO 对齐 → VAE/GAN/Diffusion/CFG → ViT/CLIP → GCN/Chinchilla 缩放/安全公平）。
+    每题结构：<b>中文知识精讲与黄框速记法则</b> → <b>与 Set 3 PDF 逐字一致的英文原题</b> → <b>Python 100% 验算的考场标准英文 ANSWER</b>。点击左侧「隐藏答案（自测）」即可模拟闭卷刷题。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">2024–2026 Frontier AI</span> 模拟卷 3 考点覆盖地图（10 题 × 10 分 = 100 分）</h2>
+  <p class="sub">所有题目与 <a href="AI_WQE_Mock_Exam_Set3.pdf">AI_WQE_Mock_Exam_Set3.pdf</a> 严格 1-to-1 对应，全部算术与矩阵结果均经 Python 精确核验。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>题号</th><th>前沿专题与核心考点</th><th>核心计算 / 推导题型</th><th>分值</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#p1">Problem 1</a></td><td><b>RNN/BPTT vs. LSTM &amp; GRU</b></td><td>BPTT 梯度消失/爆炸数值对比、\(L_2\) 梯度裁剪、LSTM 四门一步全手算、RNN/GRU/LSTM 参数量</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p2">Problem 2</a></td><td><b>Scaled Dot-Product Attention &amp; Causal Mask</b></td><td>\(3\times 2\) \(Q,K,V\) 无掩码与因果掩码手算、\(\sqrt{d_k}\) 方差严格证明、\(O(L^2D)\) vs RNN</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p3">Problem 3</a></td><td><b>MHA, GQA/MQA, RoPE &amp; KV Cache</b></td><td>8B LLM 投影参数节省、\(S=8192\) FP16 KV 缓存精确 GiB、80 GiB GPU 最大批大小与解码加速比、RoPE 相对位置证明</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p4">Problem 4</a></td><td><b>Autoregressive Decoding &amp; Perplexity</b></td><td>温度 \(T=1.0\) vs \(0.5\) Softmax、Top-\(k\) (\(k=2\)) 与 Top-\(p\) (\(p=0.85\)) 核采样追踪、Beam Search、困惑度手算</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p5">Problem 5</a></td><td><b>LoRA / QLoRA &amp; Sparse MoE</b></td><td>32 层 LoRA (\(r=16\)) 参数量与零延迟合并证明、NF4 显存、40.4B/11.6B MoE 激活比、Top-2 路由与负载均衡损失</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p6">Problem 6</a></td><td><b>RAG, Prompt Engineering &amp; Agentic ReAct</b></td><td>医院离线/在线混合 RAG 架构与三类失效修复、CoT/Self-Consistency、幻觉成因与抑制、2 轮工具调用 ReAct 轨迹</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p7">Problem 7</a></td><td><b>LLM Alignment: RLHF (PPO+KL) vs. DPO</b></td><td>三阶段 RLHF + KL 惩罚、Reward Hacking、Bradley–Terry 概率与 DPO 隐式奖励/损失精确手算、配分函数 \(Z(x)\) 消去</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p8">Problem 8</a></td><td><b>Deep Generative Models: VAE vs. GAN</b></td><td>VAE ELBO 符号陷阱、重参数化求导、3D 高斯 KL 闭式精确解（\(2.125\)）、GAN 最优 \(D^*(x)\)/JSD 推导、模式坍塌</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p9">Problem 9</a></td><td><b>Diffusion / LDM / CFG, ViT &amp; CLIP</b></td><td>DDPM 前向加噪与 MSE、LDM \(48\times\) 压缩、CFG 噪声外推、ViT (\(384\times 384, P=16\)) vs CNN 参数比、CLIP 对称 InfoNCE 手算</td><td class="num">10 分</td></tr>
+      <tr><td><a href="#p10">Problem 10</a></td><td><b>GCN, Chinchilla Scaling, Eval &amp; Safety</b></td><td>三节点 GCN \(\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}\) 一步含 ReLU 更新与过平滑、Chinchilla 最优解 (\(20\text{B}/400\text{B}\))、Pass@k、对抗训练与公平性</td><td class="num">10 分</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 1                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> 序列模型：RNN/BPTT 梯度消失 vs. LSTM 与 GRU <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Vanilla RNN &amp; BPTT</span>
+  <span class="tag">Gradient Clipping</span>
+  <span class="tag">LSTM Gate Equations</span>
+  <span class="tag">GRU &amp; Parameter Count</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">核心符号</span>\(x_t \in \mathbb{R}^{d_x}\) = 时间步 \(t\) 输入；\(h_t \in \mathbb{R}^{d_h}\) = 隐藏状态；\(c_t \in \mathbb{R}^{d_h}\) = LSTM 细胞状态；\(\mathbf{u}_t = [h_{t-1}; x_t]\) = 拼接向量。</div>
+  <div>\(f_t, i_t, o_t \in (0,1)\) = 遗忘门、输入门、输出门；\(\tilde{c}_t \in (-1,1)\) = 候选细胞更新；\(\odot\) = 逐元素（Hadamard）乘积；\(\tau\) = 梯度裁剪阈值。</div>
+</div>
+
+<div class="f">
+  <div class="fm">\[
+    f_t = \sigma(W_f \mathbf{u}_t + b_f),\quad i_t = \sigma(W_i \mathbf{u}_t + b_i),\quad \tilde{c}_t = \tanh(W_c \mathbf{u}_t + b_c),\quad o_t = \sigma(W_o \mathbf{u}_t + b_o)
+  \]</div>
+  <div class="fm">\[
+    c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t,\qquad h_t = o_t \odot \tanh(c_t),\qquad P_{\text{RNN}} = d_h(d_h + d_x + 1),\; P_{\text{GRU}} = 3 P_{\text{RNN}},\; P_{\text{LSTM}} = 4 P_{\text{RNN}}
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 225" width="720" height="225" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs>
+      <marker id="m1g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+      <marker id="m1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+      <marker id="m1k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="225" fill="#fff"/>
+    <rect x="82" y="16" width="556" height="172" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+    <!-- Cell highway -->
+    <text x="36" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f7a4a">c(t−1)</text>
+    <line x1="66" y1="49" x2="162" y2="49" stroke="#0f7a4a" stroke-width="2.4" marker-end="url(#m1g)"/>
+    <circle cx="178" cy="49" r="14" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/><text x="178" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#0f7a4a">×</text>
+    <line x1="192" y1="49" x2="346" y2="49" stroke="#0f7a4a" stroke-width="2.4" marker-end="url(#m1g)"/>
+    <circle cx="362" cy="49" r="14" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/><text x="362" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#0f7a4a">+</text>
+    <line x1="376" y1="49" x2="660" y2="49" stroke="#0f7a4a" stroke-width="2.4" marker-end="url(#m1g)"/>
+    <text x="688" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f7a4a">c(t)</text>
+    <text x="270" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">Additive Cell Highway (∂c_t/∂c_{t-1} ≈ f_t)</text>
+    <!-- Four gate boxes -->
+    <rect x="136" y="114" width="84" height="32" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/><text x="178" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">σ (f_t)</text>
+    <rect x="252" y="114" width="84" height="32" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/><text x="294" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">σ (i_t)</text>
+    <rect x="382" y="114" width="90" height="32" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="427" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">tanh (c̃_t)</text>
+    <rect x="492" y="114" width="84" height="32" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/><text x="534" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">σ (o_t)</text>
+    <!-- Ops -->
+    <circle cx="362" cy="92" r="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="362" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">×</text>
+    <rect x="576" y="76" width="52" height="24" rx="10" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="602" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">tanh</text>
+    <circle cx="602" cy="130" r="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="602" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">×</text>
+    <!-- Connections -->
+    <line x1="178" y1="114" x2="178" y2="65" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <polyline points="294,114 294,92 348,92" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <polyline points="427,114 427,92 376,92" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <line x1="362" y1="80" x2="362" y2="65" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <line x1="602" y1="49" x2="602" y2="74" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <line x1="602" y1="100" x2="602" y2="116" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <line x1="576" y1="130" x2="588" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#m1k)"/>
+    <!-- Input bus -->
+    <text x="36" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">h(t−1)</text>
+    <line x1="66" y1="171" x2="534" y2="171" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="114" y="213" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">x(t)</text>
+    <line x1="114" y1="199" x2="114" y2="173" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m1b)"/>
+    <line x1="178" y1="171" x2="178" y2="148" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#m1b)"/>
+    <line x1="294" y1="171" x2="294" y2="148" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#m1b)"/>
+    <line x1="427" y1="171" x2="427" y2="148" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#m1b)"/>
+    <line x1="534" y1="171" x2="534" y2="148" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#m1b)"/>
+    <!-- Output h_t -->
+    <polyline points="602,142 602,171 660,171" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m1b)"/>
+    <text x="688" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">h(t)</text>
+  </svg>
+  <figcaption>图 1：LSTM 单元结构（对应试卷 Fig. 1）——顶部加法传送带 \(c_t\) 避免连乘 \(W_{hh}\) 导致的梯度消失。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>梯度裁剪只治爆炸、不治消失</b>：范数超阈值 \(\tau\) 时乘 \(\tau/\|\mathbf{g}\|_2\) 保持方向不变；但梯度已趋零时无法放大信号。<br>
+  2. <b>参数倍数口诀 1 – 3 – 4</b>：单层隐藏单元参数量为 RNN \(1\times\)、GRU \(3\times\)（重置门 \(r_t\)、更新门 \(z_t\)、候选 \(\tilde{h}_t\)，合并 \(c_t/h_t\)）、LSTM \(4\times\)，切勿漏掉每个门的 <b>\(+1\) 偏置项</b>。<br>
+  3. <b>循环架构死穴</b>：计算 \(h_t\) 必须等待 \(h_{t-1}\)，存在 <b>\(O(L)\) 串行依赖</b>，无法像 Transformer 沿序列位置并行训练。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 1(a) [3 marks]</span>
+  <b>Vanilla RNN &amp; BPTT Gradient Failure:</b> Write the state update equation for a vanilla RNN and the Backpropagation Through Time (BPTT) Jacobian product \(\frac{\partial h_T}{\partial h_t}\). For a scalar recurrent weight \(w_{hh}\) over \(T - t = 12\) steps (assuming \(|\tanh'| \le 1\)), evaluate \(w_{hh}^{12}\) for \(w_{hh} = 0.6\) and \(w_{hh} = 1.4\) to illustrate vanishing vs. exploding gradients. Then apply \(L_2\)-norm <b>gradient clipping</b> with threshold \(\tau = 5\) to \(\mathbf{g} = (6, -8)^\top\), and explain why clipping mitigates exploding gradients but <em>cannot</em> solve vanishing gradients.
+</div>
+<div class="idea"><span class="il">思路</span>先写标准 RNN 与 BPTT 连乘式，算出 \(0.6^{12}\approx 0.002177\)（衰减 460 倍）和 \(1.4^{12}\approx 56.69\)（暴涨 57 倍），再对 \((6,-8)^\top\) 按模长 \(10\) 缩放到模长 \(5\) 得 \((3,-4)^\top\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>Vanilla RNN update &amp; BPTT Jacobian product:</b></p>
+    \[
+      h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h), \qquad
+      \frac{\partial h_T}{\partial h_t} = \prod_{k=t+1}^{T} \frac{\partial h_k}{\partial h_{k-1}} = \prod_{k=t+1}^{T} \operatorname{diag}\!\big(1 - h_k^2\big)\, W_{hh}.
+    \]
+    <ul>
+      <li><b>Vanishing vs. Exploding (\(T - t = 12\)):</b> Since \(|\tanh'(z)| \le 1\), repeated multiplication scales like \(w_{hh}^{12}\):
+        <ul>
+          <li>\(w_{hh} = 0.6\): \(0.6^{12} \approx \mathbf{0.002177}\) (\(\approx 2.18 \times 10^{-3}\)), causing early-step gradients to shrink toward zero (<b>vanishing gradients</b>) so the network forgets long-range dependencies.</li>
+          <li>\(w_{hh} = 1.4\): \(1.4^{12} \approx \mathbf{56.6939}\), amplifying gradients exponentially (<b>exploding gradients</b>), causing parameter oscillation or <code>NaN</code> overflow.</li>
+        </ul>
+      </li>
+      <li><b>\(L_2\)-Norm Gradient Clipping (\(\tau = 5\)):</b>
+        \(\|\mathbf{g}\|_2 = \sqrt{6^2 + (-8)^2} = \sqrt{100} = 10 &gt; \tau = 5\). Rescaling preserves direction while capping norm at \(5\):
+        \[
+          \tilde{\mathbf{g}} = \frac{\tau}{\|\mathbf{g}\|_2}\,\mathbf{g} = \frac{5}{10}\begin{bmatrix} 6 \\ -8 \end{bmatrix} = \mathbf{\begin{bmatrix} 3 \\ -4 \end{bmatrix}}.
+        \]
+      </li>
+      <li><b>Why clipping cannot solve vanishing gradients:</b> Clipping only triggers when \(\|\mathbf{g}\|_2 &gt; \tau\) to shrink oversized updates; when long-range gradients decay toward zero, the true signal is buried under numerical noise and dominated by short-range terms, so rescaling cannot recover lost long-term gradient information.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 1(b) [4 marks]</span>
+  <b>One-Step Numeric LSTM Calculation:</b> Consider a single-unit (\(d_x = 1, d_h = 1\)) LSTM cell with previous states \(h_{t-1} = 0.5\), \(c_{t-1} = 1.2\), current input \(x_t = 1.0\), and concatenated vector \(\mathbf{u}_t = [h_{t-1},\; x_t]^\top = [0.5,\; 1.0]^\top\). The gate weights and biases are:
+  \[
+    \mathbf{w}_f = [2.0,\; 0.0],\; b_f = 0.0,\qquad \mathbf{w}_i = [0.0,\; 1.0],\; b_i = -1.0,
+  \]
+  \[
+    \mathbf{w}_c = [1.0,\; 0.5],\; b_c = 0.0,\qquad \mathbf{w}_o = [2.0,\; 1.0],\; b_o = 0.0.
+  \]
+  Using \(\sigma(z) = (1 + e^{-z})^{-1}\) and \(\tanh(z)\), compute all four gate values (\(f_t, i_t, \tilde{c}_t, o_t\)), the updated cell state \(c_t\), and the new hidden state \(h_t\).
+</div>
+<div class="idea"><span class="il">思路</span>四个预激活值恰好全是整数 \(1, 0, 1, 2\)！按顺序套 \(\sigma/\tanh\) 后先算加法细胞状态 \(c_t\)，再算 \(h_t = o_t \tanh(c_t)\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>1. Four gate pre-activations and activations</b> with \(\mathbf{u}_t = [0.5,\; 1.0]^\top\):</p>
+    <ul>
+      <li><b>Forget gate:</b> \(z_f = 2.0(0.5) + 0.0(1.0) + 0.0 = 1.0 \implies f_t = \sigma(1.0) = \frac{1}{1+e^{-1}} \approx \mathbf{0.7311}\).</li>
+      <li><b>Input gate:</b> \(z_i = 0.0(0.5) + 1.0(1.0) - 1.0 = 0.0 \implies i_t = \sigma(0.0) = \mathbf{0.5000}\).</li>
+      <li><b>Candidate update:</b> \(z_c = 1.0(0.5) + 0.5(1.0) + 0.0 = 1.0 \implies \tilde{c}_t = \tanh(1.0) = \frac{e - e^{-1}}{e + e^{-1}} \approx \mathbf{0.7616}\).</li>
+      <li><b>Output gate:</b> \(z_o = 2.0(0.5) + 1.0(1.0) + 0.0 = 2.0 \implies o_t = \sigma(2.0) = \frac{1}{1+e^{-2}} \approx \mathbf{0.8808}\).</li>
+    </ul>
+    <p><b>2. Updated cell state \(c_t\) and hidden state \(h_t\):</b></p>
+    \[
+      c_t = f_t c_{t-1} + i_t \tilde{c}_t \approx (0.731059)(1.2) + (0.5)(0.761594) = 0.877270 + 0.380797 \approx \mathbf{1.2581}.
+    \]
+    \[
+      \tanh(c_t) = \tanh(1.258067) \approx 0.850530 \implies h_t = o_t \tanh(c_t) \approx (0.880797)(0.850530) \approx \mathbf{0.7491}.
+    \]
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 1(c) [3 marks]</span>
+  <b>LSTM vs. GRU &amp; Parameter Count:</b> (i) Explain how the LSTM cell highway resists vanishing gradients compared with a vanilla RNN, and state why a <b>Gated Recurrent Unit (GRU)</b> reduces complexity (name its two gates and state how it merges \(c_t\) and \(h_t\)). (ii) Compute the exact hidden-layer parameter count (including biases, excluding output head) for a vanilla RNN, a GRU, and an LSTM with input dimension \(d_x = 64\) and hidden dimension \(d_h = 256\). (iii) State the fundamental computational bottleneck shared by both LSTM and GRU that motivated replacing recurrence with Transformer self-attention.
+</div>
+<div class="idea"><span class="il">思路</span>核心公式 \(256 \times (256+64+1) = 256\times 321 = 82{,}176\)，再分别乘 3 和 4 即可秒出 GRU 与 LSTM 参数量。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) LSTM gradient highway &amp; GRU simplification:</b> In an LSTM, the cell state updates <em>additively</em> (\(c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t\)), giving a direct linear gradient path \(\frac{\partial c_t}{\partial c_{t-1}} \approx f_t\). When \(f_t \approx 1\), gradients propagate across many time steps without repeated multiplication by \(W_{hh}\) or squashing derivatives. A <b>GRU</b> reduces complexity by merging the cell state \(c_t\) and hidden state \(h_t\) into a single state vector \(h_t\) regulated by only <b>two gates</b>: a <b>reset gate</b> \(r_t\) and an <b>update gate</b> \(z_t\) (which couples forgetting and writing via \(h_t = (1-z_t)\odot h_{t-1} + z_t \odot \tilde{h}_t\)).</li>
+      <li><b>(ii) Exact Parameter Counts (\(d_x = 64,\; d_h = 256\)):</b>
+        <ul>
+          <li><b>Vanilla RNN:</b> \(P_{\text{RNN}} = d_h(d_h + d_x + 1) = 256 \times (256 + 64 + 1) = 256 \times 321 = \mathbf{82{,}176}\).</li>
+          <li><b>GRU (\(3\times\)):</b> \(P_{\text{GRU}} = 3 \times 82{,}176 = \mathbf{246{,}528}\).</li>
+          <li><b>LSTM (\(4\times\)):</b> \(P_{\text{LSTM}} = 4 \times 82{,}176 = \mathbf{328{,}704}\).</li>
+        </ul>
+      </li>
+      <li><b>(iii) Shared computational bottleneck:</b> Both LSTMs and GRUs have strict <b>sequential \(O(L)\) time-step dependencies</b> (\(h_t\) cannot be computed until \(h_{t-1}\) finishes), preventing parallelization across sequence positions on modern GPUs during training and creating \(O(L)\) path lengths between distant tokens; Transformer self-attention removes recurrence to achieve \(O(1)\) path length and full training parallelism.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 2                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 缩放点积注意力、\(\sqrt{d_k}\) 方差证明与因果掩码 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Scaled Dot-Product Attention</span>
+  <span class="tag">3×2 Matrix Trace</span>
+  <span class="tag">Causal Masking</span>
+  <span class="tag">Variance Proof</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    \operatorname{Attention}(Q,K,V) = \operatorname{softmax}\!\left(\frac{QK^\top + M}{\sqrt{d_k}}\right)V,\qquad
+    M_{ij} = \begin{cases} 0, &amp; j \le i \\ -\infty, &amp; j &gt; i \end{cases}\;\text{(causal mask)}
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 190" width="720" height="190" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs>
+      <marker id="m2k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+      <marker id="m2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="190" fill="#fff"/>
+    <rect x="12" y="10" width="440" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="232" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Scaled Dot-Product Attention (L=3, dk=dv=2)</text>
+    <rect x="26" y="44" width="68" height="28" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.4"/><text x="60" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Q (3×2)</text>
+    <rect x="26" y="88" width="68" height="28" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.4"/><text x="60" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">K (3×2)</text>
+    <rect x="26" y="138" width="68" height="28" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.4"/><text x="60" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">V (3×2)</text>
+    <rect x="124" y="66" width="90" height="28" rx="4" fill="#fff" stroke="#475569" stroke-width="1.4"/><text x="169" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2430">QKᵀ / √2</text>
+    <rect x="236" y="66" width="84" height="28" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.4"/><text x="278" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">+ M (opt.)</text>
+    <rect x="342" y="66" width="94" height="28" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.4"/><text x="389" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Row Softmax</text>
+    <rect x="342" y="138" width="94" height="28" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="389" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">O = A V</text>
+    <line x1="94" y1="58" x2="122" y2="76" stroke="#475569" stroke-width="1.5" marker-end="url(#m2k)"/>
+    <line x1="94" y1="102" x2="122" y2="84" stroke="#475569" stroke-width="1.5" marker-end="url(#m2k)"/>
+    <line x1="214" y1="80" x2="234" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#m2k)"/>
+    <line x1="320" y1="80" x2="340" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#m2k)"/>
+    <line x1="389" y1="94" x2="389" y2="136" stroke="#475569" stroke-width="1.5" marker-end="url(#m2k)"/>
+    <text x="401" y="119" font-size="11" font-weight="700" fill="#1d4ed8">A</text>
+    <line x1="94" y1="152" x2="340" y2="152" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m2g)"/>
+    <!-- Right: 3x3 causal mask -->
+    <rect x="468" y="10" width="240" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="588" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b42318">Causal Look-Ahead Mask M</text>
+    <rect x="514" y="46" width="54" height="34" fill="#edf8f2" stroke="#64748b"/><text x="541" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">0</text>
+    <rect x="568" y="46" width="54" height="34" fill="#fef3f2" stroke="#64748b"/><text x="595" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">−∞</text>
+    <rect x="622" y="46" width="54" height="34" fill="#fef3f2" stroke="#64748b"/><text x="649" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">−∞</text>
+    <rect x="514" y="80" width="54" height="34" fill="#edf8f2" stroke="#64748b"/><text x="541" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">0</text>
+    <rect x="568" y="80" width="54" height="34" fill="#edf8f2" stroke="#64748b"/><text x="595" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">0</text>
+    <rect x="622" y="80" width="54" height="34" fill="#fef3f2" stroke="#64748b"/><text x="649" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">−∞</text>
+    <rect x="514" y="114" width="54" height="34" fill="#edf8f2" stroke="#64748b"/><text x="541" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">0</text>
+    <rect x="568" y="114" width="54" height="34" fill="#edf8f2" stroke="#64748b"/><text x="595" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">0</text>
+    <rect x="622" y="114" width="54" height="34" fill="#edf8f2" stroke="#64748b"/><text x="649" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">0</text>
+    <text x="498" y="68" text-anchor="middle" font-size="11" fill="#475569">t₁</text>
+    <text x="498" y="102" text-anchor="middle" font-size="11" fill="#475569">t₂</text>
+    <text x="498" y="136" text-anchor="middle" font-size="11" fill="#475569">t₃</text>
+    <text x="541" y="166" text-anchor="middle" font-size="11" fill="#475569">k₁</text>
+    <text x="595" y="166" text-anchor="middle" font-size="11" fill="#475569">k₂</text>
+    <text x="649" y="166" text-anchor="middle" font-size="11" fill="#475569">k₃</text>
+  </svg>
+  <figcaption>图 2：缩放点积注意力计算流（左）与 \(3\times 3\) 因果前瞻掩码（右，对应试卷 Fig. 2）。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>Softmax 永远按行归一化</b>（每行加和为 \(1\)），且 \(e^{-\infty} = 0\)；因果掩码永远不改动<b>最后一行</b>（最后一个 token 能看全部历史）。<br>
+  2. <b>\(\sqrt{d_k}\) 证明三步曲</b>：\(\mathbb{E}[q_i k_i]=0 \Rightarrow \operatorname{Var}(q_i k_i)=\operatorname{Var}(q_i)\operatorname{Var}(k_i)=1 \Rightarrow \operatorname{Var}(q^\top k)=d_k \Rightarrow \operatorname{Var}(q^\top k/\sqrt{d_k})=1\)。<br>
+  3. <b>复杂度区分</b>：线性投影 \(O(LD^2)\)，两两注意力 \(O(L^2 D)\)；长上下文时 \(L^2\) 主导，但任意两词最大路径仅为 <b>\(O(1)\)</b>。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 2 题干</span>
+  Consider a 3-token sequence (\(L = 3\)) with query/key dimension \(d_k = 2\) and value dimension \(d_v = 2\) entering the scaled dot-product attention module in Fig. 2:
+  \[
+    Q = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \\ 2 &amp; 0 \end{bmatrix}, \qquad
+    K = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \\ 0 &amp; 2 \end{bmatrix}, \qquad
+    V = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 4 \\ 2 &amp; 2 \end{bmatrix}.
+  \]
+</div>
+
+<div class="q"><span class="ql">Problem 2(a) [4 marks]</span>
+  <b>Unmasked Attention Trace:</b> Compute the raw score matrix \(QK^\top\), the scaled score matrix \(S = QK^\top / \sqrt{d_k}\), the row-wise softmax attention weight matrix \(A = \mathrm{softmax}(S)\), and the unmasked output matrix \(O = AV\). Verify that every row of \(A\) sums to \(1\).
+</div>
+<div class="idea"><span class="il">思路</span>这组矩阵设计得极其干净：\(QK^\top\) 元素只有 \(0, 2, -2\)，除以 \(\sqrt{2}\) 后只需要算两个指数值 \(e^{\sqrt{2}} \approx 4.1133\) 与 \(e^{-\sqrt{2}} \approx 0.2431\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>1. Raw &amp; scaled scores (\(\sqrt{d_k} = \sqrt{2} \approx 1.4142\)):</b></p>
+    \[
+      QK^\top = \begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \\ 2 &amp; 0 \end{bmatrix}\begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; -1 &amp; 2 \end{bmatrix}
+      = \begin{bmatrix} 2 &amp; 0 &amp; 2 \\ 0 &amp; 2 &amp; -2 \\ 2 &amp; 2 &amp; 0 \end{bmatrix}, \qquad
+      S = \frac{QK^\top}{\sqrt{2}} = \begin{bmatrix} \sqrt{2} &amp; 0 &amp; \sqrt{2} \\ 0 &amp; \sqrt{2} &amp; -\sqrt{2} \\ \sqrt{2} &amp; \sqrt{2} &amp; 0 \end{bmatrix}.
+    \]
+    <p><b>2. Row-wise Softmax</b> using \(e^{\sqrt{2}} \approx 4.113250\), \(e^0 = 1\), and \(e^{-\sqrt{2}} \approx 0.243117\):</p>
+    <ul>
+      <li><b>Row 1:</b> \([4.11325,\; 1,\; 4.11325]\), sum \(= 9.22650 \implies [0.4458,\; 0.1084,\; 0.4458]\) (sum \(= 1.0000\)).</li>
+      <li><b>Row 2:</b> \([1,\; 4.11325,\; 0.24312]\), sum \(= 5.35637 \implies [0.1867,\; 0.7679,\; 0.0454]\) (sum \(= 1.0000\)).</li>
+      <li><b>Row 3:</b> \([4.11325,\; 4.11325,\; 1]\), sum \(= 9.22650 \implies [0.4458,\; 0.4458,\; 0.1084]\) (sum \(= 1.0000\)).</li>
+    </ul>
+    <p><b>3. Unmasked output \(O = AV\):</b></p>
+    \[
+      O = AV \approx \begin{bmatrix} 0.4458 &amp; 0.1084 &amp; 0.4458 \\ 0.1867 &amp; 0.7679 &amp; 0.0454 \\ 0.4458 &amp; 0.4458 &amp; 0.1084 \end{bmatrix}\begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 4 \\ 2 &amp; 2 \end{bmatrix}
+      \approx \mathbf{\begin{bmatrix} 1.7832 &amp; 1.3252 \\ 0.4642 &amp; 3.1624 \\ 1.1084 &amp; 2.0000 \end{bmatrix}}.
+    \]
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 2(b) [3 marks]</span>
+  <b>Causal (Look-Ahead) Masking:</b> Apply the causal mask \(M\) from Fig. 2 (\(M_{ij} = 0\) if \(j \le i\), and \(M_{ij} = -\infty\) if \(j &gt; i\)). Write \(S + M\), recompute the masked attention weights \(A_{\text{causal}}\) and output \(O_{\text{causal}}\), and explain why autoregressive decoder-only LLMs require this mask during parallel teacher-forced training (and which row of \(O_{\text{causal}}\) remains unchanged).
+</div>
+<div class="idea"><span class="il">思路</span>第 1 行只能看自己 \([1,0,0]\)，第 2 行只剩前两列 \([0, \sqrt{2}]\) 重做 Softmax，第 3 行全部允许因此完全不变！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    \[
+      S + M = \begin{bmatrix} \sqrt{2} &amp; -\infty &amp; -\infty \\ 0 &amp; \sqrt{2} &amp; -\infty \\ \sqrt{2} &amp; \sqrt{2} &amp; 0 \end{bmatrix}.
+    \]
+    <ul>
+      <li><b>Row 1:</b> \(e^{-\infty} = 0 \implies [1.0000,\; 0.0000,\; 0.0000]\).</li>
+      <li><b>Row 2:</b> \([1,\; 4.11325,\; 0]\), sum \(= 5.11325 \implies [0.1956,\; 0.8044,\; 0.0000]\).</li>
+      <li><b>Row 3:</b> Unmasked (all \(j \le 3\)), so <b>Row 3 remains completely unchanged</b>: \([0.4458,\; 0.4458,\; 0.1084]\).</li>
+    </ul>
+    \[
+      A_{\text{causal}} \approx \begin{bmatrix} 1.0000 &amp; 0.0000 &amp; 0.0000 \\ 0.1956 &amp; 0.8044 &amp; 0.0000 \\ 0.4458 &amp; 0.4458 &amp; 0.1084 \end{bmatrix}, \qquad
+      O_{\text{causal}} = A_{\text{causal}} V \approx \mathbf{\begin{bmatrix} 2.0000 &amp; 0.0000 \\ 0.3911 &amp; 3.2177 \\ 1.1084 &amp; 2.0000 \end{bmatrix}}.
+    \]
+    <p><b>Why causal masking is required:</b> During parallel teacher-forced training, all \(L\) ground-truth tokens enter the decoder simultaneously. Setting upper-triangular entries (\(j &gt; i\)) to \(-\infty\) guarantees zero attention weight on future tokens, enforcing the autoregressive factorization \(P(x_1,\dots,x_L) = \prod_{t=1}^{L} P(x_t \mid x_{&lt;t})\) and preventing data leakage from future positions.</p>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 2(c) [3 marks]</span>
+  <b>Variance Proof &amp; Complexity Trade-off:</b> (i) Assume the components of \(q, k \in \mathbb{R}^{d_k}\) are mutually independent random variables with mean \(0\) and variance \(1\). Prove step-by-step that \(\mathrm{Var}(q^\top k) = d_k\) and \(\mathrm{Var}(q^\top k / \sqrt{d_k}) = 1\). (ii) Explain concretely what happens to the softmax distribution and its backward gradients when \(d_k\) is large (e.g., \(d_k = 128\)) and the \(1/\sqrt{d_k}\) factor is omitted. (iii) Compare Self-Attention against an RNN in terms of maximum path length between any two tokens and asymptotic per-layer time complexity (\(L\) vs. \(D\)).
+</div>
+<div class="idea"><span class="il">思路</span>独立变量积的方差公式直接写出 4 行严密证明，接着点出大 \(d_k\) 把 Softmax 推成 one-hot 导致 Jacobian \(\operatorname{diag}(p)-pp^\top \to \mathbf{0}\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Variance proof:</b> For each coordinate \(i \in \{1,\dots,d_k\}\), independence of \(q_i, k_i\) with \(\mathbb{E}[q_i]=\mathbb{E}[k_i]=0\) and \(\operatorname{Var}(q_i)=\operatorname{Var}(k_i)=1\) yields:
+        \[
+          \mathbb{E}[q_i k_i] = \mathbb{E}[q_i]\mathbb{E}[k_i] = 0, \qquad
+          \operatorname{Var}(q_i k_i) = \mathbb{E}[q_i^2 k_i^2] - (\mathbb{E}[q_i k_i])^2 = \mathbb{E}[q_i^2]\mathbb{E}[k_i^2] = 1 \cdot 1 = 1.
+        \]
+        Because the products \(q_i k_i\) are mutually independent across \(i\), their variances add:
+        \[
+          \operatorname{Var}(q^\top k) = \sum_{i=1}^{d_k} \operatorname{Var}(q_i k_i) = d_k \quad\Longrightarrow\quad
+          \operatorname{Var}\!\left(\frac{q^\top k}{\sqrt{d_k}}\right) = \frac{1}{d_k}\operatorname{Var}(q^\top k) = \frac{d_k}{d_k} = \mathbf{1}.
+        \]
+      </li>
+      <li><b>(ii) Effect of omitting \(1/\sqrt{d_k}\):</b> At \(d_k = 128\), unscaled dot products have standard deviation \(\sqrt{128} \approx 11.3\). Large positive/negative logits drive softmax into extreme saturation (one probability \(\to 1\), all others \(\to 0\)), where the softmax Jacobian \(\frac{\partial p_i}{\partial s_j} = p_i(\delta_{ij} - p_j) \to 0\), causing <b>vanishing gradients</b> and stalling training.</li>
+      <li><b>(iii) Self-Attention vs. RNN:</b>
+        <ul>
+          <li><b>Maximum path length between any two tokens:</b> Self-Attention is <b>\(O(1)\)</b> (direct all-pairs connection), whereas an RNN is <b>\(O(L)\)</b> (sequential hops).</li>
+          <li><b>Per-layer time complexity:</b> Self-Attention takes <b>\(O(L^2 D + L D^2)\)</b> (\(O(L^2 D)\) for pairwise \(QK^\top, AV\); \(O(LD^2)\) for projections) in \(O(1)\) parallel sequential steps; an RNN takes <b>\(O(L D^2)\)</b> total FLOPs but requires \(O(L)\) sequential steps.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 3                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> 多头注意力、GQA/MQA、RoPE 与 8B 大模型 KV 缓存计算 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">MHA vs GQA vs MQA</span>
+  <span class="tag">KV Cache (GiB)</span>
+  <span class="tag">Decoding Speedup</span>
+  <span class="tag">RoPE Proof</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    M_{\text{KV}} = 2 \times L \times n_{\text{kv}} \times d_h \times S \times \text{bytes}, \qquad
+    (R_m q)^\top (R_n k) = q^\top R_m^\top R_n k = q^\top R_{n-m} k
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 175" width="720" height="175" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect x="0" y="0" width="720" height="175" fill="#fff"/>
+    <!-- Panel 1: MHA -->
+    <rect x="12" y="10" width="222" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="123" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">MHA (n_kv = n_q = 32)</text>
+    <rect x="30" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="47" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q1</text>
+    <rect x="76" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="93" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q2</text>
+    <rect x="134" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="151" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q3</text>
+    <rect x="180" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="197" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q4</text>
+    <rect x="30" y="102" width="34" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="47" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">KV1</text>
+    <rect x="76" y="102" width="34" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="93" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">KV2</text>
+    <rect x="134" y="102" width="34" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="151" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">KV3</text>
+    <rect x="180" y="102" width="34" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="197" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">KV4</text>
+    <line x1="47" y1="72" x2="47" y2="102" stroke="#475569" stroke-width="1.5"/>
+    <line x1="93" y1="72" x2="93" y2="102" stroke="#475569" stroke-width="1.5"/>
+    <line x1="151" y1="72" x2="151" y2="102" stroke="#475569" stroke-width="1.5"/>
+    <line x1="197" y1="72" x2="197" y2="102" stroke="#475569" stroke-width="1.5"/>
+    <text x="123" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">4.0 GiB/seq · Max Batch = 16</text>
+    <!-- Panel 2: GQA -->
+    <rect x="249" y="10" width="222" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="360" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">GQA (n_kv = 8, 4× smaller)</text>
+    <rect x="267" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="284" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q1</text>
+    <rect x="313" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="330" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q2</text>
+    <rect x="371" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="388" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q3</text>
+    <rect x="417" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="434" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q4</text>
+    <rect x="286" y="102" width="44" height="24" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="308" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">KV1</text>
+    <rect x="390" y="102" width="44" height="24" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="412" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">KV2</text>
+    <line x1="284" y1="72" x2="304" y2="102" stroke="#b45309" stroke-width="1.5"/>
+    <line x1="330" y1="72" x2="312" y2="102" stroke="#b45309" stroke-width="1.5"/>
+    <line x1="388" y1="72" x2="408" y2="102" stroke="#b45309" stroke-width="1.5"/>
+    <line x1="434" y1="72" x2="416" y2="102" stroke="#b45309" stroke-width="1.5"/>
+    <text x="360" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">1.0 GiB/seq · Max Batch = 64</text>
+    <!-- Panel 3: MQA -->
+    <rect x="486" y="10" width="222" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="597" y="31" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b42318">MQA (n_kv = 1, 32× smaller)</text>
+    <rect x="504" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="521" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q1</text>
+    <rect x="550" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="567" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q2</text>
+    <rect x="608" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="625" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q3</text>
+    <rect x="654" y="48" width="34" height="24" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="671" y="64" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Q4</text>
+    <rect x="572" y="102" width="50" height="24" rx="4" fill="#fef3f2" stroke="#b42318" stroke-width="1.5"/><text x="597" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b42318">KV</text>
+    <line x1="521" y1="72" x2="588" y2="102" stroke="#b42318" stroke-width="1.5"/>
+    <line x1="567" y1="72" x2="594" y2="102" stroke="#b42318" stroke-width="1.5"/>
+    <line x1="625" y1="72" x2="600" y2="102" stroke="#b42318" stroke-width="1.5"/>
+    <line x1="671" y1="72" x2="606" y2="102" stroke="#b42318" stroke-width="1.5"/>
+    <text x="597" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">0.125 GiB/seq · Max Batch = 512</text>
+  </svg>
+  <figcaption>图 3：MHA、GQA 与 MQA 键值头共享机制与 8B LLM（\(S=8192\), FP16）单序列显存对比（对应试卷 Fig. 3）。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>二进制换算秒杀</b>：\(1\;\text{GiB} = 2^{30}\) 字节。计算 KV 缓存全写成 \(2\) 的幂次相乘（\(2 \cdot 2^5 \cdot 2^3 \cdot 2^7 \cdot 2^{13} \cdot 2 = 2^{30} = 1.0\;\text{GiB}\)），绝不会算错位数！<br>
+  2. <b>GQA 省的是 \(W_K, W_V\) 与 KV 缓存</b>：\(W_Q, W_O\) 依然保持 \(D\times D\)，但 \(W_K, W_V\) 缩小到 \(D \times (n_{\text{kv}} d_h)\)。<br>
+  3. <b>RoPE 核心性质</b>：旋转矩阵正交，\(R_m^\top R_n = R_{-m} R_n = R_{n-m}\)，因此内积天然只取决于相对距离 \(n-m\)。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 3(a) [3 marks]</span>
+  A modern 8B-class decoder-only LLM (such as LLaMA 3 8B) has \(L = 32\) Transformer layers, model embedding width \(D = 4096\), \(n_q = 32\) query heads (so per-head dimension \(d_h = D / n_q = 128\)), and stores weights and KV cache tensors in FP16/BF16 precision (\(2\;\text{bytes}\) per element).<br>
+  <b>MHA vs. GQA/MQA Projection Shapes &amp; Parameter Savings:</b> Contrast MHA (\(n_{\text{kv}} = 32\)), GQA (\(n_{\text{kv}} = 8\)), and MQA (\(n_{\text{kv}} = 1\)) in terms of quality vs. memory-bandwidth trade-offs. Give the exact matrix dimensions of \(W_Q, W_K, W_V, W_O\) in one layer (omitting biases) under MHA and under GQA (\(n_{\text{kv}} = 8\)), and compute the exact number of attention projection parameters saved per layer and across all \(L = 32\) layers by switching from MHA to GQA.
+</div>
+<div class="idea"><span class="il">思路</span>GQA 把 \(W_K, W_V\) 的输出维从 \(4096\) 砍成 \(8\times 128 = 1024\)，每个矩阵省去 \(\frac{3}{4}\) 参数，每层省 \(1.5 \times 4096^2 = 25{,}165{,}824\)，32 层共省 \(805{,}306{,}368\)（约 0.805B）参数！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>Trade-offs:</b> <b>MHA</b> (\(n_{\text{kv}} = 32\)) gives every query head dedicated keys/values—highest representational capacity but largest KV cache and memory-bandwidth bottleneck during decoding. <b>MQA</b> (\(n_{\text{kv}} = 1\)) shares a single K/V head across all 32 queries—maximum memory/bandwidth savings (\(32\times\)) but noticeable quality degradation on complex multi-hop retrieval. <b>GQA</b> (\(n_{\text{kv}} = 8\), 4 queries per K/V head) achieves near-MHA accuracy while slashing KV cache memory and bandwidth by \(4\times\).</li>
+      <li><b>Projection shapes per layer (\(D = 4096,\; d_h = 128\)):</b>
+        <ul>
+          <li><b>MHA:</b> \(W_Q, W_K, W_V, W_O \in \mathbb{R}^{4096 \times 4096}\) \(\implies\) \(4 \times 4096^2 = \mathbf{67{,}108{,}864}\) params/layer; across 32 layers: \(\mathbf{2{,}147{,}483{,}648}\) (\(\approx 2.15\text{ B}\)).</li>
+          <li><b>GQA (\(n_{\text{kv}} = 8\)):</b> \(W_Q, W_O \in \mathbb{R}^{4096 \times 4096}\), while \(W_K, W_V \in \mathbb{R}^{4096 \times 1024}\) (since \(n_{\text{kv}} d_h = 8\times 128 = 1024\)) \(\implies\) \(2(4096^2) + 2(4096 \times 1024) = 33{,}554{,}432 + 8{,}388{,}608 = \mathbf{41{,}943{,}040}\) params/layer; across 32 layers: \(\mathbf{1{,}342{,}177{,}280}\) (\(\approx 1.34\text{ B}\)).</li>
+        </ul>
+      </li>
+      <li><b>Exact parameter savings:</b>
+        <ul>
+          <li><b>Per layer:</b> \(67{,}108{,}864 - 41{,}943{,}040 = \mathbf{25{,}165{,}824}\) parameters saved (\(37.5\%\) of attention projection weights).</li>
+          <li><b>Across all 32 layers:</b> \(32 \times 25{,}165{,}824 = \mathbf{805{,}306{,}368}\) (\(\approx \mathbf{805.3\text{ M}}\)) parameters saved.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 3(b) [4 marks]</span>
+  <b>Exact KV Cache Memory, Batch Capacity &amp; Decoding Compute Speedup:</b>
+  (i) Using \(M_{\text{KV}} = 2 \cdot L \cdot n_{\text{kv}} \cdot d_h \cdot S \cdot \text{bytes}\), compute the exact FP16 KV cache memory (in both bytes and GiB, where \(1\;\text{GiB} = 2^{30}\;\text{bytes}\)) for one sequence of length \(S = 8192\) under MHA (\(n_{\text{kv}} = 32\)), GQA (\(n_{\text{kv}} = 8\)), and MQA (\(n_{\text{kv}} = 1\)).
+  (ii) On an \(80\;\text{GiB}\) GPU where model weights and overhead occupy \(16\;\text{GiB}\) (leaving \(64\;\text{GiB}\) for KV cache), compute the maximum concurrent batch size \(B_{\max}\) at \(S = 8192\) under MHA vs. GQA (\(n_{\text{kv}} = 8\)).
+  (iii) When generating the \(S = 1000\)-th token, compare the per-step asymptotic complexity of attention and linear projections with vs. without a KV cache, and compute the exact FLOPs reduction ratio at step \(S = 1000\) for (1) linear projections (\(S\) vs. \(1\) token) and (2) causal pairwise attention dot products (\(\frac{S(S+1)}{2}\) vs. \(S\)).
+</div>
+<div class="idea"><span class="il">思路</span>全转成 \(2\) 的幂次：MHA = \(2^{32}\text{ B} = 4.0\text{ GiB}\)，GQA = \(1.0\text{ GiB}\)，MQA = \(0.125\text{ GiB}\)；64 GiB 显存下 GQA 最大批大小从 16 暴涨到 64！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>(i) Single-sequence FP16 KV Cache Memory (\(L=32,\; d_h=128,\; S=8192,\; \text{bytes}=2\)):</b></p>
+    <ul>
+      <li><b>MHA (\(n_{\text{kv}} = 32\)):</b> \(2 \cdot 32 \cdot 32 \cdot 128 \cdot 8192 \cdot 2 = 2^{32} = \mathbf{4{,}294{,}967{,}296\;\text{bytes}} = \mathbf{4.0000\;\text{GiB}}\).</li>
+      <li><b>GQA (\(n_{\text{kv}} = 8\)):</b> \(2 \cdot 32 \cdot 8 \cdot 128 \cdot 8192 \cdot 2 = 2^{30} = \mathbf{1{,}073{,}741{,}824\;\text{bytes}} = \mathbf{1.0000\;\text{GiB}}\) (\(4\times\) reduction).</li>
+      <li><b>MQA (\(n_{\text{kv}} = 1\)):</b> \(2 \cdot 32 \cdot 1 \cdot 128 \cdot 8192 \cdot 2 = 2^{27} = \mathbf{134{,}217{,}728\;\text{bytes}} = \mathbf{0.1250\;\text{GiB}}\) (\(128\;\text{MiB}\), \(32\times\) reduction).</li>
+    </ul>
+    <p><b>(ii) Maximum concurrent batch size in \(64\;\text{GiB}\) KV budget:</b></p>
+    <ul>
+      <li><b>MHA:</b> \(B_{\max} = \lfloor 64 / 4.0 \rfloor = \mathbf{16}\) concurrent sequences.</li>
+      <li><b>GQA (\(n_{\text{kv}} = 8\)):</b> \(B_{\max} = \lfloor 64 / 1.0 \rfloor = \mathbf{64}\) concurrent sequences (a <b>\(4\times\) serving throughput boost</b>).</li>
+    </ul>
+    <p><b>(iii) Per-step decoding complexity &amp; exact speedup at \(S = 1000\):</b></p>
+    <ul>
+      <li><b>Without KV cache:</b> Recomputes projections and causal attention for all \(S\) tokens at every step \(\implies O(S D^2 + S^2 D)\) per step.</li>
+      <li><b>With KV cache:</b> Projects only the single new token \(x_S\) and attends its query against the \(S\) cached keys/values \(\implies O(D^2 + S D)\) per step (reducing total \(S\)-token generation from \(O(S^3 D + S^2 D^2)\) to \(O(S^2 D + S D^2)\)).</li>
+      <li><b>Exact FLOPs reduction ratios at step \(S = 1000\):</b>
+        (1) Linear projections (\(Q, K, V, O\) and FFN): \(S / 1 = \mathbf{1000\times}\) reduction.
+        (2) Causal pairwise attention dot products: \(\dfrac{S(S+1)/2}{S} = \dfrac{S+1}{2} = \dfrac{1001}{2} = \mathbf{500.5\times}\) reduction (or \(1000\times\) vs. unmasked \(S^2\)).
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 3(c) [3 marks]</span>
+  <b>RoPE (Rotary Positional Embeddings):</b> Explain why vanilla self-attention is permutation-equivariant and how RoPE encodes relative position using block-diagonal 2D rotation matrices \(R_m = \begin{bmatrix}\cos m\theta &amp; -\sin m\theta \\ \sin m\theta &amp; \cos m\theta\end{bmatrix}\). Prove for a 2D pair with \(q = (1, 0)^\top\) at position \(m\), \(k = (1, 0)^\top\) at position \(n\), and \(\theta = \pi/6\) that \((R_m q)^\top (R_n k)\) depends strictly on the relative offset \(n - m\), and evaluate it numerically at \(m = 2, n = 4\).
+</div>
+<div class="idea"><span class="il">思路</span>直接把 \(R_m q = (\cos m\theta, \sin m\theta)^\top\) 与 \(R_n k = (\cos n\theta, \sin n\theta)^\top\) 做点积，套余弦差角公式即得 \(\cos((n-m)\theta)\)；代入 \(n-m=2, \theta=\pi/6\) 得 \(\cos(\pi/3)=0.5\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>Why self-attention is permutation-equivariant:</b> Self-attention computes pairwise dot products \(q_i^\top k_j\) and sums weighted values across keys without using token indices; permuting the rows of \(X\) simply permutes the rows of the output identically, so vanilla attention cannot distinguish word order without positional encoding.</li>
+      <li><b>RoPE mechanism:</b> RoPE splits each \(d_h\)-dimensional query and key into \(d_h/2\) consecutive 2D planes and rotates plane \(j\) at position \(m\) by angle \(m\theta_j\) (\(\theta_j = 10000^{-2j/d_h}\)) via block-diagonal orthogonal matrix \(R_m\), satisfying \(R_m^\top R_n = R_{n-m}\).</li>
+      <li><b>2D proof &amp; numeric evaluation:</b> For \(q = (1,0)^\top\) and \(k = (1,0)^\top\):
+        \[
+          R_m q = \begin{bmatrix}\cos m\theta \\ \sin m\theta\end{bmatrix}, \qquad
+          R_n k = \begin{bmatrix}\cos n\theta \\ \sin n\theta\end{bmatrix},
+        \]
+        \[
+          (R_m q)^\top (R_n k) = \cos(m\theta)\cos(n\theta) + \sin(m\theta)\sin(n\theta) = \cos\big((n - m)\theta\big),
+        \]
+        which depends <b>strictly on the relative distance \(n - m\)</b> (and not on absolute positions \(m, n\) individually).
+        At \(m = 2,\; n = 4,\; \theta = \pi/6\): \((n - m)\theta = 2 \cdot \frac{\pi}{6} = \frac{\pi}{3}\), so
+        \[
+          (R_2 q)^\top (R_4 k) = \cos\!\left(\frac{\pi}{3}\right) = \mathbf{0.5000}.
+        \]
+      </li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 4                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 自回归解码（温度、Top-\(k\)、Top-\(p\)、束搜索）与困惑度 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Temperature Softmax</span>
+  <span class="tag">Top-k vs Top-p Nucleus</span>
+  <span class="tag">Beam Search</span>
+  <span class="tag">Perplexity (PPL)</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    p_T(w_i) = \frac{\exp(z_i / T)}{\sum_{j=1}^{V} \exp(z_j / T)}, \qquad
+    \mathrm{PPL}(x_{1:N}) = \exp\!\left(-\frac{1}{N}\sum_{t=1}^{N} \ln p(x_t \mid x_{&lt;t})\right) = \left(\prod_{t=1}^{N} \frac{1}{p(x_t \mid x_{&lt;t})}\right)^{1/N}
+  \]</div>
+</div>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>温度极限</b>：\(T \to 0^+\) 退化为确定性 <b>Greedy Decoding</b>（最大 logit 概率 \(\to 1\)）；\(T \to \infty\) 退化为<b>均匀分布</b> \(1/V\)。<br>
+  2. <b>Top-\(p\) 核采样边界铁律</b>：必须按概率降序累加，取使累积概率<b>首次 \(\ge p\)</b> 的最小集合（哪怕前 2 词已有 \(0.8087\) 距离 \(0.85\) 很近，也必须纳入第 3 词！），再对保留词重归一化。<br>
+  3. <b>困惑度秒算技巧</b>：当概率都是 \(2\) 的负幂次时，用几何平均倒数形式 \((\prod p_t^{-1})^{1/N}\) 一步心算即可得出精确值！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 4(a) [3 marks]</span>
+  At generation step \(t\), an autoregressive language model with a 5-token vocabulary \(\{w_1, w_2, w_3, w_4, w_5\}\) outputs the raw pre-softmax logit vector \(\mathbf{z} = [\,3.0,\;\; 2.0,\;\; 1.5,\;\; 0.5,\;\; -1.0\,]\).<br>
+  <b>Temperature Scaling &amp; Softmax:</b> Write the temperature-scaled softmax equation \(p_T(w_i)\). Compute the complete 5-token probability distribution at both standard temperature \(T = 1.0\) and sharper temperature \(T = 0.5\). State the exact limiting behavior of \(p_T\) as \(T \to 0^+\) and as \(T \to \infty\).
+</div>
+<div class="idea"><span class="il">思路</span>先算 \(T=1.0\) 下的 \(e^{3}, e^{2}, e^{1.5}, e^{0.5}, e^{-1}\) 求和归一化，再将全部 logit 乘 2（即除以 \(T=0.5\)）重算 Softmax，观察分布如何急剧向 \(w_1\) 集中。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>Temperature-scaled Softmax:</b> \(p_T(w_i) = \dfrac{\exp(z_i / T)}{\sum_{j=1}^{5} \exp(z_j / T)}\).</p>
+    <ul>
+      <li><b>At \(T = 1.0\):</b> Exponentials are \([e^3, e^2, e^{1.5}, e^{0.5}, e^{-1}] \approx [20.0855,\; 7.3891,\; 4.4817,\; 1.6487,\; 0.3679]\), sum \(Z_1 \approx 33.9729\):
+        \[
+          p_{1.0} \approx \mathbf{[\,0.5912,\;\; 0.2175,\;\; 0.1319,\;\; 0.0485,\;\; 0.0108\,]}.
+        \]
+      </li>
+      <li><b>At \(T = 0.5\)</b> (scaled logits \(\mathbf{z}/0.5 = [6.0,\; 4.0,\; 3.0,\; 1.0,\; -2.0]\)): Exponentials are \([403.4288,\; 54.5982,\; 20.0855,\; 2.7183,\; 0.1353]\), sum \(Z_{0.5} \approx 480.9661\):
+        \[
+          p_{0.5} \approx \mathbf{[\,0.8388,\;\; 0.1135,\;\; 0.0418,\;\; 0.0057,\;\; 0.0003\,]}.
+        \]
+      </li>
+      <li><b>Limiting behavior:</b>
+        <ul>
+          <li>As \(T \to 0^+\): \(p_T\) concentrates all probability mass on \(\arg\max_i z_i\) (one-hot on \(w_1\)), recovering deterministic <b>greedy decoding</b>.</li>
+          <li>As \(T \to \infty\): \(z_i / T \to 0\) for all \(i\), so \(p_T(w_i) \to 1/V = 0.20\) (the <b>uniform distribution</b>, maximum entropy).</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 4(b) [3 marks]</span>
+  <b>Top-\(k\) vs. Top-\(p\) (Nucleus) Sampling Trace:</b>
+  (i) Starting from your \(T = 1.0\) distribution in part (a), apply <b>Top-\(k\) sampling with \(k = 2\)</b>: list the retained tokens and compute their exact renormalized sampling probabilities.
+  (ii) Starting from your \(T = 1.0\) distribution in part (a), apply <b>Top-\(p\) (Nucleus) sampling with \(p = 0.85\)</b>: show the running cumulative probabilities, identify the exact retained nucleus set, and compute the renormalized probabilities.
+  (iii) Repeat <b>Top-\(p\) (\(p = 0.85\))</b> using your \(T = 0.5\) distribution from part (a). Explain why Top-\(p\) dynamically outperforms fixed Top-\(k\) across high-entropy vs. low-entropy contexts.
+</div>
+<div class="idea"><span class="il">思路</span>\(T=1.0\) 时前 2 词累积 \(0.8087 &lt; 0.85\) 必须留 3 词；而 \(T=0.5\) 分布变尖后前 2 词累积已达 \(0.9523 \ge 0.85\) 自动收缩成 2 词——完美演示核采样的自适应能力！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Top-\(k\) (\(k = 2,\; T = 1.0\)):</b> Retain \(\{w_1, w_2\}\) with sum \(0.5912 + 0.2175 = 0.8087\). Renormalizing (equivalently \(\operatorname{softmax}([3.0, 2.0]) = [e/(e+1),\; 1/(e+1)]\)):
+        \[
+          \tilde{p}(w_1) = \frac{0.5912}{0.8087} \approx \mathbf{0.7311}, \qquad \tilde{p}(w_2) = \frac{0.2175}{0.8087} \approx \mathbf{0.2689}.
+        \]
+      </li>
+      <li><b>(ii) Top-\(p\) (\(p = 0.85,\; T = 1.0\)):</b> Running cumulative sums:
+        \(w_1: 0.5912\); \(w_1+w_2: 0.8087 &lt; 0.85\); \(w_1+w_2+w_3: 0.9406 \ge 0.85\).
+        Thus the smallest nucleus reaching \(0.85\) is <b>\(\{w_1, w_2, w_3\}\)</b> (3 tokens). Renormalizing by \(0.9406\):
+        \[
+          \tilde{p}(w_1) \approx \mathbf{0.6285}, \qquad \tilde{p}(w_2) \approx \mathbf{0.2312}, \qquad \tilde{p}(w_3) \approx \mathbf{0.1402}.
+        \]
+      </li>
+      <li><b>(iii) Top-\(p\) (\(p = 0.85,\; T = 0.5\)):</b> Running cumulative sums:
+        \(w_1: 0.8388 &lt; 0.85\); \(w_1+w_2: 0.9523 \ge 0.85\).
+        The nucleus shrinks automatically to <b>\(\{w_1, w_2\}\)</b> (2 tokens). Renormalizing by \(0.9523\) (equivalently \(\operatorname{softmax}([6,4])\)):
+        \[
+          \tilde{p}(w_1) \approx \mathbf{0.8808}, \qquad \tilde{p}(w_2) \approx \mathbf{0.1192}.
+        \]
+        <b>Why Top-\(p\) beats fixed Top-\(k\):</b> Fixed \(k\) includes low-probability nonsense when the distribution is sharp (low entropy, e.g., after "San ...") and cuts off valid continuations when the distribution is flat (high entropy, e.g., starting a story). Top-\(p\) dynamically adjusts candidate set size to match distribution entropy.
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 4(c) [2 marks]</span>
+  <b>Beam Search vs. Stochastic Sampling:</b> Explain how <b>Beam Search</b> with beam width \(B\) selects candidate sequences using cumulative log-probabilities, why <b>length normalization</b> is typically applied, one task where Beam Search excels, and why Beam Search is generally avoided for open-ended chat or creative writing.
+</div>
+<div class="idea"><span class="il">思路</span>束搜索按累计对数概率保留前 \(B\) 条路径；因 \(\ln p \le 0\) 导致长句天然吃亏故要除以 \(L^\alpha\)；适合翻译/摘要但开放对话易退化重复。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>Mechanism:</b> At each decoding step \(t\), Beam Search expands all \(B\) active hypotheses across the vocabulary \(V\) (forming \(BV\) candidates), scores each by cumulative log-probability \(\sum_{i=1}^{t} \ln p(x_i \mid x_{&lt;i})\), and retains only the top \(B\) partial sequences.</li>
+      <li><b>Length normalization:</b> Because every token contributes a negative term \(\ln p \le 0\), raw cumulative scores strictly penalize longer sequences and bias selection toward premature <code>&lt;EOS&gt;</code> termination; dividing by \(L^\alpha\) (e.g., \(\alpha \in [0.6, 1.0]\)) compares different lengths fairly.</li>
+      <li><b>Where it excels vs. fails:</b> Beam Search excels on constrained, high-precision sequence-to-sequence tasks such as <b>machine translation</b> or <b>ASR/summarization</b>, where one faithful high-likelihood output is desired. In open-ended chat or creative writing, maximizing mode likelihood causes dull, generic, and <b>repetitive degenerate loops</b> (high probability but low human-like entropy), making stochastic Top-\(p\)/temperature sampling strongly preferred.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 4(d) [2 marks]</span>
+  <b>Perplexity (PPL) Evaluation:</b> Write the formula for sequence perplexity \(\mathrm{PPL}\) in terms of conditional token probabilities \(p(x_t \mid x_{&lt;t})\). On a 4-token held-out sentence \((x_1, x_2, x_3, x_4)\), two language models assign ground-truth token probabilities Model A: \((0.50,\; 0.50,\; 0.25,\; 0.25)\) and Model B: \((0.25,\; 0.25,\; 0.25,\; 0.25)\). Compute the exact perplexity of both Model A and Model B, identify which model achieves the better fit, and state the intuitive interpretation of perplexity as an effective branching factor.
+</div>
+<div class="idea"><span class="il">思路</span>Model A 乘积 \(2^{-6}\Rightarrow \mathrm{PPL}=2^{6/4}=2\sqrt{2}\approx 2.8284\)，Model B 恒为 \(1/4\Rightarrow \mathrm{PPL}=4\)，困惑度越低越好！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    \[
+      \mathrm{PPL} = \exp\!\left(-\frac{1}{N}\sum_{t=1}^{N}\ln p(x_t \mid x_{&lt;t})\right).
+    \]
+    <ul>
+      <li><b>Model A:</b> \(\prod_{t=1}^4 p(x_t \mid x_{&lt;t}) = \frac{1}{2}\cdot\frac{1}{2}\cdot\frac{1}{4}\cdot\frac{1}{4} = 2^{-6} \implies -\frac{1}{4}\ln(2^{-6}) = \frac{3}{2}\ln 2 \implies \mathrm{PPL}_A = 2^{3/2} = 2\sqrt{2} \approx \mathbf{2.8284}\).</li>
+      <li><b>Model B:</b> \(\prod_{t=1}^4 p(x_t \mid x_{&lt;t}) = (2^{-2})^4 = 2^{-8} \implies \mathrm{PPL}_B = 2^{8/4} = \mathbf{4.0000}\).</li>
+      <li><b>Comparison &amp; Interpretation:</b> <b>Model A fits better</b> because lower perplexity means higher average probability assigned to true tokens. Intuitively, perplexity is the <b>effective average branching factor</b>—a perplexity of \(4\) means the model is as uncertain at each token as choosing uniformly among \(4\) equally likely words.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 5                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 预训练、LoRA / QLoRA 与稀疏混合专家（MoE） <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">LoRA &amp; Zero-Latency Merge</span>
+  <span class="tag">QLoRA (NF4 / DQ / Paged)</span>
+  <span class="tag">Sparse MoE Top-2 Routing</span>
+  <span class="tag">Load-Balancing Loss</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    h = W_0 x + \frac{\alpha}{r} B A x,\qquad P_{\text{LoRA}} = r(d_{\text{in}} + d_{\text{out}}),\qquad
+    y_{\text{MoE}} = \sum_{e \in \mathcal{T}_k(x)} g_e(x) F_e(x),\qquad \mathcal{L}_{\text{aux}} = \alpha E \sum_{e=1}^{E} f_e P_e
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 205" width="720" height="205" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs>
+      <marker id="m5k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+      <marker id="m5b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+      <marker id="m5g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="205" fill="#fff"/>
+    <!-- Left: LoRA -->
+    <rect x="12" y="10" width="332" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="178" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">LoRA: Frozen W₀ + Low-Rank ΔW = BA</text>
+    <rect x="136" y="156" width="84" height="26" rx="4" fill="#fff" stroke="#475569"/><text x="178" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2430">Input x (D)</text>
+    <rect x="30" y="88" width="112" height="44" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="86" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Frozen W₀</text>
+    <text x="86" y="122" text-anchor="middle" font-size="9.5" fill="#475569">4096×4096 (16.78M)</text>
+    <rect x="208" y="114" width="116" height="26" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.4"/><text x="266" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">A ~ N(0,σ²) (r×D)</text>
+    <rect x="208" y="72" width="116" height="26" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.4"/><text x="266" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">B = 0 init (D×r)</text>
+    <circle cx="178" cy="52" r="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="178" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#0f7a4a">+</text>
+    <text x="268" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">Merge: W₀ + (α/r)BA</text>
+    <polyline points="154,156 86,156 86,134" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m5b)"/>
+    <polyline points="202,156 266,156 266,142" fill="none" stroke="#b45309" stroke-width="1.5" marker-end="url(#m5k)"/>
+    <line x1="266" y1="114" x2="266" y2="100" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m5g)"/>
+    <polyline points="86,88 86,52 164,52" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m5b)"/>
+    <polyline points="266,72 266,52 192,52" fill="none" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m5g)"/>
+    <!-- Right: Sparse MoE -->
+    <rect x="360" y="10" width="348" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="534" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Sparse MoE Layer (Top-2 of E Experts)</text>
+    <rect x="376" y="92" width="58" height="28" rx="4" fill="#fff" stroke="#475569"/><text x="405" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2430">Token x</text>
+    <rect x="454" y="84" width="66" height="44" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/>
+    <text x="487" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Router</text>
+    <text x="487" y="118" text-anchor="middle" font-size="9.5" fill="#78350f">Top-2 W_g</text>
+    <rect x="548" y="44" width="64" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="580" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">FFN 1 ✓</text>
+    <rect x="548" y="76" width="64" height="24" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="580" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">FFN 2 ✓</text>
+    <rect x="548" y="108" width="64" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3,2"/><text x="580" y="124" text-anchor="middle" font-size="10" fill="#64748b">FFN 3 (off)</text>
+    <rect x="548" y="140" width="64" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3,2"/><text x="580" y="156" text-anchor="middle" font-size="10" fill="#64748b">FFN 4 (off)</text>
+    <rect x="636" y="84" width="58" height="44" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="665" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Σ g_e F_e</text>
+    <text x="665" y="118" text-anchor="middle" font-size="9.5" fill="#334155">y_MoE</text>
+    <line x1="434" y1="106" x2="452" y2="106" stroke="#475569" stroke-width="1.5" marker-end="url(#m5k)"/>
+    <line x1="520" y1="96" x2="546" y2="58" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m5g)"/>
+    <line x1="520" y1="102" x2="546" y2="88" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m5g)"/>
+    <line x1="612" y1="56" x2="634" y2="96" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m5g)"/>
+    <line x1="612" y1="88" x2="634" y2="104" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m5g)"/>
+    <text x="534" y="184" text-anchor="middle" font-size="10.2" fill="#475569">Low FLOPs (active k=2) · High VRAM (all E experts loaded)</text>
+  </svg>
+  <figcaption>图 4：LoRA 低秩微调与推理零延迟合并（左）及稀疏 MoE Top-2 路由（右）。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>LoRA 零延迟合并</b>：\(W_0 x + \frac{\alpha}{r}BAx = (W_0 + \frac{\alpha}{r}BA)x = W_{\text{merged}} x\)，矩阵加法离线完成，推理维度与计算量 100% 不变。<br>
+  2. <b>QLoRA 三大法宝</b>：<b>NF4</b>（针对正态分布权重的 4-bit 信息论最优量化）、<b>Double Quantization</b>（对量化常数本身二次量化）、<b>Paged Optimizers</b>（借 CUDA 统一内存把优化器状态换出至 CPU RAM 防 OOM）。<br>
+  3. <b>MoE 部署大坑</b>：每 token 只算 \(k=2\) 个专家大幅降低 FLOPs，但<b>所有 \(E\) 个专家都必须常驻 GPU 显存</b>（省算力不省显存！）。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 5(a) [4 marks]</span>
+  <b>LoRA &amp; QLoRA Parameter, Latency and Memory Math:</b> Consider a 7B-parameter Transformer with \(L = 32\) layers and model dimension \(D = 4096\). We freeze all pretrained weights \(W_0\) and apply <b>Low-Rank Adaptation (LoRA)</b> of rank \(r = 16\) to all four attention projections (\(W_Q, W_K, W_V, W_O\), each of shape \(4096 \times 4096\)) in every layer.
+  (i) Compute the number of trainable LoRA parameters per adapted matrix, per layer, and across all \(32\) layers (\(128\) adapted matrices total), together with the compression ratio and trainable percentage relative to full fine-tuning of those \(128\) matrices.
+  (ii) Explain why LoRA initializes \(A\) with random Gaussian entries and \(B = \mathbf{0}\), and prove algebraically why merging \(W_{\text{merged}} = W_0 + \frac{\alpha}{r}BA\) after training adds <b>zero inference latency</b>.
+  (iii) Compare the raw weight storage size (in GB, \(1\;\text{GB} = 10^9\;\text{bytes}\)) of a \(7\times 10^9\)-parameter base model in FP16 (\(2\;\text{bytes}\)) vs. 4-bit NormalFloat (<b>NF4</b>, \(0.5\;\text{bytes}\)), and briefly state the three key innovations of <b>QLoRA</b> (NF4, Double Quantization, Paged Optimizers).
+</div>
+<div class="idea"><span class="il">思路</span>单矩阵 \(16(4096+4096) = 131{,}072\)，全量 \(4096^2 = 16{,}777{,}216\)，精确缩减 <b>128 倍（0.78125%）</b>；128 个矩阵合计正好 \(16{,}777{,}216\)（约 16.78M）。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) LoRA Parameter Counts (\(D=4096,\; r=16\)):</b>
+        <ul>
+          <li><b>Per matrix:</b> \(r(D + D) = 16 \times 8192 = \mathbf{131{,}072}\) vs. full \(4096^2 = 16{,}777{,}216\).</li>
+          <li><b>Per layer (4 matrices):</b> \(4 \times 131{,}072 = \mathbf{524{,}288}\) vs. full \(67{,}108{,}864\).</li>
+          <li><b>All 32 layers (128 matrices):</b> \(128 \times 131{,}072 = \mathbf{16{,}777{,}216}\) (\(\approx 16.78\text{ M}\)) vs. full \(128 \times 16{,}777{,}216 = \mathbf{2{,}147{,}483{,}648}\) (\(\approx 2.15\text{ B}\)).</li>
+          <li><b>Compression ratio &amp; percentage:</b> \(16{,}777{,}216 / 131{,}072 = \mathbf{128\times}\) reduction; trainable share \(= 1/128 = \mathbf{0.78125\%}\) (\(\approx 0.7813\%\)).</li>
+        </ul>
+      </li>
+      <li><b>(ii) Initialization &amp; Zero-Latency Merging Proof:</b> Setting \(B = \mathbf{0}\) with Gaussian \(A\) ensures \(\Delta W = BA = \mathbf{0}\) at step \(0\), so training starts smoothly from the exact pretrained model without corrupting features, while non-zero \(A\) ensures \(\frac{\partial \mathcal{L}}{\partial B}\) is immediately non-zero (breaking symmetry). By linearity of matrix multiplication:
+        \[
+          h = W_0 x + \frac{\alpha}{r} B A x = \left(W_0 + \frac{\alpha}{r} B A\right) x = W_{\text{merged}} x.
+        \]
+        Since \(W_{\text{merged}} \in \mathbb{R}^{D \times D}\) is precomputed offline with the exact same shape as \(W_0\), inference executes one identical GEMM with <b>zero extra FLOPs or latency</b>.
+      </li>
+      <li><b>(iii) FP16 vs. NF4 Storage &amp; QLoRA Innovations:</b>
+        <ul>
+          <li><b>7B raw weight storage:</b> FP16 \(= 7\times 10^9 \times 2 = \mathbf{14.0\;\text{GB}}\) (\(13.04\;\text{GiB}\)); 4-bit NF4 \(= 7\times 10^9 \times 0.5 = \mathbf{3.5\;\text{GB}}\) (\(3.26\;\text{GiB}\)), an exact <b>\(4\times\) reduction</b>.</li>
+          <li><b>Three QLoRA innovations:</b> (1) <b>4-bit NormalFloat (NF4)</b>—information-theoretically optimal quantile quantization for zero-centered Gaussian pretrained weights (dequantized on the fly to BF16 during forward/backward); (2) <b>Double Quantization</b>—quantizes the quantization scaling constants themselves to save \(\sim 0.37\) bits/param; (3) <b>Paged Optimizers</b>—uses NVIDIA Unified Memory to page Adam optimizer states to CPU RAM during gradient-checkpointing memory spikes, preventing OOM crashes.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 5(b) [4 marks]</span>
+  <b>Sparse Mixture of Experts (MoE) Scaling &amp; Top-2 Routing:</b> A 32-layer Sparse MoE Transformer replaces each layer's dense FFN with \(E = 8\) parallel SwiGLU expert FFNs and routes every token to the top \(k = 2\) experts. Each single expert FFN consists of three weight matrices of shape \(4000 \times 12500\) (no biases), and all non-FFN shared parameters (embeddings, attention, norms, output head) total \(2.0\;\text{B}\).
+  (i) Compute the parameter count of one expert FFN, the model's <b>total parameter count</b>, its <b>active parameter count per token</b>, and the active fraction (\(\%\)). Explain the critical deployment trade-off between FLOPs and GPU VRAM in Sparse MoE models.
+  (ii) In a smaller 4-expert MoE layer (\(E = 4, k = 2\)), a token produces router logits \(W_g x = [2.0,\; 1.0,\; 0.5,\; -1.0]\). The top-2 experts output \(F_1(x) = [4.0,\; 2.0]^\top\) and \(F_2(x) = [0.0,\; 6.0]^\top\). Compute the normalized Top-2 gating weights \(g_1, g_2\) and the routed output \(y_{\text{MoE}} = g_1 F_1(x) + g_2 F_2(x)\).
+</div>
+<div class="idea"><span class="il">思路</span>单专家 \(3\times 4000\times 12500 = 150\text{M}\)；总参数 \(2.0 + 32\times 8\times 0.15 = 40.4\text{B}\)，激活仅 \(2.0 + 32\times 2\times 0.15 = 11.6\text{B}\)（28.71%）；Top-2 对 \([2.0, 1.0]\) 做 Softmax 得 \([0.7311, 0.2689]\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Sparse MoE Parameter Counts &amp; Deployment Trade-off:</b>
+        <ul>
+          <li><b>One expert FFN:</b> \(3 \times 4000 \times 12{,}500 = \mathbf{150{,}000{,}000} = \mathbf{0.15\;\text{B}}\) parameters.</li>
+          <li><b>Total parameters:</b> \(2.0 + 32 \times 8 \times 0.15 = 2.0 + 38.4 = \mathbf{40.4\;\text{B}}\).</li>
+          <li><b>Active parameters per token (\(k = 2\)):</b> \(2.0 + 32 \times 2 \times 0.15 = 2.0 + 9.6 = \mathbf{11.6\;\text{B}}\).</li>
+          <li><b>Active fraction:</b> \(11.6 / 40.4 \approx \mathbf{28.71\%}\).</li>
+          <li><b>FLOPs vs. VRAM trade-off:</b> Per-token compute FLOPs match an \(11.6\text{ B}\) dense model (fast decoding and cheap training), but <b>all \(40.4\text{ B}\) total parameters must reside in GPU VRAM</b> (\(\sim 80.8\text{ GB}\) in FP16) because different tokens in a batch can route to any of the \(8\) experts—requiring multi-GPU memory capacity and expert-parallel communication.</li>
+        </ul>
+      </li>
+      <li><b>(ii) Top-2 Router Calculation:</b> The top-2 logits are Expert 1 (\(2.0\)) and Expert 2 (\(1.0\)). Applying Softmax over the retained pair:
+        \[
+          g_1 = \frac{e^2}{e^2 + e^1} = \frac{e}{e+1} \approx \mathbf{0.7311}, \qquad
+          g_2 = \frac{e^1}{e^2 + e^1} = \frac{1}{e+1} \approx \mathbf{0.2689}.
+        \]
+        \[
+          y_{\text{MoE}} = 0.731059\begin{bmatrix} 4.0 \\ 2.0 \end{bmatrix} + 0.268941\begin{bmatrix} 0.0 \\ 6.0 \end{bmatrix}
+          = \begin{bmatrix} 2.9242 \\ 1.4621 + 1.6136 \end{bmatrix} \approx \mathbf{\begin{bmatrix} 2.9242 \\ 3.0758 \end{bmatrix}}.
+        \]
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 5(c) [2 marks]</span>
+  <b>Routing Collapse &amp; Auxiliary Load-Balancing Loss:</b> Explain what causes <b>routing collapse</b> in an unregularized Sparse MoE layer. Using the auxiliary load-balancing loss \(\mathcal{L}_{\text{aux}} = \alpha\, E \sum_{e=1}^{E} f_e\, P_e\) with \(\alpha = 0.01\) and \(E = 4\), evaluate \(\mathcal{L}_{\text{aux}}\) under (1) perfectly uniform routing (\(f_e = P_e = 0.25\) for all \(e\)) and (2) complete collapse onto expert 1 (\(f_1 = P_1 = 1\), all others \(0\)), verifying how \(\mathcal{L}_{\text{aux}}\) penalizes imbalance.
+</div>
+<div class="idea"><span class="il">思路</span>均匀路由损失为 \(\alpha = 0.01\)，完全坍塌损失为 \(E\alpha = 0.04\)（放大 \(E=4\) 倍），从而迫使路由器均衡派发 token。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>Cause of routing collapse:</b> Self-reinforcing ("rich-get-richer") feedback during training—whichever 1–2 experts initially win slightly more tokens receive more gradient updates, improve faster, earn even higher router scores, and eventually monopolize all tokens, starving the other experts (wasting total capacity and creating severe GPU load bottlenecks).</li>
+      <li><b>Auxiliary loss evaluation (\(\alpha = 0.01,\; E = 4\)):</b>
+        <ul>
+          <li><b>(1) Uniform routing (\(f_e = P_e = 0.25\)):</b> \(\mathcal{L}_{\text{aux}} = 0.01 \times 4 \times \big(4 \times 0.25^2\big) = 0.04 \times 0.25 = \mathbf{0.0100}\) (global minimum \(=\alpha\)).</li>
+          <li><b>(2) Complete collapse (\(f_1 = P_1 = 1\)):</b> \(\mathcal{L}_{\text{aux}} = 0.01 \times 4 \times (1 \cdot 1 + 0 + 0 + 0) = \mathbf{0.0400}\) (\(E = 4\times\) larger penalty, driving gradients to balance router probabilities \(P_e\) across all experts).</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 6                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> RAG 架构、提示工程、幻觉抑制与智能体 AI（ReAct） <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Hybrid RAG &amp; Re-ranking</span>
+  <span class="tag">Zero/Few-shot / CoT</span>
+  <span class="tag">Hallucination Mitigation</span>
+  <span class="tag">ReAct &amp; Tool Calling</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<figure>
+  <svg viewBox="0 0 720 220" width="720" height="220" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs>
+      <marker id="m6k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+      <marker id="m6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+      <marker id="m6g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="220" fill="#fff"/>
+    <!-- Left: Hybrid RAG -->
+    <rect x="12" y="10" width="346" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="185" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Production Hybrid RAG Pipeline</text>
+    <rect x="24" y="42" width="96" height="32" rx="4" fill="#fff" stroke="#475569"/><text x="72" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#1c2430">50k Clinical PDFs</text><text x="72" y="69" text-anchor="middle" font-size="9" fill="#475569">Chunk + Overlap</text>
+    <rect x="138" y="42" width="96" height="32" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="186" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Embed + BM25</text><text x="186" y="69" text-anchor="middle" font-size="9" fill="#334155">Dense + Lexical</text>
+    <rect x="252" y="42" width="94" height="32" rx="4" fill="#fff6e0" stroke="#b45309"/><text x="299" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Hybrid Index</text><text x="299" y="69" text-anchor="middle" font-size="9" fill="#78350f">Vector DB + Meta</text>
+    <line x1="120" y1="58" x2="136" y2="58" stroke="#475569" stroke-width="1.4" marker-end="url(#m6k)"/>
+    <line x1="234" y1="58" x2="250" y2="58" stroke="#475569" stroke-width="1.4" marker-end="url(#m6k)"/>
+    <line x1="24" y1="86" x2="346" y2="86" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+    <text x="185" y="100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Offline Indexing ↑  /  Online Retrieval ↓</text>
+    <rect x="24" y="110" width="84" height="34" rx="4" fill="#fff" stroke="#475569"/><text x="66" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#1c2430">User Query</text><text x="66" y="138" text-anchor="middle" font-size="9" fill="#475569">Embed + RRF</text>
+    <rect x="128" y="110" width="102" height="34" rx="4" fill="#fff6e0" stroke="#b45309"/><text x="179" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Cross-Encoder</text><text x="179" y="138" text-anchor="middle" font-size="9" fill="#78350f">Re-rank Top-k</text>
+    <rect x="250" y="110" width="96" height="34" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.5"/><text x="298" y="125" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">LLM + Citations</text><text x="298" y="138" text-anchor="middle" font-size="9" fill="#166534">Grounded JSON</text>
+    <line x1="108" y1="127" x2="126" y2="127" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m6b)"/>
+    <line x1="230" y1="127" x2="248" y2="127" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m6g)"/>
+    <polyline points="299,74 299,98 179,98 179,108" fill="none" stroke="#b45309" stroke-width="1.3" marker-end="url(#m6k)"/>
+    <rect x="24" y="160" width="322" height="38" rx="5" fill="#fff" stroke="#cbd5e1"/>
+    <text x="185" y="176" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1c2430">RAG = Fresh Facts &amp; Citations  |  LoRA = Schema &amp; Style</text>
+    <text x="185" y="191" text-anchor="middle" font-size="9.5" fill="#475569">Combine both for weekly clinical PDFs + rigid hospital JSON</text>
+    <!-- Right: ReAct Loop -->
+    <rect x="372" y="10" width="336" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="540" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Agentic AI: ReAct Loop &amp; Tool Sandboxing</text>
+    <rect x="444" y="44" width="192" height="34" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/><text x="540" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">1. Thought (CoT Planner)</text><text x="540" y="72" text-anchor="middle" font-size="9.5" fill="#334155">Decide missing biomarker / rule</text>
+    <rect x="444" y="96" width="192" height="34" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="540" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">2. Action (Tool Call JSON)</text><text x="540" y="124" text-anchor="middle" font-size="9.5" fill="#78350f">Read-only SQL · RAG · Calculator</text>
+    <rect x="386" y="150" width="132" height="44" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.5"/><text x="452" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">3. Observation</text><text x="452" y="183" text-anchor="middle" font-size="9.5" fill="#166534">Grounded DB / PDF</text>
+    <rect x="556" y="150" width="136" height="44" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/><text x="624" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">Final Answer</text><text x="624" y="183" text-anchor="middle" font-size="9.5" fill="#166534">Dose + Citations + HITL</text>
+    <line x1="540" y1="78" x2="540" y2="94" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m6b)"/>
+    <line x1="504" y1="130" x2="466" y2="148" stroke="#475569" stroke-width="1.5" marker-end="url(#m6k)"/>
+    <line x1="576" y1="130" x2="614" y2="148" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m6g)"/>
+    <polyline points="424,150 424,61 442,61" fill="none" stroke="#0f7a4a" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#m6g)"/>
+    <text x="404" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f7a4a">loop</text>
+  </svg>
+  <figcaption>图 5：生产级混合 RAG（离线索引 + 在线重排）与 ReAct 医疗工具调用智能体闭环。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>企业级场景选型口诀</b>：<b>动态实时知识 + 可核查引用 → RAG</b>；<b>固定结构 Schema + 专有临床语风 → LoRA 微调</b>；<b>活库查询 + 精确算术 → ReAct 工具调用</b>。三者互补而非互斥！<br>
+  2. <b>朴素 RAG 三大翻车点</b>：① 切块切断表格/上下文（用滑动重叠 + 语义/父子分块解决）；② 稠密向量漏检精确专有名词/药名（用 <b>BM25 + Dense 混合检索 + RRF 融合</b>解决）；③ 检索噪音与“中间遗忘”（用 <b>Cross-Encoder 重排</b>取精简 Top-5 并置首尾）。<br>
+  3. <b>临床 Agent 安全底线</b>：只读参数化 SQL 防注入、沙箱限流 + 最大步数上限、<b>Human-in-the-Loop（医师审核确认）</b>。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 6 题干</span>
+  <b>System Scenario:</b> A university teaching hospital is building an AI Clinical Research &amp; Decision-Support Assistant with three strict operational requirements:<br>
+  1. Answer clinicians' questions over <b>50,000 clinical-guideline and clinical-trial PDFs</b> that are updated every week, with mandatory verbatim document and page citations.<br>
+  2. Query a live <b>PostgreSQL lab-results database</b> to retrieve a patient's latest biomarkers and compute exact renal-adjusted drug dosages.<br>
+  3. Output structured clinical summaries adhering to a rigid proprietary hospital JSON schema and formal medical phrasing.
+</div>
+
+<div class="q"><span class="ql">Problem 6(a) [3 marks]</span>
+  <b>End-to-End RAG Architecture &amp; Failure Modes:</b> Design the complete <b>Retrieval-Augmented Generation (RAG)</b> pipeline covering both the <em>Offline Indexing</em> stage (document parsing, chunking with overlap, embedding, vector/hybrid index) and the <em>Online Retrieval &amp; Generation</em> stage (query embedding, hybrid dense + BM25 search, cross-encoder re-ranking, grounded prompt with citations). Identify <b>three distinct failure modes</b> of naive RAG and give a concrete engineering mitigation for each.
+</div>
+<div class="idea"><span class="il">思路</span>严格按 Offline（解析→分块重叠+元数据→双路索引）和 Online（查询改写→混合检索→Cross-Encoder 重排→带引用提示生成）两阶段作答，再精准给 3 个失效+对策。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>1. End-to-End Hybrid RAG Architecture:</b></p>
+    <ul>
+      <li><b>Offline Indexing Stage:</b> (i) <em>Layout-aware PDF parsing</em> extracting text, tables, document IDs, publication dates, and exact page numbers as metadata; (ii) <em>Semantic/recursive chunking with overlap</em> (e.g., 400–600 tokens with 15–20% overlap, keeping dosing tables intact); (iii) <em>Dual indexing</em>: encode each chunk with a domain-adapted dense embedding model into an ANN vector index (e.g., HNSW) AND build a sparse lexical inverted index (<b>BM25</b>) for exact drug/code matches; (iv) incremental weekly re-indexing keyed by document hash so updates take effect without retraining the LLM.</li>
+      <li><b>Online Retrieval &amp; Generation Stage:</b> (i) Embed the clinician's query and run <b>hybrid retrieval</b> (Dense vector search + BM25), fusing top-50 candidates via Reciprocal Rank Fusion (RRF); (ii) Pass candidates through a <b>Cross-Encoder re-ranker</b> to score full query–chunk interactions and keep the top 5–8 highest-relevance passages; (iii) Construct a grounded prompt injecting retrieved chunks tagged with <code>[DocID, Page]</code> plus an explicit abstention instruction ("if evidence is missing, state insufficient evidence"); (iv) Generate the cited response and verify citations post-hoc.</li>
+    </ul>
+    <p><b>2. Three Naive RAG Failure Modes &amp; Mitigations:</b></p>
+    <ol>
+      <li><b>Chunk-boundary fragmentation</b> (splitting a dosing table or contraindication sentence across chunks): <em>Mitigation</em> — use structure-aware/parent–child chunking with sliding overlap so retrieval matches small child chunks while feeding the surrounding parent section.</li>
+      <li><b>Lexical mismatch on exact clinical codes/drug names</b> (dense embeddings blur rare tokens like ICD-10 codes or "Vancomycin 15 mg/kg"): <em>Mitigation</em> — combine dense retrieval with BM25 lexical search via RRF and domain-tuned embeddings.</li>
+      <li><b>Irrelevant context noise &amp; "Lost in the Middle"</b> (stuffing top-30 noisy chunks causes the LLM to ignore middle facts or hallucinate): <em>Mitigation</em> — filter with a Cross-Encoder re-ranker to keep only top-5 crisp passages, enforce metadata/date filters, and place top evidence at the start/end of the context.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 6(b) [3 marks]</span>
+  <b>Prompt Engineering &amp; Hybrid Adaptation Strategy:</b>
+  (i) Contrast <b>Zero-shot</b>, <b>Few-shot (in-context learning)</b>, <b>Chain-of-Thought (CoT)</b>, and <b>Self-Consistency CoT</b> prompting, explaining why CoT improves multi-step reasoning without modifying weights.
+  (ii) Recommend how this hospital should combine <b>RAG</b> and <b>LoRA Fine-Tuning</b> across Requirements 1 and 3 above, justifying why neither technique alone is optimal for both requirements.
+</div>
+<div class="idea"><span class="il">思路</span>四类提示工程按“无示例→少量示例→显式草稿纸→多路径多数表决”递进；混合方案：Req 1 靠 RAG（周更知识+引文），Req 3 靠 LoRA（稳定输出私有 JSON 格式与临床措辞）。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Prompting Paradigm Comparison:</b>
+        <ul>
+          <li><b>Zero-shot:</b> Provides only the task instruction with no examples; fast and cheap, but brittle on complex rules or custom formatting.</li>
+          <li><b>Few-shot (In-Context Learning):</b> Prepends \(k\) input–output examples into the prompt so the frozen model infers the task pattern on the fly with zero weight updates.</li>
+          <li><b>Chain-of-Thought (CoT):</b> Prompts or demonstrates generating explicit intermediate reasoning steps before emitting the final answer. Because an autoregressive Transformer spends fixed compute per generated token, CoT turns output tokens into <em>external working memory</em>, decomposing multi-step arithmetic/clinical logic into simpler single-hop subproblems without changing weights.</li>
+          <li><b>Self-Consistency CoT:</b> Samples \(m\) diverse CoT reasoning paths (using \(T &gt; 0\)) and takes the <b>majority vote</b> over their final answers, cancelling random single-path reasoning slips.</li>
+        </ul>
+      </li>
+      <li><b>(ii) Combining RAG + LoRA Fine-Tuning:</b> Use a <b>hybrid RAG + LoRA architecture</b>:
+        <ul>
+          <li><b>Requirement 1 (50k weekly-updated PDFs + verbatim page citations) → RAG:</b> Re-indexing updated PDFs is instantaneous and cheap, whereas fine-tuning freezes stale guidelines into weights, requires weekly retraining, and cannot guarantee faithful verbatim page citations.</li>
+          <li><b>Requirement 3 (rigid proprietary JSON schema + formal medical phrasing) → LoRA Fine-Tuning:</b> Internalizing exact structural schemas, clinical terminology, and citation formatting into low-rank adapters is far more reliable and token-efficient than stuffing verbose schema examples into every RAG prompt (especially paired with constrained JSON decoding).</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 6(c) [2 marks]</span>
+  <b>Hallucination Root Causes &amp; Mitigation:</b> Explain <b>two fundamental causes</b> of factual hallucination in autoregressive LLMs (relating to pre-training objective, decoding, or knowledge cutoffs), and list <b>four complementary mitigation strategies</b> spanning retrieval, decoding hyperparameters, prompting/verification, and post-training alignment.
+</div>
+<div class="idea"><span class="il">思路</span>根因抓住“下一词似然不区分真伪 + 知识截止/长尾压缩失真”；四路对策精准对应 RAG 锚定、低温采样、提示拒答/自验证、RLHF/DPO 诚实对齐。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>Two fundamental root causes:</b></p>
+    <ol>
+      <li><b>Next-token likelihood objective vs. truth verification:</b> Pre-training maximizes \(P(x_t \mid x_{&lt;t})\), rewarding fluent, statistically plausible continuations regardless of factual accuracy; when uncertain, the model fabricates plausible-sounding citations or numbers rather than abstaining.</li>
+      <li><b>Lossy parametric compression, knowledge cutoffs &amp; exposure bias:</b> Rare or post-cutoff facts cannot be reliably stored in fixed weights, and during autoregressive decoding an early minor error compounds because subsequent tokens condition on the model's own flawed prefix.</li>
+    </ol>
+    <p><b>Four complementary mitigation strategies:</b></p>
+    <ol>
+      <li><b>Retrieval grounding (RAG):</b> Condition generation strictly on verified external passages and enforce inline source citations.</li>
+      <li><b>Decoding calibration:</b> Use low temperature (\(T \le 0.2\)) or narrow Top-\(p\) for factual/clinical queries to suppress low-probability fabrications.</li>
+      <li><b>Prompting &amp; verification:</b> Add explicit abstention instructions ("answer only from context; otherwise say unknown"), plus post-hoc NLI/citation-verification or Self-Consistency checks.</li>
+      <li><b>Post-training alignment (RLHF / DPO):</b> Train preference pairs that explicitly reward calibrated uncertainty ("I do not know") and penalize confident fabrications.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 6(d) [2 marks]</span>
+  <b>Agentic AI (ReAct Loop &amp; Tool Calling):</b> Write a concrete 2-tool-call <b>ReAct (<code>Thought</code> \(\to\) <code>Action</code> \(\to\) <code>Observation</code>)</b> execution trace for the clinician's query: <em>"Retrieve Patient #4092's latest serum creatinine from the lab database, check the updated Vancomycin renal-dosing guideline, and compute the adjusted daily dose."</em> Then state <b>two essential safety guardrails</b> required before deploying a tool-calling LLM agent in a clinical environment.
+</div>
+<div class="idea"><span class="il">思路</span>写出清晰的两轮以上（或三步：查 DB → 查指南 RAG → 调计算器，至少 2 次外部工具调用）Thought–Action–Observation 闭环，再列只读沙箱权限与人工复核安全护栏。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <pre><b>Thought 1:</b> I need Patient #4092's latest serum creatinine (SCr) and weight from PostgreSQL to evaluate renal function.
+<b>Action 1:</b> query_lab_db(patient_id="4092", fields=["serum_creatinine_mg_dl", "weight_kg", "age", "sex"], latest=True)
+<b>Observation 1:</b> {"SCr": 2.4, "weight_kg": 70, "age": 68, "sex": "M", "CrCl_est_mL_min": 29.2, "timestamp": "2026-12-17"}
+
+<b>Thought 2:</b> CrCl is 29.2 mL/min (moderate-to-severe renal impairment). I must retrieve the latest Vancomycin renal-dosing PDF guideline.
+<b>Action 2:</b> rag_search(query="Vancomycin renal dosing adjustment CrCl 20-30 mL/min", top_k=3)
+<b>Observation 2:</b> [Doc #VH-2026-11, p. 4]: "For CrCl 20–30 mL/min: load 20 mg/kg once, then maintenance 10 mg/kg every 24 hours."
+
+<b>Thought 3:</b> Compute exact dose via calculator tool (avoid mental arithmetic): 10 mg/kg * 70 kg = 700 mg/24h (load 1400 mg).
+<b>Action 3:</b> python_calculator(expr="load = 20*70; maint = 10*70; (load, maint)")
+<b>Observation 3:</b> (1400, 700)
+
+<b>Final Answer:</b> Patient #4092's latest SCr is 2.4 mg/dL (CrCl 29.2 mL/min, 2026-12-17). Per Guideline [Doc #VH-2026-11, p. 4], recommended Vancomycin dosing is a 1,400 mg loading dose followed by 700 mg/day (q24h), subject to pharmacist/clinician verification.</pre>
+    <p><b>Two essential clinical safety guardrails:</b></p>
+    <ol>
+      <li><b>Least-privilege read-only tool sandboxing &amp; schema validation:</b> Enforce parameterized read-only SQL queries (blocking <code>DROP/UPDATE</code> and SQL injection), strict JSON schema validation on all tool arguments, and a hard step/timeout limit to prevent infinite loops.</li>
+      <li><b>Human-in-the-Loop (HITL) approval &amp; full audit logging:</b> Never allow autonomous medication ordering; require licensed clinician sign-off on any dosing recommendation, log all Thought/Action/Observation traces and citations for clinical auditing, and enforce PHI privacy/HIPAA access controls.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 7                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 大模型对齐：RLHF（SFT → RM → PPO + KL）vs. DPO <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">3-Stage RLHF</span>
+  <span class="tag">Reward Hacking &amp; KL Penalty</span>
+  <span class="tag">Bradley–Terry Model</span>
+  <span class="tag">DPO Closed-Form Derivation</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    J_{\text{RLHF}}(\theta) = \mathbb{E}_{x,\, y\sim \pi_\theta}\!\big[R_\psi(x, y)\big] - \beta\, D_{\text{KL}}\!\big(\pi_\theta(\cdot \mid x)\,\Vert\,\pi_{\text{ref}}(\cdot \mid x)\big)
+  \]</div>
+  <div class="fm">\[
+    \mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l)}\!\left[\ln \sigma\!\left(\beta \ln \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \ln \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right]
+  \]</div>
+</div>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>DPO 为什么能省掉奖励模型与 PPO？</b>因为带 KL 约束的 RLHF 存在闭式最优策略，反解出最优奖励 \(R^*(x,y) = \beta \ln\frac{\pi^*(y|x)}{\pi_{\text{ref}}(y|x)} + \beta\ln Z(x)\)。把它代入 Bradley–Terry 差值 \(R^*(x,y_w) - R^*(x,y_l)\) 时，难算的配分函数 <b>\(\beta \ln Z(x)\) 精确相消</b>！<br>
+  2. <b>显存对比 4 vs 2</b>：PPO 训练要同时驻留 <b>4 个大模型</b>（策略 \(\pi_\theta\)、参考 \(\pi_{\text{ref}}\)、奖励 \(R_\psi\)、价值 Critic \(V_\phi\)）；DPO 只需 <b>2 个</b>（\(\pi_\theta\) 与冻结的 \(\pi_{\text{ref}}\)）。<br>
+  3. <b>计算细节</b>：对数概率之比的对数就是<b>对数概率相减</b>：\(\ln\frac{\pi_\theta}{\pi_{\text{ref}}} = \ln\pi_\theta - \ln\pi_{\text{ref}}\)，小心负号！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 7(a) [3 marks]</span>
+  <b>Three-Stage RLHF Pipeline, KL Penalty &amp; Reward Hacking:</b>
+  (i) Summarize the exact input data, model trained, and objective of all <b>three stages of RLHF</b>: Stage 1 (SFT), Stage 2 (Reward Model \(R_\psi\) using the Bradley–Terry preference loss), and Stage 3 (PPO policy optimization).
+  (ii) Write the KL-regularized RLHF objective \(J_{\text{RLHF}}(\theta)\) with frozen SFT reference policy \(\pi_{\text{ref}}\) and coefficient \(\beta &gt; 0\).
+  (iii) Define <b>reward hacking</b> (Goodhart's Law) with a concrete LLM failure example (e.g., verbosity or sycophancy) and explain how tuning \(\beta\) controls the trade-off between alignment gain and policy collapse.
+</div>
+<div class="idea"><span class="il">思路</span>三阶段按“数据—模型—目标”结构化作答，写清 KL 惩罚式，再用 Goodhart 定律解释奖励劫持（如刷字数/讨好用户）与 \(\beta\) 大小双向权衡。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Three Stages of RLHF:</b>
+        <ol>
+          <li><b>Stage 1 — Supervised Fine-Tuning (SFT):</b> <em>Data:</em> human-written high-quality prompt–response demonstrations \(\{(x, y)\}\). <em>Model:</em> \(\pi_{\text{SFT}}\) (initialized from \(\pi_{\text{base}}\)). <em>Objective:</em> minimize standard next-token cross-entropy \(-\mathbb{E}[\ln \pi(y \mid x)]\), yielding the frozen reference \(\pi_{\text{ref}} = \pi_{\text{SFT}}\).</li>
+          <li><b>Stage 2 — Reward Model (RM):</b> <em>Data:</em> human pairwise preference rankings \(\{(x, y_w, y_l)\}\) with \(y_w \succ y_l\). <em>Model:</em> scalar scorer \(R_\psi(x, y)\). <em>Objective:</em> minimize Bradley–Terry negative log-likelihood \(\mathcal{L}_{\text{RM}}(\psi) = -\mathbb{E}[\ln \sigma(R_\psi(x, y_w) - R_\psi(x, y_l))]\).</li>
+          <li><b>Stage 3 — RL Policy Optimization (PPO):</b> <em>Data:</em> unlabeled prompts \(x\) plus online completions \(y \sim \pi_\theta(\cdot \mid x)\). <em>Model:</em> aligned policy \(\pi_\theta\) (plus value critic \(V_\phi\)). <em>Objective:</em> maximize KL-regularized expected reward via clipped Proximal Policy Optimization (PPO).</li>
+        </ol>
+      </li>
+      <li><b>(ii) KL-Regularized RLHF Objective:</b>
+        \[
+          J_{\text{RLHF}}(\theta) = \mathbb{E}_{x \sim \mathcal{D},\; y \sim \pi_\theta(\cdot \mid x)}\!\big[R_\psi(x, y)\big] - \beta\, D_{\text{KL}}\!\big(\pi_\theta(\cdot \mid x)\,\Vert\,\pi_{\text{ref}}(\cdot \mid x)\big).
+        \]
+      </li>
+      <li><b>(iii) Reward Hacking &amp; Role of \(\beta\):</b> <b>Reward hacking</b> (Goodhart's Law: "when a proxy measure becomes a target, it ceases to be a good measure") occurs when \(\pi_\theta\) exploits imperfections in the learned proxy \(R_\psi\) to score high rewards while worsening true human utility—for example, generating <b>unnecessarily verbose filler</b>, <b>sycophantically agreeing</b> with user misconceptions, or outputting high-scoring repetitive phrases. A <b>small \(\beta\)</b> allows \(\pi_\theta\) to drift far from \(\pi_{\text{ref}}\) (high alignment gain early, but severe reward hacking and fluency collapse); a <b>large \(\beta\)</b> tightly anchors \(\pi_\theta\) near \(\pi_{\text{ref}}\) (preventing collapse, but under-optimizing human preferences).</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 7(b) [4 marks]</span>
+  <b>Numeric Bradley–Terry RM &amp; DPO Loss Calculation:</b>
+  (i) On a prompt \(x\), a Reward Model scores the preferred completion \(R_\psi(x, y_w) = 2.6\) and the dispreferred completion \(R_\psi(x, y_l) = 1.4\). Compute the Bradley–Terry preference probability \(P(y_w \succ y_l \mid x) = \sigma(R_\psi(x, y_w) - R_\psi(x, y_l))\) and the Reward Model negative log-likelihood loss \(\mathcal{L}_{\text{RM}} = -\ln P(y_w \succ y_l \mid x)\).
+  (ii) Now train a policy \(\pi_\theta\) directly with <b>Direct Preference Optimization (DPO)</b> using \(\beta = 0.25\) on the same preference pair \((x, y_w, y_l)\), given the sequence log-probabilities (natural log):
+  \[
+    \ln \pi_\theta(y_w \mid x) = -12.0,\quad \ln \pi_{\text{ref}}(y_w \mid x) = -15.2,\qquad
+    \ln \pi_\theta(y_l \mid x) = -14.8,\quad \ln \pi_{\text{ref}}(y_l \mid x) = -14.0.
+  \]
+  Write the DPO objective \(\mathcal{L}_{\text{DPO}}(\theta)\), compute the implicit rewards \(\hat{r}_\theta(x, y_w) = \beta \ln\frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)}\) and \(\hat{r}_\theta(x, y_l)\), the reward margin \(\Delta = \hat{r}_\theta(x, y_w) - \hat{r}_\theta(x, y_l)\), \(\sigma(\Delta)\), and the exact loss \(\mathcal{L}_{\text{DPO}}\) on this example.
+</div>
+<div class="idea"><span class="il">思路</span>RM 差值 \(1.2 \Rightarrow \sigma(1.2)\approx 0.7685\)；DPO 隐式奖励 \(\hat{r}_w = 0.25(3.2)=+0.8\)、\(\hat{r}_l = 0.25(-0.8)=-0.2\)，间隔精确为 \(\Delta = 1.0\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>(i) Bradley–Terry RM Probability &amp; Loss:</b></p>
+    \[
+      R_\psi(x, y_w) - R_\psi(x, y_l) = 2.6 - 1.4 = 1.2,
+    \]
+    \[
+      P(y_w \succ y_l \mid x) = \sigma(1.2) = \frac{1}{1 + e^{-1.2}} \approx \mathbf{0.7685}, \qquad
+      \mathcal{L}_{\text{RM}} = -\ln(0.768525) \approx \mathbf{0.2633}.
+    \]
+    <p><b>(ii) DPO Objective &amp; Exact Numeric Trace (\(\beta = 0.25\)):</b></p>
+    \[
+      \mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l)}\!\left[\ln \sigma\!\left(\beta \ln\frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \ln\frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right].
+    \]
+    <ul>
+      <li><b>Preferred log-ratio &amp; implicit reward:</b> \(\ln\frac{\pi_\theta(y_w|x)}{\pi_{\text{ref}}(y_w|x)} = -12.0 - (-15.2) = +3.2 \implies \hat{r}_\theta(x, y_w) = 0.25 \times 3.2 = \mathbf{+0.8000}\).</li>
+      <li><b>Dispreferred log-ratio &amp; implicit reward:</b> \(\ln\frac{\pi_\theta(y_l|x)}{\pi_{\text{ref}}(y_l|x)} = -14.8 - (-14.0) = -0.8 \implies \hat{r}_\theta(x, y_l) = 0.25 \times (-0.8) = \mathbf{-0.2000}\).</li>
+      <li><b>Reward margin:</b> \(\Delta = \hat{r}_\theta(x, y_w) - \hat{r}_\theta(x, y_l) = 0.8000 - (-0.2000) = \mathbf{1.0000}\).</li>
+      <li><b>Preference probability &amp; DPO loss:</b>
+        \[
+          \sigma(\Delta) = \sigma(1.0) = \frac{1}{1 + e^{-1}} \approx \mathbf{0.7311}, \qquad
+          \mathcal{L}_{\text{DPO}} = -\ln(0.731059) \approx \mathbf{0.3133}.
+        \]
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 7(c) [3 marks]</span>
+  <b>How DPO Eliminates the Reward Model &amp; Practical Trade-offs:</b>
+  (i) Starting from the closed-form optimal RLHF reward relation \(R^*(x, y) = \beta \ln \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \ln Z(x)\), show concisely why the intractable partition function \(Z(x)\) cancels out when substituted into the Bradley–Terry model, eliminating both explicit RM training and PPO rollouts.
+  (ii) Compare <b>RLHF (PPO)</b> vs. <b>DPO</b> across: (1) number of models simultaneously held in GPU memory (4 vs. 2), (2) training stability and hyperparameter sensitivity, and (3) online vs. offline distribution shift.
+</div>
+<div class="idea"><span class="il">思路</span>写出相减消去 \(\beta\ln Z(x)\) 的两行核心代数，再用精炼的三点对比 PPO（在线探索强但重且不稳）与 DPO（轻量稳定但离线易受分布偏移影响）。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>(i) Partition Function Cancellation:</b> Because the partition function \(Z(x) = \sum_y \pi_{\text{ref}}(y \mid x)\exp\!\big(\frac{1}{\beta}R^*(x,y)\big)\) depends <em>only on the prompt \(x\)</em> and not on the completion \(y\), substituting \(R^*(x, y_w)\) and \(R^*(x, y_l)\) into the Bradley–Terry preference difference cancels \(\beta \ln Z(x)\) identically:</p>
+    \[
+      R^*(x, y_w) - R^*(x, y_l)
+      = \left(\beta\ln\frac{\pi^*(y_w|x)}{\pi_{\text{ref}}(y_w|x)} + \cancel{\beta\ln Z(x)}\right)
+      - \left(\beta\ln\frac{\pi^*(y_l|x)}{\pi_{\text{ref}}(y_l|x)} + \cancel{\beta\ln Z(x)}\right)
+      = \beta\ln\frac{\pi^*(y_w|x)}{\pi_{\text{ref}}(y_w|x)} - \beta\ln\frac{\pi^*(y_l|x)}{\pi_{\text{ref}}(y_l|x)}.
+    \]
+    <p>Thus the preference likelihood is parameterized <em>directly</em> by the policy \(\pi_\theta\), turning RLHF into a single supervised binary cross-entropy loss with no explicit reward model and no RL rollouts.</p>
+    <p><b>(ii) RLHF (PPO) vs. DPO Comparison:</b></p>
+    <ol>
+      <li><b>GPU Memory:</b> PPO requires <b>4 models</b> concurrently (policy \(\pi_\theta\), frozen reference \(\pi_{\text{ref}}\), reward model \(R_\psi\), and value critic \(V_\phi\)); DPO requires only <b>2 models</b> (\(\pi_\theta\) and frozen \(\pi_{\text{ref}}\), and \(\pi_{\text{ref}}\) log-probs can even be precomputed offline).</li>
+      <li><b>Stability &amp; Hyperparameters:</b> PPO is notoriously unstable and sensitive to clipping ratios, GAE advantages, critic warmup, and rollout variance; DPO is a standard supervised cross-entropy optimization with far higher stability and fewer hyperparameters (mainly \(\beta\) and learning rate).</li>
+      <li><b>Online vs. Offline Distribution Shift:</b> PPO is <b>online</b>—it continuously generates fresh on-policy rollouts scored by \(R_\psi\), mitigating distribution shift; vanilla DPO is <b>offline</b> on fixed \((x, y_w, y_l)\) pairs, so as \(\pi_\theta\) drifts away from the offline data distribution, DPO can overfit or degrade out-of-distribution (motivating iterative/online DPO).</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 8                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> 深度生成模型：变分自编码器（VAE）vs. 生成对抗网络（GAN） <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">VAE ELBO &amp; Gaussian KL</span>
+  <span class="tag">Reparameterization Trick</span>
+  <span class="tag">GAN Optimal D*(x) &amp; JSD</span>
+  <span class="tag">Mode Collapse &amp; Non-Saturating Loss</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    \mathcal{L}_{\text{ELBO}}(x) = \mathbb{E}_{q_\phi(z\mid x)}[\ln p_\theta(x\mid z)] - D_{\text{KL}}\!\big(q_\phi(z\mid x)\,\Vert\,p(z)\big),\qquad
+    D_{\text{KL}} = \frac{1}{2}\sum_{j=1}^{k}\big(\sigma_j^2 + \mu_j^2 - 1 - \ln \sigma_j^2\big)
+  \]</div>
+  <div class="fm">\[
+    D^*_G(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)},\qquad
+    V(D^*_G, G) = -\ln 4 + 2\,\mathrm{JSD}(p_{\text{data}} \,\Vert\, p_g)
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 185" width="720" height="185" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs>
+      <marker id="m8k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+      <marker id="m8a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b45309"/></marker>
+      <marker id="m8g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+      <marker id="m8r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b42318"/></marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="185" fill="#fff"/>
+    <!-- Row 1: VAE -->
+    <rect x="12" y="10" width="696" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+    <text x="26" y="54" font-size="12.5" font-weight="700" fill="#1d4ed8">VAE:</text>
+    <rect x="68" y="34" width="38" height="30" rx="4" fill="#fff" stroke="#475569"/><text x="87" y="53" text-anchor="middle" font-size="11.5" font-weight="700">x</text>
+    <rect x="128" y="34" width="112" height="30" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/><text x="184" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Encoder q_φ(z|x)</text>
+    <rect x="304" y="34" width="144" height="30" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="376" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">z = μ + σ ⊙ ε</text>
+    <text x="376" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">ε ~ N(0, I)</text>
+    <rect x="478" y="34" width="118" height="30" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.5"/><text x="537" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">Decoder p_θ(x|z)</text>
+    <rect x="620" y="34" width="66" height="30" rx="4" fill="#fff" stroke="#475569"/><text x="653" y="53" text-anchor="middle" font-size="11.5" font-weight="700">x̂</text>
+    <line x1="106" y1="49" x2="126" y2="49" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <line x1="240" y1="49" x2="302" y2="49" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <text x="271" y="42" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">μ, log σ²</text>
+    <line x1="376" y1="27" x2="376" y2="33" stroke="#b45309" stroke-width="1.5" marker-end="url(#m8a)"/>
+    <line x1="448" y1="49" x2="476" y2="49" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <line x1="596" y1="49" x2="618" y2="49" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <!-- Row 2: GAN -->
+    <rect x="12" y="96" width="696" height="79" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+    <text x="26" y="136" font-size="12.5" font-weight="700" fill="#b42318">GAN:</text>
+    <rect x="68" y="114" width="76" height="30" rx="4" fill="#fff6e0" stroke="#b45309"/><text x="106" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">z ~ p_z</text>
+    <rect x="168" y="114" width="114" height="30" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/><text x="225" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Generator G(z)</text>
+    <rect x="308" y="104" width="90" height="26" rx="4" fill="#fff" stroke="#475569"/><text x="353" y="121" text-anchor="middle" font-size="10.5" font-weight="700">Fake G(z)</text>
+    <rect x="308" y="138" width="90" height="26" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.5"/><text x="353" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">Real x</text>
+    <rect x="434" y="118" width="136" height="32" rx="4" fill="#fef3f2" stroke="#b42318" stroke-width="1.5"/><text x="502" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">Discriminator D(·)</text>
+    <rect x="598" y="118" width="90" height="32" rx="4" fill="#fff" stroke="#b42318" stroke-width="1.5"/><text x="643" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">Real / Fake</text>
+    <line x1="144" y1="129" x2="166" y2="129" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <line x1="282" y1="124" x2="306" y2="117" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <line x1="398" y1="117" x2="432" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#m8k)"/>
+    <line x1="398" y1="151" x2="432" y2="138" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m8g)"/>
+    <line x1="570" y1="134" x2="596" y2="134" stroke="#b42318" stroke-width="1.5" marker-end="url(#m8r)"/>
+  </svg>
+  <figcaption>图 6：VAE（显式 ELBO + 重参数化）与 GAN（隐式极小极大对抗）架构对照（对应试卷 Fig. 4）。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>VAE 符号必考陷阱</b>：最大化 \(\text{ELBO} = \text{Recon} - D_{\text{KL}}\) \(\iff\) <b>最小化 Loss = 重构损失 \(+\) \(D_{\text{KL}}\)</b>！<br>
+  2. <b>GAN 最优判别器推导秒杀</b>：令 \(f(y) = a\ln y + b\ln(1-y)\)，求导 \(\frac{a}{y} - \frac{b}{1-y}=0 \Rightarrow y^* = \frac{a}{a+b}\)，代入 \(a = p_{\text{data}}(x), b = p_g(x)\) 一步得证；均衡时 \(p_g = p_{\text{data}} \Rightarrow D^* = \mathbf{0.5}\)，\(V^* = -\ln 4\)。<br>
+  3. <b>非饱和生成器目标</b>：把极小化 \(\ln(1-D(G(z)))\) 改为<b>最大化 \(\ln D(G(z))\)</b>（即最小化 \(-\ln D(G(z))\)），在 \(D(G(z))\approx 0\) 时梯度最陡峭！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 8(a) [4 marks]</span>
+  <b>VAE ELBO, Reparameterization Trick &amp; Exact Gaussian KL:</b>
+  (i) Write the VAE Evidence Lower Bound \(\mathcal{L}_{\text{ELBO}}(x)\), explain the role of both terms, and state the sign relation when writing the minimization loss \(-\mathcal{L}_{\text{ELBO}}(x)\).
+  (ii) Explain why sampling \(z \sim \mathcal{N}(\boldsymbol{\mu}, \mathrm{diag}(\boldsymbol{\sigma}^2))\) directly prevents backpropagation through the encoder, and write \(\frac{\partial z}{\partial \boldsymbol{\mu}}\) and \(\frac{\partial z}{\partial \boldsymbol{\sigma}}\) under the reparameterization \(z = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}\).
+  (iii) A 3D VAE encoder outputs \(\boldsymbol{\mu} = (1.0,\; -1.0,\; 0.0)\) and log-variances \(\ln \boldsymbol{\sigma}^2 = (0.0,\; \ln 4,\; -\ln 4)\). Using standard normal noise \(\boldsymbol{\epsilon} = (0.5,\; -0.5,\; 2.0)\), compute the sampled latent vector \(z\) and the exact closed-form KL divergence \(D_{\text{KL}}\!\big(q_\phi(z\mid x)\,\Vert\,\mathcal{N}(\mathbf{0}, I)\big) = \frac{1}{2}\sum_{j=1}^{3}(\sigma_j^2 + \mu_j^2 - 1 - \ln \sigma_j^2)\).
+</div>
+<div class="idea"><span class="il">思路</span>\(\ln \sigma^2 = (0, \ln 4, -\ln 4) \implies \sigma^2 = (1, 4, 0.25)\) 且 \(\sigma = (1, 2, 0.5)\)；对数项 \(-\ln 4\) 与 \(+\ln 4\) 完美相消，得到精确有理数 \(D_{\text{KL}} = \mathbf{2.125}\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) VAE ELBO &amp; Loss Sign:</b>
+        \[
+          \mathcal{L}_{\text{ELBO}}(x) = \underbrace{\mathbb{E}_{q_\phi(z\mid x)}[\ln p_\theta(x \mid z)]}_{\text{Reconstruction likelihood}} - \underbrace{D_{\text{KL}}\!\big(q_\phi(z \mid x)\,\Vert\,p(z)\big)}_{\text{Prior regularization}} \le \ln p_\theta(x).
+        \]
+        The first term encourages the decoder to reconstruct \(x\) accurately from latent \(z\); the second pulls the approximate posterior \(q_\phi(z\mid x)\) toward the smooth prior \(p(z)=\mathcal{N}(\mathbf{0},I)\) so random latent samples decode into valid data. Minimizing the training loss means minimizing <b>\(-\mathcal{L}_{\text{ELBO}}(x) = \text{Reconstruction Loss} \;+\; D_{\text{KL}}\)</b> (both terms are <em>added</em>).
+      </li>
+      <li><b>(ii) Reparameterization Trick:</b> Direct sampling \(z \sim \mathcal{N}(\boldsymbol{\mu}, \operatorname{diag}(\boldsymbol{\sigma}^2))\) places a stochastic node inside the computation graph, which has no pathwise derivative w.r.t. \(\boldsymbol{\mu}\) or \(\boldsymbol{\sigma}\), blocking gradients to encoder parameters \(\phi\). Writing \(z = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}\) with parameter-free \(\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, I)\) moves stochasticity outside the differentiation path, yielding exact deterministic Jacobians:
+        \[
+          \frac{\partial z}{\partial \boldsymbol{\mu}} = \mathbf{I}, \qquad \frac{\partial z}{\partial \boldsymbol{\sigma}} = \operatorname{diag}(\boldsymbol{\epsilon}).
+        \]
+      </li>
+      <li><b>(iii) Exact 3D Sample &amp; KL Calculation:</b> From \(\ln \boldsymbol{\sigma}^2 = (0,\; \ln 4,\; -\ln 4)\), we have \(\boldsymbol{\sigma}^2 = (1.0,\; 4.0,\; 0.25)\) and \(\boldsymbol{\sigma} = (1.0,\; 2.0,\; 0.5)\).
+        <ul>
+          <li><b>Reparameterized sample:</b> \(z = (1.0, -1.0, 0.0) + (1.0, 2.0, 0.5) \odot (0.5, -0.5, 2.0) = \mathbf{(1.5,\; -2.0,\; 1.0)}\).</li>
+          <li><b>Closed-form KL divergence:</b>
+            \[
+              D_{\text{KL}} = \frac{1}{2}\Big[(1 + 1^2 - 1 - 0) + (4 + (-1)^2 - 1 - \ln 4) + (0.25 + 0^2 - 1 - (-\ln 4))\Big]
+              = \frac{1}{2}\big[1 + 4 - 0.75\big] = \frac{4.25}{2} = \mathbf{2.1250}.
+            \]
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 8(b) [4 marks]</span>
+  <b>GAN Minimax Game, Optimal \(D^*(x)\), JS Divergence &amp; Failure Modes:</b>
+  (i) Write the standard GAN minimax objective \(\min_G \max_D V(D, G)\). By maximizing \(a \ln y + b \ln(1 - y)\) over \(y \in (0,1)\), derive the Bayes-optimal discriminator \(D^*_G(x) = \frac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}\) and show that substituting \(D^*_G\) gives \(V(D^*_G, G) = -\ln 4 + 2\,\mathrm{JSD}(p_{\text{data}} \Vert p_g)\), yielding \(D^*(x) = 0.5\) and \(V^* = -\ln 4\) at Nash equilibrium (\(p_g = p_{\text{data}}\)).
+  (ii) At a specific point \(x_0\) where \(p_{\text{data}}(x_0) = 0.15\) and \(p_g(x_0) = 0.45\), compute \(D^*_G(x_0)\).
+  (iii) Define <b>Mode Collapse</b> and explain why the minimax generator loss \(\min_G \mathbb{E}[\log(1 - D(G(z)))]\) suffers from vanishing gradients early in training, writing the practical <b>non-saturating generator loss</b> that resolves it.
+</div>
+<div class="idea"><span class="il">思路</span>积分展开 \(V(D,G)\) 逐点最大化得 \(D^*_G\)，代回凑出中点分布 \(M = \frac{1}{2}(p_{\text{data}}+p_g)\) 即现 \(-\ln 4 + 2\,\text{JSD}\)；数值 \(0.15/(0.15+0.45)=0.25\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>(i) Minimax Objective, Optimal \(D^*_G(x)\) &amp; JS Divergence Derivation:</b></p>
+    \[
+      \min_G \max_D V(D,G) = \mathbb{E}_{x\sim p_{\text{data}}}[\ln D(x)] + \mathbb{E}_{z\sim p_z}[\ln(1 - D(G(z)))] = \int \Big[p_{\text{data}}(x)\ln D(x) + p_g(x)\ln(1 - D(x))\Big]\,dx.
+    \]
+    <p>For \(f(y) = a\ln y + b\ln(1-y)\) (\(a, b &gt; 0\)), setting \(f'(y) = \frac{a}{y} - \frac{b}{1-y} = 0\) gives \(y^* = \frac{a}{a+b}\) (strictly concave since \(f''(y) &lt; 0\)). Applying pointwise with \(a = p_{\text{data}}(x)\) and \(b = p_g(x)\) yields \(D^*_G(x) = \dfrac{p_{\text{data}}(x)}{p_{\text{data}}(x) + p_g(x)}\). Defining \(M = \frac{1}{2}(p_{\text{data}} + p_g)\) and substituting \(D^*_G\) back into \(V\):</p>
+    \[
+      V(D^*_G, G) = \mathbb{E}_{p_{\text{data}}}\!\left[\ln\frac{p_{\text{data}}}{2M}\right] + \mathbb{E}_{p_g}\!\left[\ln\frac{p_g}{2M}\right]
+      = -\ln 4 + D_{\text{KL}}(p_{\text{data}}\Vert M) + D_{\text{KL}}(p_g \Vert M) = -\ln 4 + 2\,\mathrm{JSD}(p_{\text{data}}\Vert p_g).
+    \]
+    <p>Since \(\mathrm{JSD} \ge 0\) with equality iff \(p_g = p_{\text{data}}\), Nash equilibrium occurs at \(p_g = p_{\text{data}}\), where \(D^*(x) = \frac{p_{\text{data}}}{2p_{\text{data}}} = \mathbf{0.5}\) everywhere and \(V(D^*, G^*) = -\ln 4 \approx \mathbf{-1.3863}\).</p>
+    <ul>
+      <li><b>(ii) Numeric evaluation at \(x_0\):</b> \(D^*_G(x_0) = \dfrac{0.15}{0.15 + 0.45} = \dfrac{0.15}{0.60} = \mathbf{0.2500}\).</li>
+      <li><b>(iii) Mode Collapse &amp; Non-Saturating Loss:</b> <b>Mode collapse</b> occurs when \(G\) maps diverse latent inputs \(z\) onto only a few patterns that easily fool \(D\), sacrificing coverage of the full multi-modal \(p_{\text{data}}\). Early in training, fakes are obvious so \(D(G(z)) \approx 0\); here \(\frac{d}{du}\ln(1-u) = -\frac{1}{1-u} \approx -1\) is flat (vanishing generator gradients). Replacing it with the <b>non-saturating objective</b> \(\max_G \mathbb{E}_{z\sim p_z}[\ln D(G(z))]\) (equivalently \(\min_G -\mathbb{E}[\ln D(G(z))]\)) provides strong gradients (\(\frac{1}{u} \to \infty\)) whenever \(D(G(z))\) is near \(0\), sharing the same fixed point.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 8(c) [2 marks]</span>
+  <b>VAE vs. GAN Comparison:</b> Compare VAEs and GANs across four dimensions: (1) explicit likelihood / ELBO tractability, (2) latent-space continuity and interpolation, (3) sample sharpness vs. mode diversity, and (4) training stability.
+</div>
+<div class="idea"><span class="il">思路</span>四行对照表秒杀，精准点出 VAE 稳/全覆盖/平滑但偏模糊，GAN 高清但无显式密度且不稳易坍塌。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <div class="tw">
+    <table>
+      <thead><tr><th>Dimension</th><th>Variational Autoencoder (VAE)</th><th>Generative Adversarial Network (GAN)</th></tr></thead>
+      <tbody>
+        <tr><td><b>(1) Likelihood / ELBO</b></td><td>Explicit tractable lower bound (\(\mathcal{L}_{\text{ELBO}} \le \ln p(x)\))</td><td>Implicit density only; no tractable likelihood evaluation</td></tr>
+        <tr><td><b>(2) Latent space</b></td><td>Smooth, regularized toward \(\mathcal{N}(0,I)\); supports clean encoding &amp; interpolation</td><td>No native encoder; harder to invert real data into \(z\)</td></tr>
+        <tr><td><b>(3) Sharpness vs. diversity</b></td><td>High mode coverage/diversity, but pixel-wise MSE averaging often yields slightly <b>blurry</b> samples</td><td><b>Very sharp</b> photorealistic samples, but prone to <b>mode collapse</b> (low diversity)</td></tr>
+        <tr><td><b>(4) Training stability</b></td><td><b>High</b> (standard single-objective SGD minimization)</td><td><b>Low</b> (non-stationary two-player minimax oscillation &amp; delicate \(D/G\) balance)</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 9                                                              -->
+<!-- ====================================================================== -->
+<section class="prob" id="p9">
+<h2 class="ph"><span class="pn">Problem 9</span> 扩散模型（DDPM / LDM / CFG）、ViT 与 CLIP <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">DDPM &amp; Latent Diffusion</span>
+  <span class="tag">Classifier-Free Guidance (CFG)</span>
+  <span class="tag">ViT vs CNN Parameters</span>
+  <span class="tag">CLIP Symmetric InfoNCE</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    x_t = \sqrt{\bar{\alpha}_t}\, x_0 + \sqrt{1 - \bar{\alpha}_t}\, \epsilon,\qquad
+    \tilde{\epsilon}_\theta(x_t, c) = (1 + w)\,\epsilon_\theta(x_t, c) - w\,\epsilon_\theta(x_t, \varnothing)
+  \]</div>
+  <div class="fm">\[
+    N_{\text{ViT}} = \frac{H W}{P^2},\qquad
+    \mathcal{L}_{I \to T} = -\frac{1}{N}\sum_{i=1}^{N}\ln\frac{\exp(u_i^\top v_i / \tau)}{\sum_{j=1}^{N}\exp(u_i^\top v_j / \tau)},\qquad
+    \mathcal{L}_{\text{CLIP}} = \frac{1}{2}\big(\mathcal{L}_{I \to T} + \mathcal{L}_{T \to I}\big)
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 190" width="720" height="190" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <defs>
+      <marker id="m9k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#475569"/></marker>
+      <marker id="m9g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    </defs>
+    <rect x="0" y="0" width="720" height="190" fill="#fff"/>
+    <!-- Left: Latent Diffusion + CFG -->
+    <rect x="12" y="10" width="388" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="206" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Latent Diffusion (48× Compression) + CFG</text>
+    <rect x="24" y="48" width="78" height="36" rx="4" fill="#fff" stroke="#475569"/><text x="63" y="63" text-anchor="middle" font-size="10" font-weight="700">Pixel Image</text><text x="63" y="77" text-anchor="middle" font-size="9.5" fill="#475569">512×512×3</text>
+    <rect x="122" y="48" width="68" height="36" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="156" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">VAE Enc</text><text x="156" y="77" text-anchor="middle" font-size="9" fill="#334155">÷48 elems</text>
+    <rect x="210" y="44" width="96" height="44" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/><text x="258" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">U-Net + CFG</text><text x="258" y="77" text-anchor="middle" font-size="9.5" fill="#78350f">Latent 64×64×4</text>
+    <rect x="326" y="48" width="62" height="36" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="357" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">VAE Dec</text><text x="357" y="77" text-anchor="middle" font-size="9" fill="#166534">→ Image</text>
+    <line x1="102" y1="66" x2="120" y2="66" stroke="#475569" stroke-width="1.4" marker-end="url(#m9k)"/>
+    <line x1="190" y1="66" x2="208" y2="66" stroke="#475569" stroke-width="1.4" marker-end="url(#m9k)"/>
+    <line x1="306" y1="66" x2="324" y2="66" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m9g)"/>
+    <rect x="176" y="106" width="164" height="28" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="258" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">Text Prompt c (Cross-Attn) / ∅</text>
+    <line x1="258" y1="106" x2="258" y2="90" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#m9k)"/>
+    <text x="206" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c2430">ε̃ = (1+w)ε_θ(x_t, c) − w·ε_θ(x_t, ∅)</text>
+    <text x="206" y="171" text-anchor="middle" font-size="9.5" fill="#475569">Larger w → stronger prompt fidelity, lower diversity</text>
+    <!-- Right: CLIP 2x2 -->
+    <rect x="414" y="10" width="294" height="170" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="561" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">CLIP Scaled Similarity (τ = 0.5)</text>
+    <text x="540" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">v₁ (0.8, 0.6)</text>
+    <text x="642" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">v₂ (−0.6, 0.8)</text>
+    <text x="458" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">u₁ (1, 0)</text>
+    <text x="458" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">u₂ (0, 1)</text>
+    <rect x="494" y="64" width="92" height="36" fill="#bbf7d0" stroke="#0f7a4a" stroke-width="1.5"/><text x="540" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">+1.6 (+)</text>
+    <rect x="596" y="64" width="92" height="36" fill="#fee2e2" stroke="#cbd5e1"/><text x="642" y="86" text-anchor="middle" font-size="12" fill="#991b1b">−1.2 (−)</text>
+    <rect x="494" y="104" width="92" height="36" fill="#fee2e2" stroke="#cbd5e1"/><text x="540" y="126" text-anchor="middle" font-size="12" fill="#991b1b">+1.2 (−)</text>
+    <rect x="596" y="104" width="92" height="36" fill="#bbf7d0" stroke="#0f7a4a" stroke-width="1.5"/><text x="642" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">+1.6 (+)</text>
+    <text x="561" y="164" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">L_I→T = L_T→I = L_CLIP ≈ 0.2860</text>
+  </svg>
+  <figcaption>图 7：潜空间扩散与无分类器引导 CFG（左）及 Problem 9(c) CLIP 2×2 对比矩阵（右）。</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>DDPM 与 CFG 速记</b>：前向一步闭式 \(x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon\)（零可训练参数）；CFG 写成 \((1+w)\epsilon_c - w\epsilon_\varnothing\)，注意系数和恒为 \(1\)！<br>
+  2. <b>ViT 参数陷阱</b>：切分 \(P\times P\) 块的线性投影等价于步长 \(P\)、核 \(P\times P\) 的卷积，参数量 \((P^2 C + 1)D\)；别忘加 1 个 <code>[CLS]</code> token，所以位置嵌入表有 \((N+1)\times D\) 参数。<br>
+  3. <b>CLIP 对称损失</b>：必须同时算<b>行交叉熵</b>（图找文）与<b>列交叉熵</b>（文找图）再除以 2！
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 9(a) [4 marks]</span>
+  <b>DDPM, Latent Diffusion (Stable Diffusion) &amp; Classifier-Free Guidance (CFG):</b>
+  (i) Write the closed-form DDPM forward marginal \(x_t\) in terms of \(x_0, \bar{\alpha}_t, \epsilon\) and the simplified denoising loss \(\mathcal{L}_{\text{simple}}\). Given 2D clean sample \(x_0 = (3.0, -2.0)\), cumulative retention \(\bar{\alpha}_t = 0.64\), added noise \(\epsilon = (-1.0, 2.0)\), and denoiser prediction \(\epsilon_\theta(x_t, t) = (-0.8, 1.7)\), compute the noisy vector \(x_t\), squared \(L_2\) error \(\|\epsilon - \epsilon_\theta\|_2^2\), and per-coordinate MSE.
+  (ii) Explain how a <b>Latent Diffusion Model (LDM)</b> reduces compute by running diffusion in a VAE latent space: compute the exact element compression ratio when encoding a \(512 \times 512 \times 3\) RGB image into a \(64 \times 64 \times 4\) latent tensor, and state how text prompt tokens condition the U-Net denoiser.
+  (iii) Write the <b>Classifier-Free Guidance (CFG)</b> equation \(\tilde{\epsilon}_\theta(x_t, c)\). Given \(\epsilon_\theta(x_t, c) = (0.6, -0.2)\), \(\epsilon_\theta(x_t, \varnothing) = (0.1, 0.3)\), and guidance scale \(w = 4.0\), compute \(\tilde{\epsilon}_\theta(x_t, c)\) and explain the trade-off between prompt adherence and diversity as \(w\) grows.
+</div>
+<div class="idea"><span class="il">思路</span>\(\sqrt{0.64}=0.8,\;\sqrt{0.36}=0.6\) 秒算 \(x_t=(1.8,-0.4)\) 与误差 \(0.04+0.09=0.13\)；LDM 压缩比 \((512/64)^2 \cdot 3/4 = 64\cdot\frac{3}{4} = 48\times\)；CFG 代入 \(5\epsilon_c - 4\epsilon_\varnothing\) 得 \((2.6, -2.2)\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) DDPM Forward Marginal &amp; Denoising Loss:</b>
+        \[
+          x_t = \sqrt{\bar{\alpha}_t}\, x_0 + \sqrt{1 - \bar{\alpha}_t}\, \epsilon, \qquad
+          \mathcal{L}_{\text{simple}} = \mathbb{E}_{t, x_0, \epsilon}\big[\|\epsilon - \epsilon_\theta(x_t, t)\|_2^2\big].
+        \]
+        With \(\sqrt{\bar{\alpha}_t} = \sqrt{0.64} = 0.8\) and \(\sqrt{1-\bar{\alpha}_t} = \sqrt{0.36} = 0.6\):
+        \[
+          x_t = 0.8(3.0, -2.0) + 0.6(-1.0, 2.0) = (2.4 - 0.6,\; -1.6 + 1.2) = \mathbf{(1.8000,\; -0.4000)}.
+        \]
+        Error vector \(\epsilon - \epsilon_\theta = (-1.0 - (-0.8),\; 2.0 - 1.7) = (-0.2,\; 0.3)\):
+        squared \(L_2\) error \(\|\epsilon - \epsilon_\theta\|_2^2 = (-0.2)^2 + 0.3^2 = 0.04 + 0.09 = \mathbf{0.1300}\);
+        per-coordinate MSE \(= 0.1300 / 2 = \mathbf{0.0650}\).
+      </li>
+      <li><b>(ii) Latent Diffusion Compression &amp; Text Conditioning:</b> Pixel space has \(512 \times 512 \times 3 = 786{,}432\) values; latent space has \(64 \times 64 \times 4 = 16{,}384\) values. Compression ratio \(= 786{,}432 / 16{,}384 = \mathbf{48\times}\), slashing U-Net memory and FLOPs per denoising step. Text prompt tokens (encoded by e.g. CLIP/T5) inject semantic conditioning into the U-Net intermediate blocks via <b>cross-attention</b> (latent spatial features form queries \(Q\); text embeddings form keys \(K\) and values \(V\)).</li>
+      <li><b>(iii) Classifier-Free Guidance (CFG):</b>
+        \[
+          \tilde{\epsilon}_\theta(x_t, c) = (1 + w)\,\epsilon_\theta(x_t, c) - w\,\epsilon_\theta(x_t, \varnothing)
+          = 5(0.6, -0.2) - 4(0.1, 0.3) = (3.0 - 0.4,\; -1.0 - 1.2) = \mathbf{(2.6000,\; -2.2000)}.
+        \]
+        <b>Trade-off:</b> Increasing \(w\) amplifies the conditional score direction \((\epsilon_c - \epsilon_\varnothing)\), yielding stronger prompt alignment and crisper visual fidelity, at the expense of reduced sample diversity and eventual color oversaturation/artifacts when \(w\) is too large.
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 9(b) [3 marks]</span>
+  <b>Vision Transformer (ViT) vs. CNN:</b> A Vision Transformer receives an RGB image of resolution \(384 \times 384 \times 3\), splits it into non-overlapping \(P \times P\) patches with \(P = 16\), and projects each patch linearly (with bias) into embedding dimension \(D = 768\).
+  (i) Compute the number of patch tokens \(N\), total sequence length including the <code>[CLS]</code> token, raw flattened dimension per patch, number of parameters in the linear patch-embedding projection, and number of parameters in the learnable positional embedding table.
+  (ii) Compare the patch-embedding parameter count against a standard CNN first layer (<code>Conv2d</code> with \(64\) filters of size \(7 \times 7\), \(C_{\text{in}} = 3\), stride \(2\), including biases), compute the ratio, and contrast ViT vs. CNN in terms of spatial inductive bias, Layer-1 receptive field, and data efficiency.
+</div>
+<div class="idea"><span class="il">思路</span>\(384/16 = 24 \implies N=576\)（加 CLS 为 577）；线性投影 \((768+1)\times 768 = 590{,}592\)，而 ResNet 式 \(7\times 7\) 卷积仅 \((147+1)\times 64 = 9{,}472\)，相差 <b>62.35 倍</b>！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) ViT Shapes &amp; Parameter Counts:</b>
+        <ul>
+          <li>Patch tokens: \(N = (384 / 16)^2 = 24^2 = \mathbf{576}\) patches; total sequence length with <code>[CLS]</code> \(= 576 + 1 = \mathbf{577}\) tokens.</li>
+          <li>Raw flattened patch dimension: \(P^2 C = 16 \times 16 \times 3 = \mathbf{768}\).</li>
+          <li>Linear patch-embedding parameters (with bias): \((768 + 1) \times 768 = 769 \times 768 = \mathbf{590{,}592}\) (mathematically identical to a stride-16 \(16\times 16\) convolution with \(768\) filters).</li>
+          <li>Learnable positional embedding table: \(577 \times 768 = \mathbf{443{,}136}\) parameters.</li>
+        </ul>
+      </li>
+      <li><b>(ii) Comparison vs. CNN Stem &amp; Architectural Trade-offs:</b>
+        <ul>
+          <li>CNN stem <code>Conv2d(3, 64, 7×7, S=2)</code> parameters: \((7 \times 7 \times 3 + 1) \times 64 = 148 \times 64 = \mathbf{9{,}472}\).</li>
+          <li>Ratio: \(590{,}592 / 9{,}472 \approx \mathbf{62.35\times}\) more first-layer parameters in ViT.</li>
+          <li><b>Inductive bias &amp; efficiency:</b> CNNs bake in strong <b>locality and translation equivariance</b> with a small local Layer-1 receptive field (\(7\times 7\)), making them highly data-efficient on small/medium datasets. ViTs have weak spatial inductive bias but achieve a <b>global receptive field across all 576 patches from Layer 1</b>, outperforming CNNs when backed by massive pre-training datasets.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 9(c) [3 marks]</span>
+  <b>CLIP &amp; Symmetric InfoNCE Loss:</b> Write the symmetric CLIP contrastive objective \(\mathcal{L}_{\text{CLIP}} = \frac{1}{2}(\mathcal{L}_{I \to T} + \mathcal{L}_{T \to I})\). For a mini-batch of \(N = 2\) image–caption pairs with \(L_2\)-normalized embeddings \(u_1 = (1.0, 0.0),\; u_2 = (0.0, 1.0),\; v_1 = (0.8, 0.6),\; v_2 = (-0.6, 0.8)\), and temperature \(\tau = 0.5\), compute the \(2 \times 2\) scaled similarity matrix \(S_{ij} = u_i^\top v_j / \tau\), \(\mathcal{L}_{I \to T}\), \(\mathcal{L}_{T \to I}\), and \(\mathcal{L}_{\text{CLIP}}\). Briefly explain how CLIP performs <b>zero-shot image classification</b> on unseen label sets.
+</div>
+<div class="idea"><span class="il">思路</span>矩阵 \(S = \begin{bmatrix}1.6 &amp; -1.2\\ 1.2 &amp; 1.6\end{bmatrix}\)，按行差值分别是 \(2.8\) 和 \(0.4\)，按列差值恰好也是 \(0.4\) 和 \(2.8\)，故两方向损失完全对称同为 \(0.2860\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>Symmetric CLIP InfoNCE Objective:</b></p>
+    \[
+      \mathcal{L}_{I\to T} = -\frac{1}{N}\sum_{i=1}^{N}\ln\frac{\exp(S_{ii})}{\sum_{j=1}^{N}\exp(S_{ij})}, \qquad
+      \mathcal{L}_{T\to I} = -\frac{1}{N}\sum_{i=1}^{N}\ln\frac{\exp(S_{ii})}{\sum_{j=1}^{N}\exp(S_{ji})}, \qquad
+      \mathcal{L}_{\text{CLIP}} = \frac{1}{2}\big(\mathcal{L}_{I\to T} + \mathcal{L}_{T\to I}\big).
+    \]
+    <p><b>Scaled Similarity Matrix (\(\tau = 0.5\)):</b></p>
+    \[
+      U V^\top = \begin{bmatrix} 0.8 &amp; -0.6 \\ 0.6 &amp; 0.8 \end{bmatrix} \quad\Longrightarrow\quad
+      S = \frac{U V^\top}{0.5} = \mathbf{\begin{bmatrix} 1.6 &amp; -1.2 \\ 1.2 &amp; 1.6 \end{bmatrix}}.
+    \]
+    <ul>
+      <li><b>Image-to-Text (\(\mathcal{L}_{I\to T}\), row-wise softmax):</b>
+        Row 1: \(p_{11} = \frac{e^{1.6}}{e^{1.6}+e^{-1.2}} = \frac{1}{1+e^{-2.8}} \approx 0.9427 \implies -\ln p_{11} \approx 0.0590\).
+        Row 2: \(p_{22} = \frac{e^{1.6}}{e^{1.2}+e^{1.6}} = \frac{1}{1+e^{-0.4}} \approx 0.5987 \implies -\ln p_{22} \approx 0.5130\).
+        Average: \(\mathcal{L}_{I\to T} = \frac{0.0590 + 0.5130}{2} \approx \mathbf{0.2860}\).
+      </li>
+      <li><b>Text-to-Image (\(\mathcal{L}_{T\to I}\), column-wise softmax):</b>
+        Col 1: \(q_{11} = \frac{1}{1+e^{-0.4}} \approx 0.5987\) (\(-\ln = 0.5130\)).
+        Col 2: \(q_{22} = \frac{1}{1+e^{-2.8}} \approx 0.9427\) (\(-\ln = 0.0590\)).
+        Average: \(\mathcal{L}_{T\to I} = \frac{0.5130 + 0.0590}{2} \approx \mathbf{0.2860}\).
+      </li>
+      <li><b>Total Symmetric Loss:</b> \(\mathcal{L}_{\text{CLIP}} = \frac{1}{2}(0.2860 + 0.2860) \approx \mathbf{0.2860}\).</li>
+      <li><b>Zero-shot classification:</b> Given any new set of class names \(\{c_1, \dots, c_K\}\), embed prompt templates (e.g., <code>"a photo of a {c_k}"</code>) through the frozen text encoder \(f_T\) to form class prototypes \(v_k\), encode the query image via \(f_I\) to get \(u\), and predict \(\arg\max_k u^\top v_k\) with zero task-specific fine-tuning.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 10                                                             -->
+<!-- ====================================================================== -->
+<section class="prob" id="p10">
+<h2 class="ph"><span class="pn">Problem 10</span> 图卷积网络（GCN）、Chinchilla 缩放、评估与 AI 安全公平 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">GCN Propagation &amp; Over-Smoothing</span>
+  <span class="tag">Chinchilla Scaling Laws</span>
+  <span class="tag">Pass@k / BLEU / ROUGE / Judge</span>
+  <span class="tag">Adversarial Training &amp; Fairness</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[
+    H^{(l+1)} = \sigma\!\left(\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2} H^{(l)} W^{(l)}\right),\qquad
+    C \approx 6 N D,\quad D^* \approx 20 N,\qquad
+    \mathrm{Pass@}k = 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}
+  \]</div>
+</div>
+
+<figure>
+  <svg viewBox="0 0 720 170" width="720" height="170" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+    <rect x="0" y="0" width="720" height="170" fill="#fff"/>
+    <rect x="12" y="10" width="696" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="360" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Problem 10(a): 3-Node Graph G = (V, E) with Self-Loops Ã = A + I &amp; Degree Normalization</text>
+    <!-- Self loops -->
+    <path d="M 142,64 C 132,34 176,34 166,64" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <path d="M 348,64 C 338,34 382,34 372,64" fill="none" stroke="#0f7a4a" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <path d="M 554,64 C 544,34 588,34 578,64" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <text x="154" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">1/2</text>
+    <text x="360" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f7a4a">1/3</text>
+    <text x="566" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">1/2</text>
+    <!-- Edges -->
+    <line x1="178" y1="86" x2="336" y2="86" stroke="#475569" stroke-width="2.4"/>
+    <line x1="384" y1="86" x2="542" y2="86" stroke="#475569" stroke-width="2.4"/>
+    <rect x="235" y="75" width="44" height="20" rx="4" fill="#fff6e0" stroke="#b45309"/><text x="257" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">1/√6</text>
+    <rect x="441" y="75" width="44" height="20" rx="4" fill="#fff6e0" stroke="#b45309"/><text x="463" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">1/√6</text>
+    <!-- Nodes -->
+    <circle cx="154" cy="86" r="24" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="154" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">v₁</text>
+    <text x="154" y="99" text-anchor="middle" font-size="9.5" fill="#334155">d̃₁ = 2</text>
+    <circle cx="360" cy="86" r="24" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="360" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">v₂</text>
+    <text x="360" y="99" text-anchor="middle" font-size="9.5" fill="#166534">d̃₂ = 3</text>
+    <circle cx="566" cy="86" r="24" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="566" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">v₃</text>
+    <text x="566" y="99" text-anchor="middle" font-size="9.5" fill="#334155">d̃₃ = 2</text>
+    <!-- Feature tags -->
+    <rect x="86" y="118" width="136" height="28" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="154" y="136" text-anchor="middle" font-size="10.5" fill="#1c2430">h₁⁽⁰⁾=(−4,0) → ReLU: 0</text>
+    <rect x="292" y="118" width="136" height="28" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="360" y="136" text-anchor="middle" font-size="10.5" fill="#1c2430">h₂⁽⁰⁾=(0,3) → 0.1835</text>
+    <rect x="498" y="118" width="136" height="28" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="566" y="136" text-anchor="middle" font-size="10.5" fill="#1c2430">h₃⁽⁰⁾=(2,0) → 2.2247</text>
+  </svg>
+  <figcaption>图 8：三节点无向路径图加自环与对称度归一化边权（对应试卷 Fig. 5），注意节点 \(v_1\) 经 ReLU 截断为 \(0\)！</figcaption>
+</figure>
+
+<div class="memo"><span class="mt">考前黄金速记法则</span>
+  1. <b>GCN 计算顺序技巧</b>：矩阵乘法结合律允许先算 \(Z = H^{(0)} W^{(0)}\)（变成列向量 \([-4, 3, 2]^\top\)），再左乘 \(\hat{A}\) 并施加 <b>ReLU</b>（千万别忘把 \(v_1\) 的负值 \(-0.7753\) 截断为 \(0\)！）。<br>
+  2. <b>Chinchilla 秒解方程</b>：把 \(D^*=20N^*\) 代入 \(C = 6 N^* D^*\) 得 <b>\(120 (N^*)^2 = C \implies N^* = \sqrt{C/120}\)</b>。<br>
+  3. <b>公平性不可能定理</b>：只要群体真实基率 \(P(Y=1\mid A=0)\ne P(Y=1\mid A=1)\) 且分类器不完美，<b>Demographic Parity 与 Equalized Odds 数学上无法同时成立</b>。
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">Problem 10(a) [4 marks]</span>
+  Consider the undirected 3-node graph \(G = (V, E)\) in Fig. 5 (edges \((v_1, v_2)\) and \((v_2, v_3)\)) with initial 2D node feature matrix \(H^{(0)} = \begin{bmatrix} -4 &amp; 0 \\ 0 &amp; 3 \\ 2 &amp; 0 \end{bmatrix}\) and shared 1-layer GCN weight matrix \(W^{(0)} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\).<br>
+  <b>GCN Propagation Update &amp; Over-Smoothing:</b>
+  (i) Form the adjacency matrix with self-loops \(\tilde{A} = A + I\), diagonal degree matrix \(\tilde{D}\), and symmetrically normalized matrix \(\hat{A} = \tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}\). Compute the exact updated node representations \(H^{(1)} = \mathrm{ReLU}(\hat{A} H^{(0)} W^{(0)})\).
+  (ii) Explain why GCN adds self-loops (\(+I\)) and normalizes by \(\tilde{D}^{-1/2}\cdot\tilde{D}^{-1/2}\) rather than multiplying directly by \(A\). Define <b>over-smoothing</b> in deep GNNs and state two architectural remedies.
+</div>
+<div class="idea"><span class="il">思路</span>先算 \(Z = H^{(0)}W^{(0)} = [-4, 3, 2]^\top\)，再乘 \(\hat{A}\) 得 \([-0.7753,\; 0.1835,\; 2.2247]^\top\)，最后经 ReLU 得 \([0.0000,\; 0.1835,\; 2.2247]^\top\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <p><b>(i) Matrix Construction &amp; 1-Layer GCN Update:</b></p>
+    \[
+      \tilde{A} = A + I = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}, \qquad
+      \tilde{D} = \operatorname{diag}(2, 3, 2), \qquad
+      \hat{A} = \tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2} = \begin{bmatrix} \frac{1}{2} &amp; \frac{1}{\sqrt{6}} &amp; 0 \\ \frac{1}{\sqrt{6}} &amp; \frac{1}{3} &amp; \frac{1}{\sqrt{6}} \\ 0 &amp; \frac{1}{\sqrt{6}} &amp; \frac{1}{2} \end{bmatrix}.
+    \]
+    <p>First project features: \(Z = H^{(0)}W^{(0)} = [-4,\; 3,\; 2]^\top\). Then propagate via \(\hat{A} Z\) (using \(1/\sqrt{6} \approx 0.40825\)):</p>
+    <ul>
+      <li>\(v_1\): \(\frac{1}{2}(-4) + \frac{1}{\sqrt{6}}(3) = -2 + \frac{\sqrt{6}}{2} \approx -2 + 1.2247 = -0.7753 \xrightarrow{\text{ReLU}} \mathbf{0.0000}\).</li>
+      <li>\(v_2\): \(\frac{1}{\sqrt{6}}(-4) + \frac{1}{3}(3) + \frac{1}{\sqrt{6}}(2) = 1 - \frac{2}{\sqrt{6}} \approx 1 - 0.8165 = 0.1835 \xrightarrow{\text{ReLU}} \mathbf{0.1835}\).</li>
+      <li>\(v_3\): \(\frac{1}{\sqrt{6}}(3) + \frac{1}{2}(2) = \frac{\sqrt{6}}{2} + 1 \approx 1.2247 + 1 = 2.2247 \xrightarrow{\text{ReLU}} \mathbf{2.2247}\).</li>
+    </ul>
+    \[
+      H^{(1)} = \operatorname{ReLU}(\hat{A} H^{(0)} W^{(0)}) \approx \mathbf{\begin{bmatrix} 0.0000 \\ 0.1835 \\ 2.2247 \end{bmatrix}}.
+    \]
+    <p><b>(ii) Self-Loops, Symmetric Normalization &amp; Over-Smoothing:</b></p>
+    <ul>
+      <li><b>Why \(+I\) and \(\tilde{D}^{-1/2}\cdot\tilde{D}^{-1/2}\):</b> Multiplying by raw \(A\) omits a node's own features during aggregation (solved by self-loops \(\tilde{A}=A+I\)) and scales activations proportionally to node degree, causing high-degree hubs to explode gradients/representations (solved by symmetric normalization \(\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}\), which bounds eigenvalues in \([-1, 1]\) and accounts for both sender and receiver degrees).</li>
+      <li><b>Over-smoothing &amp; remedies:</b> Stacking many GCN layers repeatedly averages neighborhood features like a low-pass filter until all nodes in a connected component converge to nearly identical embeddings, collapsing node-classification accuracy. <b>Two remedies:</b> (1) keep GNN depth shallow (2–4 layers) or add <b>residual / Jumping-Knowledge (JK) skip connections</b>; (2) apply <b>DropEdge</b> or PairNorm/GraphNorm regularization.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 10(b) [2 marks]</span>
+  <b>Chinchilla Scaling Laws:</b> Using the dense Transformer training compute approximation \(C \approx 6 N D\) and the Chinchilla compute-optimal rule \(D^* \approx 20 N\):
+  (i) Given a fixed compute budget of \(C = 4.8 \times 10^{22}\) FLOPs, solve for the Chinchilla-optimal parameter count \(N^*\) and training token count \(D^*\).
+  (ii) Explain why modern open-weight LLMs (e.g., LLaMA 3 8B trained on 15T tokens) intentionally train far beyond \(20N\) tokens rather than strictly following Chinchilla optimality.
+</div>
+<div class="idea"><span class="il">思路</span>\(120 (N^*)^2 = 4.8\times 10^{22} \implies (N^*)^2 = 4\times 10^{20} \implies N^* = 20\text{B},\; D^* = 400\text{B}\)！</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Compute-Optimal \(N^*\) and \(D^*\):</b> Substituting \(D^* = 20 N^*\) into \(C = 6 N^* D^*\):
+        \[
+          6 N^* (20 N^*) = 120 (N^*)^2 = 4.8 \times 10^{22} \implies (N^*)^2 = 4.0 \times 10^{20}
+          \implies N^* = \mathbf{2.0 \times 10^{10}}\;(\mathbf{20\;\text{B}\;\text{parameters}}),
+        \]
+        \[
+          D^* = 20 N^* = \mathbf{4.0 \times 10^{11}}\;(\mathbf{400\;\text{B}\;\text{tokens}}).
+        \]
+      </li>
+      <li><b>(ii) Why modern models over-train beyond \(20N\):</b> Chinchilla minimizes loss strictly for a fixed <em>one-time training compute budget</em>, ignoring deployment cost. Serving an LLM to millions of users incurs cumulative <b>inference FLOPs and GPU VRAM costs proportional to \(N\)</b>; over-training a compact 8B model on 15T tokens (\(1{,}875\times N\)) pays higher upfront training compute once to yield a much smaller, faster, cheaper inference model at target quality.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 10(c) [2 marks]</span>
+  <b>LLM Evaluation Metrics:</b>
+  (i) A code-generation model produces \(n = 8\) samples for a benchmark problem, of which \(c = 2\) pass all unit tests. Using \(\mathrm{Pass@}k = 1 - \binom{n-c}{k}/\binom{n}{k}\), compute exact \(\mathrm{Pass@}1\) and \(\mathrm{Pass@}2\).
+  (ii) Contrast <b>BLEU</b> (precision vs. recall), <b>ROUGE</b>, <b>Perplexity</b>, and <b>LLM-as-a-Judge</b>, naming <b>two systematic biases</b> of LLM-as-a-Judge and one mitigation.
+</div>
+<div class="idea"><span class="il">思路</span>\(\binom{6}{1}/\binom{8}{1}=6/8 \Rightarrow \text{Pass@}1 = 0.25\)；\(\binom{6}{2}/\binom{8}{2}=15/28 \Rightarrow \text{Pass@}2 = 13/28 \approx 0.4643\)。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Exact Pass@1 &amp; Pass@2 (\(n=8,\; c=2,\; n-c=6\)):</b>
+        \[
+          \mathrm{Pass@}1 = 1 - \frac{\binom{6}{1}}{\binom{8}{1}} = 1 - \frac{6}{8} = \frac{1}{4} = \mathbf{0.2500}\;(25.0\%), \qquad
+          \mathrm{Pass@}2 = 1 - \frac{\binom{6}{2}}{\binom{8}{2}} = 1 - \frac{15}{28} = \frac{13}{28} \approx \mathbf{0.4643}\;(46.43\%).
+        \]
+      </li>
+      <li><b>(ii) Metric Comparison &amp; LLM-as-a-Judge Biases:</b>
+        <ul>
+          <li><b>BLEU:</b> <em>Precision</em>-oriented \(n\)-gram overlap with brevity penalty (machine translation; misses valid paraphrases).</li>
+          <li><b>ROUGE:</b> <em>Recall</em>-oriented \(n\)-gram/LCS overlap (summarization; checks lexical coverage, misses hallucinations).</li>
+          <li><b>Perplexity:</b> Intrinsic token likelihood on held-out text (measures fluency/compression, not factual accuracy or helpfulness).</li>
+          <li><b>LLM-as-a-Judge:</b> Strong frontier LLM scores or pairwise-ranks open-ended responses at low cost. <b>Two biases:</b> (1) <b>Position bias</b> (favoring whichever option appears first) and (2) <b>Verbosity bias</b> (favoring longer answers) or <b>self-enhancement bias</b>. <b>Mitigation:</b> Swap A/B response order and average both judgments (plus length-controlled rubrics or reference-guided grading).</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="q"><span class="ql">Problem 10(d) [2 marks]</span>
+  <b>Adversarial Robustness &amp; Algorithmic Fairness:</b>
+  (i) Write the <b>adversarial training</b> min–max objective (and single-step FGSM perturbation formula \(\delta = \varepsilon\,\mathrm{sign}(\nabla_x \mathcal{L})\)) and state the accuracy–robustness trade-off.
+  (ii) Define <b>Demographic Parity</b> and <b>Equalized Odds</b>, and explain why both criteria generally cannot be satisfied simultaneously when demographic groups have different ground-truth base rates.
+</div>
+<div class="idea"><span class="il">思路</span>写出极小极大鞍点式 + FGSM，点明干净精度与鲁棒性权衡；写清两类群体公平公式并用不可能定理收尾。</div>
+<div class="ans">
+  <span class="al">ANSWER</span>
+  <div class="en">
+    <ul>
+      <li><b>(i) Adversarial Training Objective &amp; Trade-off:</b>
+        \[
+          \min_\theta\; \mathbb{E}_{(x, y)}\!\left[\max_{\|\delta\|_p \le \varepsilon} \mathcal{L}\!\big(f_\theta(x + \delta),\, y\big)\right], \qquad
+          \text{FGSM (\(L_\infty\)):}\quad \delta = \varepsilon\,\operatorname{sign}\!\big(\nabla_x \mathcal{L}(f_\theta(x), y)\big).
+        \]
+        <b>Accuracy–robustness trade-off:</b> Training on worst-case perturbed inputs forces smoother, thicker decision boundaries that ignore brittle high-frequency predictive cues; this greatly improves adversarial (robust) accuracy but typically causes a modest drop in <b>clean-data accuracy</b> (and increases training compute).
+      </li>
+      <li><b>(ii) Demographic Parity vs. Equalized Odds &amp; Impossibility:</b>
+        <ul>
+          <li><b>Demographic Parity:</b> \(P(\hat{Y}=1 \mid A=0) = P(\hat{Y}=1 \mid A=1)\) (equal positive prediction rate across sensitive groups \(A\)).</li>
+          <li><b>Equalized Odds:</b> \(P(\hat{Y}=1 \mid Y=y, A=0) = P(\hat{Y}=1 \mid Y=y, A=1)\) for both \(y \in \{0, 1\}\) (equal TPR and equal FPR across groups).</li>
+          <li><b>Why both cannot hold together:</b> By the law of total probability, \(P(\hat{Y}=1 \mid A=a) = \mathrm{TPR}_a \cdot P(Y=1 \mid A=a) + \mathrm{FPR}_a \cdot (1 - P(Y=1 \mid A=a))\). If Equalized Odds holds (\(\mathrm{TPR}_0 = \mathrm{TPR}_1\) and \(\mathrm{FPR}_0 = \mathrm{FPR}_1\) for any non-trivial classifier with \(\mathrm{TPR} \ne \mathrm{FPR}\)), then whenever base rates differ (\(P(Y=1 \mid A=0) \ne P(Y=1 \mid A=1)\)), the positive prediction rates \(P(\hat{Y}=1 \mid A=a)\) <em>must</em> differ—violating Demographic Parity.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- ★ 前沿 AI 双面 A4 公式纸核心速查清单                                       -->
+<!-- ====================================================================== -->
+<section class="prob" id="cheat">
+<h2 class="ph"><span class="pn">★ A4 速查</span> 2024–2026 前沿 AI 必抄 A4 公式纸精华清单 <span class="pm">10 大题一网打尽</span></h2>
+<div class="tw">
+<table>
+  <thead><tr><th>主题</th><th>考场一秒直抄公式</th><th>高频避坑一句记</th></tr></thead>
+  <tbody>
+    <tr><td><b>LSTM / GRU</b></td><td>\(c_t = f_t\odot c_{t-1} + i_t\odot\tilde{c}_t\);\; \(P_{\text{RNN}}=d_h(d_h+d_x+1)\)</td><td>GRU \(3\times\)、LSTM \(4\times\)；裁剪只治爆炸不治消失</td></tr>
+    <tr><td><b>Attention / RoPE</b></td><td>\(\operatorname{softmax}(\frac{QK^\top+M}{\sqrt{d_k}})V\);\; \((R_m q)^\top(R_n k)=q^\top R_{n-m}k\)</td><td>按行 Softmax；因果掩码上三角 \(-\infty\)；路径 \(O(1)\)</td></tr>
+    <tr><td><b>KV Cache / GQA</b></td><td>\(M_{\text{KV}} = 2 \cdot L \cdot n_{\text{kv}} \cdot d_h \cdot S \cdot \text{bytes}\)</td><td>\(1\text{ GiB}=2^{30}\) B；GQA 只共享 K/V，省 \(n_q/n_{\text{kv}}\times\)</td></tr>
+    <tr><td><b>Decoding / PPL</b></td><td>\(p_i=\frac{e^{z_i/T}}{\sum e^{z_j/T}}\);\; \(\mathrm{PPL}=\exp(-\frac{1}{N}\sum\ln p(x_t|x_{&lt;t}))\)</td><td>Top-\(p\) 取累积首次 \(\ge p\) 最小前缀再归一化</td></tr>
+    <tr><td><b>LoRA / MoE</b></td><td>\(P_{\text{LoRA}}=r(d_{\text{in}}+d_{\text{out}})\);\; \(\mathcal{L}_{\text{aux}}=\alpha E\sum f_e P_e\)</td><td>LoRA 合并零延迟；MoE 省 FLOPs 不省总显存</td></tr>
+    <tr><td><b>RLHF / DPO</b></td><td>\(\mathcal{L}_{\text{DPO}}=-\mathbb{E}[\ln\sigma(\beta\ln\frac{\pi_\theta(y_w)}{\pi_{\text{ref}}(y_w)}-\beta\ln\frac{\pi_\theta(y_l)}{\pi_{\text{ref}}(y_l)})]\)</td><td>DPO 省掉 RM 与 PPO（4→2 模型），但仍需 \(\pi_{\text{ref}}\) 与 \(\beta\)</td></tr>
+    <tr><td><b>VAE / GAN</b></td><td>\(D_{\text{KL}}=\frac{1}{2}\sum(\sigma_j^2+\mu_j^2-1-\ln\sigma_j^2)\);\; \(D^*=\frac{p_{\text{data}}}{p_{\text{data}}+p_g}\)</td><td>VAE Loss = Recon \(+\) KL；GAN 均衡 \(D^*=0.5, V^*=-\ln 4\)</td></tr>
+    <tr><td><b>Diffusion / CFG</b></td><td>\(x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon\);\; \(\tilde\epsilon=(1+w)\epsilon_c - w\epsilon_\varnothing\)</td><td>LDM \(512^2\cdot 3 \to 64^2\cdot 4\)（\(48\times\)）；\(w=0\) 是条件扩散</td></tr>
+    <tr><td><b>ViT / CLIP</b></td><td>\(N=HW/P^2\);\; \(\mathcal{L}_{\text{CLIP}}=\frac{1}{2}(\mathcal{L}_{I\to T}+\mathcal{L}_{T\to I})\)</td><td>ViT 含 1 个 <code>[CLS]</code> 共 \(N+1\) token；CLIP 双方向求平均</td></tr>
+    <tr><td><b>GCN / Chinchilla</b></td><td>\(H^{(l+1)}=\sigma(\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}H^{(l)}W^{(l)})\);\; \(C\approx 6ND,\; D^*\approx 20N\)</td><td>GCN 必加自环防丢自身；过深会过平滑；BLEU 精/ROUGE 召</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering WQE 模拟卷 2 精讲 · Khalifa University</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:236px; flex:0 0 236px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.8px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+nav.toc .nav-btn.pdf{background:var(--green-bg); border-color:#b7e4cc; color:var(--green)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:25px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.5px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 考纲覆盖地图 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19.5px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片与黄色记忆法则 .memo ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.memo, .note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.memo .nt, .note .nt{font-weight:700; color:var(--amber); margin-right:4px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:4px}
+
+/* ---------- 模板 / 卡片 ---------- */
+.api{border:1px solid #d7deeb; border-radius:9px; margin:12px 0; background:#fbfcfe; overflow:hidden}
+.api .sig{
+  background:#eaf0fd; border-bottom:1px solid #d7deeb; padding:8px 13px;
+  font-family:var(--mono); font-size:13.1px; color:#17305e; line-height:1.6; overflow-wrap:anywhere;
+}
+.api .sig b{background:#ffe9a8; padding:0 2px; border-radius:2px}
+.api .bd{padding:8px 13px 10px}
+.api .use{font-size:14px; margin:0 0 6px}
+.api .pl{font-size:13.6px; line-height:1.72; margin:3px 0; padding-left:15px; text-indent:-15px}
+.api .pl > code:first-child{color:#8a3b00; background:#fdf0e3}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.ln{margin:4px 0 4px 2px; line-height:1.8}
+.ln .lb{font-weight:700; color:#15466b; margin-right:6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+table.kv td:first-child{width:28%; font-weight:600}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:13px 15px; overflow-x:auto; margin:11px 0; font-size:13.2px; line-height:1.6}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+pre .c{color:#8fa3bf}
+pre b{background:none; padding:0; color:#ffd479}
+.ans pre{margin:10px 0}
+.q code,.ans code,table code{font-size:.88em}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">SE WQE · 模拟卷 2 精讲</div>
+  <a href="#cov"><span class="n">0</span>1-to-1 考纲与题型地图</a>
+  <a href="#p1"><span class="n">1</span>过程模型 · RUP · XP · INVEST</a>
+  <a href="#p2"><span class="n">2</span>需求 · EARS 五句式 · 冲突/RTM</a>
+  <a href="#p3"><span class="n">3</span>用例/DFD 找错与平衡重绘</a>
+  <a href="#p4"><span class="n">4</span>四连画：Act/Seq/State/ER</a>
+  <a href="#p5"><span class="n">5</span>架构模式 · 战术 · 4+1 视图</a>
+  <a href="#p6"><span class="n">6</span>UML 类图 · GoF · 开源协议</a>
+  <a href="#p7"><span class="n">7</span>CFG/圈复杂度 · EP/BVA · 集成</a>
+  <a href="#p8"><span class="n">8</span>维护分类 · 遗留 2×2 · MLOps</a>
+  <a href="#p9"><span class="n">9</span>复用/CBSE · REST 幂等 · SaaS</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="SE_WQE_notes.html">← 返回分章复习笔记</a>
+    <a class="nav-btn" href="SE_WQE_串讲精讲.html">⇄ 切换模拟卷 1 串讲精讲</a>
+    <a class="nav-btn pdf" href="SE_WQE_Mock_Exam_Set2.pdf">模拟卷 2 PDF（100分/3h）↓</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Software Engineering（CCMS 795 WQE）模拟卷 2 全题精讲与标准答案</h1>
+  <p>Khalifa University · PhD Written Qualifying Exam · Set 2 全新贯穿案例：<b>KU-Shuttle</b>（校园无人接驳车与 EV 充电车队管理平台）· 9 题 / 100 分 / 180 分钟</p>
+  <div class="how">
+    本精讲与纯英文打印版试卷 <code>SE_WQE_Mock_Exam_Set2.pdf</code> 保持 <b>100% 1-to-1 题号与分值对应</b>，案例与模拟卷 1（Mentcare）零重叠，重点强化 KU WQE 高频压轴题型：<b>错图找茬（Use Case + Level-1 DFD）</b>、<b>四连画（含 Weak Entity 与 loop/alt/opt）</b>、<b>18 行代码平面 CFG 与三公式圈复杂度</b>、<b>架构战术与 GoF 选型辩护</b>、<b>Apache-2.0/GPLv3 协议合规</b>及<b>MLOps 影子部署流水线</b>。黄色 <code>.memo</code> 框与高亮粗体为考场必背得分点。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">Set 2 · 100 分</span> 模拟卷 2 题目 → WQE 大纲与考点映射表</h2>
+  <p class="sub">覆盖 Jan 2026 Syllabus 全部 12 个主题，内含 10 张原创高清矢量标准图（SVG）。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>题号</th><th>核心考点与高频真题范式</th><th>对应大纲主题</th><th class="num">分值 / 时长</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#p1">Problem 1</a></td><td>Incremental vs Spiral vs <b>RUP 四阶段</b>；<b>XP 四实践</b>（TDD/Pair/CI/Refactor）；Scrum 三活动辨析；3 条坏 User Story <b>INVEST 诊断与重写</b></td><td>01 Software Processes &amp; 02 Agile</td><td class="num">10 分 · 18m</td></tr>
+      <tr><td><a href="#p2">Problem 2</a></td><td>FR vs Product/Organisational/External NFR；<b>EARS 五句式精准改写</b>；电池安全断电 vs 应急疏散冲突解决；<b>端到端 RTM 表</b>（前向/后向追溯）</td><td>03 Requirements Engineering</td><td class="num">12 分 · 22m</td></tr>
+      <tr><td><a href="#p3">Problem 3</a></td><td><b>错图找茬实战</b>：识别草图 3 处 Use Case 违规 + 5 处 Level-1 DFD 违规；重绘标准 <b>Use Case + Context + 平衡 Level-1 DFD</b></td><td>05 System Modeling — Part I</td><td class="num">12 分 · 22m</td></tr>
+      <tr><td><a href="#p4">Problem 4</a></td><td><b>四连画全满贯</b>：Activity（3 泳道 + fork/join）、Sequence（<b>loop + alt + opt</b>）、State（<code>event [guard] / action</code>）、ER（<b>Weak Entity + M:N 关联实体</b>）</td><td>05 System Modeling — Part II</td><td class="num">12 分 · 22m</td></tr>
+      <tr><td><a href="#p5">Problem 5</a></td><td>五大架构模式权衡辩护（Event-Driven / Layered / Pipe-Filter / Repository）；<b>Availability &amp; Modifiability 架构战术</b>；<b>Kruchten 4+1 视图</b></td><td>04 Architectural Design</td><td class="num">11 分 · 20m</td></tr>
+      <tr><td><a href="#p6">Problem 6</a></td><td><b>UML 类图</b>（抽象类/组合/聚合/接口实现）；4 大 GoF 模式（<b>Strategy/Observer/Factory Method/Decorator</b>）；<b>GPLv3 vs LGPLv3 vs MIT vs Apache-2.0</b></td><td>06 Design &amp; Implementation</td><td class="num">11 分 · 20m</td></tr>
+      <tr><td><a href="#p7">Problem 7</a></td><td>18 行 <code>authorize_charge</code> <b>平面 CFG + 三公式算 \(V(G)=6\) + 6 条基本路径</b>；双变量 <b>EP + BVA 测试表</b>；Top-Down(Stubs) vs Bottom-Up(Drivers) 与四类测试</td><td>07 Software Testing</td><td class="num">12 分 · 22m</td></tr>
+      <tr><td><a href="#p8">Problem 8</a></td><td>ISO 四大维护工单分类 + Lehman 定律；遗留系统 <b>2×2 矩阵评估</b> + Reengineering vs Refactoring；<b>Data/Concept Drift vs Model Degradation</b> + <b>DevSecOps/MLOps 影子部署</b></td><td>08 Software Evolution &amp; Modern Ops</td><td class="num">10 分 · 17m</td></tr>
+      <tr><td><a href="#p9">Problem 9</a></td><td>Framework(<b>IoC</b>) vs Library、<b>SPL vs COTS</b>；<b>CBSE 三类接口不兼容与 Adaptor 设计</b>；<b>REST 端点 + HTTP 幂等性证明</b> + Orchestration vs Choreography；2/3-Tier 与 <b>SaaS 多租户</b></td><td>09 Reuse · 10 CBSE · 11 Dist · 12 SOA</td><td class="num">10 分 · 17m</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 1 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> 软件过程模型（Incremental / Spiral / RUP）、XP 实践、Scrum 与 INVEST <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 01: Software Processes</span>
+  <span class="tag">Topic 02: Agile / XP / Scrum</span>
+  <span class="tag">RUP 4 Phases · INVEST Rewrite</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · RUP 四阶段（I-E-C-T）</span>
+  <b>Rational Unified Process (RUP)</b> 是典型的<b>用例驱动（Use-case driven）、架构为中心（Architecture-centric）、迭代增量（Iterative &amp; Incremental）</b>混合过程框架，按业务里程碑分为 4 个阶段：
+  <b>Inception（初启）</b>定业务边界与商业可行性 → <b>Elaboration（细化）</b>立领域模型、稳核心架构、消高危风险 → <b>Construction（构建）</b>迭代编码集成可运行系统 → <b>Transition（移交）</b>上线部署、用户培训与运维移交。
+</div>
+
+<h4>1. Incremental vs. Spiral vs. RUP 对比速查</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>比较维度 Criterion</th><th>Incremental（增量开发）</th><th>Spiral（螺旋模型）</th><th>RUP（统一过程）</th></tr></thead>
+  <tbody>
+    <tr><td><b>Explicit Risk-Driven Loops</b></td><td>Low / Medium</td><td><b>High</b>（每圈专门做风险分析与原型缓解）</td><td><b>High</b>（尤其在 Elaboration 阶段主动消解架构风险）</td></tr>
+    <tr><td><b>Architecture-Centric Focus</b></td><td>Low / Medium（后期易腐化）</td><td>Medium / High</td><td><b>High</b>（核心卖点：先稳定可执行架构基线）</td></tr>
+    <tr><td><b>Early Working Software Delivery</b></td><td><b>High</b>（首轮增量即交付核心可用功能）</td><td>Medium（前期多为验证原型）</td><td>Medium / High（Construction 阶段持续产增量）</td></tr>
+    <tr><td><b>Process Documentation Overhead</b></td><td><b>Low</b></td><td><b>High</b>（每圈评审、风险台账与计划文档）</td><td><b>Medium / High</b>（可裁剪，但完整版工件重）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>2. Extreme Programming (XP) 四大工程实践 &amp; Scrum 三大活动</h4>
+<ul>
+  <li><b>TDD（测试驱动开发）</b>：先写失败单元测试再写最简代码，天然形成高覆盖回归保护网并倒逼低耦合设计。</li>
+  <li><b>Pair Programming（结对编程）</b>：Driver 编码 + Navigator 实时审查边界条件与设计，实现持续代码评审与知识共享（Collective Ownership）。</li>
+  <li><b>Continuous Integration（持续集成 CI）</b>：每日多次提交主干并自动触发编译与全量测试，彻底避免“集成地狱（Integration Hell）”。</li>
+  <li><b>Refactoring（持续重构）</b>：不改外部行为的前提下持续消除重复代码与坏味道，抑制技术债增长。</li>
+  <li><b>Scrum 三活动核心区分</b>：<b>Sprint Review</b> 看<em>产品增量</em>（面向干系人演示）；<b>Sprint Retrospective</b> 看<em>团队流程</em>（内部复盘改进）；<b>Product Backlog Refinement（Grooming）</b>在 Sprint 进行中由 PO 与开发团队持续拆分、澄清、估算未来高优 Story，确保下轮 Sprint Planning 时处于 Ready 状态。</li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">背景场景</span>Khalifa University is building <b>KU-Shuttle</b>, composed of two distinct subsystems:
+<br>• <b>Subsystem A (Autonomous Brake &amp; Obstacle Control Firmware):</b> Safety-critical embedded software with strict UAE autonomous-vehicle certification, novel LiDAR-fusion failure modes, and high regulatory risk.
+<br>• <b>Subsystem B (Student Shuttle Mobile App):</b> Campus ride-hailing UI where student unions expect bi-weekly feature releases and frequent UI adjustments after launch.</div>
+
+<h4>(a) Incremental / Spiral / RUP 选型与对比填表 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Compare <b>Incremental Development</b>, the <b>Spiral Model</b>, and the <b>Rational Unified Process (RUP)</b> by briefly identifying the <b>four RUP phases</b> and recommending the single most appropriate process model for <b>Subsystem A</b> versus <b>Subsystem B</b>, justifying both choices clearly. (ii) Complete the comparison table using <code>Low</code>, <code>Medium</code>, or <code>High</code> across: <em>Explicit Risk-Driven Loops</em>, <em>Architecture-Centric Focus</em>, <em>Early Working Software Delivery</em>, and <em>Process Documentation Overhead</em>.</div>
+<div class="idea"><span class="il">思路</span>安全关键 + 新传感器融合高风险 + 认证法规 = <b>Spiral Model</b>；需求频繁变动 + 双周交付手机 App = <b>Incremental / Agile</b>；RUP 四阶段按 <code>Inception → Elaboration → Construction → Transition</code> 一一说清目标。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) RUP Phases &amp; Subsystem Process Recommendations:</b></p>
+<ul>
+  <li><b>Four RUP Phases:</b> (1) <b>Inception</b> establishes business case, scope, and initial risk/cost estimates; (2) <b>Elaboration</b> develops the domain model, stabilizes the executable core architecture, and mitigates major technical risks; (3) <b>Construction</b> iteratively designs, codes, and tests the remaining features; (4) <b>Transition</b> deploys the system to production users, conducts acceptance/training, and hands off operations.</li>
+  <li><b>Subsystem A (Autonomous Brake &amp; Obstacle Control Firmware) → Spiral Model:</b> Because Subsystem A is safety-critical with novel LiDAR-fusion hazards and strict UAE certification rules, the <b>Spiral Model</b> is ideal—each loop explicitly performs <em>risk assessment, safety prototyping, and formal stakeholder/regulator evaluation</em> before committing downstream resources. (RUP with heavy safety milestones is secondary, but Spiral directly centers every iteration on risk reduction.)</li>
+  <li><b>Subsystem B (Student Shuttle Mobile App) → Incremental Development (Agile/Scrum):</b> Requirements evolve rapidly and student unions want bi-weekly usable releases. <b>Incremental Development</b> delivers high-priority booking/tracking increments early, maximizes rapid user feedback, and keeps documentation overhead low.</li>
+</ul>
+<p><b>(ii) Process Model Comparison Table:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Criterion</th><th>Incremental</th><th>Spiral</th><th>RUP</th></tr></thead>
+  <tbody>
+    <tr><td>Explicit Risk-Driven Loops</td><td>Low</td><td>High</td><td>High</td></tr>
+    <tr><td>Architecture-Centric Focus</td><td>Low / Medium</td><td>Medium</td><td>High</td></tr>
+    <tr><td>Early Working Software Delivery</td><td>High</td><td>Medium</td><td>Medium / High</td></tr>
+    <tr><td>Process Documentation Overhead</td><td>Low</td><td>High</td><td>Medium / High</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(b) XP 四大实践与 Scrum 三大仪式辨析 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>The Subsystem B team adopts <b>Extreme Programming (XP)</b> engineering practices within a 2-week <b>Scrum</b> cadence. (i) Briefly explain how each of the four XP practices improves code quality or delivery speed for Subsystem B: (1) TDD; (2) Pair Programming; (3) Continuous Integration (CI); (4) Refactoring. (ii) Distinguish clearly among <b>Sprint Review</b>, <b>Sprint Retrospective</b>, and <b>Product Backlog Refinement</b>.</div>
+<div class="idea"><span class="il">思路</span>XP 四实践紧扣「质量/交付速度」作答；Scrum 三活动按「审产品 / 审流程 / 备未来需求」精准区分。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Four XP Practices for Subsystem B:</b></p>
+<ol>
+  <li><b>Test-Driven Development (TDD):</b> Writing failing automated tests before production code guarantees high test coverage, prevents regressions during rapid UI changes, and encourages modular, testable interfaces.</li>
+  <li><b>Pair Programming:</b> Two engineers share one workstation (driver + navigator), providing continuous real-time code review that catches subtle mobile concurrency/UI bugs early and spreads codebase knowledge.</li>
+  <li><b>Continuous Integration (CI):</b> Merging and automatically building/testing code multiple times daily catches integration conflicts immediately, enabling reliable bi-weekly releases without last-minute merge chaos.</li>
+  <li><b>Refactoring:</b> Continuously restructuring code without changing external behavior removes duplication and design decay, keeping feature velocity high across successive Sprints.</li>
+</ol>
+<p><b>(ii) Sprint Review vs. Sprint Retrospective vs. Product Backlog Refinement:</b></p>
+<ul>
+  <li><b>Sprint Review (Product-focused):</b> Held at the end of a Sprint with stakeholders (students, transit admins) to inspect the working <em>Increment</em> and adapt the Product Backlog based on feedback.</li>
+  <li><b>Sprint Retrospective (Process-focused):</b> An internal Scrum team meeting after the Review to evaluate collaboration, tools, and engineering practices and agree on concrete process improvements for the next Sprint.</li>
+  <li><b>Product Backlog Refinement (Preparation-focused):</b> An ongoing mid-Sprint activity where the Product Owner and developers split Epics, clarify acceptance criteria, and re-estimate upcoming backlog items so they are "Ready" for future Sprint Planning.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 坏 User Story 的 INVEST 诊断与重写 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Each flawed KU-Shuttle user story below violates <b>INVEST</b> criteria. For each story, (1) identify the <b>primary INVEST property violated</b> (with a one-sentence justification), and (2) rewrite it into a <b>well-formed User Story</b> accompanied by <b>one measurable Acceptance Criterion</b>:
+<br>1. <em>"As a student, I want the shuttle live map to load super smoothly and look modern."</em>
+<br>2. <em>"Build the complete KU-Shuttle mobile app, EV charger reservation engine, and campus analytics suite."</em>
+<br>3. <em>"As a backend engineer, I want to switch the Redis serialization format from JSON to Protobuf v3."</em></div>
+<div class="idea"><span class="il">思路</span>1 含主观模糊词（super smoothly / look modern）→ 违背 <b>Testable</b>；2 是庞大 Epic 无法在单 Sprint 交付 → 违背 <b>Small</b>（也难估算）；3 是纯底层技术实现且锁死方案、未交付用户业务价值 → 违背 <b>Valuable</b>（同时限制了 <b>Negotiable</b>）。重写时严格遵循 <code>As a &lt;role&gt;, I want &lt;goal&gt;, so that &lt;benefit&gt;</code> + 量化验收标准！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Primary Violation: Testable (T).</b> Subjective terms like <em>"super smoothly"</em> and <em>"look modern"</em> have no objective pass/fail oracle.<br>
+    <b>Rewritten Story:</b> <em>"As a student passenger, I want the live campus shuttle map to render vehicle positions within 1.5 seconds on campus Wi-Fi, so that I can decide whether to walk or wait at the stop."</em><br>
+    <b>Acceptance Criterion:</b> Given an authenticated student on campus Wi-Fi, when opening the Live Map screen, all active shuttle markers load in \(\le 1.5\text{ s}\) at \(\ge 30\text{ fps}\) and refresh every \(2\text{ s}\).</li>
+  <li><b>Primary Violation: Small (S)</b> (also undermines <em>Estimable</em>). This is a multi-quarter Epic bundling three major subsystems that cannot be completed in a single 2-week Sprint.<br>
+    <b>Rewritten Story:</b> <em>"As a student passenger, I want to book a seat on the next shuttle between Main Campus and SAN Campus, so that my boarding spot is guaranteed during peak hours."</em><br>
+    <b>Acceptance Criterion:</b> Given a shuttle with \(\ge 1\) free seat, when a student selects pickup/drop-off stops and taps <em>Book</em>, the system decrements seat inventory by 1 and displays a booking QR code within \(2\text{ s}\).</li>
+  <li><b>Primary Violation: Valuable (V)</b> (also violates <em>Negotiable</em> by prescribing a low-level implementation). It describes an internal technical task for a developer rather than end-user business value.<br>
+    <b>Rewritten Story:</b> <em>"As a student passenger on low cellular bandwidth, I want shuttle ETA updates to consume minimal mobile data and arrive without lag, so that I receive timely arrival alerts anywhere on campus."</em><br>
+    <b>Acceptance Criterion:</b> Given 100 concurrent shuttle telemetry updates per second, ETA payloads delivered to mobile clients average \(\le 2\text{ KB}\) per update with 99th-percentile end-to-end latency \(\le 500\text{ ms}\).</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 2 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 需求工程：FR/NFR 分类、EARS 五句式、安全冲突解决与 RTM <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 03: Requirements Engineering</span>
+  <span class="tag">Sommerville NFR Taxonomy</span>
+  <span class="tag">EARS 5 Patterns · Safety Trade-off · RTM</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · EARS 五大精准句式（一字不差背下来！）</span>
+  <div style="margin-top:4px">
+    1. <b>Ubiquitous（全时通用）</b>：<code>The &lt;system&gt; shall &lt;response&gt;.</code>（无前缀条件，始终成立）<br>
+    2. <b>Event-driven（事件触发）</b>：<code><b>When</b> &lt;trigger&gt;, the &lt;system&gt; shall &lt;response&gt;.</code>（由瞬时事件触发）<br>
+    3. <b>State-driven（状态驱动）</b>：<code><b>While</b> &lt;in state&gt;, the &lt;system&gt; shall &lt;response&gt;.</code>（处于持续状态期间成立）<br>
+    4. <b>Unwanted behaviour（异常处理）</b>：<code><b>If</b> &lt;unwanted event/condition&gt;, <b>then</b> the &lt;system&gt; shall &lt;response&gt;.</code>（故障/异常/违规处理）<br>
+    5. <b>Optional feature（可选特性）</b>：<code><b>Where</b> &lt;feature is included&gt;, the &lt;system&gt; shall &lt;response&gt;.</code>（仅针对含该可选硬件/模块的变体）
+  </div>
+</div>
+
+<h4>1. Sommerville 三大 NFR 分类与 RTM 双向追溯</h4>
+<ul>
+  <li><b>Product NFR（产品需求）</b>：约束运行中软件本身的行为质量（性能响应时间、可靠性、安全性、可用性、内存占用）。</li>
+  <li><b>Organisational NFR（组织需求）</b>：源自企业/高校内部策略与流程标准（指定开发语言 Java/Python、CI/CD 规范、文档交付标准）。</li>
+  <li><b>External NFR（外部需求）</b>：源自组织外部的法律法规、行业标准、隐私合规或与外部系统互操作性（如阿联酋数据驻留法、GDPR、医疗/交通认证法规）。</li>
+  <li><b>RTM 双向追溯</b>：<b>Forward Traceability（前向追溯）</b>：需求 \(\to\) 设计模块 \(\to\) 代码 \(\to\) 测试用例（确保无遗漏实现/测试、改需求时评估波及面）；<b>Backward Traceability（后向追溯）</b>：代码/测试/需求 \(\to\) 干系人业务源头（杜绝镀金范围蔓延 <em>gold-plating</em>、审计每个功能的合法来源）。</li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">背景场景</span>Stakeholder statements elicited for <b>KU-Shuttle</b>:
+<br>• <b>ST-1 (Battery Safety Eng.):</b> "If any battery module temperature exceeds 55°C, the high-voltage relay must immediately cut all electrical power to the shuttle to prevent thermal runaway."
+<br>• <b>ST-2 (Emergency Evacuation Officer):</b> "If a cabin emergency alarm triggers, electric sliding doors and hazard lights must remain powered for at least 90 seconds so all passengers can evacuate safely."
+<br>• <b>ST-3 (Campus Transit Dir.):</b> "Riders book trips with their KU-ID, and ETA updates must reach phones within 2 seconds across campus Wi-Fi."
+<br>• <b>ST-4 (KU IT Governance):</b> "All KU-Shuttle services must be developed in Java 21/Python 3.12 following KU's CI/CD coding standards and must store rider logs inside the UAE per federal data-residency law."</div>
+
+<h4>(a) 提取 FR 与三类 Sommerville NFR [3 分]</h4>
+<div class="q"><span class="ql">题目</span>From the statements above, extract: (i) <b>one Functional Requirement (FR)</b>, and (ii) <b>three Non-Functional Requirements (NFRs)</b>—explicitly one <b>Product</b>, one <b>Organisational</b>, and one <b>External</b> NFR under Sommerville's taxonomy—justifying each classification in one line.</div>
+<div class="idea"><span class="il">思路</span>严格一对一匹配：预约乘车（功能服务）= FR；ETA 2 秒内送达（性能指标）= Product NFR；Java 21/Python 3.12 与 KU CI/CD 规范（校内研发策略）= Organisational NFR；联邦数据驻留法律要求日志存阿联酋境内（外部法规）= External NFR。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>Functional Requirement (FR) [from ST-3]:</b> <em>"The KU-Shuttle system shall allow authenticated riders to book shuttle trips using their KU-ID."</em> — <b>Justification:</b> Specifies a concrete service/function the system provides to end users.</li>
+  <li><b>Product NFR [from ST-3]:</b> <em>"The KU-Shuttle system shall deliver shuttle ETA updates to rider smartphones within 2 seconds over campus Wi-Fi."</em> — <b>Justification:</b> Constrains runtime execution speed/performance of the delivered software product.</li>
+  <li><b>Organisational NFR [from ST-4]:</b> <em>"All KU-Shuttle backend services shall be implemented in Java 21 or Python 3.12 conforming to KU's internal CI/CD coding standards."</em> — <b>Justification:</b> Driven by internal university IT policies and development process standards.</li>
+  <li><b>External NFR [from ST-4]:</b> <em>"The KU-Shuttle system shall store all rider trip logs exclusively on servers physically located within the UAE to comply with federal data-residency law."</em> — <b>Justification:</b> Imposed by external national legislation/regulatory authorities outside the university.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 用 EARS 五种句式精准改写需求 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Rewrite the five informal KU-Shuttle requirements below into exact <b>EARS</b> statements, applying each of the <b>five EARS patterns</b> exactly once (<em>Ubiquitous</em>, <em>Event-driven</em>, <em>State-driven</em>, <em>Unwanted behaviour</em>, and <em>Optional feature</em>). Explicitly label the pattern used for each statement:
+<br>1. Every shuttle telemetry packet must always be encrypted with TLS 1.3 in transit.
+<br>2. Whenever a rider taps "Cancel Booking", release the reserved seat within 3 seconds.
+<br>3. Whenever a shuttle is operating in autonomous driving mode, sample LiDAR frames at 20 Hz.
+<br>4. If a shuttle loses GPS signal for more than 5 seconds, transition to safe-stop mode and alert Fleet Ops.
+<br>5. For shuttles equipped with a motorized wheelchair ramp, deploy the ramp automatically when a wheelchair booking arrives at the curb.</div>
+<div class="idea"><span class="il">思路</span>按关键词秒配五句式：1“始终”→ Ubiquitous（无前缀）；2“点击取消”→ Event-driven（<code>When ...</code>）；3“处于自动驾驶模式期间”→ State-driven（<code>While ...</code>）；4“丢失 GPS 故障”→ Unwanted behaviour（<code>If ..., then ...</code>）；5“配备电动轮椅坡道车型”→ Optional feature（<code>Where ...</code>）。务必每句都写清 <code>the KU-Shuttle system shall ...</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>[Ubiquitous]</b> The KU-Shuttle system <b>shall</b> encrypt every shuttle telemetry packet in transit using TLS 1.3.</li>
+  <li><b>[Event-driven]</b> <b>When</b> a rider taps "Cancel Booking", the KU-Shuttle system <b>shall</b> release the reserved seat within 3 seconds.</li>
+  <li><b>[State-driven]</b> <b>While</b> the shuttle is in autonomous driving mode, the KU-Shuttle system <b>shall</b> sample LiDAR frames at 20 Hz.</li>
+  <li><b>[Unwanted behaviour]</b> <b>If</b> the shuttle loses GPS signal for more than 5 seconds, <b>then</b> the KU-Shuttle system <b>shall</b> transition to safe-stop mode and alert Fleet Operations.</li>
+  <li><b>[Optional feature]</b> <b>Where</b> a shuttle is equipped with a motorized wheelchair ramp, the KU-Shuttle system <b>shall</b> deploy the ramp automatically when a wheelchair booking arrives at the curb.</li>
+</ol>
+</div>
+</div>
+
+<h4>(c) 诊断 ST-1 vs ST-2 隐蔽安全冲突与跨干系人协商方案 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Diagnose the subtle <b>requirement conflict</b> between <b>ST-1</b> and <b>ST-2</b>, explaining precisely why naive simultaneous satisfaction fails under a thermal-runaway evacuation scenario. (ii) Propose a concrete <b>requirements trade-off / engineering resolution</b> that satisfies both safety goals, and state which <b>elicitation technique</b> is best suited to negotiate this cross-stakeholder resolution.</div>
+<div class="idea"><span class="il">思路</span>核心矛盾：电池过热（&gt; 55°C）极易同时触发车厢应急疏散警报！如果 ST-1 切断<b>全部电源</b>，就会导致 ST-2 依赖的电动滑门与警示灯断电把乘客锁在起火风险车厢内！工程破局：<b>高低压电源隔离（Dual-Bus Architecture）</b>——ST-1 仅切断高压动力牵引母线（HV Traction Bus），保留独立 12V 阻燃备用低电压母线（Isolated 12V Auxiliary Battery + 机械手动应急开门拉手）为车门与警示灯供电 \(\ge 90\text{ s}\)。最佳协商技术：<b>JAD / Requirements Negotiation Workshop</b>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Conflict Diagnosis (ST-1 vs. ST-2):</b> ST-1 demands cutting <em>all</em> electrical power immediately when battery temperature exceeds \(55^\circ\text{C}\), whereas ST-2 demands keeping electric sliding doors and hazard lights powered for at least \(90\text{ s}\) during an emergency alarm. In a real thermal-runaway emergency, overheating triggers the cabin emergency alarm simultaneously—if the high-voltage relay cuts <em>all</em> power indiscriminately on a shared bus, passengers are trapped inside unpowered electric doors during a potential battery fire.</p>
+<p><b>(ii) Engineering Trade-Off &amp; Elicitation Technique:</b></p>
+<ul>
+  <li><b>Resolution (Power-Bus Isolation + Fail-Safe Override):</b> Refine ST-1 and ST-2 into a compatible dual-bus requirement: <em>"If battery temperature exceeds \(55^\circ\text{C}\), then the system shall immediately isolate the high-voltage propulsion/traction bus while automatically switching cabin doors and hazard lights to a physically isolated, fire-rated 12V auxiliary backup battery for \(\ge 90\text{ s}\), supplemented by a mechanical manual door-release lever."</em></li>
+  <li><b>Best Elicitation Technique:</b> A facilitated <b>Requirements Negotiation Workshop / JAD (Joint Application Development) Session</b> bringing together the Battery Safety Engineer, Emergency Evacuation Officer, and Systems Architect to co-design and sign off on mutually verifiable safety priorities.</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) 构建端到端 Requirements Traceability Matrix (RTM) 与双向追溯分析 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Construct a compact <b>Requirements Traceability Matrix (RTM)</b> containing <b>three end-to-end rows</b> for <code>REQ-101</code> (Booking), <code>REQ-102</code> (Thermal Cutoff), and <code>REQ-103</code> (UAE Data Residency), showing columns: <code>Req ID</code>, <code>Stakeholder Source</code>, <code>Design / Module</code>, <code>Test Case ID</code>, and <code>Verification Method</code>. Clearly explain how this RTM provides both <b>Forward Traceability</b> and <b>Backward Traceability</b> during change impact analysis.</div>
+<div class="idea"><span class="il">思路</span>三行五列写清真实可核查的模块名、测试用例编号与验证手段（Test / Hardware-in-Loop Simulation / Audit Inspection），再用精确对比句解释 Forward（需求 → 设计/代码/测试）与 Backward（代码/测试/需求 → 干系人源头）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead><tr><th>Req ID</th><th>Stakeholder Source</th><th>Design / Module</th><th>Test Case ID</th><th>Verification Method</th></tr></thead>
+  <tbody>
+    <tr><td><code>REQ-101</code> (KU-ID Ride Booking)</td><td>ST-3 (Campus Transit Dir.)</td><td><code>BookingSvc</code> + <code>KUIdAuthAdapter</code></td><td><code>TC-BK-01..08</code></td><td>Automated Integration &amp; UI Functional Test</td></tr>
+    <tr><td><code>REQ-102</code> (Thermal HV Cutoff + 12V Evac)</td><td>ST-1 &amp; ST-2 (Safety &amp; Evac Officers)</td><td><code>BMSRelayCtrl</code> + <code>AuxDoorBusMgr</code></td><td><code>TC-SF-12..19</code></td><td>Hardware-in-the-Loop (HIL) Safety Test</td></tr>
+    <tr><td><code>REQ-103</code> (UAE Data Residency)</td><td>ST-4 (KU IT Governance / UAE Law)</td><td><code>TripLogRepo</code> (UAE Region DB Config)</td><td><code>TC-CP-03..05</code></td><td>Infrastructure Compliance Audit &amp; Geo-IP Check</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>Forward Traceability (Source/Requirement → Design → Code → Test):</b> Tracks each requirement downstream to the exact architectural modules and test cases implementing and verifying it. During change impact analysis (e.g., tightening <code>REQ-102</code> from \(55^\circ\text{C}\) to \(50^\circ\text{C}\)), engineers immediately know which modules (<code>BMSRelayCtrl</code>) must be updated and which test cases (<code>TC-SF-12..19</code>) must be re-executed, ensuring zero orphan/untested requirements.</li>
+  <li><b>Backward Traceability (Test / Code / Requirement → Stakeholder Source):</b> Traces any code module, test failure, or requirement back to its originating business/regulatory stakeholder. This prevents unauthorized scope creep ("gold-plating"), identifies which stakeholders (ST-1 &amp; ST-2) must approve a safety change, and demonstrates regulatory compliance during audits.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 3 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> 错图找茬与规范重绘：Use Case 图、Context 图与 Level-1 DFD <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 05: System Modeling (Part I)</span>
+  <span class="tag">Error-Spotting (KU Signature Question)</span>
+  <span class="tag">Use Case · Context · Balanced Level-1 DFD</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · Use Case 与 DFD 高频“死刑违规”清单（考场一眼抓错！）</span>
+  <div style="margin-top:4px">
+    <b>UML Use Case 三大禁忌</b>：① <b>Actor-to-Actor 禁止直连</b>（系统外的人际通信不画在用例图里）；② <b><code>&laquo;extend&raquo;</code> 箭头方向必从可选扩展指向基础用例</b>（<code>Extension ⇢ Base</code>），而 <b><code>&laquo;include&raquo;</code> 从基础指向必经子用例</b>（<code>Base ⇢ Included</code>）；③ <b>NFR 或底层实现技术（如 AES-256、MySQL、99.9% Uptime）绝不能画成用例椭圆</b>！<br>
+    <b>DFD 五大禁忌</b>：① <b>External Entity 不可直连 Data Store</b>；② <b>Data Store 不可直连 Data Store</b>（数据存储间搬运必须经过编号 Process！）；③ <b>Black Hole（黑洞）</b>：过程有进无出；④ <b>Miracle（奇迹）</b>：过程无进有出；⑤ <b>Balancing Violation（父子不平衡）</b>：Level-1 出现 Context 图里没有的外部实体，或丢失了 Context 图上的外部数据流！
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 识别 Figure 1（Use Case 草图）中的 3 处 UML 违规并纠正 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Inspect <b>Figure 1</b> in the exam paper (Faulty UML Use Case Diagram for KU-Shuttle showing <code>Passenger</code> linked to <code>Safety Operator</code>, <code>Book Shuttle Ride --«include»--&gt; Authenticate KU-ID</code>, <code>Book Shuttle Ride --«extend»--&gt; Request Wheelchair Assist</code>, and <code>Safety Operator — Encrypt GPS with AES-256</code>). Identify <b>all three distinct UML Use Case violations</b>, cite the exact modeling rule broken for each, and explain how to correct each defect.</div>
+<div class="idea"><span class="il">思路</span>对照 Figure 1 逐个排查（注意 <code>Book Shuttle Ride ⇢ Authenticate KU-ID</code> 的 <code>«include»</code> 方向是<em>正确</em>的干扰项，不要误判！）：违规 1 = <code>Passenger</code> 与 <code>Safety Operator</code> 参与者直连；违规 2 = <code>«extend»</code> 虚线箭头画反了；违规 3 = <code>Encrypt GPS with AES-256</code> 是安全实现细节/NFR，不是用户可见功能用例！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Violation 1 — Direct Actor-to-Actor Association (<code>Passenger</code> — <code>Safety Operator</code>):</b><br>
+    <em>Rule Broken:</em> UML Use Case diagrams only model interactions between external actors and the system inside the boundary; direct communication between two actors outside the system is illegal.<br>
+    <em>Correction:</em> Delete the direct line between <code>Passenger</code> and <code>Safety Operator</code>. If they communicate through KU-Shuttle, connect both actors to a valid use case (e.g., <code>Trigger Emergency Help</code> / <code>Monitor Emergency Stop</code>) inside the boundary.</li>
+  <li><b>Violation 2 — Reversed <code>&laquo;extend&raquo;</code> Dependency Arrow (<code>Book Shuttle Ride</code> ⇢ <code>Request Wheelchair Assist</code>):</b><br>
+    <em>Rule Broken:</em> For an optional/conditional <code>&laquo;extend&raquo;</code> relationship, the dashed arrow must point <b>from the extending (optional) use case to the base use case</b> (the base case must remain independent of extensions). (Note: the <code>&laquo;include&raquo;</code> arrow from <code>Book Shuttle Ride</code> to <code>Authenticate KU-ID</code> is correctly directed.)<br>
+    <em>Correction:</em> Reverse the arrow so it points <b><code>Request Wheelchair Assist</code> ⇢ <code>Book Shuttle Ride</code></b> labeled <code>&laquo;extend&raquo;</code>.</li>
+  <li><b>Violation 3 — Implementation Detail / NFR Modeled as a Use Case (<code>Encrypt GPS with AES-256</code>):</b><br>
+    <em>Rule Broken:</em> A Use Case must represent a distinct, user-visible functional goal that delivers observable value to an actor—not a cryptographic implementation mechanism or non-functional security requirement.<br>
+    <em>Correction:</em> Remove the oval <code>Encrypt GPS with AES-256</code> (document it as a Security NFR in the SRS instead) and connect <code>Safety Operator</code> to a genuine functional use case such as <code>Monitor Emergency Stop</code>.</li>
+</ol>
+<figure>
+<svg viewBox="0 0 760 285" width="760" height="285" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m3a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+    </marker>
+    <marker id="m3a-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#0f7a4a" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <!-- System Boundary -->
+  <rect x="155" y="16" width="450" height="252" rx="10" fill="#fcfcfe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="380" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">KU-Shuttle Platform (Corrected Use Case Diagram)</text>
+
+  <!-- Primary Actor 1: Passenger -->
+  <circle cx="62" cy="74" r="11" fill="none" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="62" y1="85" x2="62" y2="114" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="44" y1="96" x2="80" y2="96" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="62" y1="114" x2="48" y2="136" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="62" y1="114" x2="76" y2="136" stroke="#1c2430" stroke-width="1.8"/>
+  <text x="62" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Passenger</text>
+
+  <!-- Primary Actor 2: Safety Operator (NO direct link to Passenger!) -->
+  <circle cx="62" cy="188" r="11" fill="none" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="62" y1="199" x2="62" y2="226" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="44" y1="210" x2="80" y2="210" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="62" y1="226" x2="48" y2="246" stroke="#1c2430" stroke-width="1.8"/>
+  <line x1="62" y1="226" x2="76" y2="246" stroke="#1c2430" stroke-width="1.8"/>
+  <text x="62" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Safety Operator</text>
+
+  <!-- Secondary Actor: KU-ID SSO -->
+  <circle cx="696" cy="86" r="11" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <line x1="696" y1="97" x2="696" y2="124" stroke="#475569" stroke-width="1.8"/>
+  <line x1="678" y1="108" x2="714" y2="108" stroke="#475569" stroke-width="1.8"/>
+  <line x1="696" y1="124" x2="682" y2="144" stroke="#475569" stroke-width="1.8"/>
+  <line x1="696" y1="124" x2="710" y2="144" stroke="#475569" stroke-width="1.8"/>
+  <text x="696" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">KU-ID SSO</text>
+  <text x="696" y="175" text-anchor="middle" font-size="10.2" fill="#5d6878">(Secondary)</text>
+
+  <!-- Use Cases -->
+  <ellipse cx="268" cy="96" rx="82" ry="26" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="268" y="93" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">Book Shuttle</text>
+  <text x="268" y="108" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">Ride</text>
+
+  <ellipse cx="508" cy="96" rx="76" ry="26" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="508" y="93" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">Authenticate</text>
+  <text x="508" y="108" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">KU-ID</text>
+
+  <ellipse cx="268" cy="206" rx="90" ry="26" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.7"/>
+  <text x="268" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">Request Wheelchair</text>
+  <text x="268" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">Assist</text>
+
+  <ellipse cx="504" cy="216" rx="82" ry="26" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.7"/>
+  <text x="504" y="213" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Monitor Emergency</text>
+  <text x="504" y="228" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Stop</text>
+
+  <!-- Solid actor associations -->
+  <line x1="82" y1="96" x2="186" y2="96" stroke="#1c2430" stroke-width="1.6"/>
+  <line x1="82" y1="216" x2="180" y2="246" stroke="none"/>
+  <path d="M82,216 L140,216 L140,252 L504,252 L504,242" fill="none" stroke="#1c2430" stroke-width="1.5"/>
+  <line x1="584" y1="96" x2="674" y2="104" stroke="#475569" stroke-width="1.6"/>
+
+  <!-- Valid <<include>> Base -> Included -->
+  <line x1="350" y1="96" x2="430" y2="96" stroke="#1d4ed8" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#m3a-open)"/>
+  <text x="390" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">&laquo;include&raquo;</text>
+
+  <!-- FIXED <<extend>> Extension -> Base (pointing UP!) -->
+  <line x1="268" y1="180" x2="268" y2="124" stroke="#0f7a4a" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#m3a-grn)"/>
+  <text x="322" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">&laquo;extend&raquo; (FIXED ↑)</text>
+</svg>
+<figcaption>图 3.1：修正后的 KU-Shuttle UML 用例图——删去 Actor 直连、反转 <code>&laquo;extend&raquo;</code> 箭头指回基础用例、移除非功能 AES 加密椭圆</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(b) 识别 Figure 2（Level-1 DFD 草图）中的 5 处 DFD 违规 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>The approved Context Diagram defines exactly <b>three external entities</b>: <code>Passenger</code> (sends <em>new ride request</em>, <em>ride cancel</em>; receives <em>booking confirmation</em>), <code>Shuttle OBC</code> (sends <em>shuttle status</em>; receives <em>dispatch command</em>), and <code>Campus Admin</code> (receives <em>daily KPI report</em>). Inspect <b>Figure 2</b> (Faulty Level-1 DFD) and identify <b>all five distinct DFD violations</b>, naming the exact DFD rule broken in each case.</div>
+<div class="idea"><span class="il">思路</span>逐节点扫雷：实体直写 D1、D1 直连 D2、过程 2.0 有进无出黑洞、过程 3.0 无进有出奇迹、多出来一个 Context 图里没有的外部实体 <code>City Traffic API</code>（且丢失了发往 <code>Shuttle OBC</code> 的 <code>dispatch command</code>）= 完美 5 大违规！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Illegal Direct External-Entity-to-Data-Store Flow:</b> <code>Passenger</code> writes <em>new ride request</em> directly into data store <code>D1 Ride Bookings</code>. <em>Rule:</em> External entities cannot read from or write directly to a data store; every flow touching a store must pass through a numbered process.</li>
+  <li><b>Illegal Direct Data-Store-to-Data-Store Flow:</b> Data flows directly from <code>D1 Ride Bookings</code> to <code>D2 Energy &amp; Billing</code> (<em>charge record</em>). <em>Rule:</em> Data cannot move directly between two data stores without a process transforming or transferring it.</li>
+  <li><b>Black-Hole Process (<code>2.0 Dispatch Shuttle</code>):</b> Process <code>2.0</code> receives two inputs (<em>dispatch order</em>, <em>shuttle status</em>) but produces <b>zero outputs</b>. <em>Rule:</em> Every process must have at least one outgoing data flow (conservation of data).</li>
+  <li><b>Miracle Process (<code>3.0 Generate KPI Report</code>):</b> Process <code>3.0</code> outputs <em>daily KPI report</em> to <code>Campus Admin</code> with <b>zero incoming data flows</b>. <em>Rule:</em> Every process must have at least one incoming data flow; data cannot be created out of thin air.</li>
+  <li><b>Parent–Child Balancing Violation (Level-0 vs. Level-1):</b> Figure 2 introduces an unapproved external entity <code>City Traffic API</code> (with <em>traffic feed</em>) that does not appear in the Context Diagram, while omitting the approved outgoing flow <em>dispatch command</em> to <code>Shuttle OBC</code>. <em>Rule:</em> External entities and boundary data flows must match strictly between Level-0 and Level-1.</li>
+</ol>
+</div>
+</div>
+
+<h4>(c) 重绘修正后的 Context Diagram（Level-0）与严格平衡的 Level-1 DFD [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw the <b>corrected Context Diagram (Level-0)</b> and a fully <b>balanced Level-1 DFD</b> for the KU-Shuttle workflow specified in part (b), using processes <code>1.0 Manage Ride Booking</code>, <code>2.0 Dispatch Shuttle</code>, and <code>3.0 Generate KPI Report</code> and data stores <code>D1 Ride Bookings</code> and <code>D2 Energy &amp; Billing</code>.</div>
+<div class="idea"><span class="il">思路</span>先画上部 Context 图（仅 1 个中心过程 <code>0 KU-Shuttle System</code> + 3 个外部实体 + 6 条边界流，<b>绝对不画数据存储</b>！），再画下部 Level-1 DFD 核对这 6 条边界流一一守恒，内部通过 <code>1.0/2.0/3.0</code> 读写 <code>D1/D2</code> 消除所有黑洞/奇迹/非法直连！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 780 515" width="780" height="515" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m3c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m3c-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="m3c-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+
+  <!-- ===== TOP PANEL: CONTEXT DIAGRAM (LEVEL-0) ===== -->
+  <rect x="14" y="10" width="752" height="156" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="28" y="30" font-size="12.5" font-weight="700" fill="#1d4ed8">(i) Corrected Context Diagram (Level-0) — ZERO Data Stores, Exact 3 External Entities &amp; 6 Boundary Flows</text>
+
+  <!-- External Entities -->
+  <rect x="34" y="62" width="118" height="54" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="93" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Passenger</text>
+
+  <rect x="314" y="54" width="152" height="72" rx="18" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="390" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">0.0</text>
+  <text x="390" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">KU-Shuttle System</text>
+
+  <rect x="626" y="42" width="122" height="44" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="687" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Shuttle OBC</text>
+
+  <rect x="626" y="104" width="122" height="44" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="687" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Campus Admin</text>
+
+  <!-- Context Flows -->
+  <line x1="152" y1="74" x2="312" y2="74" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m3c-arr)"/>
+  <text x="232" y="67" text-anchor="middle" font-size="10.6" fill="#1c2430">new ride request, ride cancel</text>
+  <line x1="314" y1="104" x2="154" y2="104" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m3c-blue)"/>
+  <text x="234" y="119" text-anchor="middle" font-size="10.6" fill="#1d4ed8">booking confirmation</text>
+
+  <line x1="626" y1="54" x2="468" y2="66" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m3c-arr)"/>
+  <text x="546" y="52" text-anchor="middle" font-size="10.6" fill="#1c2430">shuttle status</text>
+  <line x1="466" y1="84" x2="624" y2="74" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m3c-blue)"/>
+  <text x="546" y="92" text-anchor="middle" font-size="10.6" fill="#1d4ed8">dispatch command</text>
+
+  <line x1="466" y1="112" x2="624" y2="124" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m3c-grn)"/>
+  <text x="546" y="134" text-anchor="middle" font-size="10.6" fill="#0f7a4a">daily KPI report</text>
+
+  <!-- ===== BOTTOM PANEL: BALANCED LEVEL-1 DFD ===== -->
+  <rect x="14" y="180" width="752" height="325" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="28" y="201" font-size="12.5" font-weight="700" fill="#0f7a4a">(ii) Balanced Level-1 DFD — Strict Balancing (All 3 Entities &amp; 6 Boundary Flows Conserved)</text>
+
+  <!-- External Entities -->
+  <rect x="28" y="246" width="102" height="52" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="79" y="276" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">Passenger</text>
+
+  <rect x="646" y="242" width="106" height="52" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="699" y="272" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">Shuttle OBC</text>
+
+  <rect x="646" y="424" width="106" height="52" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="699" y="454" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Campus Admin</text>
+
+  <!-- Processes -->
+  <rect x="218" y="242" width="128" height="58" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="282" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">1.0 Manage</text>
+  <text x="282" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Ride Booking</text>
+
+  <rect x="430" y="242" width="124" height="58" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="492" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">2.0 Dispatch</text>
+  <text x="492" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Shuttle</text>
+
+  <rect x="430" y="422" width="124" height="58" rx="14" fill="#fff" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="492" y="444" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">3.0 Generate</text>
+  <text x="492" y="461" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">KPI Report</text>
+
+  <!-- Data Stores (open right) -->
+  <path d="M210,350 L358,350 M210,382 L358,382 M210,350 L210,382 M242,350 L242,382" fill="none" stroke="#0f7a4a" stroke-width="1.7"/>
+  <text x="226" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">D1</text>
+  <text x="299" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2430">Ride Bookings</text>
+
+  <path d="M418,350 L574,350 M418,382 L574,382 M418,350 L418,382 M450,350 L450,382" fill="none" stroke="#0f7a4a" stroke-width="1.7"/>
+  <text x="434" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">D2</text>
+  <text x="511" y="370" text-anchor="middle" font-size="11" font-weight="600" fill="#1c2430">Energy &amp; Billing</text>
+
+  <!-- Flows: Passenger <-> 1.0 -->
+  <line x1="130" y1="260" x2="216" y2="260" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m3c-arr)"/>
+  <text x="173" y="238" text-anchor="middle" font-size="10" fill="#1c2430">new ride req,</text>
+  <text x="173" y="252" text-anchor="middle" font-size="10" fill="#1c2430">ride cancel</text>
+  <line x1="218" y1="284" x2="132" y2="284" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m3c-blue)"/>
+  <text x="174" y="298" text-anchor="middle" font-size="10" fill="#1d4ed8">booking confirm.</text>
+
+  <!-- 1.0 -> 2.0 -->
+  <line x1="346" y1="271" x2="428" y2="271" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m3c-arr)"/>
+  <text x="387" y="263" text-anchor="middle" font-size="10.2" fill="#1c2430">dispatch order</text>
+
+  <!-- 2.0 <-> Shuttle OBC (FIXES Black Hole & Balancing!) -->
+  <line x1="646" y1="256" x2="556" y2="256" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m3c-arr)"/>
+  <text x="601" y="248" text-anchor="middle" font-size="10.2" fill="#1c2430">shuttle status</text>
+  <line x1="554" y1="280" x2="644" y2="280" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m3c-blue)"/>
+  <text x="599" y="295" text-anchor="middle" font-size="10.2" fill="#1d4ed8">dispatch cmd</text>
+
+  <!-- 1.0 <-> D1 -->
+  <line x1="268" y1="300" x2="268" y2="348" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3c-grn)"/>
+  <line x1="298" y1="350" x2="298" y2="302" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3c-grn)"/>
+  <text x="234" y="330" text-anchor="middle" font-size="10" fill="#0f7a4a">booking</text>
+
+  <!-- 2.0 -> D2 (energy & trip log) -->
+  <line x1="492" y1="300" x2="492" y2="348" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m3c-grn)"/>
+  <text x="536" y="328" text-anchor="middle" font-size="10" fill="#0f7a4a">energy/trip log</text>
+
+  <!-- D1 -> 3.0 & D2 -> 3.0 (FIXES Miracle!) -->
+  <path d="M284,382 L284,451 L428,451" fill="none" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m3c-grn)"/>
+  <text x="352" y="443" text-anchor="middle" font-size="10.2" fill="#0f7a4a">ride counts</text>
+
+  <line x1="492" y1="382" x2="492" y2="420" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m3c-grn)"/>
+  <text x="538" y="405" text-anchor="middle" font-size="10" fill="#0f7a4a">kWh &amp; billing</text>
+
+  <!-- 3.0 -> Campus Admin -->
+  <line x1="554" y1="451" x2="644" y2="451" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m3c-grn)"/>
+  <text x="599" y="443" text-anchor="middle" font-size="10.2" fill="#0f7a4a">daily KPI report</text>
+</svg>
+<figcaption>图 3.2：修正后的 Context Diagram（Level-0）与严格平衡的 Level-1 DFD（全部 5 处违规已彻底消除）</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 4 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 行为与数据建模四连画：Activity、Sequence（loop/alt/opt）、State 与 ER（弱实体） <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 05: System Modeling (Part II)</span>
+  <span class="tag">Swimlanes + fork/join</span>
+  <span class="tag">loop / alt / opt · Weak Entity + M:N</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · 本卷两大升级高频考点（Sequence 组合片段 &amp; ER 弱实体）</span>
+  <div style="margin-top:4px">
+    <b>1. Sequence Diagram 三大组合片段</b>：<code>loop [guard]</code> 循环重复片段；<code>alt</code> 多路互斥分支（水平虚线分隔，每格标 <code>[guard]</code> / <code>[else]</code>）；<code>opt [guard]</code> 单路可选片段（条件成立才执行，无 <code>[else]</code> 格，可嵌套在 <code>alt</code> 内！）。<br>
+    <b>2. ER Diagram 弱实体（Weak Entity）四大铁律符号（缺一扣分！）</b>：① <b>双线矩形</b>表示弱实体（如 <code>BRAKE_EVENT</code>）；② <b>虚线下划线</b>标注部分键（Partial Key / Discriminator，如 <code>event_seq</code>）；③ <b>双线菱形</b>表示标识关系（Identifying Relationship，如 <code>RECORDS</code>）；④ 弱实体一侧必须画<b>双线（Total Participation）</b>，表示每个弱实体实例必依附于唯一强实体！
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">统一场景</span><b>KU-Shuttle Ride Booking, Emergency Brake, and EV Charger Turnaround:</b>
+<br>• <b>Ride Assignment:</b> <code>:Passenger</code> → <code>:ShuttleApp</code> → <code>:DispatchSvc</code> loops (<code>[attempts &le; 3 and noShuttle]</code>) polling <code>:FleetTracker</code>; then <code>alt [shuttleFound]</code> (reserve seat, return ETA, nested <code>opt [wheelchairRequested]</code> notify ramp controller) vs. <code>[else]</code> (wait-list notice).
+<br>• <b>Depot Turnaround:</b> After a trip, <em>KU-Shuttle Platform</em> checks <code>soc</code>: if <code>[soc &ge; 25%]</code> return to standby; else (<code>[soc &lt; 25%]</code>) invoke <em>EV Charging Controller</em> to reserve a bay, then <b>fork/join</b> concurrently (1) initiate DC fast charging and (2) push fleet capacity alert to <em>Passenger</em> app.
+<br>• <b>Trip Lifecycle:</b> <code>ShuttleTrip</code> moves across <code>Requested</code>, <code>Assigned</code>, <code>InTransit</code>, <code>EmergencyHalted</code>, <code>Completed</code>, and <code>Aborted</code>.
+<br>• <b>Data Schema:</b> <code>DEPOT</code> 1:M <code>SHUTTLE</code>; Weak Entity <code>BRAKE_EVENT</code> (partial key <code>event_seq</code>) owned by <code>SHUTTLE</code>; <code>SHUTTLE</code> M:N <code>CHARGER_BAY</code> resolved by <code>CHARGE_RESERVATION</code>.</div>
+
+<h4>(a) Activity Diagram：三泳道、Guard 判断与成对 Fork / Join [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw a UML <b>Activity Diagram</b> with three <b>swimlanes</b> (<em>Passenger</em>, <em>KU-Shuttle Platform</em>, and <em>EV Charging Controller</em>) modeling the depot charging turnaround workflow. Include initial/final nodes, a decision diamond with explicit <code>[guard]</code> labels, and paired <code>fork</code>/<code>join</code> synchronization bars.</div>
+<div class="idea"><span class="il">思路</span>三列泳道清晰分工：平台检查 <code>soc</code>，若 <code>[soc &ge; 25%]</code> 直接回待命队列并结束；若 <code>[soc &lt; 25%]</code> 由充电控制器预约桩位，再经粗黑 <code>fork</code> 并行执行（1）启动直流快充（充电控制器泳道）与（2）推送车队容量提醒（乘客泳道），双线回到粗黑 <code>join</code> 汇合后标记就绪并结束。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 780 475" width="780" height="475" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m4a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+  </defs>
+
+  <!-- 3 Swimlanes -->
+  <rect x="14" y="12" width="214" height="450" fill="#fcfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="228" y="12" width="320" height="450" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="548" y="12" width="218" height="450" fill="#fcfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Headers -->
+  <rect x="14" y="12" width="214" height="32" fill="#eef3fe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="228" y="12" width="320" height="32" fill="#edf8f2" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="548" y="12" width="218" height="32" fill="#fff6e0" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="121" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Passenger</text>
+  <text x="388" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">KU-Shuttle Platform</text>
+  <text x="657" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">EV Charging Controller</text>
+
+  <!-- Initial Node in Platform -->
+  <circle cx="388" cy="66" r="9" fill="#1c2430"/>
+  <line x1="388" y1="75" x2="388" y2="96" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Action: Evaluate Battery SoC -->
+  <rect x="304" y="98" width="168" height="36" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="388" y="120" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1c2430">Evaluate Battery SoC</text>
+  <line x1="388" y1="134" x2="388" y2="156" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Decision Diamond -->
+  <polygon points="388,158 412,180 388,202 364,180" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.8"/>
+
+  <!-- Left branch: [soc >= 25%] -->
+  <path d="M364,180 L306,180 L306,214" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <text x="310" y="172" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f7a4a">[soc &ge; 25%]</text>
+
+  <!-- Return to Standby Queue (inside Platform left) -->
+  <rect x="236" y="216" width="140" height="36" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="306" y="238" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1c2430">Return to Standby</text>
+  <line x1="306" y1="252" x2="306" y2="278" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4a-arr)"/>
+  <!-- Final Node 1 -->
+  <circle cx="306" cy="292" r="10.5" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="306" cy="292" r="6" fill="#1c2430"/>
+
+  <!-- Right branch: [soc < 25%] -> EV Charging Controller -->
+  <line x1="412" y1="180" x2="574" y2="180" stroke="#b42318" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <text x="488" y="172" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b42318">[soc &lt; 25%]</text>
+
+  <rect x="576" y="162" width="166" height="36" rx="12" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="659" y="184" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1c2430">Reserve Charger Bay</text>
+
+  <!-- Arrow from Reserve Bay to FORK BAR -->
+  <path d="M659,198 L659,234 L458,234 L458,256" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- FORK BAR -->
+  <rect x="378" y="258" width="160" height="7" rx="2" fill="#1c2430"/>
+  <text x="360" y="265" text-anchor="end" font-size="10.8" font-weight="700" fill="#1d4ed8">fork</text>
+
+  <!-- Parallel Branch 1 (left -> Passenger swimlane) -->
+  <path d="M412,265 L412,326 L204,326" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <rect x="34" y="304" width="168" height="44" rx="12" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="118" y="323" text-anchor="middle" font-size="11.3" font-weight="600" fill="#1c2430">Receive Fleet Capacity</text>
+  <text x="118" y="339" text-anchor="middle" font-size="11.3" font-weight="600" fill="#1c2430">&amp; Reroute Alert</text>
+  <path d="M118,348 L118,376 L412,376 L412,386" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Parallel Branch 2 (right -> EV Charging Controller swimlane) -->
+  <path d="M504,265 L504,326 L574,326" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <rect x="576" y="304" width="166" height="44" rx="12" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="659" y="323" text-anchor="middle" font-size="11.3" font-weight="600" fill="#1c2430">Initiate DC Fast</text>
+  <text x="659" y="339" text-anchor="middle" font-size="11.3" font-weight="600" fill="#1c2430">Charging Session</text>
+  <path d="M659,348 L659,376 L504,376 L504,386" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- JOIN BAR -->
+  <rect x="378" y="388" width="160" height="7" rx="2" fill="#1c2430"/>
+  <text x="360" y="395" text-anchor="end" font-size="10.8" font-weight="700" fill="#1d4ed8">join</text>
+
+  <!-- Mark Shuttle Ready & Final Node 2 -->
+  <line x1="458" y1="395" x2="458" y2="414" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <rect x="370" y="416" width="170" height="34" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="455" y="437" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Mark Shuttle Ready</text>
+  <line x1="370" y1="433" x2="314" y2="433" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <circle cx="298" cy="433" r="10.5" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="298" cy="433" r="6" fill="#1c2430"/>
+</svg>
+<figcaption>图 4.1：Activity Diagram 标准答案——三泳道、显式 <code>[guard]</code> 分支与成对粗黑条 <code>fork</code> / <code>join</code></figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(b) Sequence Diagram：含 <code>loop</code>、<code>alt</code> 与嵌套 <code>opt</code> 组合片段 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw a UML <b>Sequence Diagram</b> across <code>:Passenger</code>, <code>:ShuttleApp</code>, <code>:DispatchSvc</code>, and <code>:FleetTracker</code> modeling the ride assignment protocol. Include lifelines, activation bars, synchronous calls, dashed returns, and properly framed <code>loop</code>, <code>alt</code>, and <code>opt</code> combined fragments with exact guard conditions.</div>
+<div class="idea"><span class="il">思路</span>四个对象从左到右排列；先发起请求进入 <code>loop [attempts &le; 3 and noShuttle]</code> 轮询 <code>:FleetTracker</code>；跳出循环后画 <code>alt</code> 大框，上半格 <code>[shuttleFound]</code> 确认预约、返回 ETA，并在内部嵌套 <code>opt [wheelchairRequested]</code> 通知坡道控制器；下半格 <code>[else]</code> 返回候补提示。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 780 510" width="780" height="510" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m4b-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m4b-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- Lifeline Headers -->
+  <rect x="26"  y="14" width="124" height="34" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="88"  y="36" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1c2430">:Passenger</text>
+
+  <rect x="216" y="14" width="128" height="34" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="280" y="36" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1c2430">:ShuttleApp</text>
+
+  <rect x="414" y="14" width="136" height="34" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="482" y="36" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1c2430">:DispatchSvc</text>
+
+  <rect x="616" y="14" width="138" height="34" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="685" y="36" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1c2430">:FleetTracker</text>
+
+  <!-- Vertical Lifelines -->
+  <line x1="88"  y1="48" x2="88"  y2="496" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="280" y1="48" x2="280" y2="496" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="482" y1="48" x2="482" y2="496" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="685" y1="48" x2="685" y2="496" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+
+  <!-- Activation Bars -->
+  <rect x="82"  y="68"  width="12" height="410" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="274" y="78"  width="12" height="394" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="476" y="102" width="12" height="360" fill="#d1fae5" stroke="#0f7a4a" stroke-width="1.2"/>
+  <rect x="679" y="156" width="12" height="46"  fill="#fef3c7" stroke="#8a5a00" stroke-width="1.2"/>
+  <rect x="679" y="346" width="12" height="32"  fill="#fef3c7" stroke="#8a5a00" stroke-width="1.2"/>
+
+  <!-- Initial calls -->
+  <line x1="94" y1="82" x2="272" y2="82" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="183" y="75" text-anchor="middle" font-size="11.2" fill="#1c2430">1: requestRide(stop, wheelchair)</text>
+
+  <line x1="286" y1="106" x2="474" y2="106" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="380" y="99" text-anchor="middle" font-size="11.2" fill="#1c2430">2: assignShuttle(req)</text>
+
+  <!-- LOOP FRAGMENT -->
+  <rect x="430" y="122" width="318" height="94" fill="none" stroke="#8a5a00" stroke-width="1.7"/>
+  <polygon points="430,122 486,122 486,136 476,144 430,144" fill="#8a5a00"/>
+  <text x="456" y="137" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">loop</text>
+  <text x="496" y="138" font-size="11" font-weight="700" fill="#8a5a00">[attempts &le; 3 and noShuttle]</text>
+
+  <line x1="488" y1="164" x2="677" y2="164" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="582" y="157" text-anchor="middle" font-size="11" fill="#1c2430">3: pollNearestIdle(stop)</text>
+
+  <line x1="679" y1="196" x2="490" y2="196" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="584" y="189" text-anchor="middle" font-size="11" fill="#475569">4: candidateShuttle</text>
+
+  <!-- ALT FRAGMENT -->
+  <rect x="34" y="230" width="722" height="252" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <polygon points="34,230 86,230 86,244 76,252 34,252" fill="#1d4ed8"/>
+  <text x="58" y="245" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">alt</text>
+  <text x="98" y="247" font-size="11.2" font-weight="700" fill="#0f7a4a">[shuttleFound]</text>
+
+  <!-- Self call reserveSeat -->
+  <path d="M488,256 L526,256 L526,274 L490,274" fill="none" stroke="#1c2430" stroke-width="1.4" marker-end="url(#m4b-sync)"/>
+  <text x="532" y="269" font-size="10.8" fill="#1c2430">reserveSeat()</text>
+
+  <line x1="476" y1="290" x2="288" y2="290" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="382" y="283" text-anchor="middle" font-size="11" fill="#0f7a4a">5a: bookingConfirmed(eta)</text>
+
+  <line x1="274" y1="308" x2="96" y2="308" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="185" y="301" text-anchor="middle" font-size="11" fill="#0f7a4a">6a: displayETA(eta)</text>
+
+  <!-- NESTED OPT FRAGMENT inside [shuttleFound] -->
+  <rect x="434" y="318" width="308" height="72" fill="#edf8f2" fill-opacity="0.45" stroke="#0f7a4a" stroke-width="1.5"/>
+  <polygon points="434,318 482,318 482,332 473,340 434,340" fill="#0f7a4a"/>
+  <text x="456" y="333" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">opt</text>
+  <text x="492" y="334" font-size="10.8" font-weight="700" fill="#0f7a4a">[wheelchairRequested]</text>
+
+  <line x1="488" y1="354" x2="677" y2="354" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="582" y="347" text-anchor="middle" font-size="10.8" fill="#1c2430">7a: notifyRampActuator(shuttleId)</text>
+  <line x1="679" y1="376" x2="490" y2="376" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="584" y="370" text-anchor="middle" font-size="10.5" fill="#475569">rampArmedAck</text>
+
+  <!-- ALT DIVIDER -->
+  <line x1="34" y1="406" x2="756" y2="406" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="98" y="424" font-size="11.2" font-weight="700" fill="#b42318">[else] (no shuttle available)</text>
+
+  <line x1="476" y1="444" x2="288" y2="444" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="382" y="437" text-anchor="middle" font-size="11" fill="#b42318">5b: waitlistStatus(estWait)</text>
+
+  <line x1="274" y1="466" x2="96" y2="466" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="185" y="459" text-anchor="middle" font-size="11" fill="#b42318">6b: showWaitlistNotice(estWait)</text>
+</svg>
+<figcaption>图 4.2：Sequence Diagram 标准答案——严格自上而下时间序，完整涵盖 <code>loop</code>、<code>alt</code> 与嵌套 <code>opt</code> 组合片段</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(c) State Machine Diagram：<code>ShuttleTrip</code> 对象生命周期 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw a UML <b>State Machine Diagram</b> for a single <code>ShuttleTrip</code> object covering <code>Requested</code>, <code>Assigned</code>, <code>InTransit</code>, <code>EmergencyHalted</code>, <code>Completed</code>, and <code>Aborted</code>. Include initial and final pseudostates and label every transition in <code>event [guard] / action</code> format.</div>
+<div class="idea"><span class="il">思路</span>所有状态框均为名词/形容词状态；<code>Requested → Assigned</code> 强制守卫 <code>[soc &ge; 25%]</code>；<code>InTransit</code> 可正常抵达 <code>Completed</code>，或在紧急制动时转入 <code>EmergencyHalted</code>（写明记录减速度与开门解锁动作），再经安全疏散转入 <code>Aborted</code> 或恢复运行；<code>Completed</code> 与 <code>Aborted</code> 接入终态靶心！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 780 318" width="780" height="318" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m4c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m4c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b42318"/>
+    </marker>
+  </defs>
+
+  <!-- Initial Node -->
+  <circle cx="30" cy="84" r="9" fill="#1c2430"/>
+  <line x1="39" y1="84" x2="68" y2="84" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+
+  <!-- Requested -->
+  <rect x="70" y="58" width="106" height="52" rx="12" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="70" y1="82" x2="176" y2="82" stroke="#bfd3fb" stroke-width="1"/>
+  <text x="123" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Requested</text>
+  <text x="123" y="99" text-anchor="middle" font-size="10.2" fill="#5d6878">do / pollFleet</text>
+
+  <!-- Requested -> Assigned -->
+  <line x1="176" y1="84" x2="310" y2="84" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="243" y="61" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1d4ed8">assign [soc &ge; 25%]</text>
+  <text x="243" y="76" text-anchor="middle" font-size="10.3" fill="#334155">/ sendETA()</text>
+
+  <!-- Assigned -->
+  <rect x="312" y="58" width="106" height="52" rx="12" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.8"/>
+  <line x1="312" y1="82" x2="418" y2="82" stroke="#f3d68e" stroke-width="1"/>
+  <text x="365" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Assigned</text>
+  <text x="365" y="99" text-anchor="middle" font-size="10.2" fill="#5d6878">do / routeToStop</text>
+
+  <!-- Assigned -> InTransit -->
+  <line x1="418" y1="84" x2="554" y2="84" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="486" y="61" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0f7a4a">board [doorsClosed]</text>
+  <text x="486" y="76" text-anchor="middle" font-size="10.3" fill="#334155">/ startTrip()</text>
+
+  <!-- InTransit -->
+  <rect x="556" y="58" width="112" height="52" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <line x1="556" y1="82" x2="668" y2="82" stroke="#a7e3c5" stroke-width="1"/>
+  <text x="612" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">InTransit</text>
+  <text x="612" y="99" text-anchor="middle" font-size="10.2" fill="#5d6878">do / trackLiDAR</text>
+
+  <!-- InTransit -> Completed -->
+  <line x1="612" y1="110" x2="612" y2="212" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="692" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">arrive [atDestStop]</text>
+  <text x="692" y="172" text-anchor="middle" font-size="10.2" fill="#334155">/ openDoors(); bill()</text>
+
+  <!-- Completed -->
+  <rect x="556" y="214" width="112" height="46" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="612" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">Completed</text>
+
+  <!-- Completed -> Final Bullseye -->
+  <line x1="668" y1="237" x2="718" y2="237" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <circle cx="734" cy="237" r="11" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="734" cy="237" r="6.5" fill="#1c2430"/>
+
+  <!-- InTransit -> EmergencyHalted (clean orthogonal L-bend, zero overlap!) -->
+  <path d="M578,110 L578,162 L404,162" fill="none" stroke="#b42318" stroke-width="1.6" marker-end="url(#m4c-red)"/>
+  <text x="490" y="138" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b42318">eBrake [hazardDetected]</text>
+  <text x="490" y="153" text-anchor="middle" font-size="9.8" fill="#334155">/ logDecel(); unlockDoors()</text>
+
+  <!-- EmergencyHalted -->
+  <rect x="266" y="136" width="136" height="52" rx="12" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <line x1="266" y1="160" x2="402" y2="160" stroke="#f5c2c0" stroke-width="1"/>
+  <text x="334" y="154" text-anchor="middle" font-size="11.8" font-weight="700" fill="#b42318">EmergencyHalted</text>
+  <text x="334" y="177" text-anchor="middle" font-size="10" fill="#5d6878">entry / alertSafetyOps</text>
+
+  <!-- EmergencyHalted -> Aborted -->
+  <line x1="334" y1="188" x2="334" y2="226" stroke="#b42318" stroke-width="1.6" marker-end="url(#m4c-red)"/>
+  <text x="234" y="210" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b42318">evacuate [cabinEmpty] / closeTrip()</text>
+
+  <!-- Requested -> Aborted (Cancel / Timeout) -->
+  <path d="M123,110 L123,248 L274,248" fill="none" stroke="#b42318" stroke-width="1.5" marker-end="url(#m4c-red)"/>
+  <text x="198" y="239" text-anchor="middle" font-size="10" font-weight="700" fill="#b42318">cancel [beforeBoard]</text>
+  <text x="198" y="264" text-anchor="middle" font-size="9.8" fill="#334155">/ releaseSeat()</text>
+
+  <!-- Aborted -->
+  <rect x="276" y="228" width="116" height="44" rx="12" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="334" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">Aborted</text>
+
+  <!-- Aborted -> Final Bullseye -->
+  <line x1="392" y1="250" x2="448" y2="250" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <circle cx="464" cy="250" r="11" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="464" cy="250" r="6.5" fill="#1c2430"/>
+
+  <!-- Tip -->
+  <text x="390" y="302" text-anchor="middle" font-size="11.2" fill="#5d6878">所有转换严格符合 <tspan font-weight="700" fill="#1d4ed8">event [guard] / action</tspan> 语法；两个终态（Completed、Aborted）均接靶心终态节点</text>
+</svg>
+<figcaption>图 4.3：<code>ShuttleTrip</code> 状态机图标准答案——完整标注 <code>event [guard] / action</code> 与应急制动路径</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(d) ER Diagram：强实体、弱实体（双线+虚线部分键）与 M:N 关联实体拆解 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw an <b>ER Diagram</b> covering <code>DEPOT</code>, <code>SHUTTLE</code>, <code>BRAKE_EVENT</code>, and <code>CHARGER_BAY</code>. Underline all Primary Keys (PK), label Foreign Keys (FK), model <code>BRAKE_EVENT</code> as a <b>Weak Entity</b> (double border, dashed-underlined partial key, identifying double diamond, total participation), and resolve the <code>M:N</code> link between <code>SHUTTLE</code> and <code>CHARGER_BAY</code> via an associative entity <code>CHARGE_RESERVATION</code>.</div>
+<div class="idea"><span class="il">思路</span>三大结构缺一不可：① <code>DEPOT 1:M SHUTTLE</code>（普通强关系）；② <code>SHUTTLE 1:M BRAKE_EVENT</code>（<b>双线菱形 <code>RECORDS</code> + 双线全参与 + 双线弱实体框 + 虚线下划线部分键 <code>event_seq</code></b>）；③ <code>SHUTTLE 1:M CHARGE_RESERVATION M:1 CHARGER_BAY</code>（把 <code>slot_time</code> 和 <code>kwh_delivered</code> 放进关联实体并标出 FK！）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 780 390" width="780" height="390" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <!-- DEPOT (Top Left) -->
+  <rect x="20" y="22" width="144" height="96" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="20" y="22" width="144" height="26" rx="4" fill="#1d4ed8"/>
+  <text x="92" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">DEPOT</text>
+  <text x="30" y="66" font-size="11" font-weight="700" text-decoration="underline" fill="#1c2430">depot_id (PK)</text>
+  <text x="30" y="84" font-size="11" fill="#334155">campus_zone</text>
+  <text x="30" y="102" font-size="11" fill="#334155">max_capacity</text>
+
+  <!-- Relationship: HOUSES (1:M) -->
+  <line x1="164" y1="70" x2="212" y2="70" stroke="#1c2430" stroke-width="1.6"/>
+  <polygon points="248,46 284,70 248,94 212,70" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="248" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">HOUSES</text>
+  <line x1="284" y1="70" x2="332" y2="70" stroke="#1c2430" stroke-width="1.6"/>
+  <text x="184" y="62" font-size="11.5" font-weight="700" fill="#b42318">1</text>
+  <text x="306" y="62" font-size="11.5" font-weight="700" fill="#b42318">M</text>
+
+  <!-- SHUTTLE (Top Center) -->
+  <rect x="332" y="18" width="154" height="106" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <rect x="332" y="18" width="154" height="26" rx="4" fill="#0f7a4a"/>
+  <text x="409" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SHUTTLE</text>
+  <text x="342" y="62" font-size="11" font-weight="700" text-decoration="underline" fill="#1c2430">shuttle_id (PK)</text>
+  <text x="342" y="80" font-size="11" fill="#1d4ed8">depot_id (FK)</text>
+  <text x="342" y="98" font-size="11" fill="#334155">plate_no</text>
+  <text x="342" y="114" font-size="11" fill="#334155">battery_kwh</text>
+
+  <!-- Identifying Relationship (Double Diamond): RECORDS -> Weak Entity BRAKE_EVENT -->
+  <line x1="486" y1="70" x2="526" y2="70" stroke="#1c2430" stroke-width="1.6"/>
+  <!-- Outer Diamond -->
+  <polygon points="562,42 598,70 562,98 526,70" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <!-- Inner Diamond -->
+  <polygon points="562,48 591,70 562,92 533,70" fill="none" stroke="#b42318" stroke-width="1.3"/>
+  <text x="562" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b42318">RECORDS</text>
+  <!-- Double Line Total Participation on Weak Side -->
+  <line x1="596" y1="67" x2="626" y2="67" stroke="#b42318" stroke-width="1.6"/>
+  <line x1="596" y1="73" x2="626" y2="73" stroke="#b42318" stroke-width="1.6"/>
+  <text x="504" y="61" font-size="11.5" font-weight="700" fill="#b42318">1</text>
+  <text x="608" y="59" font-size="11.5" font-weight="700" fill="#b42318">M</text>
+
+  <!-- Weak Entity: BRAKE_EVENT (Double Border + Dashed Partial Key!) -->
+  <rect x="626" y="18" width="142" height="106" rx="4" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <rect x="631" y="23" width="132" height="96" rx="2" fill="none" stroke="#b42318" stroke-width="1.3"/>
+  <rect x="631" y="23" width="132" height="24" fill="#b42318"/>
+  <text x="697" y="39" text-anchor="middle" font-size="11.2" font-weight="700" fill="#fff">BRAKE_EVENT</text>
+  <text x="640" y="64" font-size="10.8" font-weight="700" fill="#b42318">event_seq (Partial)</text>
+  <!-- Dashed underline for partial key -->
+  <line x1="640" y1="68" x2="736" y2="68" stroke="#b42318" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="640" y="86" font-size="10.8" fill="#334155">occurred_at</text>
+  <text x="640" y="104" font-size="10.8" fill="#334155">decel_mps2</text>
+
+  <!-- M:N Resolution: SHUTTLE 1:M CHARGE_RESERVATION M:1 CHARGER_BAY -->
+  <line x1="409" y1="124" x2="409" y2="152" stroke="#1c2430" stroke-width="1.6"/>
+  <polygon points="409,152 449,174 409,196 369,174" fill="#fff" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="409" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#0f7a4a">MAKES</text>
+  <line x1="409" y1="196" x2="409" y2="224" stroke="#1c2430" stroke-width="1.6"/>
+  <text x="394" y="144" font-size="11.5" font-weight="700" fill="#b42318">1</text>
+  <text x="392" y="216" font-size="11.5" font-weight="700" fill="#b42318">M</text>
+
+  <!-- Associative Entity: CHARGE_RESERVATION -->
+  <rect x="314" y="224" width="190" height="122" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.9"/>
+  <rect x="314" y="224" width="190" height="26" rx="4" fill="#8a5a00"/>
+  <text x="409" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">CHARGE_RESERVATION</text>
+  <text x="326" y="268" font-size="11" font-weight="700" text-decoration="underline" fill="#1c2430">res_id (PK)</text>
+  <text x="326" y="286" font-size="11" fill="#1d4ed8">shuttle_id (FK)</text>
+  <text x="326" y="304" font-size="11" fill="#1d4ed8">bay_id (FK)</text>
+  <text x="326" y="322" font-size="11" fill="#334155">slot_time</text>
+  <text x="326" y="338" font-size="11" fill="#334155">kwh_delivered</text>
+
+  <!-- Relationship: USES (M:1) to CHARGER_BAY -->
+  <line x1="504" y1="286" x2="540" y2="286" stroke="#1c2430" stroke-width="1.6"/>
+  <polygon points="574,262 608,286 574,310 540,286" fill="#fff" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="574" y="290" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8a5a00">USES</text>
+  <line x1="608" y1="286" x2="636" y2="286" stroke="#1c2430" stroke-width="1.6"/>
+  <text x="518" y="278" font-size="11.5" font-weight="700" fill="#b42318">M</text>
+  <text x="620" y="278" font-size="11.5" font-weight="700" fill="#b42318">1</text>
+
+  <!-- CHARGER_BAY -->
+  <rect x="636" y="236" width="132" height="98" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="636" y="236" width="132" height="26" rx="4" fill="#1d4ed8"/>
+  <text x="702" y="254" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff">CHARGER_BAY</text>
+  <text x="646" y="280" font-size="11" font-weight="700" text-decoration="underline" fill="#1c2430">bay_id (PK)</text>
+  <text x="646" y="298" font-size="11" fill="#334155">station_zone</text>
+  <text x="646" y="316" font-size="11" fill="#334155">max_kw</text>
+
+  <!-- Legend bottom left -->
+  <rect x="20" y="246" width="268" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="34" y="266" font-size="11.2" font-weight="700" fill="#1d4ed8">ER 弱实体与 M:N 拆解得分核对</text>
+  <text x="34" y="286" font-size="10.4" fill="#b42318">• 双线框 + 双菱形 + 双线全参与 = Weak Entity</text>
+  <text x="34" y="304" font-size="10.4" fill="#b42318">• 虚线下划线 = 部分键 (需与 shuttle_id 联合唯一)</text>
+  <text x="34" y="322" font-size="10.4" fill="#8a5a00">• 关联实体 CHARGE_RESERVATION 拆解 M:N，</text>
+  <text x="34" y="337" font-size="10.4" fill="#8a5a00">  存放关系属性 slot_time 与 kwh_delivered</text>
+</svg>
+<figcaption>图 4.4：ER Diagram 标准答案——含双线弱实体 <code>BRAKE_EVENT</code>（虚线下划线部分键 + 双线全参与）及 <code>M:N</code> 关联实体拆解</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 5 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 软件体系结构：五大模式权衡辩护、质量战术与 Kruchten 4+1 视图 <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04: Architectural Design</span>
+  <span class="tag">Event-Driven · Layered · Pipe-Filter · Repository</span>
+  <span class="tag">Availability &amp; Modifiability Tactics · 4+1 Views</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · 架构战术（Architectural Tactics）考场速配表</span>
+  <div style="margin-top:4px">
+    <b>Availability（可用性 = 故障检测 + 故障恢复）</b>：① <b>Fault Detection</b>：<em>Ping/Echo</em>、<em>Heartbeat</em>（心跳监测）、<em>Exceptions/Timeouts</em>；② <b>Fault Recovery</b>：<em>Active/Passive Redundancy（主备热/温切换）</em>、<em>Checkpoint &amp; Rollback</em>、<em>Graceful Degradation</em>。<br>
+    <b>Modifiability（可修改性 = 局部化变更 + 防止涟漪扩散）</b>：① <b>Increase Cohesion / Semantic Coherence</b>；② <b>Information Hiding &amp; Encapsulation</b>（隐藏易变实现细节）；③ <b>Use an Intermediary / Abstract Interface / Publish–Subscribe</b>（依赖抽象接口或消息总线，新增硬件协议零改动核心代码！）。
+  </div>
+</div>
+
+<h4>Kruchten 4+1 视图与工件速配表</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>视图 View</th><th>面向干系人</th><th>典型架构工件（考场一眼秒认）</th></tr></thead>
+  <tbody>
+    <tr><td><b>Logical View（逻辑视图）</b></td><td>最终用户、领域分析师、设计师</td><td>UML Class 图、State 图、领域对象抽象</td></tr>
+    <tr><td><b>Process View（进程视图）</b></td><td>性能工程师、系统集成师</td><td>线程/并发模型、Kafka 消费者组、锁竞争、吞吐量与死锁分析</td></tr>
+    <tr><td><b>Development View（开发视图）</b></td><td>程序员、构建/配置管理员</td><td>源码目录、Maven/Git 包依赖图、子系统组件模块</td></tr>
+    <tr><td><b>Physical View（物理/部署视图）</b></td><td>运维工程师（SysAdmin / DevOps）</td><td>服务器集群、Kubernetes Pod 映射、硬件节点（Jetson）与网络拓扑</td></tr>
+    <tr><td><b>+1 Scenarios（用例场景视图）</b></td><td>全体干系人（粘合剂！）</td><td>核心 Use Case 端到端走查，用于<b>驱动、串连并验证上述 4 个视图的一致性</b></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 四大 KU-Shuttle 子系统的架构模式选型与权衡辩护 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Choose the single best <b>architectural pattern</b> (from <em>Layered</em>, <em>Repository</em>, <em>Client–Server</em>, <em>Pipe-and-Filter</em>, and <em>Event-Driven / Microservices</em>) for each KU-Shuttle subsystem below, providing <b>one key technical advantage</b> and <b>one trade-off/limitation</b> compared to an alternative pattern:
+<br>1. <b>Real-time Telemetry Ingestion:</b> Streaming live shuttle SoC, speed, and fault events concurrently to the ETA predictor, safety alert dashboard, and maintenance logger without blocking the onboard vehicle client.
+<br>2. <b>EV Charging Billing &amp; KU-Card Settlement:</b> A security-sensitive enterprise web service separating REST presentation, RBAC authentication, billing rules, and ACID SQL persistence.
+<br>3. <b>Nightly Regulatory Log Anonymizer:</b> A batch job reading raw cabin/GPS logs, stripping student IDs, aggregating speed histograms, and compressing signed compliance archives.
+<br>4. <b>Fleet Digital-Twin Analytics Hub:</b> Independent route-optimization, battery-aging, and depot-scheduling tools sharing one massive historical fleet dataset.</div>
+<div class="idea"><span class="il">思路</span>1 高并发异步广播多消费者 = <b>Event-Driven / Microservices</b>；2 严格安全边界与分层事务 = <b>Layered Architecture</b>；3 批处理多阶段顺序流式变换 = <b>Pipe-and-Filter</b>；4 多独立分析工具共享同一大数据集 = <b>Repository</b>。每条务必补齐「1 优势 + 1 劣势/对比权衡」。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Real-time Telemetry Ingestion → Event-Driven / Microservices (Pub/Sub):</b><br>
+    <em>Advantage:</em> Decouples vehicle telemetry producers from multiple heterogeneous consumers (ETA predictor, safety dashboard, logger) asynchronously, enabling non-blocking ingestion and independent horizontal scaling unlike synchronous Client–Server RPC.<br>
+    <em>Trade-off:</em> Introduces eventual consistency, broker operational overhead, and harder end-to-end debugging/tracing compared to a monolithic Layered design.</li>
+  <li><b>EV Charging Billing &amp; KU-Card Settlement → Layered Architecture:</b><br>
+    <em>Advantage:</em> Enforces strict separation of concerns and security boundaries (UI/API → Auth/RBAC → Billing Logic → ACID SQL DB), making compliance auditing and replacing an individual layer straightforward.<br>
+    <em>Trade-off:</em> Passing every call through multiple abstraction layers adds latency overhead and can lead to "sinkhole" pass-through layers compared to direct Client–Server or Microservices calls.</li>
+  <li><b>Nightly Regulatory Log Anonymizer → Pipe-and-Filter Architecture:</b><br>
+    <em>Advantage:</em> Models sequential batch data transformations cleanly as reusable, independently testable filter stages (Read → Strip IDs → Aggregate → Compress/Sign) that can even execute concurrently on data streams.<br>
+    <em>Trade-off:</em> Poorly suited for interactive user workflows and incurs serialization/parsing overhead between filters when intermediate data formats differ.</li>
+  <li><b>Fleet Digital-Twin Analytics Hub → Repository Architecture:</b><br>
+    <em>Advantage:</em> Eliminates data duplication and simplifies centralized backup, governance, and schema consistency across independent route, battery-aging, and scheduling tools without pairwise point-to-point integration.<br>
+    <em>Trade-off:</em> The central repository becomes a single point of failure and performance bottleneck, and evolving its shared schema affects every attached analytics tool.</li>
+</ol>
+</div>
+</div>
+
+<h4>(b) Availability 与 Modifiability 架构战术设计 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Explain and justify <b>two concrete architectural tactics</b> for each quality attribute in KU-Shuttle: (i) <b>Availability</b> (ensuring shuttle dispatch survives a server crash with minimal downtime); (ii) <b>Modifiability</b> (allowing KU to plug in a new EV charger vendor protocol next year without rewriting core dispatch or billing logic).</div>
+<div class="idea"><span class="il">思路</span>Availability 走「<b>检测 + 恢复</b>」组合拳（Heartbeat / Ping-Echo + Active/Passive Redundancy 自动故障转移）；Modifiability 走「<b>抽象隔离 + 中介解耦</b>」组合拳（Information Hiding / Abstract Interface + Intermediary / Adapter）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Two Availability Tactics (Dispatch Server Resilience):</b></p>
+<ul>
+  <li><b>Heartbeat / Ping–Echo (Fault Detection):</b> A cluster monitor periodically sends pings or expects heartbeats (e.g., every 1 s) from the primary <code>DispatchSvc</code> instance; missing 3 consecutive beats triggers immediate fault detection within seconds rather than waiting for riders to report timeouts.</li>
+  <li><b>Active–Passive (Warm Standby) or Active–Active Redundancy (Fault Recovery):</b> Maintaining synchronized hot/warm replica instances of <code>DispatchSvc</code> behind a load balancer ensures that upon primary failure, traffic automatically fails over to a healthy replica with near-zero downtime and no lost in-flight bookings.</li>
+</ul>
+<p><b>(ii) Two Modifiability Tactics (Adding New EV Charger Vendor Protocols):</b></p>
+<ul>
+  <li><b>Abstract Common Interfaces / Information Hiding:</b> Define a stable internal <code>ChargerGateway</code> interface (e.g., <code>reserveBay()</code>, <code>startCharge()</code>, <code>readTelemetry()</code>) that hides vendor-specific packet framing and protocol quirks inside isolated driver modules so core dispatch and billing never depend on vendor code.</li>
+  <li><b>Use an Intermediary (Adapter / Publish–Subscribe Broker):</b> Introduce a protocol translation adapter (or standardized message bus schema) between charger hardware and backend services; onboarding a new vendor next year only requires adding one new Adapter plugin rather than editing existing dispatch or billing logic.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) Kruchten 4+1 视图映射与“+1”粘合作用 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Map each of the four KU-Shuttle engineering artifacts below to the exact view in <b>Kruchten's 4+1 Architectural View Model</b> (<em>Logical</em>, <em>Process</em>, <em>Development</em>, or <em>Physical</em>), justify each mapping in one sentence, and explain the unifying role of the <b>"+1" (Scenarios / Use Case)</b> view:
+<br>1. A deployment topology showing Docker/Kubernetes pods on KU's on-premise servers connected via campus 5G to shuttle-mounted NVIDIA Jetson nodes.
+<br>2. A build-dependency graph organizing source-code packages (<code>routing-core</code>, <code>charger-sdk</code>, <code>billing-api</code>) across Git repositories.
+<br>3. A concurrency diagram analyzing Kafka consumer threads, message queues, and mutex locking during peak morning rush hour.
+<br>4. UML Class and State models defining domain abstractions such as <code>ShuttleTrip</code>, <code>ChargerBay</code>, and <code>EmergencyStop</code>.</div>
+<div class="idea"><span class="il">思路</span>1 硬件/容器/网络部署 = <b>Physical View</b>；2 源码包与构建依赖 = <b>Development View</b>；3 线程/队列/锁并发性能 = <b>Process View</b>；4 领域类图与状态机 = <b>Logical View</b>；+1 视图用关键场景把 4 个视图贯通并校验一致性。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Physical (Deployment) View:</b> Maps software containers/executables (Kubernetes pods, onboard firmware) onto physical compute hardware (KU servers, NVIDIA Jetson units) and campus 5G network links.</li>
+  <li><b>Development (Implementation) View:</b> Represents the static organization of source-code packages, libraries, build modules, and Git repositories used by software engineers.</li>
+  <li><b>Process View:</b> Captures runtime concurrency, threads, Kafka consumer groups, synchronization locks, and performance/scalability behavior under peak load.</li>
+  <li><b>Logical View:</b> Models the key domain abstractions, classes, relationships, and object lifecycles fulfilling end-user functional requirements.</li>
+</ol>
+<p><b>Role of the "+1" (Scenarios / Use Case) View:</b> A small set of critical end-to-end scenarios (e.g., <em>"Book Shuttle and Trigger Emergency Brake"</em>) acts as the architectural glue that connects all four views—driving design discovery and validating that the Logical classes, Process threads, Development modules, and Physical nodes work together coherently.</p>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 6 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> 详细设计：UML 类图、GoF 设计模式与开源协议（GPLv3/LGPLv3/MIT/Apache-2.0） <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 06: Design &amp; Implementation</span>
+  <span class="tag">UML Class Diagram</span>
+  <span class="tag">Strategy · Observer · Factory Method · Decorator</span>
+  <span class="tag">GPLv3 · LGPLv3 · MIT · Apache-2.0</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · Apache-2.0 vs MIT vs LGPLv3 vs GPLv3（商业闭源软件必考对比！）</span>
+  <div style="margin-top:4px">
+    • <b>GPLv3（强著佐权 Strong Copyleft）</b>：一旦静态/衍生链接并分发产品，<b>整个商业软件源码必须以 GPLv3 开源</b>（闭源商业化不可行！）。<br>
+    • <b>LGPLv3（弱著佐权 Weak Copyleft）</b>：若以<b>动态链接（<code>.so</code> / <code>.dll</code>）</b>接入，主商业代码可保持闭源；但<b>对 LGPL 库本身做的任何 Bug 修复/修改必须开源</b>，且允许用户替换该动态库！<br>
+    • <b>MIT（宽松许可 Permissive）</b>：闭源商用自由度最高，仅需保留版权与许可声明，<b>无显式专利授权条款</b>。<br>
+    • <b>Apache-2.0（宽松 + 显式专利授权）</b>：允许闭源商用，但相比 MIT 额外提供<b>明示专利许可（Explicit Patent Grant）与专利报复终止条款（Patent Retaliation）</b>，并要求保留 <code>NOTICE</code> 文件及标明对原文件的重大修改！
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) UML Class Diagram 绘制与 Composition vs. Aggregation 深度对比 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Draw the complete <b>UML Class Diagram</b> for KU-Shuttle: abstract class <code>Vehicle</code> (<code># vehicleId: String</code>, <code># socPct: double</code>, abstract <code>+ getRangeKm(): double</code>) inherited by <code>AutonomousShuttle</code> and <code>MaintenanceVan</code>; <code>AutonomousShuttle</code> owns <code>1..*</code> <code>BatteryPack</code> (destroyed with shuttle); <code>ChargingHub</code> hosts <code>1..*</code> <code>AutonomousShuttle</code> (which may dock at <code>0..*</code> hubs independently); <code>RoutingEngine</code> uses <code>&laquo;interface&raquo; RouteStrategy</code> implemented by <code>ShortestTimeRoute</code> and <code>EcoBatteryRoute</code>. (ii) Contrast <b>Composition</b> and <b>Aggregation</b> using exact classes from your diagram.</div>
+<div class="idea"><span class="il">思路</span>类图五大得分细节：抽象类/抽象方法写<em>斜体</em>（或加 <code>{abstract}</code>）、保护成员标 <code>#</code>、继承用<b>实线空心三角</b>、实现接口用<b>虚线空心三角</b>、组合（<code>AutonomousShuttle ◆— BatteryPack</code>）用<b>实心菱形 + 1 对 1..*</b>、聚合（<code>ChargingHub ◇— AutonomousShuttle</code>）用<b>空心菱形 + 0..* 对 1..*</b>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 780 390" width="780" height="390" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m6-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+    </marker>
+    <marker id="m6-comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#1c2430" stroke="#1c2430" stroke-width="1.2"/>
+    </marker>
+    <marker id="m6-agg" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#ffffff" stroke="#1c2430" stroke-width="1.4"/>
+    </marker>
+    <marker id="m6-use" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- Abstract Class: Vehicle -->
+  <rect x="234" y="14" width="222" height="98" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="345" y="30" text-anchor="middle" font-size="10.2" fill="#1d4ed8">&laquo;abstract&raquo;</text>
+  <text x="345" y="45" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#1c2430">Vehicle</text>
+  <line x1="234" y1="52" x2="456" y2="52" stroke="#bfd3fb" stroke-width="1"/>
+  <text x="244" y="68" font-size="11" fill="#334155"># vehicleId: String</text>
+  <text x="244" y="83" font-size="11" fill="#334155"># socPct: double</text>
+  <line x1="234" y1="90" x2="456" y2="90" stroke="#bfd3fb" stroke-width="1"/>
+  <text x="244" y="106" font-size="11" font-style="italic" fill="#1d4ed8">+ getRangeKm(): double</text>
+
+  <!-- Subclass 1: AutonomousShuttle -->
+  <rect x="196" y="156" width="166" height="86" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="279" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">AutonomousShuttle</text>
+  <line x1="196" y1="181" x2="362" y2="181" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="206" y="198" font-size="11" fill="#334155">- seatCapacity: int</text>
+  <line x1="196" y1="205" x2="362" y2="205" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="206" y="221" font-size="10.8" fill="#334155">+ getRangeKm(): double</text>
+  <text x="206" y="236" font-size="10.8" fill="#334155">+ openRamp(): void</text>
+
+  <!-- Subclass 2: MaintenanceVan -->
+  <rect x="386" y="156" width="152" height="76" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="462" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">MaintenanceVan</text>
+  <line x1="386" y1="181" x2="538" y2="181" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="396" y="198" font-size="11" fill="#334155">- toolKitId: String</text>
+  <line x1="386" y1="205" x2="538" y2="205" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="396" y="222" font-size="11" fill="#334155">+ getRangeKm(): double</text>
+
+  <!-- Generalization Arrows -->
+  <path d="M279,156 L279,134 L345,134 L345,114" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m6-tri)"/>
+  <path d="M462,156 L462,134 L345,134" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+
+  <!-- ChargingHub (Left) -->
+  <rect x="14" y="158" width="128" height="74" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.7"/>
+  <text x="78" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">ChargingHub</text>
+  <line x1="14" y1="183" x2="142" y2="183" stroke="#a7e3c5" stroke-width="1"/>
+  <text x="24" y="200" font-size="11" fill="#334155">- hubId: String</text>
+  <line x1="14" y1="207" x2="142" y2="207" stroke="#a7e3c5" stroke-width="1"/>
+  <text x="24" y="223" font-size="11" fill="#334155">+ assignBay(): Bay</text>
+
+  <!-- Aggregation: ChargingHub 0..* ◇— 1..* AutonomousShuttle -->
+  <line x1="144" y1="196" x2="196" y2="196" stroke="#1c2430" stroke-width="1.6" marker-start="url(#m6-agg)"/>
+  <text x="170" y="186" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5d6878">hosts</text>
+  <text x="148" y="213" font-size="10.5" font-weight="700" fill="#b42318">0..*</text>
+  <text x="176" y="213" font-size="10.5" font-weight="700" fill="#b42318">1..*</text>
+
+  <!-- BatteryPack (Bottom Center-Left) -->
+  <rect x="196" y="294" width="166" height="80" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.7"/>
+  <text x="279" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">BatteryPack</text>
+  <line x1="196" y1="319" x2="362" y2="319" stroke="#f3d68e" stroke-width="1"/>
+  <text x="206" y="336" font-size="11" fill="#334155">- packId: String</text>
+  <text x="206" y="350" font-size="11" fill="#334155">- tempC: double</text>
+  <line x1="196" y1="355" x2="362" y2="355" stroke="#f3d68e" stroke-width="1"/>
+  <text x="206" y="369" font-size="11" fill="#334155">+ cutOff(): void</text>
+
+  <!-- Composition: AutonomousShuttle 1 ◆— 1..* BatteryPack -->
+  <line x1="279" y1="244" x2="279" y2="294" stroke="#1c2430" stroke-width="1.7" marker-start="url(#m6-comp)"/>
+  <text x="326" y="274" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1c2430">Composition</text>
+  <text x="265" y="260" font-size="10.8" font-weight="700" fill="#b42318">1</text>
+  <text x="253" y="288" font-size="10.8" font-weight="700" fill="#b42318">1..*</text>
+
+  <!-- Strategy Right Side: RouteStrategy Interface -->
+  <rect x="564" y="14" width="204" height="72" rx="4" fill="#fef3f2" stroke="#b42318" stroke-width="1.7"/>
+  <text x="666" y="30" text-anchor="middle" font-size="10.2" fill="#b42318">&laquo;interface&raquo;</text>
+  <text x="666" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">RouteStrategy</text>
+  <line x1="564" y1="53" x2="768" y2="53" stroke="#f5c2c0" stroke-width="1"/>
+  <text x="572" y="72" font-size="10.6" fill="#334155">+ computeRoute(src, dst): Path</text>
+
+  <!-- Concrete Strategies -->
+  <rect x="556" y="140" width="106" height="54" rx="4" fill="#fff" stroke="#b42318" stroke-width="1.5"/>
+  <text x="609" y="160" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1c2430">ShortestTime</text>
+  <text x="609" y="176" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1c2430">Route</text>
+
+  <rect x="674" y="140" width="96" height="54" rx="4" fill="#fff" stroke="#b42318" stroke-width="1.5"/>
+  <text x="722" y="160" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1c2430">EcoBattery</text>
+  <text x="722" y="176" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1c2430">Route</text>
+
+  <!-- Realization Dashed Arrows -->
+  <path d="M609,140 L609,112 L666,112 L666,88" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m6-tri)"/>
+  <path d="M722,140 L722,112 L666,112" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- RoutingEngine (Context using RouteStrategy) -->
+  <rect x="564" y="256" width="204" height="72" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="666" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">RoutingEngine</text>
+  <line x1="564" y1="281" x2="768" y2="281" stroke="#bfd3fb" stroke-width="1"/>
+  <text x="574" y="298" font-size="10.8" fill="#334155">- strategy: RouteStrategy</text>
+  <line x1="564" y1="305" x2="768" y2="305" stroke="#bfd3fb" stroke-width="1"/>
+  <text x="574" y="321" font-size="10.8" fill="#334155">+ setStrategy(s): void</text>
+
+  <!-- RoutingEngine -> RouteStrategy association (routed cleanly right margin) -->
+  <path d="M768,292 L776,292 L776,50 L770,50" fill="none" stroke="none"/>
+  <path d="M564,292 L546,292 L546,50 L562,50" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#m6-use)"/>
+  <text x="536" y="246" text-anchor="end" font-size="10" font-weight="700" fill="#475569">uses</text>
+  <text x="556" y="44" text-anchor="end" font-size="10.5" font-weight="700" fill="#b42318">1</text>
+  <text x="556" y="286" text-anchor="end" font-size="10.5" font-weight="700" fill="#b42318">1</text>
+
+  <!-- Legend -->
+  <rect x="14" y="294" width="166" height="80" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="313" font-size="10.5" font-weight="700" fill="#1d4ed8">可见性 &amp; 关系速查</text>
+  <text x="24" y="330" font-size="9.8" fill="#334155">+ public  - private  # prot.</text>
+  <text x="24" y="347" font-size="9.8" fill="#334155">&#9670; 实心菱形 = 组合（同生死）</text>
+  <text x="24" y="364" font-size="9.8" fill="#334155">&#9671; 空心菱形 = 聚合（可独立）</text>
+</svg>
+<figcaption>图 6.1：KU-Shuttle UML 类图标准答案——抽象继承、组合（实心菱形）、聚合（空心菱形）、接口实现与多重度完整标注</figcaption>
+</figure>
+<p><b>(ii) Composition vs. Aggregation:</b></p>
+<ul>
+  <li><b>Composition (filled diamond ◆, <code>AutonomousShuttle 1 ◆— 1..* BatteryPack</code>):</b> Strong whole–part ownership with <em>bound lifecycle</em>. Each <code>BatteryPack</code> belongs exclusively to one <code>AutonomousShuttle</code> and is destroyed/retired when the shuttle is decommissioned.</li>
+  <li><b>Aggregation (hollow diamond ◇, <code>ChargingHub 0..* ◇— 1..* AutonomousShuttle</code>):</b> Weak "has-a" association with <em>independent lifecycle</em>. An <code>AutonomousShuttle</code> can dock at multiple hubs and continues operating normally if a particular <code>ChargingHub</code> shuts down.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 四大 GoF 设计模式选型、角色映射与辩护 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>For each KU-Shuttle design requirement below, select the single best <b>GoF Design Pattern</b> (from <em>Strategy</em>, <em>Observer</em>, <em>Factory Method</em>, <em>Singleton</em>, <em>Decorator</em>, and <em>Facade</em>), name its key roles in this scenario, and justify why it is superior to hard-coded conditional logic or tight coupling:
+<br>1. Switching shuttle routing algorithms dynamically at runtime when battery SoC drops below 30%.
+<br>2. Pushing live ETA updates and emergency-stop alerts to the passenger app, LED displays, and safety console whenever shuttle state changes.
+<br>3. Allowing regional depot subclasses to instantiate hardware protocol controllers (<code>CCS2Controller</code>, <code>CHAdeMOController</code>, <code>InductivePadController</code>) without hardcoding concrete classes in base <code>ChargingHub</code>.
+<br>4. Dynamically wrapping a base <code>FareCalculator</code> at runtime with composable pricing modifiers (<code>StudentSubsidy</code>, <code>PeakSurcharge</code>, <code>WheelchairWaiver</code>) without subclass explosion.</div>
+<div class="idea"><span class="il">思路</span>1 运行时切换算法 = <b>Strategy</b>；2 状态变更广播多视图 = <b>Observer</b>；3 子类决定实例化具体协议对象 = <b>Factory Method</b>；4 运行时按需叠套组合修饰器避免子类爆炸 = <b>Decorator</b>（若题干换成“全局唯一协调实例”则是 Singleton）。写清 GoF 角色名即可拿满分！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Strategy Pattern</b> — <em>Roles:</em> <code>RoutingEngine</code> (Context), <code>RouteStrategy</code> (Strategy interface), <code>ShortestTimeRoute</code> / <code>EcoBatteryRoute</code> (Concrete Strategies). <em>Justification:</em> Encapsulates interchangeable pathfinding algorithms behind a common interface, eliminating brittle <code>if/else</code> blocks and adhering to the Open–Closed Principle (OCP) when adding new routing policies.</li>
+  <li><b>Observer Pattern</b> — <em>Roles:</em> <code>ShuttleTracker</code> (Subject/Publisher), <code>DisplayListener</code> (Observer interface), <code>PassengerApp</code> / <code>StopLED</code> / <code>SafetyConsole</code> (Concrete Observers). <em>Justification:</em> Establishes a one-to-many push notification mechanism so new alert displays can subscribe dynamically at runtime without modifying or tightly coupling <code>ShuttleTracker</code>.</li>
+  <li><b>Factory Method Pattern</b> — <em>Roles:</em> <code>ChargingHub</code> (Abstract Creator with <code>createController()</code>), <code>AbuDhabiHub</code> / <code>MasdarHub</code> (Concrete Creators), <code>ChargerController</code> (Product interface), <code>CCS2Controller</code> / <code>CHAdeMOController</code> (Concrete Products). <em>Justification:</em> Defers hardware-controller instantiation to subclasses, decoupling hub orchestration logic from concrete vendor classes and avoiding hardcoded <code>new</code> conditionals.</li>
+  <li><b>Decorator Pattern</b> — <em>Roles:</em> <code>FareCalculator</code> (Component interface), <code>BaseRideFare</code> (Concrete Component), <code>FareDecorator</code> (Abstract Decorator), <code>StudentSubsidy</code> / <code>PeakSurcharge</code> / <code>WheelchairWaiver</code> (Concrete Decorators). <em>Justification:</em> Enables arbitrary runtime stacking of pricing modifiers via composition instead of \(2^n\) static subclasses (e.g., <code>PeakStudentWheelchairFare</code>), keeping each rule modular and testable.</li>
+</ol>
+</div>
+</div>
+
+<h4>(c) 商业闭源产品的开源协议合规分析（GPLv3 / LGPLv3 / MIT / Apache-2.0） [3 分]</h4>
+<div class="q"><span class="ql">题目</span>KU licenses KU-Shuttle to a spin-off building a <b>proprietary (closed-source) commercial</b> airport-shuttle product. Engineers propose integrating: (1) <code>RouteOpt-Core</code> (<b>GPLv3</b>, statically linked); (2) <code>CANBus-Driver</code> (<b>LGPLv3</b>, dynamically linked <code>.so</code> with one custom bug fix inside it); (3) <code>GeoJSON-Lite</code> (<b>MIT</b>); (4) <code>Telemetry-RPC</code> (<b>Apache-2.0</b>). Analyze legal obligations and commercial viability, explicitly contrasting <b>Apache-2.0</b> vs. <b>MIT</b> on patents and notices.</div>
+<div class="idea"><span class="il">思路</span>逐一判定商业闭源可行性：GPLv3 = <b>不可用</b>（强传染强制整包开源）；LGPLv3 = <b>可用但须履行两义务</b>（保持动态链接让用户可替换库，且<b>必须开源对 <code>CANBus-Driver</code> 本身做的 Bug 修复</b>！）；MIT = <b>直接可用</b>；Apache-2.0 = <b>直接可用且更安全</b>，点明其相比 MIT 多出的<b>明示专利许可、专利报复终止、NOTICE 保留与变更声明</b>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(1) <code>RouteOpt-Core</code> (GPLv3 — Strong Copyleft) → NOT Viable for Closed-Source Distribution:</b> Statically linking GPLv3 code creates a combined derivative work; distributing the airport-shuttle product legally forces the spin-off to release its <b>entire proprietary KU-Shuttle source code under GPLv3</b> (plus installation info against Tivoization). Must be replaced or commercially dual-licensed.</li>
+  <li><b>(2) <code>CANBus-Driver</code> (LGPLv3 — Weak Copyleft) → Viable with Conditions:</b> Because it is <b>dynamically linked</b> (<code>.so</code>), the spin-off may keep its own KU-Shuttle business logic proprietary, <em>provided</em> that: (a) the spin-off <b>publishes the source code of its custom bug fix inside <code>CANBus-Driver</code> under LGPLv3</b>, and (b) end-users retain the technical ability to relink against a modified version of the <code>.so</code> library.</li>
+  <li><b>(3) <code>GeoJSON-Lite</code> (MIT — Permissive) → Fully Viable:</b> May be embedded, modified, and sold inside closed-source software with zero obligation to disclose proprietary code, requiring only retention of the original copyright and MIT license text.</li>
+  <li><b>(4) <code>Telemetry-RPC</code> (Apache-2.0 — Permissive with Patent Protection) → Fully Viable (Commercial Preferred):</b> Like MIT, Apache-2.0 permits closed-source commercial integration without copyleft disclosure. <b>Key differences from MIT:</b> (i) Apache-2.0 includes an <b>explicit patent license grant</b> from contributors plus a <b>patent retaliation/termination clause</b> (if you sue over patents covering the library, your license terminates), whereas MIT is silent on patents; (ii) Apache-2.0 requires preserving the library's <b><code>NOTICE</code> attribution file</b> and documenting any significant modifications made to Apache-licensed files.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 7 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 软件测试：18 行代码平面 CFG、三公式圈复杂度、EP/BVA 与集成策略 <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 07: Software Testing</span>
+  <span class="tag">CFG &amp; Cyclomatic Complexity (3 Formulas)</span>
+  <span class="tag">EP &amp; BVA · Top-Down (Stubs) vs Bottom-Up (Drivers)</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="f">
+  <div class="fm">\[ V(G) = E - N + 2 = P + 1 = R \]</div>
+  <div class="lg">
+    <div><b>三公式交叉验证铁律</b>：画完平面控制流图（CFG，尽量避免边交叉）后，务必同时核对：① 边减点加二 \(E - N + 2\)；② 二分支判定节点数加一 \(P + 1\)；③ 平面区域数 \(R\)（封闭区域 + 最外侧 1 个无界外区域）。三者结果必须完全相等！</div>
+    <div><b>基本路径（Basis Paths）线性无关判定</b>：每新增一条路径，必须至少走过一条此前路径<b>尚未经过的新边</b>。</div>
+  </div>
+</div>
+
+<div class="memo"><span class="nt">黄金背诵法则 · Top-Down（Stubs）vs Bottom-Up（Drivers）集成测试</span>
+  <div style="margin-top:4px">
+    • <b>Top-Down Integration（自顶向下）</b>：从高层 UI/控制层向下测，用 <b>Stub（桩模块，假下层返回写死结果）</b> 替代未实现的底层硬件驱动；优点是早期验证高层架构与用户交互，缺点是底层硬件缺陷暴露晚且难构造底层异常。<br>
+    • <b>Bottom-Up Integration（自底向上）</b>：从底层 <code>CANBusDriver</code> 向上测，用 <b>Driver（驱动模块，临时测试调用壳）</b> 调起底层模块；优点是尽早验证安全关键硬件/算法且易于注入底层故障，缺点是完整 UI 流程呈现最晚。
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">被测源码</span>18-line <code>authorize_charge(soc, temp, tier, emergency)</code> routine (valid sensor range <code>soc</code> \(\in [0, 100]\), safe operating temperature <code>temp</code> \(\in [-10, 55]^\circ\text{C}\)):
+<pre><code>01: String authorize_charge(int soc, int temp, String tier, boolean emergency) {
+02:     if (temp &gt; 55) {                     // Node 1
+03:         return "DENY_OVERHEAT";          // Node 2
+04:     }
+05:     if (emergency) {                     // Node 3
+06:         return "ALLOW_EMERGENCY";        // Node 4
+07:     }
+08:     if (soc &gt;= 80) {                     // Node 5
+09:         return "DENY_HIGH_SOC";          // Node 6
+10:     }
+11:     int boost = 0;                       // Node 7
+12:     if (tier.equals("VIP")) {            // Node 8
+13:         if (soc &lt; 20)                    // Node 9
+14:             boost = 1;                   // Node 10
+15:         return "ALLOW_FAST_" + boost;    // Node 11
+16:     }
+17:     return "ALLOW_STD";                  // Node 12
+18: }                                        // Node 13 (Exit)</code></pre>
+</div>
+
+<h4>(a) 平面 CFG、三公式计算 \(V(G)\) 与 6 条线性无关基本路径 [5 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Draw the planar <b>Control Flow Graph (CFG)</b> of <code>authorize_charge</code>, labeling nodes <code>1</code>–<code>13</code>, branch outcomes (<code>T</code>/<code>F</code>), and planar regions \(R_1, \dots, R_k\). (ii) Compute <b>Cyclomatic Complexity</b> \(V(G)\) using <b>all three formulas</b>: \(E-N+2\), \(P+1\), and \(R\). (iii) List a complete set of linearly independent <b>basis paths</b> with concrete inputs and expected return strings.</div>
+<div class="idea"><span class="il">思路</span>主脊水平排开 <code>1 → 3 → 5 → 7 → 8 → 9 → 11 → 13</code>，将提前返回路径 <code>2</code>、<code>4</code>、<code>6</code> 嵌套放在主脊上方，<code>10</code> 放在 <code>9</code> 与 <code>11</code> 之间小弧上，<code>12</code> 放在下方——零交叉完美平面图！精确核对 \(N=13,\; E=17,\; P=5,\; R=6 \implies V(G)=\mathbf{6}\)，写出 6 条全覆盖基本路径。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 800 355" width="800" height="355" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m7-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m7-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b42318"/>
+    </marker>
+    <marker id="m7-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+
+  <!-- ===== EDGES (17 Directed Edges, ZERO Crossings!) ===== -->
+  <!-- 1 -> 2 (T) -> 13 (outermost top arc) -->
+  <path d="M56,195 L56,42 L240,42" fill="none" stroke="#b42318" stroke-width="1.6" marker-end="url(#m7-red)"/>
+  <text x="44" y="118" font-size="11" font-weight="700" fill="#b42318">T</text>
+  <path d="M276,42 L736,42 L736,193" fill="none" stroke="#1c2430" stroke-width="1.4" marker-end="url(#m7-arr)"/>
+
+  <!-- 1 -> 3 (F) -->
+  <line x1="76" y1="215" x2="148" y2="215" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="112" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">F</text>
+
+  <!-- 3 -> 4 (T) -> 13 (middle top arc) -->
+  <path d="M170,195 L170,94 L330,94" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="158" y="144" font-size="11" font-weight="700" fill="#0f7a4a">T</text>
+  <path d="M366,94 L718,94 L730,194" fill="none" stroke="#1c2430" stroke-width="1.4" marker-end="url(#m7-arr)"/>
+
+  <!-- 3 -> 5 (F) -->
+  <line x1="190" y1="215" x2="262" y2="215" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m7-arr)"/>
+  <text x="226" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">F</text>
+
+  <!-- 5 -> 6 (T) -> 13 (inner top arc, strictly above Node 10!) -->
+  <path d="M284,195 L284,136 L418,136" fill="none" stroke="#b42318" stroke-width="1.6" marker-end="url(#m7-red)"/>
+  <text x="272" y="166" font-size="11" font-weight="700" fill="#b42318">T</text>
+  <path d="M454,136 L700,136 L723,196" fill="none" stroke="#1c2430" stroke-width="1.4" marker-end="url(#m7-arr)"/>
+
+  <!-- 5 -> 7 (F) -->
+  <line x1="304" y1="215" x2="364" y2="215" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="334" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">F</text>
+
+  <!-- 7 -> 8 -->
+  <line x1="400" y1="215" x2="454" y2="215" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+
+  <!-- 8 -> 9 (T) -->
+  <line x1="496" y1="215" x2="548" y2="215" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="522" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">T</text>
+
+  <!-- 8 -> 12 (F) -> 13 (bottom arc) -->
+  <path d="M476,235 L476,294 L580,294" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m7-arr)"/>
+  <text x="464" y="268" font-size="11" font-weight="700" fill="#334155">F</text>
+  <path d="M618,294 L736,294 L736,237" fill="none" stroke="#1c2430" stroke-width="1.4" marker-end="url(#m7-arr)"/>
+
+  <!-- 9 -> 10 (T) -> 11 (small inner arc below y=136) -->
+  <line x1="581" y1="199" x2="601" y2="180" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m7-grn)"/>
+  <text x="583" y="182" font-size="10.5" font-weight="700" fill="#0f7a4a">T</text>
+  <line x1="625" y1="180" x2="645" y2="199" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+
+  <!-- 9 -> 11 (F) -->
+  <line x1="590" y1="215" x2="636" y2="215" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m7-arr)"/>
+  <text x="613" y="229" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">F</text>
+
+  <!-- 11 -> 13 -->
+  <line x1="674" y1="215" x2="714" y2="215" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+
+  <!-- ===== 13 NODES ===== -->
+  <!-- Predicates (Blue) -->
+  <circle cx="56"  cy="215" r="19" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="56"  y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="56"  y="248" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">temp&gt;55?</text>
+
+  <circle cx="170" cy="215" r="19" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="170" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">3</text>
+  <text x="170" y="248" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">emerg?</text>
+
+  <circle cx="284" cy="215" r="19" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="284" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">5</text>
+  <text x="284" y="248" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">soc&ge;80?</text>
+
+  <circle cx="382" cy="215" r="17" fill="#fff" stroke="#475569" stroke-width="1.7"/>
+  <text x="382" y="219" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">7</text>
+  <text x="382" y="246" text-anchor="middle" font-size="9.5" fill="#475569">boost=0</text>
+
+  <circle cx="476" cy="215" r="19" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="476" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">8</text>
+  <text x="476" y="186" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">VIP?</text>
+
+  <circle cx="570" cy="215" r="19" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="570" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">9</text>
+  <text x="570" y="248" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">soc&lt;20?</text>
+
+  <!-- Return / Action / Exit Nodes -->
+  <circle cx="258" cy="42"  r="17" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="258" y="47"  text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">2</text>
+  <text x="258" y="19"  text-anchor="middle" font-size="9.8" fill="#b42318">OVERHEAT</text>
+
+  <circle cx="348" cy="94"  r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="348" y="99"  text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">4</text>
+  <text x="348" y="72"  text-anchor="middle" font-size="9.8" fill="#0f7a4a">ALLOW_EMERG</text>
+
+  <circle cx="436" cy="136" r="17" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="436" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">6</text>
+  <text x="436" y="114" text-anchor="middle" font-size="9.8" fill="#b42318">HIGH_SOC</text>
+
+  <circle cx="613" cy="168" r="15" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.7"/>
+  <text x="613" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">10</text>
+
+  <circle cx="656" cy="215" r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="656" y="219" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">11</text>
+  <text x="656" y="247" text-anchor="middle" font-size="9.5" fill="#0f7a4a">FAST</text>
+
+  <circle cx="600" cy="294" r="17" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="600" y="299" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">12</text>
+  <text x="600" y="324" text-anchor="middle" font-size="9.8" fill="#0f7a4a">ALLOW_STD</text>
+
+  <circle cx="736" cy="215" r="20" fill="#f1f5f9" stroke="#1c2430" stroke-width="2"/>
+  <text x="736" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">13</text>
+  <text x="774" y="219" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Exit</text>
+
+  <!-- ===== 6 PLANAR REGIONS (R1 - R6) ===== -->
+  <rect x="492" y="54" width="32" height="20" rx="10" fill="#fff6e0" stroke="#e3a008" stroke-width="1"/>
+  <text x="508" y="68" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">R1</text>
+
+  <rect x="546" y="102" width="32" height="20" rx="10" fill="#fff6e0" stroke="#e3a008" stroke-width="1"/>
+  <text x="562" y="116" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">R2</text>
+
+  <rect x="366" y="160" width="32" height="20" rx="10" fill="#fff6e0" stroke="#e3a008" stroke-width="1"/>
+  <text x="382" y="174" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">R3</text>
+
+  <rect x="599" y="191" width="28" height="17" rx="8" fill="#fff6e0" stroke="#e3a008" stroke-width="1"/>
+  <text x="613" y="203" text-anchor="middle" font-size="10" font-weight="700" fill="#8a5a00">R4</text>
+
+  <rect x="504" y="256" width="32" height="20" rx="10" fill="#fff6e0" stroke="#e3a008" stroke-width="1"/>
+  <text x="520" y="270" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">R5</text>
+
+  <rect x="78" y="14" width="110" height="22" rx="10" fill="#fff6e0" stroke="#e3a008" stroke-width="1"/>
+  <text x="133" y="29" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">R6 (Exterior)</text>
+
+  <!-- Summary pill -->
+  <rect x="22" y="290" width="388" height="44" rx="7" fill="#eef3fe" stroke="#bfd3fb" stroke-width="1.3"/>
+  <text x="216" y="309" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">N = 13,  E = 17,  P = 5 (Nodes 1,3,5,8,9),  R = 6</text>
+  <text x="216" y="326" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">V(G) = 17 &#8722; 13 + 2 = 6   |   P + 1 = 5 + 1 = 6   |   Regions = 6</text>
+</svg>
+<figcaption>图 7.1：<code>authorize_charge()</code> 零交叉平面控制流图（CFG）——精确展示 13 个节点、17 条有向边、5 个蓝色判定节点与 6 个平面区域 \(R_1\text{–}R_6\)</figcaption>
+</figure>
+
+<p><b>(ii) Cyclomatic Complexity \(V(G)\) via All Three Formulas:</b></p>
+<ul>
+  <li>Nodes \(N = 13\) (<code>1</code>–<code>13</code>); Directed Edges \(E = 17\); Binary Predicate Nodes \(P = 5\) (Nodes <code>1, 3, 5, 8, 9</code>); Planar Regions \(R = 6\) (5 enclosed faces \(R_1\text{–}R_5\) plus 1 unbounded exterior region \(R_6\)).</li>
+  <li><b>Formula 1 (Euler / Graph):</b> \(V(G) = E - N + 2 = 17 - 13 + 2 = \mathbf{6}\).</li>
+  <li><b>Formula 2 (Predicates):</b> \(V(G) = P + 1 = 5 + 1 = \mathbf{6}\).</li>
+  <li><b>Formula 3 (Planar Regions):</b> \(V(G) = R = \mathbf{6}\). All three formulas agree identically!</li>
+</ul>
+
+<p><b>(iii) Complete Set of 6 Linearly Independent Basis Paths &amp; Test Cases:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Path</th><th>Node Sequence</th><th>Concrete Input <code>(soc, temp, tier, emergency)</code></th><th>Expected Return</th></tr></thead>
+  <tbody>
+    <tr><td><b>P1</b></td><td><code>1 → 2 → 13</code></td><td><code>(50, 60, "STD", false)</code></td><td><code>"DENY_OVERHEAT"</code></td></tr>
+    <tr><td><b>P2</b></td><td><code>1 → 3 → 4 → 13</code></td><td><code>(50, 35, "STD", true)</code></td><td><code>"ALLOW_EMERGENCY"</code></td></tr>
+    <tr><td><b>P3</b></td><td><code>1 → 3 → 5 → 6 → 13</code></td><td><code>(85, 35, "STD", false)</code></td><td><code>"DENY_HIGH_SOC"</code></td></tr>
+    <tr><td><b>P4</b></td><td><code>1 → 3 → 5 → 7 → 8 → 12 → 13</code></td><td><code>(50, 35, "STD", false)</code></td><td><code>"ALLOW_STD"</code></td></tr>
+    <tr><td><b>P5</b></td><td><code>1 → 3 → 5 → 7 → 8 → 9 → 11 → 13</code></td><td><code>(50, 35, "VIP", false)</code></td><td><code>"ALLOW_FAST_0"</code></td></tr>
+    <tr><td><b>P6</b></td><td><code>1 → 3 → 5 → 7 → 8 → 9 → 10 → 11 → 13</code></td><td><code>(15, 35, "VIP", false)</code></td><td><code>"ALLOW_FAST_1"</code></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(b) 黑盒测试：双变量等价类划分（EP）与边界值分析（BVA）测试表 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Suppose an input guard validates integer <code>soc</code> in \([0, 100]\) and integer <code>temp</code> in \([-10, 55]\) before invoking <code>authorize_charge</code> for a non-emergency standard shuttle (<code>tier="STD"</code>, <code>emergency=false</code>), where charging is authorized only when \(0 \le \text{soc} \le 79\) and \(-10 \le \text{temp} \le 55\). (i) Identify all <b>Equivalence Partitions</b> and exact <b>Boundary Values</b> for <code>soc</code> (around <code>0, 79, 80, 100</code>) and <code>temp</code> (around <code>-10, 55</code>). (ii) Construct a concise <b>Test Case Table</b>.</div>
+<div class="idea"><span class="il">思路</span>分别把 <code>soc</code> 切成 4 个区间（\(&lt;0\) 无效传感器、\(0..79\) 允许充电、\(80..100\) 拒绝高电量、\(&gt;100\) 无效传感器）取边界 <b>-1, 0, 79, 80, 100, 101</b>；把 <code>temp</code> 切成 3 个区间（\(&lt;-10\) 过冷无效、\(-10..55\) 安全有效、\(&gt;55\) 过热拒绝）取边界 <b>-11, -10, 55, 56</b>；测某一变量边界时，另一变量固定取安全中点（如 <code>soc=40</code> 或 <code>temp=25</code>）避免互相掩蔽！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Equivalence Partitions &amp; Exact Boundary Values (fixing <code>tier="STD"</code>, <code>emergency=false</code>):</b></p>
+<ul>
+  <li><b><code>soc</code> Partitions:</b> <code>S1</code> (Invalid Low Sensor): \(\text{soc} &lt; 0\); <code>S2</code> (Valid Authorize): \(0 \le \text{soc} \le 79\); <code>S3</code> (Valid Sensor / Denied High SoC): \(80 \le \text{soc} \le 100\); <code>S4</code> (Invalid High Sensor): \(\text{soc} &gt; 100\).<br>
+    <em>Boundary Values:</em> <code>-1, 0, 79, 80, 100, 101</code> (plus interior representative <code>40</code>).</li>
+  <li><b><code>temp</code> Partitions:</b> <code>T1</code> (Invalid Below Safe Min): \(\text{temp} &lt; -10\); <code>T2</code> (Valid Safe Operating): \(-10 \le \text{temp} \le 55\); <code>T3</code> (Overheat / Denied): \(\text{temp} &gt; 55\).<br>
+    <em>Boundary Values:</em> <code>-11, -10, 55, 56</code> (plus interior representative <code>25</code>).</li>
+</ul>
+<p><b>(ii) Black-Box Test Case Table (single-fault boundary isolation):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>TC-ID</th><th>Input <code>(soc, temp)</code></th><th>Partition / Boundary Tested</th><th>Expected Output</th></tr></thead>
+  <tbody>
+    <tr><td><code>TC-01</code></td><td><code>(40, 25)</code></td><td>Interior Valid (<code>S2</code> &amp; <code>T2</code>)</td><td><code>"ALLOW_STD"</code></td></tr>
+    <tr><td><code>TC-02</code></td><td><code>(-1, 25)</code></td><td><code>soc</code> Invalid Low Boundary (\(0-1\))</td><td>Reject: <code>"INVALID_SENSOR_SOC"</code></td></tr>
+    <tr><td><code>TC-03</code></td><td><code>(0, 25)</code></td><td><code>soc</code> Lower Valid Boundary (\(0\))</td><td><code>"ALLOW_STD"</code></td></tr>
+    <tr><td><code>TC-04</code></td><td><code>(79, 25)</code></td><td><code>soc</code> Upper Authorize Boundary (\(79\))</td><td><code>"ALLOW_STD"</code></td></tr>
+    <tr><td><code>TC-05</code></td><td><code>(80, 25)</code></td><td><code>soc</code> High-SoC Cutoff Boundary (\(80\))</td><td><code>"DENY_HIGH_SOC"</code></td></tr>
+    <tr><td><code>TC-06</code></td><td><code>(100, 25)</code></td><td><code>soc</code> Max Valid Sensor Boundary (\(100\))</td><td><code>"DENY_HIGH_SOC"</code></td></tr>
+    <tr><td><code>TC-07</code></td><td><code>(101, 25)</code></td><td><code>soc</code> Invalid High Boundary (\(100+1\))</td><td>Reject: <code>"INVALID_SENSOR_SOC"</code></td></tr>
+    <tr><td><code>TC-08</code></td><td><code>(40, -11)</code></td><td><code>temp</code> Below Safe Min (\(-10-1\))</td><td>Reject: <code>"INVALID_SENSOR_TEMP"</code></td></tr>
+    <tr><td><code>TC-09</code></td><td><code>(40, -10)</code></td><td><code>temp</code> Lower Safe Boundary (\(-10\))</td><td><code>"ALLOW_STD"</code></td></tr>
+    <tr><td><code>TC-10</code></td><td><code>(40, 55)</code></td><td><code>temp</code> Upper Safe Boundary (\(55\))</td><td><code>"ALLOW_STD"</code></td></tr>
+    <tr><td><code>TC-11</code></td><td><code>(40, 56)</code></td><td><code>temp</code> Overheat Boundary (\(55+1\))</td><td><code>"DENY_OVERHEAT"</code></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(c) Top-Down（Stubs）vs Bottom-Up（Drivers）与四大测试类型辨析 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Compare <b>Top-Down Integration</b> (using <b>Stubs</b>) versus <b>Bottom-Up Integration</b> (using <b>Drivers</b>) on KU-Shuttle's three-layer stack: <code>FleetUI → ChargeController → CANBusDriver</code>. (ii) Briefly distinguish <b>Alpha</b>, <b>Beta</b>, <b>Acceptance</b>, and <b>Regression</b> testing in KU-Shuttle's campus rollout.</div>
+<div class="idea"><span class="il">思路</span>紧扣 <code>FleetUI → ChargeController → CANBusDriver</code> 具体写出哪层被 Stub/Driver 替代以及各自优缺点；四类测试分别给出 KU-Shuttle 的落地场景！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Top-Down vs. Bottom-Up Integration on <code>FleetUI → ChargeController → CANBusDriver</code>:</b></p>
+<ul>
+  <li><b>Top-Down Integration (Stubs):</b> Begins testing at <code>FleetUI</code> by replacing unbuilt lower modules (<code>ChargeController</code>, then <code>CANBusDriver</code>) with dummy <b>stubs</b> that return canned responses. <em>Pros:</em> Early validation of user workflows and high-level control logic; <em>Cons:</em> Safety-critical hardware bugs in <code>CANBusDriver</code> are discovered late, and simulating realistic BMS voltage faults in stubs is hard.</li>
+  <li><b>Bottom-Up Integration (Drivers):</b> Begins testing at <code>CANBusDriver</code> using temporary test <b>drivers</b> (harnesses) to invoke CAN commands, then integrates <code>ChargeController</code>, and finally <code>FleetUI</code>. <em>Pros:</em> Hardware safety cutoffs and low-level charging protocols are rigorously verified early with real sensor data; <em>Cons:</em> No working UI prototype exists until the final integration step. (In practice, KU-Shuttle uses <b>Sandwich/Hybrid integration</b>.)</li>
+</ul>
+<p><b>(ii) Alpha, Beta, Acceptance, and Regression Testing for KU-Shuttle:</b></p>
+<ul>
+  <li><b>Alpha Testing:</b> Selected university staff/testers trial KU-Shuttle in a controlled test-track environment alongside developers to expose major usability and functional flaws.</li>
+  <li><b>Beta Testing:</b> A pilot release is opened to volunteer students across live campus routes to uncover real-world Wi-Fi dead zones, crowd congestion, and unexpected edge cases.</li>
+  <li><b>Acceptance Testing:</b> Formal sign-off testing conducted by Campus Transit Leadership and UAE safety regulators against contract/SRS criteria to approve production launch.</li>
+  <li><b>Regression Testing:</b> Automated re-execution of the existing test suite after every firmware patch or UI release to confirm that new changes have not broken previously working charging or safety features.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 8 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> 软件演化：ISO 维护分类、遗留 2×2 矩阵与 MLOps / DevSecOps 影子部署 <span class="pm">10 分 · 17 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 08: Software Evolution</span>
+  <span class="tag">ISO Maintenance · Lehman's Laws · Legacy 2×2</span>
+  <span class="tag">Data/Concept Drift · Shadow Deployment Pipeline</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · Data Drift vs. Concept Drift vs. Model Degradation &amp; Shadow Deployment</span>
+  <div style="margin-top:4px">
+    • <b>Data Drift（协变量漂移）</b>：输入特征的边缘分布 <b>\(P(X)\) 变化</b>，而真实规律 \(P(Y \mid X)\) 未变（例：施工绕路导致路程/车流分布偏移）。<br>
+    • <b>Concept Drift（概念漂移）</b>：条件映射关系 <b>\(P(Y \mid X)\) 变化</b>（例：校园限速从 25 降到 15 km/h，同样路况下的真实耗时 \(Y\) 彻底改变！）。<br>
+    • <b>Model Degradation（模型退化）</b>：线上误差指标恶化（如 MAE 从 1.2 min 飙升到 3.8 min）的<b>可观测外在症状</b>。<br>
+    • <b>Shadow Deployment（影子部署 / Dark Launch）</b>：生产实时请求同时送给旧模型（实际返回给乘客）与新候选模型（后台静默推理并记录误差/延迟，<b>零风险暴露给真实用户</b>），达标后再切 Canary 灰度放量！
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) ISO 四大维护工单分类与 Lehman 演化定律 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Classify each KU-Shuttle change ticket into <b>Corrective</b>, <b>Adaptive</b>, <b>Perfective</b>, or <b>Preventive</b> with a one-sentence justification: (1) Fixing a double-charge race condition; (2) Updating V2X encoder for new UAE AV regulation + Ubuntu 24.04; (3) Adding a student carbon-savings leaderboard widget; (4) Decoupling monolithic <code>RouteDispatcher</code> and replacing deprecated TLS 1.2 before any failure occurs. (ii) State which of <b>Lehman's Laws</b> best explains Ticket 4.</div>
+<div class="idea"><span class="il">思路</span>1 修已有竞态扣款 Bug = Corrective；2 适应新法规与新 OS = Adaptive；3 新增业务功能 = Perfective；4 零故障前主动解耦与替换老加密库 = Preventive，对应 Lehman <b>Law of Increasing Complexity</b>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<div class="tw">
+<table>
+  <thead><tr><th>#</th><th>Maintenance Type</th><th>Brief Justification</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><b>Corrective</b></td><td>Repairs an existing concurrency defect (race condition causing erroneous double-billing) discovered in operation.</td></tr>
+    <tr><td>2</td><td><b>Adaptive</b></td><td>Modifies the software to keep working in a changed external regulatory (UAE AV law) and platform (Ubuntu 24.04) environment.</td></tr>
+    <tr><td>3</td><td><b>Perfective</b></td><td>Adds a brand-new user-requested feature (carbon-savings leaderboard) to enhance product utility and student engagement.</td></tr>
+    <tr><td>4</td><td><b>Preventive</b></td><td>Proactively improves internal modularity and removes latent TLS 1.2 cryptographic risk before any failure or breach occurs.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Lehman's Law:</b> <b>Law of Increasing Complexity</b> — as an E-type system evolves through repeated changes, its internal complexity inevitably grows and structural quality degrades <em>unless explicit preventive work (such as refactoring and library modernization in Ticket 4) is invested to reduce complexity</em>.</p>
+</div>
+</div>
+
+<h4>(b) 遗留车队模块 2×2 评估矩阵与 Reengineering vs. Refactoring [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Evaluate <code>Mod-Billing</code> (High Business Value, Low Technical Quality) and <code>Mod-FuelFax</code> (Low Business Value, Low Technical Quality) using Sommerville's 2×2 matrix, state the strategies for the remaining two quadrants, and distinguish <b>Reengineering</b> from <b>Refactoring</b>.</div>
+<div class="idea"><span class="il">思路</span>高低 = <b>Reengineer or Replace</b>（不能扔，花钱再工程或替换）；低低 = <b>Scrap</b>（果断淘汰下线）；低高 = <b>Leave Alone / Normal Maintenance</b>；高高 = <b>Continue Normal Operation &amp; Maintenance</b>。再从“一次性系统级大改造 vs 持续小步保行为内部优化”区分两者。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Sommerville's 2×2 Legacy System Assessment:</b></p>
+<ul>
+  <li><b><code>Mod-Billing</code> (High Business Value / Low Technical Quality) → Reengineer or Replace:</b> Critical to KU transit subsidies and EV budgets so it cannot be scrapped, yet 12-year-old untested Perl is fragile and expensive to maintain. KU should either <b>reengineer</b> it into a clean modular service with automated tests or <b>replace</b> it with a modern COTS/billing service.</li>
+  <li><b><code>Mod-FuelFax</code> (Low Business Value / Low Technical Quality) → Scrap (Retire):</b> Contributes minimal value (obsolete diesel buses) while consuming disproportionate patching effort; decommission it immediately and archive legacy spreadsheets.</li>
+  <li><b>Remaining Quadrants:</b> <em>Low Business Value / High Technical Quality</em> → <b>Leave alone / continue minimal maintenance</b> (stable and cheap to run, not worth upgrading; scrap if maintenance becomes costly). <em>High Business Value / High Technical Quality</em> → <b>Continue normal operation and regular maintenance</b> (healthy strategic asset).</li>
+</ul>
+<p><b>(ii) Reengineering vs. Refactoring:</b> <b>Software Reengineering</b> is a major, periodic, system-level overhaul performed <em>after</em> a legacy system has become hard to maintain (involving reverse engineering, architectural restructuring, language translation, and data migration). <b>Refactoring</b> is a continuous, small-step, preventive practice during routine development that cleans up internal code structure <em>without altering observable external behavior</em>.</p>
+</div>
+</div>
+
+<h4>(c) 诊断 ETA 模型三类现象与设计 DevSecOps + MLOps 影子部署流水线 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Diagnose the three ETA prediction phenomena as <b>Data Drift</b>, <b>Concept Drift</b>, or <b>Model Degradation</b> (explaining \(P(X)\) vs. \(P(Y \mid X)\)), and design an end-to-end <b>DevSecOps + MLOps retraining and shadow-deployment pipeline</b> (at least 5 ordered stages).</div>
+<div class="idea"><span class="il">思路</span>1 北门施工导致特征分布偏移（\(P(X)\) 变、物理规律未变）= <b>Data Drift</b>；2 校园限速从 25 降到 15 km/h 改变了同样路况下的真实 ETA 映射（\(P(Y \mid X)\) 变）= <b>Concept Drift</b>；3 MAE 飙升 = <b>Model Degradation</b>。流水线画出 6 阶段端到端闭环，显式体现 <b>DataOps 校验、DevSecOps SAST/SBOM 安全门禁、Model Registry 版本注册、Shadow Deployment 流量镜像对比、Canary 灰度与自动回滚</b>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Diagnosis &amp; Probabilistic Distinction:</b></p>
+<ol>
+  <li><b>North Gate Construction Detours → Data Drift (Covariate Shift):</b> The marginal distribution of input features \(P(X)\) (traffic density, route length) shifted outside training bounds while the underlying conditional relationship \(P(Y \mid X)\) (how traffic/distance maps to travel time) remained unchanged.</li>
+  <li><b>Campus Speed Cap Lowered (25 → 15 km/h) → Concept Drift:</b> The true conditional relationship \(P(Y \mid X)\) changed—identical input features \(X\) now correspond to significantly longer true travel times \(Y\).</li>
+  <li><b>MAE Rising from 1.2 min to 3.8 min → Model Degradation:</b> The observable production performance symptom resulting from the underlying data and concept drifts.</li>
+</ol>
+<p><b>(ii) Six-Stage DevSecOps + MLOps Automated Retraining &amp; Shadow-Deployment Pipeline:</b></p>
+<figure>
+<svg viewBox="0 0 780 210" width="780" height="210" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m8-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="m8-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b42318"/>
+    </marker>
+  </defs>
+
+  <!-- Stage 1 -->
+  <rect x="12" y="24" width="112" height="74" rx="8" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <text x="68" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b42318">1. Drift Monitor</text>
+  <text x="68" y="61" text-anchor="middle" font-size="9.5" fill="#334155">PSI / KS P(X)</text>
+  <text x="68" y="75" text-anchor="middle" font-size="9.5" fill="#334155">Live MAE Gate</text>
+  <text x="68" y="89" text-anchor="middle" font-size="9.5" fill="#b42318">Auto-Trigger</text>
+
+  <line x1="124" y1="61" x2="140" y2="61" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m8-arr)"/>
+
+  <!-- Stage 2 -->
+  <rect x="142" y="24" width="114" height="74" rx="8" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="199" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">2. DataOps Prep</text>
+  <text x="199" y="61" text-anchor="middle" font-size="9.5" fill="#334155">Schema &amp; PII Strip</text>
+  <text x="199" y="75" text-anchor="middle" font-size="9.5" fill="#334155">Leakage Check</text>
+  <text x="199" y="89" text-anchor="middle" font-size="9.5" fill="#334155">Fresh Ground Truth</text>
+
+  <line x1="256" y1="61" x2="272" y2="61" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m8-arr)"/>
+
+  <!-- Stage 3 -->
+  <rect x="274" y="24" width="118" height="74" rx="8" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="333" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5a00">3. Retrain + Gate</text>
+  <text x="333" y="61" text-anchor="middle" font-size="9.5" fill="#334155">CI Retraining</text>
+  <text x="333" y="75" text-anchor="middle" font-size="9.5" fill="#8a5a00">DevSecOps: SAST,</text>
+  <text x="333" y="89" text-anchor="middle" font-size="9.5" fill="#8a5a00">SBOM &amp; CVE Scan</text>
+
+  <line x1="392" y1="61" x2="408" y2="61" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m8-arr)"/>
+
+  <!-- Stage 4 -->
+  <rect x="410" y="24" width="110" height="74" rx="8" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="465" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">4. Registry</text>
+  <text x="465" y="61" text-anchor="middle" font-size="9.5" fill="#334155">Version Artifact</text>
+  <text x="465" y="75" text-anchor="middle" font-size="9.5" fill="#334155">Sign Container</text>
+  <text x="465" y="89" text-anchor="middle" font-size="9.5" fill="#334155">GitOps Manifest</text>
+
+  <line x1="520" y1="61" x2="536" y2="61" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m8-arr)"/>
+
+  <!-- Stage 5 -->
+  <rect x="538" y="24" width="114" height="74" rx="8" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="595" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">5. Shadow Mode</text>
+  <text x="595" y="61" text-anchor="middle" font-size="9.5" fill="#334155">Mirror Live Traffic</text>
+  <text x="595" y="75" text-anchor="middle" font-size="9.5" fill="#0f7a4a">0% Rider Exposure</text>
+  <text x="595" y="89" text-anchor="middle" font-size="9.5" fill="#334155">Compare MAE/p99</text>
+
+  <line x1="652" y1="61" x2="668" y2="61" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m8-arr)"/>
+
+  <!-- Stage 6 -->
+  <rect x="670" y="24" width="98" height="74" rx="8" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="719" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">6. Promote</text>
+  <text x="719" y="61" text-anchor="middle" font-size="9.5" fill="#334155">Canary 10%→100%</text>
+  <text x="719" y="75" text-anchor="middle" font-size="9.5" fill="#b42318">Auto-Rollback</text>
+  <text x="719" y="89" text-anchor="middle" font-size="9.5" fill="#334155">if SLA Breached</text>
+
+  <!-- Continuous Feedback Loop -->
+  <path d="M719,98 L719,144 L68,144 L68,100" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m8-arr)"/>
+  <text x="394" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">Continuous Production Telemetry &amp; Ground-Truth Feedback Loop</text>
+
+  <!-- Shadow Failure Rollback Note -->
+  <path d="M595,98 L595,176 L333,176 L333,100" fill="none" stroke="#b42318" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#m8-red)"/>
+  <text x="464" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#b42318">If Shadow MAE &ge; Prod MAE or Latency Violated → Reject &amp; Retune (Riders Unaffected)</text>
+</svg>
+<figcaption>图 8.1：KU-Shuttle ETA 预测模型的 6 阶段 DevSecOps + MLOps 自动重训与影子部署流水线</figcaption>
+</figure>
+<ol>
+  <li><b>Continuous Drift &amp; SLA Monitoring:</b> Track feature-distribution metrics (PSI/KL divergence for \(P(X)\)) and live ETA MAE against actual arrival timestamps; automatically trigger retraining when MAE exceeds threshold (e.g., \(2.0\text{ min}\)).</li>
+  <li><b>DataOps Ingestion &amp; Validation:</b> Extract fresh post-policy/post-construction trip logs, enforce schema checks, strip rider PII (UAE residency compliance), and guard against <em>data leakage</em>.</li>
+  <li><b>Automated Retraining &amp; DevSecOps Security Gate:</b> Retrain candidate models on time-ordered splits, verify offline metrics, and run SAST, dependency/CVE scanning, container signing, and SBOM generation inside CI before packaging.</li>
+  <li><b>Model Registry &amp; GitOps Versioning:</b> Register the signed model artifact, hyperparameters, and dataset hash in a versioned Model Registry and declare deployment intent in Git.</li>
+  <li><b>Shadow Deployment (Dark Launch):</b> Deploy the candidate ETA model alongside production and mirror live shuttle telemetry to both models; riders still receive only the proven production model's ETA while the candidate's live MAE and p99 latency are logged with <b>zero user risk</b>.</li>
+  <li><b>Canary Promotion &amp; Automated Rollback:</b> Once shadow metrics beat production over a burn-in window (e.g., 48 h), gradually shift traffic (\(10\% \to 50\% \to 100\%\)) with automated rollback to the previous registry version if error or latency regressions appear.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- PROBLEM 9 -->
+<!-- ====================================================================== -->
+<section class="prob" id="p9">
+<h2 class="ph"><span class="pn">Problem 9</span> 软件复用、CBSE 适配器、REST 幂等性证明、SOA 与分布式/SaaS 架构 <span class="pm">10 分 · 17 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topics 09–12: Reuse · CBSE · Distributed · SOA</span>
+  <span class="tag">IoC · SPL · 3 CBSE Incompatibilities</span>
+  <span class="tag">HTTP Idempotency Proof · Orchestration vs Choreography · SaaS</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="memo"><span class="nt">黄金背诵法则 · HTTP 四动词安全性（Safe）与幂等性（Idempotent）数学判定</span>
+  <div style="margin-top:4px">
+    <b>幂等性定义</b>：同一请求连续执行 \(N \ge 1\) 次对服务端资源产生的最终状态效果与执行 1 次完全相同，即 \(f(f(S)) = f(S)\)。<br>
+    • <code>GET</code>：<b>Safe ✓ &amp; Idempotent ✓</b>（只读，不修改资源状态）；<br>
+    • <code>PUT</code>：Not Safe ✗，<b>Idempotent ✓</b>（按指定 URI 完整覆盖替换，重复提交最终状态完全一致）；<br>
+    • <code>DELETE</code>：Not Safe ✗，<b>Idempotent ✓</b>（重复删除同一 URI，资源最终均处于已删除状态）；<br>
+    • <code>POST</code>：Not Safe ✗，<b>NOT Idempotent ✗</b>（每次提交都会创建一条新记录或重复扣款！客户端超时重试必须靠 <code>Idempotency-Key</code> 防重！）。
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Framework (IoC) vs Library、SPL vs COTS 与 CBSE 三大接口不兼容适配 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Explain the defining architectural difference between a <b>Software Framework</b> and a <b>Class Library</b> using <b>Inversion of Control (IoC)</b>, and explain why deploying KU-Shuttle across three UAE campuses (85% shared core, 15% local rules) favors a <b>Software Product Line (SPL)</b> over heavy <b>COTS customization</b> (distinguish <em>configuration</em> vs. <em>customization</em>). (ii) Name all <b>three CBSE interface incompatibilities</b> between <code>DispatchComp</code> and <code>ChargerComp</code> and explain how an <b>Adaptor (Glue) component</b> resolves them.</div>
+<div class="idea"><span class="il">思路</span>Framework vs Library = <b>Inversion of Control（好莱坞原则：框架调你的钩子，而非你调库）</b>；SPL 靠共享 Core Assets + Variation Points 覆盖 85%/15% 跨校区变体，优于会带来高升级代价和供应商锁定的 COTS Customization。CBSE 三大不兼容依次为 <b>Parameter Incompatibility</b>、<b>Operation Incompatibility</b>、<b>Operation Incompleteness</b>，配一张 Adaptor 包装示意图瞬间拿满分！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Framework vs. Library (IoC) &amp; SPL vs. COTS:</b></p>
+<ul>
+  <li><b>Framework vs. Library (Inversion of Control / "Hollywood Principle"):</b> With a <b>Class Library</b>, your application owns the main execution loop and explicitly calls library functions. With a <b>Software Framework</b>, control is inverted (<em>"Don't call us, we'll call you"</em>): the framework owns the execution lifecycle and invokes your application-supplied hooks/subclasses at predefined extension points.</li>
+  <li><b>SPL vs. COTS (Configuration vs. Customization):</b> A <b>Software Product Line (SPL)</b> is ideal for the three UAE campuses because it systematically reuses the 85% shared core architecture (Core Assets) while isolating the 15% campus-specific gate/billing rules at explicit <em>Variation Points</em>. In contrast, COTS <b>Configuration</b> adjusts built-in parameters/rules cleanly (low cost, easy vendor upgrades), whereas heavy COTS <b>Customization</b> alters underlying vendor code—causing high maintenance cost, severe <b>vendor lock-in</b>, and painful merge conflicts whenever the vendor releases updates.</li>
+</ul>
+<p><b>(ii) Three CBSE Interface Incompatibilities &amp; Adaptor Resolution:</b></p>
+<figure>
+<svg viewBox="0 0 760 198" width="760" height="198" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m9-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <!-- DispatchComp -->
+  <rect x="16" y="24" width="184" height="150" rx="8" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="108" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">DispatchComp</text>
+  <text x="108" y="63" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5d6878">Requires Interface:</text>
+  <text x="28" y="88" font-size="10.2" fill="#1c2430">1. reserveBay(int, int)</text>
+  <text x="28" y="116" font-size="10.2" fill="#1c2430">2. lockCharger()</text>
+  <text x="28" y="146" font-size="10.2" fill="#1c2430">3. getBayTemp()</text>
+
+  <!-- Adaptor -->
+  <rect x="256" y="18" width="248" height="162" rx="8" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.9"/>
+  <text x="380" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">ChargerAdaptor (Glue Wrapper)</text>
+  <line x1="256" y1="49" x2="504" y2="49" stroke="#f3d68e" stroke-width="1.2"/>
+  <text x="268" y="72" font-size="10.2" font-weight="700" fill="#1d4ed8">1. Parameter Cast:</text>
+  <text x="276" y="88" font-size="9.8" fill="#334155">int→String, mins*60.0→secs</text>
+  <text x="268" y="112" font-size="10.2" font-weight="700" fill="#0f7a4a">2. Operation Map:</text>
+  <text x="276" y="128" font-size="9.8" fill="#334155">lockCharger() → engageConnector()</text>
+  <text x="268" y="152" font-size="10.2" font-weight="700" fill="#b42318">3. Missing Op Fallback:</text>
+  <text x="276" y="168" font-size="9.8" fill="#334155">getBayTemp() → IoT Sensor / Exception</text>
+
+  <!-- ChargerComp -->
+  <rect x="560" y="24" width="184" height="150" rx="8" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="652" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">ChargerComp (Vendor)</text>
+  <text x="652" y="63" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5d6878">Provides Interface:</text>
+  <text x="572" y="88" font-size="10" fill="#1c2430">1. reserveBay(String, double)</text>
+  <text x="572" y="116" font-size="10.2" fill="#1c2430">2. engageConnector()</text>
+  <text x="572" y="146" font-size="10.2" fill="#b42318">3. [NOT IMPLEMENTED]</text>
+
+  <!-- Arrows -->
+  <line x1="200" y1="84"  x2="254" y2="84"  stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m9-arr)"/>
+  <line x1="200" y1="114" x2="254" y2="114" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m9-arr)"/>
+  <line x1="200" y1="144" x2="254" y2="144" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m9-arr)"/>
+
+  <line x1="504" y1="84"  x2="558" y2="84"  stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m9-arr)"/>
+  <line x1="504" y1="114" x2="558" y2="114" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m9-arr)"/>
+  <line x1="504" y1="144" x2="558" y2="144" stroke="#b42318" stroke-width="1.4" stroke-dasharray="4,3"/>
+</svg>
+<figcaption>图 9.1：CBSE Adaptor 胶水构件——无侵入解决参数不兼容、操作名不兼容与操作不完整三大接口冲突</figcaption>
+</figure>
+<ol>
+  <li><b>Parameter Incompatibility:</b> Both expose <code>reserveBay</code>, but parameter types/units differ (<code>int, int mins</code> vs. <code>String, double secs</code>). <em>Adaptor fix:</em> Converts <code>String.valueOf(bayId)</code> and multiplies <code>mins * 60.0</code> before forwarding.</li>
+  <li><b>Operation Incompatibility:</b> Operation names differ despite identical semantics (<code>lockCharger()</code> vs. <code>engageConnector()</code>). <em>Adaptor fix:</em> Exposes <code>lockCharger()</code> on its <code>Provides</code> interface and delegates internally to <code>ChargerComp.engageConnector()</code>.</li>
+  <li><b>Operation Incompleteness:</b> <code>ChargerComp</code> omits the required <code>getBayTemp()</code> operation entirely. <em>Adaptor fix:</em> Implements <code>getBayTemp()</code> by querying an auxiliary bay IoT temperature sensor/telemetry component (or returning a safe default/unsupported status) without modifying either black-box component.</li>
+</ol>
+</div>
+</div>
+
+<h4>(b) RESTful 端点设计、HTTP 幂等性证明与 Orchestration vs. Choreography [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Design RESTful HTTP endpoints for the 4 KU-Shuttle booking operations. (ii) Define <b>HTTP Idempotency</b> formally and prove which methods among <code>GET</code>, <code>POST</code>, <code>PUT</code>, and <code>DELETE</code> are <b>idempotent</b> (and which is <b>safe</b>), explaining the timeout-retry hazard on <code>POST /bookings</code> and one REST mitigation. (iii) Contrast <b>Service Orchestration</b> and <b>Service Choreography</b>.</div>
+<div class="idea"><span class="il">思路</span>REST URI 坚持<b>复数名词资源路径（绝不在 URI 里写动词如 <code>/deleteBooking</code>！）</b>；幂等性写出状态等式 \(f(f(S)) = f(S)\) 逐一证明四动词，指出 <code>POST</code> 重试会重复下单并靠 <code>Idempotency-Key</code> 请求头去重；编排（中心协调器）vs 协同（去中心事件总线）对照优缺点。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) RESTful API Endpoints (Noun-Based Resource URIs):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>#</th><th>KU-Shuttle Operation</th><th>HTTP Verb</th><th>Resource URI</th><th>Typical Status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Retrieve ride booking <code>B-409</code></td><td><code>GET</code></td><td><code>/api/v1/bookings/B-409</code></td><td><code>200 OK</code></td></tr>
+    <tr><td>2</td><td>Create a new ride booking</td><td><code>POST</code></td><td><code>/api/v1/bookings</code></td><td><code>201 Created</code></td></tr>
+    <tr><td>3</td><td>Replace booking <code>B-409</code> with updated pickup stop</td><td><code>PUT</code></td><td><code>/api/v1/bookings/B-409</code></td><td><code>200 OK</code></td></tr>
+    <tr><td>4</td><td>Cancel/delete ride booking <code>B-409</code></td><td><code>DELETE</code></td><td><code>/api/v1/bookings/B-409</code></td><td><code>204 No Content</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Formal HTTP Idempotency Proof &amp; <code>POST</code> Retry Hazard:</b></p>
+<ul>
+  <li><b>Definition:</b> An HTTP method \(M\) is <b>idempotent</b> if executing the same request \(n \ge 1\) times produces the exact same resulting server resource state \(S\) as executing it once: \(M(M(S)) = M(S)\). A method is <b>safe</b> if it does not modify server state at all: \(M(S) = S\).</li>
+  <li><b>Method Proof:</b>
+    – <code>GET</code>: Read-only (\(S' = S\)), so it is both <b>Safe and Idempotent</b>.<br>
+    – <code>PUT /bookings/B-409</code>: Completely replaces resource <code>B-409</code> with payload \(R\); repeating it leaves <code>B-409</code> equal to \(R\) (\(f(f(S)) = f(S)\)) → <b>Idempotent</b> (not safe).<br>
+    – <code>DELETE /bookings/B-409</code>: Removes <code>B-409</code>; a second identical delete leaves <code>B-409</code> absent (even if returning <code>404</code>, server state is unchanged) → <b>Idempotent</b> (not safe).<br>
+    – <code>POST /bookings</code>: Appends a brand-new booking resource on every call (\(S_1\) has 1 booking, \(S_2\) has 2 bookings: \(S_2 \ne S_1\)) → <b>NOT Idempotent</b> (and not safe).</li>
+  <li><b>Timeout-Retry Hazard &amp; Mitigation:</b> If a mobile app times out after the server already created booking <code>B-409</code> and automatically retries <code>POST /bookings</code>, KU-Shuttle reserves <b>two seats and double-charges the rider</b>. <em>Mitigation:</em> Require a client-generated unique <b><code>Idempotency-Key</code></b> HTTP header (e.g., UUID) cached server-side so retried requests with the same key return the original <code>201 Created</code> booking rather than creating a duplicate.</li>
+</ul>
+<p><b>(iii) Service Orchestration vs. Service Choreography:</b></p>
+<ul>
+  <li><b>Orchestration (Centralized):</b> A central coordinator (e.g., <code>BookingOrchestrator</code>) explicitly invokes <code>Booking → Dispatch → Billing</code> in sequence and triggers compensating rollbacks on failure. <em>Pros:</em> Clear end-to-end visibility, easy exception/compensation handling; <em>Cons:</em> Orchestrator can become a central bottleneck or coupling point.</li>
+  <li><b>Choreography (Decentralized):</b> No central controller exists; each microservice publishes domain events (e.g., <code>BookingCreated</code>, <code>ShuttleAssigned</code>) to an event broker and subscribes independently. <em>Pros:</em> High loose coupling and independent scalability; <em>Cons:</em> Harder to trace global workflow state and debug distributed failures.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 2-Tier（Thin/Fat）vs 3-Tier 分布式架构与 SaaS 多租户权衡 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Compare <b>2-Tier Thin Client</b>, <b>2-Tier Fat Client</b>, and <b>3-Tier Client–Server</b> architectures for 8,000 campus smartphones and 30 bus-stop kiosks, justifying why <b>3-Tier</b> is preferred. (ii) Explain <b>SaaS Multi-Tenancy</b> and state <b>one major advantage</b> and <b>one key security/governance risk</b> of licensing KU-Shuttle as multi-tenant cloud SaaS to other UAE universities.</div>
+<div class="idea"><span class="il">思路</span>按 Presentation / Application Logic / Data Management 三层切分对比 Thin（服务端重、难扩）与 Fat（客户端升级分发地狱、暴露 DB）的痛点，引出 3-Tier 独立伸缩与安全隔离优势；SaaS Multi-Tenancy 紧扣「单套共享实例 + 逻辑数据隔离」与「低边际运维成本 vs 跨租户数据隔离/合规主权风险」。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) 2-Tier Thin vs. 2-Tier Fat vs. 3-Tier Client–Server:</b></p>
+<ul>
+  <li><b>2-Tier Thin Client:</b> Smartphones/kiosks only render UI while both application logic and database run on one server tier. Easy to update centrally, but 8,000 concurrent students overload the combined app/DB server and create heavy network chatter.</li>
+  <li><b>2-Tier Fat Client:</b> Smartphones/kiosks run both presentation and business logic, connecting directly to the database tier. Reduces server CPU load, but distributing business-logic updates across 8,000 heterogeneous iOS/Android phones and kiosks is a maintenance nightmare—and exposing direct DB ports poses a severe security risk.</li>
+  <li><b>3-Tier Client–Server (Preferred):</b> Cleanly separates <b>Presentation Tier</b> (mobile apps/kiosks), <b>Application/Business Logic Tier</b> (stateless autoscaling dispatch/booking microservices), and <b>Data Management Tier</b> (replicated SQL/time-series DB). Each tier scales independently for morning rush hour, database credentials stay isolated behind the middle tier, and business rules update centrally without forcing app reinstalls.</li>
+</ul>
+<p><b>(ii) SaaS Multi-Tenancy for Other UAE Universities:</b></p>
+<ul>
+  <li><b>Concept:</b> A single shared cloud software instance and infrastructure serve multiple university customers (<em>tenants</em>) simultaneously while maintaining strict logical separation of each tenant's rider records, shuttle maps, and configurations via tenant IDs or isolated schemas.</li>
+  <li><b>Major Advantage:</b> Dramatic economies of scale—KU deploys security patches and new features once for all universities, eliminating per-campus hardware procurement and minimizing operational cost.</li>
+  <li><b>Key Security/Governance Risk:</b> <b>Cross-tenant data leakage / noisy-neighbor contention</b> (a misconfigured tenant filter could expose one university's student location logs to another, violating privacy governance, or a traffic spike at one campus could degrade dispatch latency for others), alongside potential vendor lock-in.</li>
+</ul>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>
