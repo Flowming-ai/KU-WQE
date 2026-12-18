@@ -1,0 +1,747 @@
+{
+  "exportedAt": "2026-09-28T17:04:27.296498+00:00",
+  "rootCollectionKey": "4KDUA5BS",
+  "collections": [
+    {
+      "key": "4KDUA5BS",
+      "version": 11023,
+      "name": "WQE",
+      "parentCollection": false,
+      "relations": {},
+      "exportedPath": "WQE",
+      "directItemKeys": []
+    },
+    {
+      "key": "RECS7FQP",
+      "version": 11024,
+      "name": "Artificial Intelligence",
+      "parentCollection": "4KDUA5BS",
+      "relations": {},
+      "exportedPath": "WQE/Artificial Intelligence",
+      "directItemKeys": [
+        "RA4H89CJ",
+        "V7HUFSTI",
+        "JWSI3I95"
+      ]
+    },
+    {
+      "key": "EFM8M6JZ",
+      "version": 11039,
+      "name": "Computer and Network Security",
+      "parentCollection": "4KDUA5BS",
+      "relations": {},
+      "exportedPath": "WQE/Computer and Network Security",
+      "directItemKeys": [
+        "84AIZM5D",
+        "NDVT5PAF",
+        "LJHMG8BH"
+      ]
+    },
+    {
+      "key": "ITWHKY7J",
+      "version": 15898,
+      "name": "Design and Analysis of Algorithms",
+      "parentCollection": "4KDUA5BS",
+      "relations": {},
+      "exportedPath": "WQE/Design and Analysis of Algorithms",
+      "directItemKeys": [
+        "WTYLAK4F",
+        "7L3HTXCN"
+      ]
+    },
+    {
+      "key": "SFBFHX5C",
+      "version": 11035,
+      "name": "Operating System",
+      "parentCollection": "4KDUA5BS",
+      "relations": {},
+      "exportedPath": "WQE/Operating System",
+      "directItemKeys": [
+        "F2PS2BIY",
+        "96ZP653U"
+      ]
+    },
+    {
+      "key": "VVXBCIBL",
+      "version": 15897,
+      "name": "Software Engineerimg",
+      "parentCollection": "4KDUA5BS",
+      "relations": {},
+      "exportedPath": "WQE/Software Engineerimg",
+      "directItemKeys": [
+        "2R4YPPCJ",
+        "SVNI2LIE"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "key": "RA4H89CJ",
+      "version": 14011,
+      "itemType": "book",
+      "title": "Machine learning: a first course for engineers and scientists",
+      "abstractNote": "This book introduces machine learning for readers with some background in basic linear algebra, statistics, probability, and programming. In a coherent statistical framework it covers a selection of supervised machine learning methods, from the most fundamental (k-NN, decision trees, linear and logistic regression) to more advanced methods (deep neural networks, support vector machines, Gaussian processes, random forests and boosting), plus commonly-used unsupervised methods (generative modeling, k-means, PCA, autoencoders and generative adversarial networks). Careful explanations and pseudo-code are presented for all methods. The authors maintain a focus on the fundamentals by drawing connections between methods and discussing general concepts such as loss functions, maximum likelihood, the bias-variance decomposition, ensemble averaging, kernels and the Bayesian approach along with generally useful tools such as regularization, cross validation, evaluation metrics and optimization methods. The final chapters offer practical advice for solving real-world supervised machine learning problems and on ethical aspects of modern machine learning",
+      "date": "2022",
+      "DOI": "10.1017/9781108919371",
+      "citationKey": "lindholmMachineLearningFirst2022",
+      "shortTitle": "Machine learning",
+      "language": "en",
+      "libraryCatalog": "K10plus ISBN",
+      "publisher": "Cambridge University Press",
+      "place": "Cambridge",
+      "ISBN": "978-1-108-84360-7 978-1-108-91937-1",
+      "numPages": "1",
+      "creators": [
+        {
+          "firstName": "Andreas",
+          "lastName": "Lindholm",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "RECS7FQP"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:31:52Z",
+      "dateModified": "2026-08-16T03:26:22Z"
+    },
+    {
+      "key": "V5J75AM7",
+      "version": 15889,
+      "itemType": "attachment",
+      "title": "WQE-Syllabus-AI-Jan2026.pdf",
+      "url": "https://www.ku.ac.ae/wp-content/uploads/2026/04/WQE-Syllabus-AI-Jan2026.pdf",
+      "accessDate": "2026-06-16T05:31:39Z",
+      "parentItem": "RA4H89CJ",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Lindholm - 2022 - Machine learning a first course for engineers and scientists.pdf",
+      "lastRead": 1790613813,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:31:39Z",
+      "dateModified": "2026-08-16T03:26:26Z"
+    },
+    {
+      "key": "V7HUFSTI",
+      "version": 14019,
+      "itemType": "book",
+      "title": "Machine Learning: A First Course for Engineers and Scientists",
+      "abstractNote": "This book introduces machine learning for readers with some background in basic linear algebra, statistics, probability, and programming. In a coherent statistical framework it covers a selection of supervised machine learning methods, from the most fundamental (k-NN, decision trees, linear and logistic regression) to more advanced methods (deep neural networks, support vector machines, Gaussian processes, random forests and boosting), plus commonly-used unsupervised methods (generative modeling, k-means, PCA, autoencoders and generative adversarial networks). Careful explanations and pseudo-code are presented for all methods. The authors maintain a focus on the fundamentals by drawing connections between methods and discussing general concepts such as loss functions, maximum likelihood, the bias-variance decomposition, ensemble averaging, kernels and the Bayesian approach along with generally useful tools such as regularization, cross validation, evaluation metrics and optimization methods. The final chapters offer practical advice for solving real-world supervised machine learning problems and on ethical aspects of modern machine learning.",
+      "date": "2022-03-31",
+      "DOI": "10.1017/9781108919371",
+      "citationKey": "lindholmMachineLearningFirst2022a",
+      "url": "https://www.cambridge.org/highereducation/product/9781108919371/book",
+      "accessDate": "2026-06-16T05:01:42Z",
+      "shortTitle": "Machine Learning",
+      "language": "en",
+      "libraryCatalog": "DOI.org (Crossref)",
+      "rights": "https://www.cambridge.org/core/terms",
+      "publisher": "Cambridge University Press",
+      "ISBN": "978-1-108-91937-1 978-1-108-84360-7",
+      "edition": "1",
+      "creators": [
+        {
+          "firstName": "Andreas",
+          "lastName": "Lindholm",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Niklas",
+          "lastName": "Wahlström",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Fredrik",
+          "lastName": "Lindsten",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Thomas B.",
+          "lastName": "Schön",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "RECS7FQP"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:01:42Z",
+      "dateModified": "2026-06-16T05:39:00Z"
+    },
+    {
+      "key": "ULPWSEY8",
+      "version": 15889,
+      "itemType": "attachment",
+      "title": "PDF",
+      "url": "https://smlbook.org/book/sml-book-draft-latest.pdf?fbclid=IwAR2ztL1GkSuhYJHJJeWACwRFEnAtqZshuq6l-S-",
+      "accessDate": "2026-06-16T05:01:38Z",
+      "parentItem": "V7HUFSTI",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Lindholm et al. - 2022 - Machine Learning A First Course for Engineers and Scientists.pdf",
+      "lastRead": 1790613813,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:01:38Z",
+      "dateModified": "2026-06-16T05:39:01Z"
+    },
+    {
+      "key": "JWSI3I95",
+      "version": 14021,
+      "itemType": "book",
+      "title": "Artificial intelligence: a modern approach",
+      "abstractNote": "The most comprehensive, up-to-date introduction to the theory and practice of artificial intelligence The long-anticipated revision of Artificial Intelligence: A Modern Approach explores the full breadth and depth of the field of artificial intelligence (AI). The 4th Edition brings readers up to date on the latest technologies, present concepts in a more unified manner, and offers new or expanded coverage of machine learning, deep learning, transfer learning, multi agent systems, robotics, natural language processing, causality, probabilistic programming, privacy, fairness, and safe AI",
+      "date": "2022",
+      "citationKey": "russellArtificialIntelligenceModern2022",
+      "shortTitle": "Artificial intelligence",
+      "language": "en",
+      "libraryCatalog": "K10plus ISBN",
+      "publisher": "Pearson",
+      "place": "Boston",
+      "ISBN": "978-1-292-40113-3 978-1-292-40117-1",
+      "series": "Prentice Hall series in artificial intelligence",
+      "edition": "Fourth edition, global edition",
+      "numPages": "1",
+      "creators": [
+        {
+          "firstName": "Stuart J.",
+          "lastName": "Russell",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Peter",
+          "lastName": "Norvig",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ming-wei",
+          "lastName": "Chang",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Jacob",
+          "lastName": "Devlin",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Anca",
+          "lastName": "Dragan",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "David",
+          "lastName": "Forsyth",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Ian",
+          "lastName": "Goodfellow",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Jitendra",
+          "lastName": "Malik",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Vikash",
+          "lastName": "Mansinghka",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Judea",
+          "lastName": "Pearl",
+          "creatorType": "contributor"
+        },
+        {
+          "firstName": "Michael J.",
+          "lastName": "Wooldridge",
+          "creatorType": "contributor"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "RECS7FQP"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:00:33Z",
+      "dateModified": "2026-06-16T05:00:33Z"
+    },
+    {
+      "key": "WDJRGH8A",
+      "version": 15889,
+      "itemType": "attachment",
+      "title": "PDF",
+      "url": "http://lib.ysu.am/disciplines_bk/efdd4d1d4c2087fe1cbe03d9ced67f34.pdf",
+      "accessDate": "2026-06-16T05:00:03Z",
+      "parentItem": "JWSI3I95",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Russell and Norvig - 2022 - Artificial intelligence a modern approach.pdf",
+      "lastRead": 1790613814,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:00:03Z",
+      "dateModified": "2026-06-16T05:00:34Z"
+    },
+    {
+      "key": "84AIZM5D",
+      "version": 14012,
+      "itemType": "book",
+      "title": "Computer security: principles and practice",
+      "abstractNote": "Computer Security, 5th Edition features a balanced presentation of both principles and practice. It incorporates broad and comprehensive coverage of computer and network security with current developments and topics in the field. Principles, design approaches, standards, and real-world examples give you an understanding of both the theory and application of important concepts. Hands-on security education, research, programming and firewall projects give you practice applying the material. Hacking and lab exercises, real-world case studies, and security assessments further your understanding of text concepts",
+      "date": "2024",
+      "citationKey": "stallingsComputerSecurityPrinciples2024",
+      "shortTitle": "Computer security",
+      "language": "en",
+      "libraryCatalog": "Open WorldCat",
+      "extra": "OCLC: 1468102409",
+      "publisher": "Pearson Education Limited",
+      "place": "Harlow, Essex",
+      "ISBN": "978-1-292-46079-6",
+      "edition": "Fifth edition. Global edition",
+      "creators": [
+        {
+          "firstName": "William",
+          "lastName": "Stallings",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Lawrie",
+          "lastName": "Brown",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "EFM8M6JZ"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:32:15Z",
+      "dateModified": "2026-08-16T03:26:13Z"
+    },
+    {
+      "key": "YPPHAEJG",
+      "version": 15692,
+      "itemType": "attachment",
+      "title": "WQE-Syllabus-Security-Jan2026.pdf",
+      "url": "https://www.ku.ac.ae/wp-content/uploads/2026/04/WQE-Syllabus-Security-Jan2026.pdf",
+      "accessDate": "2026-06-16T05:31:57Z",
+      "parentItem": "84AIZM5D",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Stallings and Brown - 2024 - Computer security principles and practice.pdf",
+      "lastRead": 1788773364,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:31:57Z",
+      "dateModified": "2026-08-16T03:26:16Z"
+    },
+    {
+      "key": "NDVT5PAF",
+      "version": 14522,
+      "itemType": "attachment",
+      "title": "Cryptography and Network Security: Principles and Practice, EBook, Global Edition",
+      "url": "https://bushrabook.com/Books/Cryptography%20&%20Network%20Security%208th%20Ed.pdf.pdf",
+      "accessDate": "2026-06-16T05:15:15Z",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Cryptography & Network Security 8th Ed.pdf.pdf",
+      "lastRead": 1788100426,
+      "tags": [],
+      "collections": [
+        "EFM8M6JZ"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:15:15Z",
+      "dateModified": "2026-08-16T03:25:51Z"
+    },
+    {
+      "key": "LJHMG8BH",
+      "version": 14020,
+      "itemType": "book",
+      "title": "Computer security: principles and practice",
+      "abstractNote": "\"Since the fourth edition of this book was published, the field has seen continued innovations and improvements. In this new edition, we try to capture these changes while maintaining a broad and comprehensive coverage of the entire field. There have been a number of refinements to improve pedagogy and user-friendliness, updated references, and mention of recent security incidents, along with a number of more substantive changes throughout the book\"--",
+      "date": "2024",
+      "citationKey": "stallingsComputerSecurityPrinciples2024a",
+      "shortTitle": "Computer security",
+      "language": "en",
+      "libraryCatalog": "Library of Congress ISBN",
+      "callNumber": "QA76.9.A25 S685 2024",
+      "publisher": "Pearson Education, Inc",
+      "place": "Hoboken, NJ",
+      "ISBN": "978-0-13-809167-5",
+      "edition": "Fifth edition",
+      "creators": [
+        {
+          "firstName": "William",
+          "lastName": "Stallings",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Lawrie",
+          "lastName": "Brown",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "Computer networks",
+          "type": 1
+        },
+        {
+          "tag": "Computer security",
+          "type": 1
+        },
+        {
+          "tag": "Security measures",
+          "type": 1
+        }
+      ],
+      "collections": [
+        "EFM8M6JZ"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:23:31Z",
+      "dateModified": "2026-06-16T05:38:44Z"
+    },
+    {
+      "key": "PHUQ78WR",
+      "version": 14519,
+      "itemType": "attachment",
+      "title": "PDF",
+      "parentItem": "LJHMG8BH",
+      "linkMode": "imported_file",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Stallings and Brown - 2024 - Computer security principles and practice.pdf",
+      "lastRead": 1788099610,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:23:08Z",
+      "dateModified": "2026-06-16T05:38:47Z"
+    },
+    {
+      "key": "WTYLAK4F",
+      "version": 15902,
+      "itemType": "book",
+      "title": "Introduction to algorithms",
+      "abstractNote": "\"The leading introductory textbook and reference on algorithms\"--",
+      "date": "2022",
+      "language": "en",
+      "libraryCatalog": "Library of Congress ISBN",
+      "callNumber": "QA76.6 .C662 2022",
+      "publisher": "The MIT Press",
+      "place": "Cambridge, Massachusett",
+      "ISBN": "978-0-262-04630-5",
+      "edition": "Fourth edition",
+      "numPages": "1291",
+      "creators": [
+        {
+          "firstName": "Thomas H.",
+          "lastName": "Cormen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Charles Eric",
+          "lastName": "Leiserson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ronald L.",
+          "lastName": "Rivest",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Clifford",
+          "lastName": "Stein",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "Computer algorithms",
+          "type": 1
+        },
+        {
+          "tag": "Computer programming",
+          "type": 1
+        }
+      ],
+      "collections": [
+        "ITWHKY7J"
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:51:07Z",
+      "dateModified": "2026-09-28T16:51:07Z"
+    },
+    {
+      "key": "A9I6QVE5",
+      "version": 15918,
+      "itemType": "attachment",
+      "title": "PDF",
+      "url": "https://www.ku.ac.ae/wp-content/uploads/2026/04/WQE-Syllabus-Algorithms-Jan2026.pdf",
+      "accessDate": "2026-09-28T16:51:03Z",
+      "parentItem": "WTYLAK4F",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Cormen et al. - 2022 - Introduction to algorithms.pdf",
+      "lastRead": 1790614680,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:51:03Z",
+      "dateModified": "2026-09-28T16:51:07Z"
+    },
+    {
+      "key": "7L3HTXCN",
+      "version": 15920,
+      "itemType": "book",
+      "title": "Introduction to algorithms",
+      "abstractNote": "A comprehensive update of the leading algorithms text, with new material on matchings in bipartite graphs, online algorithms, machine learning, and other topics. Some books on algorithms are rigorous but incomplete; others cover masses of material but lack rigor. Introduction to Algorithms uniquely combines rigor and comprehensiveness. It covers a broad range of algorithms in depth, yet makes their design and analysis accessible to all levels of readers, with self-contained chapters and algorithms in pseudocode. Since the publication of the first edition, Introduction to Algorithms has become the leading algorithms text in universities worldwide as well as the standard reference for professionals. This fourth edition has been updated throughout. New for the fourth edition New chapters on matchings in bipartite graphs, online algorithms, and machine learning New material on topics including solving recurrence equations, hash tables, potential functions, and suffix arrays 140 new exercises and 22 new problems Reader feedback-informed improvements to old problems Clearer, more personal, and gender-neutral writing style Color added to improve visual presentation Notes, bibliography, and index updated to reflect developments in the field Website with new supplementary material",
+      "date": "2022",
+      "language": "en",
+      "libraryCatalog": "K10plus ISBN",
+      "publisher": "The MIT Press",
+      "place": "Cambridge, Massachusetts London, England",
+      "ISBN": "978-0-262-36750-9",
+      "edition": "Fourth edition",
+      "numPages": "1",
+      "creators": [
+        {
+          "firstName": "Thomas H.",
+          "lastName": "Cormen",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Charles Eric",
+          "lastName": "Leiserson",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Ronald Linn",
+          "lastName": "Rivest",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Clifford",
+          "lastName": "Stein",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "ITWHKY7J"
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:58:40Z",
+      "dateModified": "2026-09-28T16:58:40Z"
+    },
+    {
+      "key": "TY7F2V3K",
+      "version": 15923,
+      "itemType": "attachment",
+      "title": "PDF",
+      "url": "https://dl.konkur.in/2025/03/Algorithms2022-%5Bwww.konkur.in%5D.pdf",
+      "accessDate": "2026-09-28T16:58:37Z",
+      "parentItem": "7L3HTXCN",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Cormen et al. - 2022 - Introduction to algorithms.pdf",
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:58:37Z",
+      "dateModified": "2026-09-28T16:58:40Z"
+    },
+    {
+      "key": "F2PS2BIY",
+      "version": 14009,
+      "itemType": "journalArticle",
+      "title": "Operating System Concepts",
+      "citationKey": "silberschatzOperatingSystemConcepts",
+      "libraryCatalog": "Zotero",
+      "creators": [
+        {
+          "firstName": "Abraham",
+          "lastName": "Silberschatz",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Peter Baer",
+          "lastName": "Galvin",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Greg",
+          "lastName": "Gagne",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "SFBFHX5C"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:05:04Z",
+      "dateModified": "2026-08-22T05:08:24Z"
+    },
+    {
+      "key": "86YKBH7B",
+      "version": 15923,
+      "itemType": "attachment",
+      "title": "PDF",
+      "url": "https://os.ecci.ucr.ac.cr/slides/Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+      "accessDate": "2026-06-16T05:05:02Z",
+      "parentItem": "F2PS2BIY",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Silberschatz et al. - Operating System Concepts.pdf",
+      "lastRead": 1790614792,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:05:02Z",
+      "dateModified": "2026-08-22T05:08:24Z"
+    },
+    {
+      "key": "96ZP653U",
+      "version": 14010,
+      "itemType": "book",
+      "title": "Operating system concepts",
+      "date": "2013",
+      "citationKey": "silberschatzOperatingSystemConcepts2013",
+      "language": "en",
+      "libraryCatalog": "Library of Congress ISBN",
+      "callNumber": "QA76.76.O63 S5583 2013",
+      "publisher": "Wiley",
+      "place": "Hoboken, NJ",
+      "ISBN": "978-1-118-06333-0",
+      "edition": "Ninth edition",
+      "numPages": "919",
+      "creators": [
+        {
+          "firstName": "Abraham",
+          "lastName": "Silberschatz",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Peter B.",
+          "lastName": "Galvin",
+          "creatorType": "author"
+        },
+        {
+          "firstName": "Greg",
+          "lastName": "Gagne",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [
+        {
+          "tag": "Operating systems (Computers)",
+          "type": 1
+        }
+      ],
+      "collections": [
+        "SFBFHX5C"
+      ],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:31:54Z",
+      "dateModified": "2026-08-21T02:49:01Z"
+    },
+    {
+      "key": "LEIPCQN6",
+      "version": 15923,
+      "itemType": "attachment",
+      "title": "WQE-Syllabus-OS-Jan2026.pdf",
+      "url": "https://www.ku.ac.ae/wp-content/uploads/2026/04/WQE-Syllabus-OS-Jan2026.pdf",
+      "accessDate": "2026-06-16T05:31:50Z",
+      "parentItem": "96ZP653U",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Silberschatz et al. - 2013 - Operating system concepts.pdf",
+      "lastRead": 1790614788,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-06-16T05:31:50Z",
+      "dateModified": "2026-08-21T02:49:01Z"
+    },
+    {
+      "key": "2R4YPPCJ",
+      "version": 15913,
+      "itemType": "attachment",
+      "title": "WQE-Syllabus-SE-Jan2026.pdf",
+      "url": "https://www.ku.ac.ae/wp-content/uploads/2026/04/WQE-Syllabus-SE-Jan2026.pdf",
+      "accessDate": "2026-09-28T16:51:23Z",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "WQE-Syllabus-SE-Jan2026.pdf",
+      "lastRead": 1790614367,
+      "tags": [],
+      "collections": [
+        "VVXBCIBL"
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:51:23Z",
+      "dateModified": "2026-09-28T16:51:36Z"
+    },
+    {
+      "key": "SVNI2LIE",
+      "version": 15913,
+      "itemType": "book",
+      "title": "Software engineering",
+      "date": "2016",
+      "language": "en",
+      "libraryCatalog": "K10plus ISBN",
+      "publisher": "Pearson",
+      "place": "Boston Columbus Indianapolis New York San Francisco Hoboken Amsterdam Cape Town Dubai London",
+      "ISBN": "978-1-292-09613-1 978-1-292-09614-8",
+      "series": "Always learning",
+      "edition": "Tenth edition",
+      "numPages": "1",
+      "creators": [
+        {
+          "firstName": "Ian",
+          "lastName": "Sommerville",
+          "creatorType": "author"
+        }
+      ],
+      "tags": [],
+      "collections": [
+        "VVXBCIBL"
+      ],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:52:37Z",
+      "dateModified": "2026-09-28T16:52:37Z"
+    },
+    {
+      "key": "VP9B4CGF",
+      "version": 15916,
+      "itemType": "attachment",
+      "title": "PDF",
+      "url": "https://dn790001.ca.archive.org/0/items/bme-vik-konyvek/Software%20Engineering%20-%20Ian%20Sommerville.pdf",
+      "accessDate": "2026-09-28T16:52:25Z",
+      "parentItem": "SVNI2LIE",
+      "linkMode": "imported_url",
+      "contentType": "application/pdf",
+      "charset": "",
+      "filename": "Sommerville - 2016 - Software engineering.pdf",
+      "lastRead": 1790614595,
+      "tags": [],
+      "relations": {},
+      "dateAdded": "2026-09-28T16:52:25Z",
+      "dateModified": "2026-09-28T16:52:38Z"
+    }
+  ],
+  "annotations": []
+}
