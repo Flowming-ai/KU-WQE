@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Architecture WQE 串讲精讲 · 8 题 100% 考纲全覆盖</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:232px; flex:0 0 232px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.8px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:25px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.5px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 考纲全覆盖串讲地图 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19.5px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片 ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.note .nt{font-weight:700; color:var(--amber); margin-right:4px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:4px}
+
+/* ---------- 模板 / 算法 / 协议卡片 ---------- */
+.api{border:1px solid #d7deeb; border-radius:9px; margin:12px 0; background:#fbfcfe; overflow:hidden}
+.api .sig{
+  background:#eaf0fd; border-bottom:1px solid #d7deeb; padding:8px 13px;
+  font-family:var(--mono); font-size:13.1px; color:#17305e; line-height:1.6; overflow-wrap:anywhere;
+}
+.api .sig b{background:#ffe9a8; padding:0 2px; border-radius:2px}
+.api .bd{padding:8px 13px 10px}
+.api .use{font-size:14px; margin:0 0 6px}
+.api .pl{font-size:13.6px; line-height:1.72; margin:3px 0; padding-left:15px; text-indent:-15px}
+.api .pl > code:first-child{color:#8a3b00; background:#fdf0e3}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.ln{margin:4px 0 4px 2px; line-height:1.8}
+.ln .lb{font-weight:700; color:#15466b; margin-right:6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+table.kv td:first-child{width:28%; font-weight:600}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:13px 15px; overflow-x:auto; margin:11px 0; font-size:13.2px; line-height:1.6}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+pre .c{color:#8fa3bf}
+pre b{background:none; padding:0; color:#ffd479}
+.ans pre{margin:10px 0}
+.q code,.ans code,table code{font-size:.88em}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">CA WQE · 8 题全串讲</div>
+  <a href="#cov"><span class="n">0</span>考纲全覆盖地图</a>
+    <a href="#p1"><span class="n">1</span>Cache 地址切分与 3C 追踪</a>
+  <a href="#p2"><span class="n">2</span>写策略、AMAT/CPI 与 TLB</a>
+  <a href="#p3"><span class="n">3</span>5 级流水线冒险与分支预测</a>
+  <a href="#p4"><span class="n">4</span>超标量、ROB、SMT 与 MESI</a>
+  <a href="#p5"><span class="n">5</span>MCU、DSP MAC 与 GPU SIMT</a>
+  <a href="#p6"><span class="n">6</span>片上存储、MMIO 与非一致 DMA</a>
+  <a href="#p7"><span class="n">7</span>WCET、RM/RTA/DM、EDF 与 RR</a>
+  <a href="#p8"><span class="n">8</span>PIP/PCP、死锁与 FreeRTOS</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="CA_WQE_notes.html">← 返回分章复习笔记</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Computer Architecture WQE 串讲精讲：八道综合大题覆盖 100% 考纲</h1>
+  <p>Khalifa University · PhD Written Qualifying Exam (ECCE 350 &amp; ECCE 450 · H&amp;P 5e &amp; Valvano 5e) · 8 题 / 100 分 / 180 分钟 · 闭卷（允许基础科学计算器）</p>
+  <div class="how">
+    每道题的结构都一样：<b>知识精讲</b>（把考纲里相关的概念、公式、易错点压缩成考前一眼看懂的干货）→ <b>题目</b>（按 KU WQE 真题风格串起多个考点）→ <b>解答</b>（思路一两句中文，<b>ANSWER</b> 用考场可直接复用的清晰英语）。
+    <b>黄色高亮的加粗字是必须背下来的核心结论</b>。左侧可一键切换「隐藏答案」刷题自测。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">100% 考纲覆盖</span> 考纲知识点 → 串讲大题映射表</h2>
+  <p class="sub">下面每一行对应 Khalifa University 官方 WQE 大纲中的一个主题，确保无遗漏。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>大纲主题</th><th>核心考点与题型</th><th>对应串讲题</th></tr></thead>
+    <tbody>
+            <tr>
+        <td><strong>01 Memory Hierarchy Design</strong><br><span style="color:var(--muted);font-size:12.5px">Hennessy &amp; Patterson Ch. 2</span></td>
+        <td>时间/空间局部性、Split L1 vs Unified L2、包含策略；Direct / \(N\)-Way / Fully Associative 映射、Tag/Index/Offset 与总 SRAM 比特数、<b>Bit vs Byte（256-bit = 32 B）真题陷阱</b>、3C 缺失与 LRU 追踪；WT/WB 与 WA/NWA、Write Buffer、两级 AMAT &amp; Effective CPI、硬件预取与缓存污染、4 路交叉 DRAM、<b>TLB Miss ≠ Page Fault ≠ Demand Paging</b></td>
+        <td><a href="#p1">Problem 1 (13 分)</a><br><a href="#p2">Problem 2 (12 分)</a></td>
+      </tr>
+      <tr>
+        <td><strong>02 Modern Parallel Architectures</strong><br><span style="color:var(--muted);font-size:12.5px">Hennessy &amp; Patterson Ch. 3 &amp; Ch. 5</span></td>
+        <td>5 级流水线（IF/ID/EX/MEM/WB）、阶段不均衡与锁存开销 \(t_{\text{reg}}\)、有限批次与稳态加速比；结构/数据（RAW/WAR/WAW）/控制冒险、全前递与不可消除的 <b>Load-Use 1 周期停顿</b>、1-Bit vs 2-Bit 饱和计数器与 BTB；<b>Super-Pipelining（深度 \(k\)）≠ Superscalar（宽度 \(w\)）</b>、寄存器重命名、Tomasulo + ROB（推测执行与精确异常）、Coarse / Fine / SMT 发射槽对比；多核侦听一致性 <b>MSI / MESI</b>、False Sharing 与 <b>Amdahl 正反算</b></td>
+        <td><a href="#p3">Problem 3 (13 分)</a><br><a href="#p4">Problem 4 (13 分)</a></td>
+      </tr>
+      <tr>
+        <td><strong>03 Embedded Processors Architectures</strong><br><span style="color:var(--muted);font-size:12.5px">Hennessy &amp; Patterson Ch. 4; Valvano Vol. 1 Ch. 2</span></td>
+        <td>嵌入式 MCU 约束、Von Neumann vs Modified Harvard、RISC vs CISC、ARM Cortex-M（Thumb-2 / NVIC / 确定性 WCET）；<b>DSP</b>（单周期 MAC + 饱和运算、双 Bank 哈佛供数瓶颈、零开销硬件循环、循环寻址 FIR、位反转寻址 FFT、SIMD/VLIW、定点 vs 浮点）；<b>GPU</b>（SIMT Warp 分支发散效率、Global Coalescing、Shared Bank 冲突、PCIe Offload 盈亏点 \(N^*\)）；片上 SRAM / Flash / TCM、ARM 4 GiB 内存映射与地址镜像、MMIO vs PMIO、<b><code>volatile</code> / W1C 陷阱</b>、Polling / IRQ / DMA 占比与 <b>Non-Coherent DMA Clean/Invalidate</b></td>
+        <td><a href="#p5">Problem 5 (11 分)</a><br><a href="#p6">Problem 6 (12 分)</a></td>
+      </tr>
+      <tr>
+        <td><strong>04 Real-Time Operating Systems</strong><br><span style="color:var(--muted);font-size:12.5px">Valvano Vol. 1 Ch. 2 &amp; Ch. 6; Siewert &amp; Pratt</span></td>
+        <td><b>Hard / Firm / Soft 实时严格定义</b>、<b>WCET 可行控制流路径陷阱</b>、Foreground/Background vs Cyclic Executive vs RTOS；<b>RM</b>（Liu–Layland 界 \(\ln 2 \approx 0.6931\) 纠错、谐波特例、<b>精确 RTA</b>）、<b>DM</b>（\(D_i &lt; T_i\)）、<b>EDF</b>、<b>LLF</b>、抢占式 <b>SRTF</b> 与<b>带 I/O 及切换开销的 RR</b>；单核竞态、Mutex vs Binary/Counting Semaphore、<b>无界优先级反转与 PIP / PCP</b>、Coffman 死锁四条件、单锁有界队列死锁与 <code>P/V</code>；<b>FreeRTOS</b> 四状态（两大非法转换）、<code>vTaskDelay</code> 漂移 vs <code>vTaskDelayUntil</code>、<code>vTaskResume</code> 不锁存与 ISR 安全 API</td>
+        <td><a href="#p7">Problem 7 (14 分)</a><br><a href="#p8">Problem 8 (12 分)</a></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> Cache 组织结构、地址位切分（Bit vs Byte 陷阱）与 Direct / Set / Fully Associative 追踪 <span class="pm">13 分 · 23 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 01 · Memory Hierarchy (H&amp;P Ch. 2)</span>
+  <span class="tag">Locality &amp; Inclusion</span>
+  <span class="tag">Tag / Index / Offset</span>
+  <span class="tag">Bit vs Byte Trap</span>
+  <span class="tag">3C Misses &amp; LRU Trace</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(W\) = 字节地址总位数（如 \(32\) bits 对应 \(4\text{ GiB}\) 寻址空间）；\(C\) = Cache 数据区总容量（<b>字节 B</b>，不含 Tag 和控制位，\(1\text{ KiB}=2^{10}\text{ B}\)）；\(B\) = 单个 Cache Line（块）大小（<b>字节 B</b>，若题目给 bits 必须先除以 \(8\)！）。</div>
+  <div>\(L = C/B\) = 总缓存行数；\(A\) = 相联度（每组路数/槽数）；\(S = L/A\) = 总组数（sets）；\(b_{\text{off}}, b_{\text{idx}}, b_{\text{tag}}\) = Offset、Index、Tag 位宽；\(b_{\text{ctrl}}\) = 每行控制位（Write-Through 仅 1 bit Valid；Write-Back 含 1 bit Valid + 1 bit Dirty = 2 bits）。</div>
+</div>
+
+<h4>1. 局部性原理、存储层次与包含策略</h4>
+<ul>
+  <li><b>时间局部性（Temporal Locality）</b>：刚访问过的地址很快会被再次访问（如循环变量、累加器 <code>sum</code>、循环体指令）→ Cache 通过<b>把热点数据留在片上 SRAM</b> 来利用它。</li>
+  <li><b>空间局部性（Spatial Locality）</b>：访问某个地址后，它附近的相邻地址很快会被访问（如顺序取指、C 语言数组<b>行优先 Row-Major</b> 扫描）→ Cache 通过<b>缺失时一次搬运整个多字节 Cache Line</b> 来利用它。</li>
+  <li><b>Split L1 vs Unified L2</b>：L1 拆分为独立的指令缓存（I-cache）与数据缓存（D-cache），核心目的是让流水线在同一时钟周期内<b>同时执行 IF 取指与 MEM 访存，消除结构冒险</b>；L2 只承接 L1 缺失，做成统一缓存（Unified）可在指令和数据之间动态共享容量。</li>
+  <li><b>多级包含策略</b>：<b>Inclusive（包含）</b>表示 L1 必是 L2 的子集，简化多核侦听但 L2 替换需反向作废（back-invalidation）L1；<b>Exclusive（互斥）</b>表示同一块不同时存在于 L1 和 L2，有效总容量最大（\(C_{\text{L1}}+C_{\text{L2}}\)）；<b>NINE</b> 为非包含非互斥。</li>
+</ul>
+
+<h4>2. 三种映射方式对比与地址切分公式</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>映射方式</th><th>相联度 \(A\)</th><th>组数 \(S\)</th><th>Index 位宽 \(b_{\text{idx}}\)</th><th>并行 Tag 比较器</th><th>优缺点</th></tr></thead>
+  <tbody>
+    <tr><td><b>Direct-Mapped（直接映射）</b></td><td class="num">\(1\)</td><td class="num">\(L = C/B\)</td><td class="num">\(\log_2 L\)</td><td class="num">\(1\)</td><td>命中极快、功耗最低，但 <b>Conflict Miss 最多</b></td></tr>
+    <tr><td><b>\(N\)-Way Set-Associative（组相联）</b></td><td class="num">\(N\)</td><td class="num">\(L/N\)</td><td class="num">\(\log_2(L/N)\)</td><td class="num">\(N\)</td><td>命中时间、面积与冲突缺失率的最佳折中</td></tr>
+    <tr><td><b>Fully Associative（全相联）</b></td><td class="num">\(L\)</td><td class="num">\(1\)</td><td class="num">\(0\)（无 Index！）</td><td class="num">\(L\)</td><td><b>Conflict Miss 恒为 0</b>，但全并行比较能耗极大（仅用于小容量/TLB）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="f">
+  <div class="fm">\[b_{\text{off}} = \log_2 B,\quad L = \frac{C}{B},\quad S = \frac{L}{A},\quad b_{\text{idx}} = \log_2 S,\quad b_{\text{tag}} = W - b_{\text{idx}} - b_{\text{off}}\]</div>
+  <div class="fm">\[M_{\text{total}} = L \cdot \bigl(8B + b_{\text{tag}} + b_{\text{ctrl}}\bigr)\text{ bits}\]</div>
+  <div class="lg">
+    <div>切分顺序永远<b>从低位往高位</b>：最低位 <b>Offset</b>（选块内字节）→ 中间 <b>Index</b>（选哪一组 Set）→ 剩余高位 <b>Tag</b>（区分映射到同一组的不同主存块）。</div>
+    <div>计算总硬件 SRAM 比特数 \(M_{\text{total}}\) 时，别忘了<b>数据区 \(8B\)（换算成 bits）+ Tag 位 + Valid/Dirty 控制位</b>全部都要乘以总行数 \(L\)！</div>
+  </div>
+</div>
+
+<div class="trap"><span class="nt">KU 真题头号陷阱：Bit vs Byte 混淆！</span>往年真题资料的错解曾把「<b>\(128\text{ KiB}\) Cache、\(256\text{-bit}\) line、8-way</b>」误按 \(256\text{ B}\) 算成 \(512\) 行！正确做法：必须先将 \(256\text{ bits} \div 8 = \mathbf{32\text{ B}}\)！由此 \(L = 131{,}072 / 32 = \mathbf{4{,}096}\) 行，8-way 得 \(S = 4{,}096 / 8 = \mathbf{512}\) 组 → \(32\text{-bit}\) 字节地址切分为 <b>Offset = 5、Index = 9、Tag = 18</b>（\(5+9+18=32\)）！</div>
+
+<figure>
+<svg viewBox="0 0 760 288" width="760" height="288" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="p1-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+    <marker id="p1-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    <marker id="p1-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b45309"/></marker>
+    <marker id="p1-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#334155"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="288" fill="#ffffff"/>
+  <text x="380" y="21" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">32-Bit Byte Address Lookup Hardware (128 KiB, 8-Way Set-Associative, 256-bit = 32 B Line)</text>
+
+  <!-- Address bar -->
+  <rect x="44" y="36" width="340" height="38" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="214" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Tag: 18 bits (A31 .. A14)</text>
+  <text x="214" y="68" text-anchor="middle" font-size="10.8" fill="#475569">Compared in parallel across all 8 ways</text>
+
+  <rect x="384" y="36" width="194" height="38" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="481" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Index: 9 bits (A13 .. A5)</text>
+  <text x="481" y="68" text-anchor="middle" font-size="10.8" fill="#475569">Selects 1 of S = 512 sets</text>
+
+  <rect x="578" y="36" width="138" height="38" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/>
+  <text x="647" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a5a00">Offset: 5 bits</text>
+  <text x="647" y="68" text-anchor="middle" font-size="10.8" fill="#475569">Byte 0..31 (A4 .. A0)</text>
+
+  <!-- Index decoder to Set Array -->
+  <path d="M481,74 L481,96 L380,96 L380,108" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p1-g)"/>
+  <rect x="295" y="88" width="142" height="16" rx="3" fill="#edf8f2"/>
+  <text x="366" y="100" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f7a4a">9-to-512 Set Decoder</text>
+
+  <!-- Set Array Box -->
+  <rect x="44" y="112" width="534" height="72" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="58" y="128" font-size="11.5" font-weight="700" fill="#334155">Selected Set s ∈ [0..511] — 8 Ways (each line: 1b V + 1b D + 18b Tag + 256b Data = 276 bits)</text>
+
+  <!-- Way 0 -->
+  <rect x="56" y="136" width="158" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="135" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Way 0</text>
+  <text x="135" y="166" text-anchor="middle" font-size="10.5" fill="#334155">V | D | Tag (18b) | 32 B</text>
+
+  <!-- Way 1 -->
+  <rect x="226" y="136" width="158" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="305" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Way 1</text>
+  <text x="305" y="166" text-anchor="middle" font-size="10.5" fill="#334155">V | D | Tag (18b) | 32 B</text>
+
+  <text x="401" y="159" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">...</text>
+
+  <!-- Way 7 -->
+  <rect x="418" y="136" width="148" height="38" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="492" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Way 7</text>
+  <text x="492" y="166" text-anchor="middle" font-size="10.5" fill="#334155">V | D | Tag (18b) | 32 B</text>
+
+  <!-- Tag bus down left to comparators -->
+  <path d="M135,74 L135,102 L26,102 L26,214 L64,214" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#p1-b)"/>
+  <text x="18" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8" transform="rotate(-90 18 160)">Tag (18b)</text>
+
+  <!-- Comparators + AND -->
+  <rect x="68" y="198" width="134" height="30" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="135" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">(= Tag) AND V₀</text>
+  <line x1="135" y1="174" x2="135" y2="196" stroke="#334155" stroke-width="1.3" marker-end="url(#p1-k)"/>
+
+  <rect x="238" y="198" width="134" height="30" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="305" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">(= Tag) AND V₁</text>
+  <line x1="305" y1="174" x2="305" y2="196" stroke="#334155" stroke-width="1.3" marker-end="url(#p1-k)"/>
+
+  <rect x="424" y="198" width="134" height="30" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="491" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">(= Tag) AND V₇</text>
+  <line x1="491" y1="174" x2="491" y2="196" stroke="#334155" stroke-width="1.3" marker-end="url(#p1-k)"/>
+
+  <!-- 8-input OR gate -->
+  <rect x="215" y="246" width="180" height="30" rx="15" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="305" y="265" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">8-Input OR → HIT / MISS</text>
+  <line x1="135" y1="228" x2="245" y2="245" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#p1-g)"/>
+  <line x1="305" y1="228" x2="305" y2="244" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#p1-g)"/>
+  <line x1="491" y1="228" x2="365" y2="245" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#p1-g)"/>
+
+  <!-- Right side: 8:1 Way Mux + Byte Select -->
+  <rect x="602" y="124" width="128" height="52" rx="6" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/>
+  <text x="666" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">8:1 Way Mux +</text>
+  <text x="666" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">32:1 Byte Select</text>
+
+  <line x1="578" y1="150" x2="599" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#p1-k)"/>
+  <path d="M647,74 L647,121" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#p1-o)"/>
+  <path d="M558,213 L666,213 L666,179" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="4,2" marker-end="url(#p1-b)"/>
+  <text x="666" y="226" text-anchor="middle" font-size="10.5" fill="#1d4ed8">Matched way select</text>
+
+  <rect x="602" y="246" width="128" height="30" rx="6" fill="#1d4ed8"/>
+  <text x="666" y="265" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Data to CPU</text>
+  <line x1="666" y1="176" x2="666" y2="198" stroke="none"/>
+  <path d="M730,150 L746,150 L746,261 L733,261" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#p1-k)"/>
+</svg>
+<figcaption>图 1-1：32 位字节地址在 128 KiB、8 路组相联、32 B（256-bit）行大小 Cache 中的硬件查找路径（Offset 5 / Index 9 / Tag 18）。</figcaption>
+</figure>
+
+<h4>3. 3C 缺失模型（Compulsory / Capacity / Conflict）与替换策略</h4>
+<ul>
+  <li><b>Compulsory Miss（强制/冷启动缺失）</b>：某个主存块<b>有史以来第一次被访问</b>，任何大小的 Cache 都无法避免（增大块大小 \(B\) 或预取可缓解）。</li>
+  <li><b>Capacity Miss（容量缺失）</b>：即使换成<b>同等总容量的全相联（Fully Associative, LRU）参考缓存</b>仍然发生缺失——说明工作集大于 Cache 容量 \(C\)，只能靠增大 \(C\) 解决。</li>
+  <li><b>Conflict Miss（冲突缺失）</b>：在直接映射或组相联 Cache 中缺失，但在<b>同等容量的全相联（LRU）参考缓存中会命中</b>——说明总容量够，只是多个块撞到了同一个 Set！增大相联度 \(A\) 可减少，全相联时冲突缺失恒为 <b>0</b>。</li>
+  <li><b>常见替换策略</b>：<b>LRU</b>（淘汰最久未用，利用时间局部性但高相联度硬件复杂）、<b>Pseudo-LRU</b>（近似 LRU）、<b>FIFO</b>、<b>Random</b>（实现最简单，高相联度时表现接近 LRU）。</li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">综合场景</span>某 32 位按字节编址的嵌入式处理器配有一级片上数据 Cache，并对其存储层次与访问局部性进行量化评估。请完成以下三部分计算与追踪。</div>
+
+<h4>(a) 地址位切分与总硬件 SRAM 容量（Bit vs Byte 经典陷阱）[4 分]</h4>
+<div class="q"><span class="ql">题目</span>该 CPU 具有一个 <b>\(128\text{ KiB}\)</b> 的写回式（write-back）数据 Cache，每条 Cache line 的数据宽度为 <b>\(256\text{ bits}\)</b>。
+<br>(i) 将行大小换算为字节，并分别计算 <b>Direct-Mapped</b>、<b>8-Way Set-Associative</b> 和 <b>Fully Associative</b> 三种组织方式下的 <code>(Tag, Index, Offset)</code> 位宽；说明若把 \(256\text{ bits}\) 误当作 \(256\text{ B}\) 会导致怎样的错误行数。
+<br>(ii) 在 <b>8-Way Set-Associative</b> 写回式组织下（每行含 \(1\) 个 Valid 位和 \(1\) 个 Dirty 位，忽略替换算法位），计算整个 Cache 所需的<b>硬件 SRAM 总比特数与总字节数（KiB）</b>。</div>
+<div class="idea"><span class="il">思路</span>第一步先把 \(256\text{ bits} \div 8 = 32\text{ B}\)！然后算总行数 \(L = 128\text{ KiB}/32\text{ B} = 4{,}096\)；再按 \(S = L/A\) 求 Index，剩余高位归 Tag；最后算总 SRAM 时把每行 \((256 + 18 + 2)\) bits 乘以 \(4{,}096\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Line conversion and address field breakdown (\(W = 32\) bits):</b></p>
+<ul>
+  <li><b>Bit-to-Byte conversion:</b> \(B = 256\text{ bits} \div 8 = \mathbf{32\text{ B}}\). Total data capacity \(C = 128\text{ KiB} = 128 \times 1{,}024 = 131{,}072\text{ B} = 2^{17}\text{ B}\).</li>
+  <li><b>Total cache lines:</b> \(L = C / B = 2^{17} / 2^5 = 2^{12} = \mathbf{4{,}096\text{ lines}}\). <b>Block offset:</b> \(b_{\text{off}} = \log_2(32) = \mathbf{5\text{ bits}}\) for all three organizations.</li>
+  <li><b>Why the bit/byte trap fails:</b> Treating a \(256\text{-bit}\) line as \(256\text{ B}\) produces \(L_{\text{wrong}} = 131{,}072 / 256 = 512\) lines (8× too few lines) and \(b_{\text{off}} = 8\) bits instead of \(5\).</li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>Organization</th><th>Associativity \(A\)</th><th>Sets \(S = L/A\)</th><th>Offset \(b_{\text{off}}\)</th><th>Index \(b_{\text{idx}} = \log_2 S\)</th><th>Tag \(b_{\text{tag}} = 32 - b_{\text{idx}} - b_{\text{off}}\)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Direct-Mapped</b></td><td class="num">\(1\)</td><td class="num">\(4{,}096 = 2^{12}\)</td><td class="num"><b>5 bits</b></td><td class="num"><b>12 bits</b></td><td class="num"><b>15 bits</b></td></tr>
+    <tr><td><b>8-Way Set-Associative</b></td><td class="num">\(8\)</td><td class="num">\(512 = 2^9\)</td><td class="num"><b>5 bits</b></td><td class="num"><b>9 bits</b></td><td class="num"><b>18 bits</b></td></tr>
+    <tr><td><b>Fully Associative</b></td><td class="num">\(4{,}096\)</td><td class="num">\(1 = 2^0\)</td><td class="num"><b>5 bits</b></td><td class="num"><b>0 bits</b></td><td class="num"><b>27 bits</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Total hardware SRAM size for 8-way write-back cache:</b></p>
+<ul>
+  <li>Bits per cache line: \(8B + b_{\text{tag}} + b_{\text{ctrl}} = 256 + 18 + (1\text{ valid} + 1\text{ dirty}) = \mathbf{276\text{ bits/line}}\).</li>
+  <li>Data array: \(4{,}096 \times 256 = 1{,}048{,}576\text{ bits}\) (\(128\text{ KiB}\)). Tag array: \(4{,}096 \times 18 = 73{,}728\text{ bits}\). Control bits: \(4{,}096 \times 2 = 8{,}192\text{ bits}\).</li>
+  <li><b>Total SRAM storage:</b> \(M_{\text{total}} = 4{,}096 \times 276 = \mathbf{1{,}130{,}496\text{ bits}} = 141{,}312\text{ B} = \mathbf{138.0\text{ KiB}}\) (\(10\text{ KiB}\) metadata overhead).</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 完整访存追踪与 3C 缺失分类（Direct vs 2-Way vs Fully Associative, LRU）[5 分]</h4>
+<div class="q"><span class="ql">题目</span>一个小型按字节编址的测试 Cache 容量为 <b>\(C = 64\text{ B}\)</b>，块大小 <b>\(B = 16\text{ B}\)</b>（共 \(L = 4\) 行），初始全空，采用 <b>LRU</b> 替换。依次访问如下 10 个十六进制字节地址：
+<br><code>0x00, 0x04, 0x40, 0x08, 0x80, 0x44, 0x10, 0x20, 0x0C, 0x24</code>
+<br>分别追踪 <b>Direct-Mapped</b>（\(S=4\)）、<b>2-Way Set-Associative</b>（\(S=2\)）和 <b>Fully Associative</b>（\(S=1\)）的每次访问结果，并将每次缺失精确归类为 <b>Compulsory / Conflict / Capacity</b>，汇总各结构的命中数与缺失率。</div>
+<div class="idea"><span class="il">思路</span>先对每个字节地址做 <code>block = addr / 16</code>（即去掉最低 1 位十六进制数）；以同等容量的 <b>Fully Associative (LRU)</b> 作为 3C 判定基准：首次出现的块 = Compulsory；FA 也缺失的重复块 = Capacity；FA 命中但 DM/2-Way 缺失的 = Conflict！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>With \(B = 16\text{ B} = \text{0x10}\), block number is \(\text{blk} = \lfloor \text{addr} / 16 \rfloor\). Set index is \(\text{blk} \bmod 4\) for Direct-Mapped (DM), \(\text{blk} \bmod 2\) for 2-Way (2W), and always Set \(0\) for Fully Associative (FA). Each miss is classified against the equal-capacity FA (LRU) reference cache:</p>
+<div class="tw">
+<table>
+  <thead><tr><th>#</th><th>Byte Addr</th><th>Block</th><th>DM (\(S=4\)) Set &amp; Outcome</th><th>2-Way (\(S=2\), LRU) Set &amp; Outcome</th><th>FA (\(S=1\), LRU) Outcome &amp; Cache Contents (LRU→MRU)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td><code>0x00</code></td><td class="num">0</td><td>Set 0: <b>Compulsory</b></td><td>Set 0: <b>Compulsory</b></td><td><b>Compulsory</b> · <code>[0]</code></td></tr>
+    <tr><td class="num">2</td><td><code>0x04</code></td><td class="num">0</td><td>Set 0: <em>HIT</em></td><td>Set 0: <em>HIT</em></td><td><em>HIT</em> · <code>[0]</code></td></tr>
+    <tr><td class="num">3</td><td><code>0x40</code></td><td class="num">4</td><td>Set 0 (ev 0): <b>Compulsory</b></td><td>Set 0: <b>Compulsory</b></td><td><b>Compulsory</b> · <code>[0, 4]</code></td></tr>
+    <tr><td class="num">4</td><td><code>0x08</code></td><td class="num">0</td><td>Set 0 (ev 4): <b>Conflict</b></td><td>Set 0: <em>HIT</em></td><td><em>HIT</em> · <code>[4, 0]</code></td></tr>
+    <tr><td class="num">5</td><td><code>0x80</code></td><td class="num">8</td><td>Set 0 (ev 0): <b>Compulsory</b></td><td>Set 0 (ev 4): <b>Compulsory</b></td><td><b>Compulsory</b> · <code>[4, 0, 8]</code></td></tr>
+    <tr><td class="num">6</td><td><code>0x44</code></td><td class="num">4</td><td>Set 0 (ev 8): <b>Conflict</b></td><td>Set 0 (ev 0): <b>Conflict</b></td><td><em>HIT</em> · <code>[0, 8, 4]</code></td></tr>
+    <tr><td class="num">7</td><td><code>0x10</code></td><td class="num">1</td><td>Set 1: <b>Compulsory</b></td><td>Set 1: <b>Compulsory</b></td><td><b>Compulsory</b> · <code>[0, 8, 4, 1]</code></td></tr>
+    <tr><td class="num">8</td><td><code>0x20</code></td><td class="num">2</td><td>Set 2: <b>Compulsory</b></td><td>Set 0 (ev 8): <b>Compulsory</b></td><td><b>Compulsory</b> (ev 0) · <code>[8, 4, 1, 2]</code></td></tr>
+    <tr><td class="num">9</td><td><code>0x0C</code></td><td class="num">0</td><td>Set 0 (ev 4): <b>Capacity</b></td><td>Set 0 (ev 4): <b>Capacity</b></td><td><b>Capacity</b> (ev 8) · <code>[4, 1, 2, 0]</code></td></tr>
+    <tr><td class="num">10</td><td><code>0x24</code></td><td class="num">2</td><td>Set 2: <em>HIT</em></td><td>Set 0: <em>HIT</em></td><td><em>HIT</em> · <code>[4, 1, 0, 2]</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>3C Summary (10 accesses, 5 distinct blocks \(\{0,4,8,1,2\}\)):</b></p>
+<ul>
+  <li><b>Direct-Mapped:</b> <b>2 Hits</b>, 8 Misses (<b>80%</b> miss rate) = 5 Compulsory + <b>2 Conflict</b> (#4, #6) + 1 Capacity (#9).</li>
+  <li><b>2-Way Set-Associative:</b> <b>3 Hits</b>, 7 Misses (<b>70%</b> miss rate) = 5 Compulsory + <b>1 Conflict</b> (#6) + 1 Capacity (#9).</li>
+  <li><b>Fully Associative:</b> <b>4 Hits</b>, 6 Misses (<b>60%</b> miss rate) = 5 Compulsory + <b>0 Conflict</b> + 1 Capacity (#9). Increasing associativity eliminates conflict misses while compulsory and capacity counts remain unchanged.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 空间局部性（行优先 vs 列优先）与 Split L1 设计动机 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>C 语言二维数组 <code>int A[256][256]</code>（每个 <code>int</code> 占 \(4\text{ B}\)，按行优先连续存放）运行在拥有 <b>\(16\text{ KiB}\) 直接映射 L1 D-cache</b>、<b>\(64\text{ B}\) 缓存行</b>的 CPU 上。完整读取数组每个元素一次，计算并对比 <b>Row-Major（内层循环列号 <code>j</code>）</b>与 <b>Column-Major（内层循环行号 <code>i</code>）</b>的总缺失次数与缺失率；并用两句话解释为什么现代处理器将 L1 拆分为 I-cache/D-cache 而将 L2 保持统一。</div>
+<div class="idea"><span class="il">思路</span>每行装 \(64/4 = 16\) 个 <code>int</code>，数组一行占 \(256\times 4 = 1{,}024\text{ B} = 16\) 条 Cache 行，而整个 Cache 只有 \(256\) 行 → 每隔 \(16\) 行就映射到同一个 Cache Index，列优先访问每一趟都会把先前行全部顶掉！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>Cache geometry:</b> Total elements \(= 256 \times 256 = 65{,}536\). Integers per \(64\text{ B}\) line \(= 64 / 4 = 16\). Total cache lines \(= 16{,}384 / 64 = 256\). One matrix row spans \(256 \times 4 = 1{,}024\text{ B} = 16\) cache lines.</li>
+  <li><b>Row-major traversal (`A[i][j]`, inner loop `j`):</b> Consecutive accesses share the same \(64\text{ B}\) line, exploiting spatial locality. Only 1 miss occurs per 16 elements:
+    \[\text{Misses}_{\text{row}} = \frac{65{,}536}{16} = \mathbf{4{,}096},\qquad m_{\text{row}} = \frac{4{,}096}{65{,}536} = \mathbf{6.25\%}.\]</li>
+  <li><b>Column-major traversal (`A[i][j]`, inner loop `i`):</b> Adjacent elements in a column are \(1{,}024\text{ B}\) (\(16\) cache lines) apart. Rows \(0, 1, \dots, 15\) map to indices \(0, 16, \dots, 240\), and row \(16\) maps back to index \(0\), evicting row \(0\) long before column \(1\) starts. Every access misses:
+    \[\text{Misses}_{\text{col}} = \mathbf{65{,}536},\qquad m_{\text{col}} = \mathbf{100\%}\quad (16\times\text{ more misses!}).\]</li>
+  <li><b>Split L1 vs Unified L2:</b> A pipelined CPU fetches an instruction (IF) and accesses data (MEM) in the same clock cycle, so splitting L1 into separate I-cache and D-cache doubles peak bandwidth and eliminates structural hazards. L2 only sees filtered L1 misses, so keeping L2 unified dynamically shares capacity between instructions and data for better overall hit rate.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 写策略、写缓冲、两级 Cache AMAT / CPI、硬件预取与 DRAM / 虚拟内存 TLB <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 01 · Memory Hierarchy (H&amp;P Ch. 2)</span>
+  <span class="tag">WT / WB &amp; Write Buffer</span>
+  <span class="tag">2-Level AMAT &amp; CPI</span>
+  <span class="tag">Prefetching &amp; Pollution</span>
+  <span class="tag">Interleaved DRAM &amp; TLB vs Page Fault</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(t_{\text{hit},1}, t_{\text{hit},2}\) = L1、L2 命中延迟；\(m_1\)（或 \(m_{\text{I}}, m_{\text{D}}\)）= L1 缺失率；\(m_{2,\text{local}}\) = L2 <b>局部缺失率</b>（进入 L2 的请求中缺失的比例）；\(m_{2,\text{global}} = m_1 \cdot m_{2,\text{local}}\) = L2 <b>全局缺失率</b>（总访存中穿透 L1 且穿透 L2 的比例）；\(t_{\text{mem}}\) = 主存缺失惩罚；\(f_{\text{mem}}\) = Load/Store 指令占比。</div>
+</div>
+
+<h4>1. 写命中策略与写缺失策略（两组独立决策！）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>维度</th><th>策略 A</th><th>策略 B</th><th>常见搭配与写缓冲作用</th></tr></thead>
+  <tbody>
+    <tr><td><b>Write-Hit（写命中）</b></td><td><b>Write-Through（写直达）</b>：同时写 Cache 与下级内存；实现简单、主存永不脏</td><td><b>Write-Back（写回）</b>：只写 Cache 并置 <code>Dirty=1</code>，仅在块被替换淘汰时写回整行</td><td><b>WT + NWA</b> 配 <b>Write Buffer</b>；<b>WB + WA</b> 省总线写带宽</td></tr>
+    <tr><td><b>Write-Miss（写缺失）</b></td><td><b>No-Write-Allocate（写不分配）</b>：直接写入下级内存，不调入 Cache</td><td><b>Write-Allocate（写分配）</b>：先从下级读入整行（read-for-ownership），再写入 Cache</td><td>注意：写策略与分配策略<b>在概念上正交</b>，考试须分别审清题设！</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>Write Buffer（写缓冲）</b>：位于 Cache 与下级存储之间的 FIFO 队列，使 CPU 在 Write-Through 写入或 Write-Back 替换脏行时不必苦等慢速 DRAM，继续执行后续指令；还可做 <b>Write Merging（写合并）</b>把发往同一块的多次窄写拼成一次宽写。但若连续密集写导致 <b>Write Buffer 满</b>，CPU 仍会产生 <b>Write Stall</b>！</li>
+</ul>
+
+<h4>2. 两级 Cache 的 AMAT、Effective CPI 与预取权衡</h4>
+<div class="f">
+  <div class="fm">\[\text{AMAT}_2 = t_{\text{hit},1} + m_1 \cdot \bigl(t_{\text{hit},2} + m_{2,\text{local}} \cdot t_{\text{mem}}\bigr) = t_{\text{hit},1} + m_1 \cdot t_{\text{hit},2} + m_{2,\text{global}} \cdot t_{\text{mem}}\]</div>
+  <div class="fm">\[\text{CPI}_{\text{eff}} = \text{CPI}_{\text{base}} + \underbrace{1.0 \cdot m_{\text{I}} \cdot \text{MP}_{\text{L1}}}_{\text{Instruction fetch stalls}} + \underbrace{f_{\text{mem}} \cdot m_{\text{D}} \cdot \text{MP}_{\text{L1}}}_{\text{Data access stalls}},\qquad \text{MP}_{\text{L1}} = t_{\text{hit},2} + m_{2,\text{local}} \cdot t_{\text{mem}}\]</div>
+  <div class="lg">
+    <div>每条指令都要取指（频率 <b>\(1.0\)</b>），只有 Load/Store 指令才访数据缓存（频率 <b>\(f_{\text{mem}}\)</b>）！千万不要漏掉取指停顿或把 \(m_{2,\text{global}}\) 再乘一次 \(m_1\)。</div>
+    <div><b>硬件/软件预取（Prefetching）</b>提前取下一块（next-line / stride prefetcher）可降低 \(m_1\)，但过度激进的预取会造成<b>缓存污染（Cache Pollution，把有用行顶出去）</b>和<b>主存带宽争用</b>，反而可能拉高 AMAT！</div>
+  </div>
+</div>
+
+<h4>3. DRAM 多体交叉存储与虚拟内存（TLB Miss ≠ Page Fault！）</h4>
+<ul>
+  <li><b>DRAM 组织</b>：行激活（RAS）将数据读入 <b>Row Buffer（行缓冲）</b>，再列选（CAS）；同行连续访问为快速 Row-Buffer Hit，换行为慢速 Row-Buffer Conflict。采用 <b>\(k\)-way Memory Interleaving（多体交叉）</b>让连续字分散在不同独立 Bank，并行隐藏漫长的 DRAM 访问延迟，再逐拍在总线上突发传回。</li>
+  <li><b>Refill 优化</b>：Cache line（如 \(64\text{ B}\)）往往宽于内存总线（如 \(8\text{ B}\)），需要多个总线周期填满。<b>Critical Word First（关键字优先）</b>先传 CPU 急需的那个字并立即唤醒流水线（<b>Early Restart</b>），剩余字在后台填完。</li>
+</ul>
+
+<div class="trap"><span class="nt">KU 必纠概念陷阱：TLB Miss ≠ Page Fault！</span><b>TLB（快表）</b>只是内存中页表项（PTE）的硬件缓存。发生 <b>TLB Miss</b> 时，MMU 仅需去主存做一次 <b>Page Table Walk（约 \(10\text{–}100\) 周期）</b>：只要查到的 PTE 中 <code>Valid = 1</code>（物理页已在 DRAM 中），就只需回填 TLB，<b>根本不会发生 Page Fault</b>！仅当 <code>Valid = 0</code>（页不在内存而在磁盘/未分配）时才触发昂贵的操作系统 <b>Page Fault（毫秒级）</b>并由 <b>Demand Paging</b> 调页。此外，实时系统<b>可以使用 MMU 做内存保护</b>，只需禁用按需调页/换出并锁定物理页（pinned memory）即可！</div>
+
+<figure>
+<svg viewBox="0 0 760 272" width="760" height="272" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="p2-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+    <marker id="p2-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    <marker id="p2-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b45309"/></marker>
+    <marker id="p2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="272" fill="#ffffff"/>
+  <text x="380" y="21" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Virtual-to-Physical Translation (TLB / Page Table) &amp; Two-Level Cache + Write Buffer + Interleaved DRAM</text>
+
+  <!-- CPU -->
+  <rect x="20" y="64" width="90" height="68" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="65" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">CPU Core</text>
+  <text x="65" y="110" text-anchor="middle" font-size="10.5" fill="#475569">Emits VA</text>
+
+  <!-- TLB -->
+  <rect x="142" y="42" width="118" height="52" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="201" y="63" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">TLB (~1 cyc)</text>
+  <text x="201" y="80" text-anchor="middle" font-size="10.5" fill="#334155">VPN → PFN cache</text>
+  <line x1="110" y1="80" x2="139" y2="68" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#p2-b)"/>
+
+  <!-- Page Table Walk box below TLB -->
+  <rect x="142" y="128" width="118" height="52" rx="6" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/>
+  <text x="201" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Page-Table Walk</text>
+  <text x="201" y="164" text-anchor="middle" font-size="10.2" fill="#334155">Valid=1: refill TLB</text>
+  <text x="201" y="176" text-anchor="middle" font-size="10.2" fill="#b42318">Valid=0: Page Fault</text>
+  <line x1="201" y1="94" x2="201" y2="125" stroke="#b45309" stroke-width="1.5" marker-end="url(#p2-o)"/>
+  <text x="234" y="114" font-size="10.2" font-weight="600" fill="#b45309">TLB miss</text>
+
+  <!-- OS / Disk -->
+  <rect x="142" y="210" width="118" height="44" rx="6" fill="#fef3f2" stroke="#b42318" stroke-width="1.5"/>
+  <text x="201" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">OS Demand Paging</text>
+  <text x="201" y="245" text-anchor="middle" font-size="10.2" fill="#475569">SSD / Disk (ms!)</text>
+  <line x1="201" y1="180" x2="201" y2="207" stroke="#b42318" stroke-width="1.5" marker-end="url(#p2-r)"/>
+  <text x="235" y="198" font-size="10.2" font-weight="600" fill="#b42318">Fault trap</text>
+
+  <!-- L1 Split Caches -->
+  <rect x="308" y="42" width="114" height="42" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="365" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">L1 I-Cache</text>
+  <text x="365" y="75" text-anchor="middle" font-size="10.5" fill="#475569">t_hit=1, m_I=2%</text>
+
+  <rect x="308" y="96" width="114" height="42" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="365" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">L1 D-Cache</text>
+  <text x="365" y="129" text-anchor="middle" font-size="10.5" fill="#475569">t_hit=1, m_D=6%</text>
+
+  <!-- PA arrow from TLB to L1 -->
+  <line x1="260" y1="63" x2="305" y2="63" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p2-g)"/>
+  <path d="M282,63 L282,117 L305,117" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p2-g)"/>
+  <text x="282" y="54" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f7a4a">PA</text>
+
+  <!-- Write Buffer -->
+  <rect x="308" y="158" width="114" height="44" rx="6" fill="#fff6e0" stroke="#b45309" stroke-width="1.5"/>
+  <text x="365" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Write Buffer</text>
+  <text x="365" y="193" text-anchor="middle" font-size="10.2" fill="#475569">FIFO + Write Merge</text>
+  <line x1="365" y1="138" x2="365" y2="155" stroke="#b45309" stroke-width="1.5" marker-end="url(#p2-o)"/>
+
+  <!-- Unified L2 Cache -->
+  <rect x="466" y="64" width="118" height="82" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="525" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Unified L2</text>
+  <text x="525" y="106" text-anchor="middle" font-size="10.8" fill="#334155">t_hit,2 = 12 cyc</text>
+  <text x="525" y="122" text-anchor="middle" font-size="10.8" fill="#334155">m_2,local = 25%</text>
+  <text x="525" y="138" text-anchor="middle" font-size="10.2" fill="#475569">SRAM (shared I+D)</text>
+
+  <line x1="422" y1="63" x2="463" y2="85" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#p2-b)"/>
+  <line x1="422" y1="117" x2="463" y2="117" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#p2-b)"/>
+  <path d="M422,180 L525,180 L525,149" fill="none" stroke="#b45309" stroke-width="1.5" marker-end="url(#p2-o)"/>
+
+  <!-- Interleaved DRAM -->
+  <rect x="622" y="42" width="122" height="162" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+  <text x="683" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Main DRAM</text>
+  <text x="683" y="77" text-anchor="middle" font-size="10.2" fill="#475569">t_mem = 120 cyc</text>
+  <rect x="634" y="86" width="98" height="22" rx="3" fill="#eef3fe" stroke="#1d4ed8"/><text x="683" y="101" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">Bank 0 + RowBuf</text>
+  <rect x="634" y="114" width="98" height="22" rx="3" fill="#edf8f2" stroke="#0f7a4a"/><text x="683" y="129" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f7a4a">Bank 1 + RowBuf</text>
+  <rect x="634" y="142" width="98" height="22" rx="3" fill="#fff6e0" stroke="#b45309"/><text x="683" y="157" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a5a00">Bank 2 + RowBuf</text>
+  <rect x="634" y="170" width="98" height="22" rx="3" fill="#fef3f2" stroke="#b42318"/><text x="683" y="185" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b42318">Bank 3 + RowBuf</text>
+
+  <line x1="584" y1="105" x2="619" y2="105" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p2-g)"/>
+  <text x="602" y="96" text-anchor="middle" font-size="9.8" font-weight="600" fill="#475569">L2 miss</text>
+
+  <!-- Prefetcher note -->
+  <rect x="308" y="218" width="436" height="36" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="526" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2430">Key Rule: TLB miss → Page-Table Walk (DRAM) ≠ Page Fault (Disk)!</text>
+  <text x="526" y="248" text-anchor="middle" font-size="10.2" fill="#475569">4-way interleaved DRAM hides bank latency; over-prefetching can pollute L2.</text>
+</svg>
+<figcaption>图 2-1：地址翻译链路（TLB → 页表遍历 → 缺页异常）与两级缓存、写缓冲及 4 路交叉 DRAM 架构。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 两级 Cache 的 AMAT、Effective CPI 与硬件预取副作用 [5 分]</h4>
+<div class="q"><span class="ql">题目</span>某流水线 CPU 理想全命中 \(\text{CPI}_{\text{base}} = 1.4\)，其中 <b>\(30\%\)</b> 的指令为 Load/Store 数据访存（\(f_{\text{mem}} = 0.30\)）。存储参数如下：
+<br>• 分裂式 L1：命中延迟 \(t_{\text{hit},1} = 1\text{ cycle}\)，I-cache 缺失率 \(m_{\text{I}} = 2\%\)，D-cache 缺失率 \(m_{\text{D}} = 6\%\)；
+<br>• 统一式 L2：命中延迟 \(t_{\text{hit},2} = 12\text{ cycles}\)，<b>局部缺失率（local miss rate）</b> \(m_{2,\text{local}} = 25\%\)；
+<br>• 主存惩罚（L2 缺失时）：\(t_{\text{mem}} = 120\text{ cycles}\)。
+<br>(i) 求数据访存的 L2 <b>全局缺失率</b> \(m_{2,\text{global}}\) 与 L1 D-cache 的 <b>AMAT</b>；
+<br>(ii) 求包含取指停顿与数据访存停顿的<b>总有效 \(\text{CPI}_{\text{eff}}\)</b>；
+<br>(iii) 若开启激进硬件预取器使 \(m_{\text{D}}\) 从 \(6\%\) 降至 \(5\%\)，但由于缓存污染和总线竞争导致 \(m_{2,\text{local}}\) 升至 \(30\%\)、\(t_{\text{mem}}\) 升至 \(140\text{ cycles}\)，量化判断数据访问 AMAT 是变好还是变差。</div>
+<div class="idea"><span class="il">思路</span>先算 L1 的统一缺失惩罚 \(\text{MP}_{\text{L1}} = 12 + 0.25\times 120 = 42\) 周期；再套两级 AMAT 和有效 CPI 公式（别忘取指频率为 1.0、数据频率为 0.30）；最后把预取后的新参数代回对比！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Global L2 data miss rate and Data AMAT:</b></p>
+<ul>
+  <li>L1 miss penalty (handled by L2 + DRAM): \(\text{MP}_{\text{L1}} = t_{\text{hit},2} + m_{2,\text{local}} \cdot t_{\text{mem}} = 12 + 0.25 \times 120 = 12 + 30 = \mathbf{42\text{ cycles}}\).</li>
+  <li>Global L2 miss rate (for data accesses): \(m_{2,\text{global,D}} = m_{\text{D}} \cdot m_{2,\text{local}} = 0.06 \times 0.25 = \mathbf{0.015\;(1.5\%)}\).</li>
+  <li>Data AMAT: \(\text{AMAT}_{\text{D}} = t_{\text{hit},1} + m_{\text{D}} \cdot \text{MP}_{\text{L1}} = 1 + 0.06 \times 42 = 1 + 2.52 = \mathbf{3.52\text{ cycles}}\).</li>
+</ul>
+<p><b>(ii) Effective CPI (instruction + data stalls):</b></p>
+<ul>
+  <li>Instruction fetch stalls per instruction: \(1.0 \times m_{\text{I}} \times \text{MP}_{\text{L1}} = 1.0 \times 0.02 \times 42 = 0.84\text{ cycles/instr}\).</li>
+  <li>Data access stalls per instruction: \(f_{\text{mem}} \times m_{\text{D}} \times \text{MP}_{\text{L1}} = 0.30 \times 0.06 \times 42 = 0.756\text{ cycles/instr}\).</li>
+  <li>Total effective CPI: \(\text{CPI}_{\text{eff}} = 1.4 + 0.84 + 0.756 = \mathbf{2.996}\).</li>
+</ul>
+<p><b>(iii) Effect of the aggressive hardware prefetcher:</b></p>
+<ul>
+  <li>New L1 miss penalty: \(\text{MP}'_{\text{L1}} = 12 + 0.30 \times 140 = 12 + 42 = 54\text{ cycles}\).</li>
+  <li>New Data AMAT: \(\text{AMAT}'_{\text{D}} = 1 + 0.05 \times 54 = 1 + 2.70 = \mathbf{3.70\text{ cycles}}\).</li>
+  <li><b>Conclusion:</b> Data AMAT <b>worsens</b> from \(3.52\) to \(3.70\text{ cycles}\) (\(+5.1\%\) slower). Even though L1 misses drop slightly, cache pollution in L2 and DRAM bandwidth contention outweigh the benefit.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 写策略流量对比、写缓冲与多体交叉 DRAM 行填充 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 某循环对同一个 \(64\text{ B}\) 缓存行内的 4 字节变量连续执行 <b>\(1{,}000\) 次写操作</b>（该行初始不在 Cache 中，循环结束后被替换淘汰一次）。分别计算 <b>Write-Through + No-Write-Allocate</b> 与 <b>Write-Back + Write-Allocate</b> 下<b>写入主存的总字节数</b>，并说明 <b>Write Buffer</b> 的作用及何时仍会发生写停顿。
+<br>(ii) 将一条 \(64\text{ B}\) 缓存行通过 \(8\text{ B}\) 宽的内存总线从 DRAM 填充到 Cache（共 \(8\) 个 \(8\text{ B}\) 字）。设发地址耗时 \(1\) 周期、DRAM Bank 读出耗时 \(15\) 周期、总线传输每个 \(8\text{ B}\) 字耗时 \(1\) 周期。计算并对比<b>单 Bank 非交叉 DRAM</b> 与 <b>4 路交叉（4-way interleaved）DRAM</b> 的行填充总周期数与加速比。</div>
+<div class="idea"><span class="il">思路</span>(i) WT+NWA 每次写都直通主存（\(1{,}000 \times 4\text{ B}\)）；WB+WA 仅在最后淘汰脏行时写回一次 \(64\text{ B}\)（首写缺失还会读入 \(64\text{ B}\)）。(ii) 4 路交叉每轮并行读出 4 个字只需 \(1+15+4=20\) 周期，8 个字正好 2 轮！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Main-memory write traffic (1,000 stores of 4 B to one 64 B line):</b></p>
+<ul>
+  <li><b>Write-Through + No-Write-Allocate (WT + NWA):</b> The block is never brought into the cache, so every store goes straight to main memory. Total write traffic \(= 1{,}000 \times 4\text{ B} = \mathbf{4{,}000\text{ B}}\) (and \(0\text{ B}\) read traffic).</li>
+  <li><b>Write-Back + Write-Allocate (WB + WA):</b> Store #1 misses and reads the \(64\text{ B}\) line into cache (read-for-ownership); stores #2–#1,000 hit in cache and update the line silently with <code>Dirty = 1</code>. When the dirty line is evicted once, one \(64\text{ B}\) block is written back. Total write traffic \(= \mathbf{64\text{ B}}\) (<b>\(62.5\times\) lower write traffic</b>; total bus traffic including the initial read is \(64 + 64 = 128\text{ B}\)).</li>
+  <li><b>Write Buffer role &amp; stalls:</b> A write buffer queues pending memory writes in a fast FIFO so the CPU resumes immediately instead of stalling for DRAM latency (and merges writes to the same block). A <b>write stall</b> still occurs whenever a burst of writes fills the buffer faster than DRAM drains it (buffer-full stall).</li>
+</ul>
+<p><b>(ii) DRAM cache-line refill (\(64\text{ B} \div 8\text{ B} = 8\text{ words}\)):</b></p>
+<ul>
+  <li><b>Non-interleaved (1 bank):</b> Each of the 8 words sequentially pays address + DRAM access + bus transfer:
+    \[T_{\text{1-bank}} = 8 \times (1 + 15 + 1) = 8 \times 17 = \mathbf{136\text{ cycles}}.\]</li>
+  <li><b>4-way interleaved DRAM:</b> The 8 words require \(8 / 4 = 2\) rounds. Each round broadcasts 1 address, reads 4 banks in parallel in 15 cycles, and transfers 4 words back-to-back in 4 bus cycles (\(1 + 15 + 4 = 20\text{ cycles/round}\)):
+    \[T_{\text{4-way}} = 2 \times (1 + 15 + 4) = 2 \times 20 = \mathbf{40\text{ cycles}}.\]</li>
+  <li><b>Refill speedup:</b> \(136 / 40 = \mathbf{3.40\times}\).</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 虚拟内存辨析：TLB Miss vs Page Fault vs Demand Paging [3 分]</h4>
+<div class="q"><span class="ql">题目</span>有同学声称：「只要 CPU 发生 TLB Miss，操作系统就会立刻触发 Page Fault 并通过按需调页（Demand Paging）从磁盘加载页面；因此硬实时系统绝不能包含 MMU。」请指出其中两处概念错误，并按延迟从小到大列出虚实地址翻译的 <b>3 种可能结果</b>。</div>
+<div class="idea"><span class="il">思路</span>抓住两条黄金边界：① TLB Miss 先查内存页表，只要页在内存（<code>Valid=1</code>）就不是 Page Fault；② MMU 硬件保护与磁盘按需调页是两码事，禁用换页即可在实时系统安全用 MMU！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Two misconceptions corrected:</b></p>
+<ol>
+  <li><b>A TLB miss is NOT automatically a page fault:</b> The TLB is only a small hardware cache of Page Table Entries (PTEs). A TLB miss simply triggers a <b>page-table walk</b> in main memory; a page fault happens <em>only</em> if the PTE's valid/present bit is <code>0</code> (the page is not in DRAM).</li>
+  <li><b>Having an MMU does NOT forbid hard real-time operation:</b> Hard real-time systems avoid <b>demand paging / disk swapping</b> (unbounded millisecond latency), but they can safely use an MMU with statically mapped, pinned RAM pages to enforce memory protection between tasks.</li>
+</ol>
+<p><b>Three address-translation outcomes (increasing latency):</b></p>
+<ol>
+  <li><b>TLB Hit (~1 cycle, hardware only):</b> VPN matches in the TLB; PFN is concatenated with the unchanged page offset immediately.</li>
+  <li><b>TLB Miss + Valid PTE in DRAM (~10–100 cycles, hardware MMU walk):</b> MMU reads the PTE from DRAM, finds <code>Valid = 1</code>, refills the TLB, and accesses DRAM with no OS trap or disk I/O.</li>
+  <li><b>TLB Miss + Invalid PTE = Page Fault (ms, OS exception):</b> Hardware traps to the OS kernel, which loads the missing page from disk/SSD via <b>demand paging</b>, updates the page table, and restarts the instruction.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> 5 级流水线冒险（结构 / 数据 / 控制）、旁路前递、Load-Use 停顿与分支预测 <span class="pm">13 分 · 23 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 02 · Modern Parallel Architectures (H&amp;P Ch. 3)</span>
+  <span class="tag">5-Stage RISC Pipeline</span>
+  <span class="tag">Latch Overhead &amp; Speedup</span>
+  <span class="tag">RAW / Forwarding / Load-Use</span>
+  <span class="tag">1-Bit vs 2-Bit Branch Predictor</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(k\) = 流水线级数（经典 RISC 为 \(5\) 级：<code>IF, ID, EX, MEM, WB</code>）；\(t_j\) = 第 \(j\) 级组合逻辑延迟；\(t_{\text{reg}}\) = 每级流水线寄存器的锁存延迟；\(T_{\text{seq}}=\sum t_j\) = 非流水单周期耗时；\(T_{\text{clk,pipe}}\) = 流水线时钟周期；\(N\) = 指令条数；\(C_{\text{stall}}\) = 总气泡（stall）周期数；\(s_{\text{avg}} = C_{\text{stall}}/N\) = 平均每指令停顿周期。</div>
+</div>
+
+<h4>1. 经典 5 级流水线与锁存器开销公式</h4>
+<div class="f">
+  <div class="fm">\[T_{\text{clk,pipe}} = \max_j(t_j) + t_{\text{reg}},\qquad T_{\text{pipe}}(N) = \bigl(k + N - 1 + C_{\text{stall}}\bigr)\cdot T_{\text{clk,pipe}}\]</div>
+  <div class="fm">\[S_{\text{pipe}}(N) = \frac{N\cdot T_{\text{seq}}}{T_{\text{pipe}}(N)},\qquad S_{\text{steady}} = \frac{T_{\text{seq}}}{(1 + s_{\text{avg}})\cdot T_{\text{clk,pipe}}}\]</div>
+  <div class="lg">
+    <div><b>流水线提高的是吞吐率（Throughput），绝不减少单条指令延迟（Latency）！</b>因为各阶段时间不均衡（受限于最慢段）加上每级寄存器开销 \(t_{\text{reg}}\)，单条指令耗时 \(k\cdot T_{\text{clk,pipe}}\) 永远<b>大于</b> \(T_{\text{seq}}\)。</div>
+    <div>计算有限批次 \(N\) 条指令时，切记包含 <b>\(k - 1\) 个流水线装满（fill）周期</b>！</div>
+  </div>
+</div>
+
+<h4>2. 三大冒险与旁路前递（Forwarding）黄金法则</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>冒险类型</th><th>成因与子类</th><th>标准硬件/软件解法</th></tr></thead>
+  <tbody>
+    <tr><td><b>结构冒险 (Structural)</b></td><td>多条指令同周期争抢同一硬件资源（如统一内存同时 IF/MEM、寄存器堆同时读写）</td><td><b>分裂式 L1 I/D Cache</b>；寄存器堆<b>前半周期 WB 写、后半周期 ID 读</b></td></tr>
+    <tr><td><b>数据冒险 (Data)</b></td><td><b>RAW</b>（真依赖：先写后读）；<b>WAR</b>（反依赖：先读后写）；<b>WAW</b>（输出依赖：先写后写）</td><td>顺序 5 级流水只存在 <b>RAW</b>：用 <b>Forwarding</b> 消除 ALU→ALU 停顿；<b>Load-Use 仍必停 1 周期</b>（靠编译器指令调度填气泡）；WAR/WAW 仅在乱序出现，靠<b>寄存器重命名</b>消除</td></tr>
+    <tr><td><b>控制冒险 (Control)</b></td><td>分支结果与目标地址尚未算出前，不知道下一条取哪条指令</td><td>ID 阶段提前解析分支 + <b>动态分支预测（2-bit 饱和计数器 + BTB）</b></td></tr>
+  </tbody>
+</table>
+</div>
+
+<ul>
+  <li><b>前递三条免停顿通道</b>：① <code>EX/MEM → EX</code>（相隔 1 条的 ALU→ALU，0 停顿）；② <code>MEM/WB → EX</code>（相隔 2 条的 ALU/LW→ALU，0 停顿）；③ 寄存器堆半周期拆分 <code>WB → ID</code>（相隔 3 条，同周期前半写后半读，0 停顿）。</li>
+  <li><b>唯一不可避免的数据停顿 — Load-Use Hazard</b>：<code>LW</code> 直到 <b>MEM 结束</b>才拿到数据，紧随其后的消费者在下一周期 EX 就要用它，时间倒流不了！硬件必须插入 <b>1 个气泡（stall）</b>，随后经 <code>MEM/WB → EX</code> 前递。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 760 274" width="760" height="274" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="p3-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    <marker id="p3-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+    <marker id="p3-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b45309"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="274" fill="#ffffff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">5-Stage Pipeline Execution with Full Forwarding (10 Cycles Total, 1 Load-Use Stall)</text>
+
+  <!-- Cycle headers: x_col(c) = 195 + (c-1)*54, width=48 -->
+  <text x="16" y="46" font-size="11.5" font-weight="700" fill="#475569">Instruction</text>
+  <text x="219" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C1</text>
+  <text x="273" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C2</text>
+  <text x="327" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C3</text>
+  <text x="381" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C4</text>
+  <text x="435" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C5</text>
+  <text x="489" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C6</text>
+  <text x="543" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C7</text>
+  <text x="597" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C8</text>
+  <text x="651" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C9</text>
+  <text x="705" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">C10</text>
+  <line x1="16" y1="53" x2="740" y2="53" stroke="#cbd5e1"/>
+
+  <!-- Row 1: I1 LW R1, 0(R10) y=62 -->
+  <text x="16" y="79" font-size="11.2" font-family="monospace" font-weight="700" fill="#1c2430">I1: LW  R1, 0(R10)</text>
+  <rect x="195" y="61" width="48" height="25" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="219" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">IF</text>
+  <rect x="249" y="61" width="48" height="25" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="273" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">ID</text>
+  <rect x="303" y="61" width="48" height="25" rx="4" fill="#fff6e0" stroke="#b45309"/><text x="327" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">EX</text>
+  <rect x="357" y="61" width="48" height="25" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><text x="381" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">MEM</text>
+  <rect x="411" y="61" width="48" height="25" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="435" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WB</text>
+
+  <!-- Row 2: I2 ADD R2, R1, R3 y=100 -->
+  <text x="16" y="117" font-size="11.2" font-family="monospace" font-weight="700" fill="#1c2430">I2: ADD R2, R1, R3</text>
+  <rect x="249" y="99" width="48" height="25" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="273" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">IF</text>
+  <rect x="303" y="99" width="48" height="25" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="327" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">ID</text>
+  <rect x="357" y="99" width="48" height="25" rx="4" fill="#fef3f2" stroke="#b42318" stroke-dasharray="3,2"/><text x="381" y="116" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b42318">STALL</text>
+  <rect x="411" y="99" width="48" height="25" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="435" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">EX</text>
+  <rect x="465" y="99" width="48" height="25" rx="4" fill="#fde68a" stroke="#b45309"/><text x="489" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">MEM</text>
+  <rect x="519" y="99" width="48" height="25" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="543" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WB</text>
+
+  <!-- Row 3: I3 SUB R4, R2, R1 y=138 -->
+  <text x="16" y="155" font-size="11.2" font-family="monospace" font-weight="700" fill="#1c2430">I3: SUB R4, R2, R1</text>
+  <rect x="303" y="137" width="48" height="25" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="327" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">IF</text>
+  <rect x="357" y="137" width="48" height="25" rx="4" fill="#fef3f2" stroke="#b42318" stroke-dasharray="3,2"/><text x="381" y="154" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b42318">IF*</text>
+  <rect x="411" y="137" width="48" height="25" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/><text x="435" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">ID</text>
+  <rect x="465" y="137" width="48" height="25" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="489" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">EX</text>
+  <rect x="519" y="137" width="48" height="25" rx="4" fill="#fde68a" stroke="#b45309"/><text x="543" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">MEM</text>
+  <rect x="573" y="137" width="48" height="25" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="597" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WB</text>
+
+  <!-- Row 4: I4 AND R5, R4, R2 y=176 -->
+  <text x="16" y="193" font-size="11.2" font-family="monospace" font-weight="700" fill="#1c2430">I4: AND R5, R4, R2</text>
+  <rect x="411" y="175" width="48" height="25" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="435" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">IF</text>
+  <rect x="465" y="175" width="48" height="25" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="489" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">ID</text>
+  <rect x="519" y="175" width="48" height="25" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="543" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">EX</text>
+  <rect x="573" y="175" width="48" height="25" rx="4" fill="#fde68a" stroke="#b45309"/><text x="597" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">MEM</text>
+  <rect x="627" y="175" width="48" height="25" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="651" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WB</text>
+
+  <!-- Row 5: I5 OR R6, R5, R4 y=214 -->
+  <text x="16" y="231" font-size="11.2" font-family="monospace" font-weight="700" fill="#1c2430">I5: OR  R6, R5, R4</text>
+  <rect x="465" y="213" width="48" height="25" rx="4" fill="#eef3fe" stroke="#1d4ed8"/><text x="489" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">IF</text>
+  <rect x="519" y="213" width="48" height="25" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="543" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">ID</text>
+  <rect x="573" y="213" width="48" height="25" rx="4" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/><text x="597" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">EX</text>
+  <rect x="627" y="213" width="48" height="25" rx="4" fill="#fde68a" stroke="#b45309"/><text x="651" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">MEM</text>
+  <rect x="681" y="213" width="48" height="25" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="705" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">WB</text>
+
+  <!-- Forwarding arrows -->
+  <!-- I1 MEM(C4) -> I2 EX(C5) [R1, MEM/WB->EX] -->
+  <path d="M405,74 C412,74 404,108 410,111" fill="none" stroke="#0f7a4a" stroke-width="2" marker-end="url(#p3-g)"/>
+  <!-- I2 EX(C5) -> I3 EX(C6) [R2, EX/MEM->EX] -->
+  <path d="M459,112 C466,112 458,146 464,149" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#p3-b)"/>
+  <!-- I3 EX(C6) -> I4 EX(C7) [R4, EX/MEM->EX] -->
+  <path d="M513,150 C520,150 512,184 518,187" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#p3-b)"/>
+  <!-- I2 MEM(C6) -> I4 EX(C7) [R2, MEM/WB->EX] cleanly in gutter -->
+  <path d="M513,118 L516,118 L516,184 L518,184" fill="none" stroke="#0f7a4a" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#p3-g)"/>
+  <!-- I4 EX(C7) -> I5 EX(C8) [R5, EX/MEM->EX] -->
+  <path d="M567,188 C574,188 566,222 572,225" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#p3-b)"/>
+  <!-- I3 MEM(C7) -> I5 EX(C8) [R4, MEM/WB->EX] cleanly in gutter -->
+  <path d="M567,156 L570,156 L570,221 L572,221" fill="none" stroke="#0f7a4a" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#p3-g)"/>
+
+  <!-- Legend bar -->
+  <rect x="16" y="246" width="724" height="22" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="378" y="261" text-anchor="middle" font-size="10.8" fill="#334155">
+    <tspan font-weight="700" fill="#1d4ed8">Blue solid:</tspan> EX/MEM → EX bypass (0 stall) &nbsp;|&nbsp;
+    <tspan font-weight="700" fill="#0f7a4a">Green:</tspan> MEM/WB → EX bypass (I1→I2 needs 1 load-use stall) &nbsp;|&nbsp;
+    <tspan font-weight="700" fill="#475569">C5:</tspan> I1 WB → I3 ID split-cycle regfile
+  </text>
+</svg>
+<figcaption>图 3-1：5 级流水线带全前递执行的逐周期时序图（共 10 周期，仅 I1→I2 产生 1 周期 Load-Use 气泡，其余全靠前递与半周期寄存器堆消除）。</figcaption>
+</figure>
+
+<h4>3. 动态分支预测（1-Bit vs 2-Bit 饱和计数器）与 BTB</h4>
+<ul>
+  <li><b>1-Bit 分支预测器</b>：只记上次结果。在典型循环（多次 Taken 后 1 次 Not-Taken 退出）中，每次外层重入循环会<b>误预测 2 次</b>（退出循环错 1 次，下次进入循环又错 1 次！）。</li>
+  <li><b>2-Bit 饱和计数器（Saturating Counter）</b>：4 个状态 <code>00 (SN) ↔ 01 (WN) ↔ 10 (WT) ↔ 11 (ST)</code>（高位 <code>1</code> 预测 Taken，高位 <code>0</code> 预测 Not-Taken）。必须<b>连续错 2 次</b>才翻转预测方向，因此每次外层循环仅在退出时<b>误预测 1 次</b>！</li>
+  <li><b>BTB（Branch Target Buffer）</b>：在 IF 阶段按当前 PC 查表，同时给出「预测是否跳转」与「跳转目标地址」，使预测命中的分支实现 <b>0 周期分支惩罚</b>。</li>
+</ul>
+
+<div class="f">
+  <div class="fm">\[\text{CPI}_{\text{branch}} = \text{CPI}_{\text{base}} + f_{\text{br}} \cdot p_{\text{mis}} \cdot \text{Penalty}_{\text{mis}}\]</div>
+  <div class="lg">
+    <div>\(f_{\text{br}}\) = 分支指令占比；\(p_{\text{mis}} = 1 - \text{Accuracy}\) = 误预测率；\(\text{Penalty}_{\text{mis}}\) = 每次误预测冲刷流水线损失的周期数。</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 流水线时钟周期、锁存器开销与有限批次 vs 稳态加速比 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>某 5 级流水线各段组合逻辑延迟分别为 <code>IF = 180 ps</code>、<code>ID = 140 ps</code>、<code>EX = 240 ps</code>、<code>MEM = 210 ps</code>、<code>WB = 130 ps</code>，每级流水线寄存器延迟 \(t_{\text{reg}} = 20\text{ ps}\)。计算：
+<br>(i) 非流水单周期耗时 \(T_{\text{seq}}\)；
+<br>(ii) 5 级流水线时钟周期 \(T_{\text{clk,pipe}}\) 与单条指令延迟（解释为何比非流水更慢）；
+<br>(iii) 执行 \(N = 50\) 条指令（含 \(C_{\text{stall}} = 10\) 个总气泡周期）的总耗时与相对非流水的加速比；
+<br>(iv) 当 \(N \to \infty\) 且平均停顿 \(s_{\text{avg}} = 0.20\) 周期/指令时的稳态加速比 \(S_{\text{steady}}\)。</div>
+<div class="idea"><span class="il">思路</span>套牢三个公式：\(T_{\text{seq}} = \sum t_j\)，\(T_{\text{clk,pipe}} = \max(t_j) + t_{\text{reg}}\)，有限批次用 \((5 + 50 - 1 + 10)\cdot T_{\text{clk,pipe}}\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(i) Unpipelined latency:</b> \(T_{\text{seq}} = 180 + 140 + 240 + 210 + 130 = \mathbf{900\text{ ps}}\).</li>
+  <li><b>(ii) Pipelined clock &amp; single-instruction latency:</b>
+    \(T_{\text{clk,pipe}} = \max(180,140,240,210,130) + 20 = 240 + 20 = \mathbf{260\text{ ps}}\).
+    Single-instruction latency \(= 5 \times 260 = \mathbf{1{,}300\text{ ps}}\) (\(44.4\%\) slower than \(900\text{ ps}\)) due to <b>stage imbalance</b> (every stage is paced by the \(240\text{ ps}\) EX stage) and <b>5 latch overheads</b> (\(5 \times 20 = 100\text{ ps}\)).</li>
+  <li><b>(iii) Finite batch (\(N = 50\), \(C_{\text{stall}} = 10\)):</b>
+    Unpipelined time \(= 50 \times 900 = 45{,}000\text{ ps}\).
+    Pipelined time \(= (5 + 50 - 1 + 10) \times 260 = 64 \times 260 = \mathbf{16{,}640\text{ ps}}\).
+    Batch speedup: \(S_{\text{pipe}}(50) = 45{,}000 / 16{,}640 \approx \mathbf{2.70\times}\).</li>
+  <li><b>(iv) Steady-state speedup (\(s_{\text{avg}} = 0.20\)):</b>
+    \(S_{\text{steady}} = \dfrac{900}{(1 + 0.20) \times 260} = \dfrac{900}{312} \approx \mathbf{2.88\times}\).</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 5 级流水线逐周期追踪：无前递 vs 全前递 + Load-Use 停顿 [5 分]</h4>
+<div class="q"><span class="ql">题目</span>在经典 5 级 RISC 流水线（寄存器堆<b>前半周期 WB 写、后半周期 ID 读</b>）上执行以下 5 条指令：
+<pre><code>I1: LW  R1, 0(R10)
+I2: ADD R2, R1, R3
+I3: SUB R4, R2, R1
+I4: AND R5, R4, R2
+I5: OR  R6, R5, R4</code></pre>
+(i) 列出全部 <b>RAW（真数据依赖）</b>关系；
+<br>(ii) 若<b>无前递（No Forwarding）</b>，计算完成全部 5 条指令共需多少时钟周期（含多少气泡）；
+<br>(iii) 若启用<b>全前递（Full Forwarding）</b>，给出逐周期阶段表（同图 3-1）、总周期数、加速比，并指明每一条被使用的旁路路径与不可消除的停顿。</div>
+<div class="idea"><span class="il">思路</span>无前递时，紧邻 RAW 的消费者必须在 ID 等到生产者到达 WB 同周期（每对紧邻 RAW 停 2 周期）；有前递时，只有 <code>I1(LW)→I2(ADD)</code> 必停 1 周期（Load-Use），之后 <code>I3</code> 在 C5 的 ID 正好借助半周期寄存器堆读到 <code>I1</code> 的 <code>R1</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) All RAW (true) data dependencies:</b></p>
+<ul>
+  <li><code>R1</code>: <code>I1 → I2</code> (distance 1, <b>load-use</b>), <code>I1 → I3</code> (distance 2)</li>
+  <li><code>R2</code>: <code>I2 → I3</code> (distance 1), <code>I2 → I4</code> (distance 2)</li>
+  <li><code>R4</code>: <code>I3 → I4</code> (distance 1), <code>I3 → I5</code> (distance 2)</li>
+  <li><code>R5</code>: <code>I4 → I5</code> (distance 1)</li>
+</ul>
+<p><b>(ii) Without forwarding (split-cycle register file: WB writes 1st half, ID reads 2nd half):</b></p>
+<ul>
+  <li>Each adjacent RAW pair forces the consumer's ID to wait until the producer's WB cycle, inserting <b>2 stall cycles</b> per pair:
+    <code>I1</code> WB@C5 → <code>I2</code> stalls C3–C4, ID@C5, WB@C8 → <code>I3</code> stalls C6–C7, ID@C8, WB@C11 → <code>I4</code> stalls C9–C10, ID@C11, WB@C14 → <code>I5</code> stalls C12–C13, ID@C14, WB@C17.</li>
+  <li>Total without forwarding \(= 5 + 4 + 8\text{ stalls} = \mathbf{17\text{ cycles}}\).</li>
+</ul>
+<p><b>(iii) With full forwarding (10 cycles total, 1 load-use stall, speedup \(= 17/10 = \mathbf{1.70\times}\)):</b></p>
+<ul>
+  <li><b>I1 (C1–C5):</b> <code>IF(1) ID(2) EX(3) MEM(4) WB(5)</code>.</li>
+  <li><b>I2 (C2–C7):</b> <code>IF(2) ID(3) STALL(4) EX(5) MEM(6) WB(7)</code> — <b>1 unavoidable load-use stall</b> in C4; receives <code>R1</code> via <b><code>MEM/WB → EX</code></b> in C5.</li>
+  <li><b>I3 (C3–C8):</b> <code>IF(3) IF*(4) ID(5) EX(6) MEM(7) WB(8)</code> — reads <code>R1</code> in C5 via <b>split-cycle <code>WB → ID</code></b>; receives <code>R2</code> via <b><code>EX/MEM → EX</code></b> in C6.</li>
+  <li><b>I4 (C5–C9):</b> <code>IF(5) ID(6) EX(7) MEM(8) WB(9)</code> — receives <code>R4</code> via <b><code>EX/MEM → EX</code></b> and <code>R2</code> via <b><code>MEM/WB → EX</code></b> in C7.</li>
+  <li><b>I5 (C6–C10):</b> <code>IF(6) ID(7) EX(8) MEM(9) WB(10)</code> — receives <code>R5</code> via <b><code>EX/MEM → EX</code></b> and <code>R4</code> via <b><code>MEM/WB → EX</code></b> in C8.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 动态分支预测（1-Bit vs 2-Bit 饱和计数器）与分支 CPI 计算 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>某循环分支指令 <code>BNE</code> 连续执行 3 轮外层循环，12 次动态跳转结果依次为 <code>T, T, T, N, T, T, T, N, T, T, T, N</code>。
+<br>(i) 分别追踪 <b>1-Bit 预测器</b>（初态 <code>T</code>）与 <b>2-Bit 饱和计数器</b>（初态 <code>10 Weakly Taken</code>）在全部 12 次分支中的预测结果、误预测次数与预测准确率；
+<br>(ii) 设分支指令占全部指令的 <b>\(20\%\)</b>，每次误预测惩罚为 <b>\(3\) 周期</b>，稳态 2-bit 准确率为 <b>\(90\%\)</b>，基线 \(\text{CPI}_{\text{base}} = 1.0\)，求分支引入的平均停顿与最终 CPI。</div>
+<div class="idea"><span class="il">思路</span>写状态转移表逐项核对：1-bit 每次 <code>N</code> 后面紧跟的 <code>T</code> 也会猜错（共错 5 次）；2-bit 碰到 <code>N</code> 时只从 <code>ST(11)</code> 退回 <code>WT(10)</code>，下轮重入仍猜 <code>T</code>（只错 3 次）！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) 1-Bit vs 2-Bit saturating counter trace across 12 branch outcomes:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+  <tbody>
+    <tr><td><b>Actual</b></td><td>T</td><td>T</td><td>T</td><td><b>N</b></td><td>T</td><td>T</td><td>T</td><td><b>N</b></td><td>T</td><td>T</td><td>T</td><td><b>N</b></td></tr>
+    <tr><td><b>1-Bit Pred</b></td><td>T</td><td>T</td><td>T</td><td>T</td><td>N</td><td>T</td><td>T</td><td>T</td><td>N</td><td>T</td><td>T</td><td>T</td></tr>
+    <tr><td><b>1-Bit Hit/Miss</b></td><td>Hit</td><td>Hit</td><td>Hit</td><td><b>Miss</b></td><td><b>Miss</b></td><td>Hit</td><td>Hit</td><td><b>Miss</b></td><td><b>Miss</b></td><td>Hit</td><td>Hit</td><td><b>Miss</b></td></tr>
+    <tr><td><b>2-Bit State</b></td><td>10</td><td>11</td><td>11</td><td>11</td><td>10</td><td>11</td><td>11</td><td>11</td><td>10</td><td>11</td><td>11</td><td>11</td></tr>
+    <tr><td><b>2-Bit Pred</b></td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+    <tr><td><b>2-Bit Hit/Miss</b></td><td>Hit</td><td>Hit</td><td>Hit</td><td><b>Miss</b></td><td>Hit</td><td>Hit</td><td>Hit</td><td><b>Miss</b></td><td>Hit</td><td>Hit</td><td>Hit</td><td><b>Miss</b></td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>1-Bit Predictor:</b> <b>5 mispredictions</b> / 12 (accuracy \(= 7/12 = \mathbf{58.33\%}\)) — mispredicts twice on every loop re-entry (once on loop exit, once on re-entry).</li>
+  <li><b>2-Bit Saturating Counter:</b> <b>3 mispredictions</b> / 12 (accuracy \(= 9/12 = \mathbf{75.00\%}\)) — the single <code>N</code> only demotes <code>11 (ST) → 10 (WT)</code>, so loop re-entry still predicts <code>T</code> correctly.</li>
+</ul>
+<p><b>(ii) Steady-state branch stalls and CPI:</b></p>
+<ul>
+  <li>Misprediction rate \(p_{\text{mis}} = 1 - 0.90 = 0.10\). Branch stalls/instr \(= f_{\text{br}} \cdot p_{\text{mis}} \cdot \text{Penalty} = 0.20 \times 0.10 \times 3 = \mathbf{0.06\text{ cycles/instr}}\).</li>
+  <li>Effective CPI \(= 1.0 + 0.06 = \mathbf{1.06}\).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 超流水线 vs 超标量、Tomasulo / ROB 动态调度、硬件多线程与多核一致性 <span class="pm">13 分 · 23 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 02 · Modern Parallel Architectures (H&amp;P Ch. 3 &amp; Ch. 5)</span>
+  <span class="tag">Super-Pipelining vs Superscalar</span>
+  <span class="tag">Register Renaming / Tomasulo / ROB</span>
+  <span class="tag">Coarse / Fine / SMT</span>
+  <span class="tag">MESI, False Sharing &amp; Amdahl</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(k\) = 流水线深度（stage depth）；\(w\) = 超标量发射宽度（issue width，每周期最多发射 \(w\) 条指令）；\(\text{IPC}\) = 每周期完成指令数；\(f\) = 程序可并行化比例（\(1-f\) = 串行比例）；\(P\) = 处理器核心数；\(S_{\text{overall}}, S_{\max}\) = Amdahl 总体加速比与极限加速比。</div>
+</div>
+
+<h4>1. KU 必考概念纠错：Super-Pipelining ≠ Superscalar！</h4>
+<div class="trap"><span class="nt">2021 真题高频误区纠正</span>千万不能把 <b>2-way Superscalar（二路超标量）</b>等同于 <b>2-stage Pipeline（二级流水线）</b>！两者是完全正交的两个维度：
+<br>• <b>Super-Pipelining（超流水线）</b>增大<b>流水线深度 \(k\)</b>：把每级逻辑切更细以提高时钟频率，但每周期最多发射 1 条指令，<b>峰值 \(\text{IPC} = 1\)</b>，且受固定锁存开销 \(t_{\text{reg}}\) 与更长分支惩罚制约。
+<br>• <b>Superscalar（超标量）</b>增大<b>发射宽度 \(w\)</b>：复制多套取指/译码/执行通路，每周期同时发射多条指令，<b>峰值 \(\text{IPC} = w &gt; 1\)</b>，但受依赖检查复杂度与多端口寄存器堆功耗制约。</div>
+
+<h4>2. 寄存器重命名、Tomasulo 算法与 Reorder Buffer (ROB)</h4>
+<ul>
+  <li><b>Register Renaming（寄存器重命名）</b>：硬件把有限的架构寄存器动态映射到更大的物理寄存器池，<b>彻底消除伪依赖 WAR（反依赖）和 WAW（输出依赖）</b>，释放乱序并行度；但<b>永远无法消除真依赖 RAW</b>！</li>
+  <li><b>基础 Tomasulo 算法 3 阶段</b>：① <b>Issue</b>（派发到保留站 RS，源操作数就绪则读值，未就绪则记录产生者的 RS 标签，天然隐式完成重命名）；② <b>Execute</b>（操作数全齐即乱序执行）；③ <b>Write Result</b>（通过 <b>Common Data Bus, CDB</b> 广播标签和结果，同时唤醒所有等待的 RS）。</li>
+  <li><b>Reorder Buffer (ROB) 第 4 阶段 — Commit</b>：基础 Tomasulo 乱序写回寄存器，发生分支误预测或异常时无法回滚！加上 <b>FIFO 结构的 ROB</b> 后，指令乱序执行完先写入 ROB，仅当成为队头且无异常时才<b>按程序原序（In-Order Commit）</b>提交到架构寄存器/内存，从而支持<b>硬件推测执行（Speculation）</b>与<b>精确异常（Precise Exceptions）</b>！</li>
+</ul>
+
+<h4>3. 硬件多线程（Coarse / Fine / SMT）与多核对比</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>多线程模式</th><th>切换时机与机制</th><th>消除的空槽类型</th><th>局限 / 适用场景</th></tr></thead>
+  <tbody>
+    <tr><td><b>Coarse-Grained MT（粗粒度）</b></td><td>仅在长停顿（如 L2/DRAM 缺失）时切换线程</td><td>只填补长停顿的<b>部分垂直空槽</b></td><td>切换有流水线冲刷/填充惩罚，无法掩盖短停顿</td></tr>
+    <tr><td><b>Fine-Grained MT（细粒度）</b></td><td><b>每个周期</b>硬件零开销轮流发射不同线程（跳过停顿线程）</td><td>消除全部<b>垂直空槽（Vertical Waste）</b></td><td>单周期仍只来自 1 个线程，保留<b>水平空槽</b>；单线程速度变慢</td></tr>
+    <tr><td><b>SMT（同时多线程）</b></td><td>在超标量核内<b>同一周期同时从多个线程混合发射</b></td><td>同时消除<b>垂直空槽 + 水平空槽（Horizontal Waste）</b></td><td>共享执行单元与缓存导致线程间资源竞争；注意 <b>SMT ≠ 多核</b>（多核复制整套物理核心）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 256" width="760" height="256" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="256" fill="#ffffff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">4-Way Superscalar Issue-Slot Utilization Over 8 Cycles (32 Slots): T0 Stalls in C3–C6</text>
+
+  <!-- 4 panels: x = 18, 202, 386, 570 (each width 172, 4 columns x 8 rows) -->
+  <!-- Panel Titles -->
+  <text x="104" y="42" text-anchor="middle" font-size="11.2" font-weight="700" fill="#334155">Single-Thread (9/32 = 28%)</text>
+  <text x="288" y="42" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8a5a00">Coarse MT (14/32 = 44%)</text>
+  <text x="472" y="42" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1d4ed8">Fine MT (16/32 = 50%)</text>
+  <text x="656" y="42" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">SMT (24/32 = 75%)</text>
+
+  <!-- Cycle Labels left -->
+  <g font-size="10.2" fill="#64748b" text-anchor="end">
+    <text x="24" y="66">C1</text><text x="24" y="88">C2</text><text x="24" y="110">C3</text><text x="24" y="132">C4</text>
+    <text x="24" y="154">C5</text><text x="24" y="176">C6</text><text x="24" y="198">C7</text><text x="24" y="220">C8</text>
+  </g>
+
+  <!-- Panel 1: Single-thread T0=[2,3,0,0,0,0,2,2], x0=30, cell 36x18, gap 3 -->
+  <g transform="translate(30,52)">
+    <!-- C1: 2 T0 -->
+    <rect x="0" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="0" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="0" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C2: 3 T0 -->
+    <rect x="0" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="114" y="22" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C3-C6: all empty (vertical waste) -->
+    <rect x="0" y="44" width="149" height="84" rx="4" fill="#fef3f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+    <text x="74" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b42318">Vertical Waste (L2 miss)</text>
+    <!-- C7: 2 T0 -->
+    <rect x="0" y="132" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="132" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="132" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="132" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C8: 2 T0 -->
+    <rect x="0" y="154" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="154" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="154" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="154" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  </g>
+
+  <!-- Panel 2: Coarse-Grained T0(2),T0(3),Switch(0),T1(2),T1(2),T1(1),T1(2),T1(2) -->
+  <g transform="translate(214,52)">
+    <rect x="0" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="0" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="0" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="114" y="22" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C3 switch flush -->
+    <rect x="0" y="44" width="149" height="18" rx="3" fill="#fff6e0" stroke="#e3a008" stroke-dasharray="3,2"/>
+    <text x="74" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#8a5a00">1-cyc Switch Flush</text>
+    <!-- C4: T1(2) -->
+    <rect x="0" y="66" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="66" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="66" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="66" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C5: T1(2) -->
+    <rect x="0" y="88" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="88" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="88" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="88" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C6: T1(1) -->
+    <rect x="0" y="110" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="76" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C7: T1(2) -->
+    <rect x="0" y="132" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="132" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="132" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="132" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <!-- C8: T1(2) -->
+    <rect x="0" y="154" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="154" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="154" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="154" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  </g>
+
+  <!-- Panel 3: Fine-Grained T0(2),T1(2),T1(3),T1(2),T1(2),T1(1),T0(2),T1(2) -->
+  <g transform="translate(398,52)">
+    <rect x="0" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="0" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="0" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="22" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="22" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="22" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="22" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="44" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="44" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="44" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="114" y="44" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="66" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="66" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="66" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="66" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="88" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="88" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="88" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="88" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="110" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="76" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="132" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="132" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="132" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="132" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="154" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="154" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="154" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="154" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  </g>
+
+  <!-- Panel 4: SMT [2+2, 3+1, 0+3, 0+2, 0+2, 0+1, 2+2, 2+2] -->
+  <g transform="translate(582,52)">
+    <rect x="0" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="0" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="0" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="114" y="0" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="0" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="22" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="114" y="22" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="0" y="44" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="44" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="44" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="114" y="44" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="66" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="66" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="66" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="66" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="88" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="88" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="76" y="88" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="88" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="110" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="38" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="76" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><rect x="114" y="110" width="35" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="132" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="132" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="132" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="114" y="132" width="35" height="18" rx="3" fill="#0f7a4a"/>
+    <rect x="0" y="154" width="35" height="18" rx="3" fill="#1d4ed8"/><rect x="38" y="154" width="35" height="18" rx="3" fill="#1d4ed8"/>
+    <rect x="76" y="154" width="35" height="18" rx="3" fill="#0f7a4a"/><rect x="114" y="154" width="35" height="18" rx="3" fill="#0f7a4a"/>
+  </g>
+
+  <!-- Legend -->
+  <rect x="30" y="232" width="701" height="19" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="120" y="236" width="14" height="11" rx="2" fill="#1d4ed8"/><text x="140" y="245" font-size="10.8" fill="#1c2430">Thread T0</text>
+  <rect x="225" y="236" width="14" height="11" rx="2" fill="#0f7a4a"/><text x="245" y="245" font-size="10.8" fill="#1c2430">Thread T1</text>
+  <rect x="330" y="236" width="14" height="11" rx="2" fill="#f1f5f9" stroke="#cbd5e1"/><text x="350" y="245" font-size="10.8" fill="#1c2430">Unused (Horizontal Waste) — only SMT fills both vertical &amp; horizontal slots!</text>
+</svg>
+<figcaption>图 4-1：4 路超标量处理器在单线程、粗粒度 MT、细粒度 MT 与 SMT 下的发射槽利用率对比（32 槽窗口）。</figcaption>
+</figure>
+
+<h4>4. 多核缓存一致性（MSI / MESI）、False Sharing 与 Amdahl 定律</h4>
+<ul>
+  <li><b>MESI 侦听协议 4 状态</b>：<b>M (Modified)</b> 独占且脏；<b>E (Exclusive)</b> 独占且干净；<b>S (Shared)</b> 共享且干净；<b>I (Invalid)</b> 无效。相比 MSI，加入 <b>E 状态</b> 的核心优势是：某核先读后写一块私有数据时，<b><code>E → M</code> 静默升级（0 总线事务！）</b>，省去了 MSI 必须发 <code>BusUpgr</code> 的总线开销。</li>
+  <li><b>False Sharing（伪共享）</b>：两个核心频繁写入<b>两个逻辑上毫不相干、却恰好落在同一条 \(64\text{ B}\) Cache Line 里的变量</b>（如 <code>counter[0]</code> 与 <code>counter[1]</code>），导致该缓存行在两核间反复作废乒乓迁移（ping-pong），性能骤降。修复法：用 <b>Padding / <code>alignas(64)</code></b> 将两变量填充对齐到不同缓存行！</li>
+</ul>
+
+<div class="f">
+  <div class="fm">\[S_{\text{overall}} = \frac{1}{(1 - f) + \dfrac{f}{P}},\qquad S_{\max} = \lim_{P \to \infty} S_{\text{overall}} = \frac{1}{1 - f}\]</div>
+  <div class="lg">
+    <div>既要会<b>正算</b>（给 \(f\) 和 \(P\) 求 \(S\)），更要会 KU 高频<b>反算</b>（给实测 \(S(P)\) 解出串行比例 \(1-f\)，再预测更大核数加速比和极限 \(S_{\max}\)）！</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 超流水线 vs 超标量辨析、寄存器重命名与 ROB [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 某同学在试卷中写道：「2-way superscalar 与 2-stage pipeline 本质相同，因为两者峰值加速比都是 2。」请从深度 \(k\)、发射宽度 \(w\)、主频与峰值 IPC 四个角度反驳该说法。
+<br>(ii) 写出下列 4 条指令中的<b>全部 RAW、WAR、WAW 依赖</b>；假定初始架构寄存器 <code>R1, R2, R3</code> 分别映射到物理寄存器 <code>P1, P2, P3</code>，空闲物理寄存器池为 <code>P4, P5, P6, P7</code>，用<b>寄存器重命名</b>改写该段代码并说明哪些依赖被消除、哪些保留：
+<pre><code>I1: MUL R1, R2, R3
+I2: ADD R4, R1, R2
+I3: SUB R1, R3, R2
+I4: ADD R2, R1, R4</code></pre>
+(iii) 用两句话说明在基础 Tomasulo 算法之上加入 <b>Reorder Buffer (ROB)</b> 解决了哪两个核心问题。</div>
+<div class="idea"><span class="il">思路</span>重命名口诀：<b>每条写目标寄存器的指令都领一个全新的物理寄存器 <code>P_new</code></b>，后续读它的指令查最新映射表！写完立即看到所有 WAR/WAW 消失，<code>I3</code> 可与 <code>I1, I2</code> 并行！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Refuting "2-way superscalar = 2-stage pipeline":</b></p>
+<ul>
+  <li>They are orthogonal dimensions. A <b>2-stage pipeline</b> increases <b>depth \(k = 2\)</b> to shorten the clock cycle (higher frequency), but issues at most 1 instruction/cycle (<b>peak \(\text{IPC} = 1\)</b>).</li>
+  <li>A <b>2-way superscalar</b> increases <b>issue width \(w = 2\)</b> via duplicate datapaths to fetch, decode, and execute 2 instructions simultaneously each cycle (<b>peak \(\text{IPC} = 2\)</b>) without needing a shorter clock period.</li>
+</ul>
+<p><b>(ii) Data dependencies and Register Renaming:</b></p>
+<ul>
+  <li><b>Original dependencies:</b>
+    <b>RAW (true):</b> <code>I1→I2</code> (<code>R1</code>), <code>I3→I4</code> (<code>R1</code>), <code>I2→I4</code> (<code>R4</code>).
+    <b>WAW (output):</b> <code>I1→I3</code> (<code>R1</code>).
+    <b>WAR (anti):</b> <code>I2→I3</code> (<code>R1</code>), <code>I1→I4</code> / <code>I2→I4</code> / <code>I3→I4</code> (all on <code>R2</code>).</li>
+  <li><b>Renamed code</b> (initial map <code>R1→P1, R2→P2, R3→P3</code>):
+<pre><code>I1: MUL P4, P2, P3    <span class="c">// R1 now maps to P4</span>
+I2: ADD P5, P4, P2    <span class="c">// R4 now maps to P5 (reads P4 from I1)</span>
+I3: SUB P6, P3, P2    <span class="c">// R1 now maps to P6 (independent of I1 &amp; I2!)</span>
+I4: ADD P7, P6, P5    <span class="c">// R2 now maps to P7 (reads P6 from I3, P5 from I2)</span></code></pre>
+  </li>
+  <li><b>Effect:</b> All <b>WAW</b> and <b>WAR</b> false dependencies are completely eliminated, allowing <code>I3</code> to execute immediately in parallel with <code>I1</code> and <code>I2</code>. Only the 3 true <b>RAW</b> dependencies (<code>P4</code>, <code>P5</code>, <code>P6</code>) remain.</li>
+</ul>
+<p><b>(iii) Role of the Reorder Buffer (ROB):</b></p>
+<p>An ROB buffers out-of-order results and commits them to architectural registers and memory strictly <b>in program order</b>. This enables <b>speculative execution</b> (mispredicted instructions are simply flushed before commit) and guarantees <b>precise exceptions</b> (no younger instruction modifies architectural state before an older faulting instruction).</p>
+</div>
+</div>
+
+<h4>(b) 硬件多线程（Coarse / Fine / SMT）发射槽利用率对比 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>某 <b>4-way 超标量单核</b>在 8 个时钟周期窗口（共 \(4 \times 8 = 32\) 个发射槽）内运行线程 <code>T0</code> 和 <code>T1</code>。每周期各自就绪可发射的指令数如下：
+<br>• <code>T0</code>：<code>[2, 3, 0, 0, 0, 0, 2, 2]</code>（第 C3–C6 周期因 L2 缺失停顿）；
+<br>• <code>T1</code>：<code>[2, 2, 3, 2, 2, 1, 2, 2]</code>（无停顿）。
+<br>分别计算以下四种模式的总发射指令数与发射槽利用率：(i) <b>仅运行单线程 <code>T0</code></b>；(ii) <b>Coarse-Grained MT</b>（C3 检测到停顿后花费 1 周期切换冲刷，C4–C8 由 <code>T1</code> 连续运行）；(iii) <b>Fine-Grained MT</b>（0 周期切换开销，逐周期在 <code>T0/T1</code> 间轮替，跳过停顿线程，C1 从 <code>T0</code> 开始）；(iv) <b>SMT</b>（每周期同时发射 \(\min(4, \text{ready}_{T0}+\text{ready}_{T1})\) 条指令）。</div>
+<div class="idea"><span class="il">思路</span>对照图 4-1 逐周期求和再除以 \(32\)：单线程受垂直+水平双重浪费（28.1%），粗/细粒度消垂直浪费（43.8% / 50.0%），唯有 SMT 连水平空槽一起填满（75.0%）！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(i) Single-thread (<code>T0</code> only):</b> \(2+3+0+0+0+0+2+2 = \mathbf{9 / 32 = 28.13\%}\) (suffers both 4 cycles of vertical waste and horizontal waste).</li>
+  <li><b>(ii) Coarse-Grained MT:</b> C1:<code>T0(2)</code>, C2:<code>T0(3)</code>, C3:<code>Switch(0)</code>, C4–C8:<code>T1(2+2+1+2+2)</code> \(\implies 2+3+0+2+2+1+2+2 = \mathbf{14 / 32 = 43.75\%}\).</li>
+  <li><b>(iii) Fine-Grained MT:</b> C1:<code>T0(2)</code>, C2:<code>T1(2)</code>, C3–C6 (<code>T0</code> stalled):<code>T1(3+2+2+1)</code>, C7:<code>T0(2)</code>, C8:<code>T1(2)</code> \(\implies 2+2+3+2+2+1+2+2 = \mathbf{16 / 32 = 50.00\%}\) (eliminates all vertical waste, but horizontal waste remains).</li>
+  <li><b>(iv) SMT:</b> Per cycle \(\min(4, T_0+T_1) = [4, 4, 3, 2, 2, 1, 4, 4] \implies \mathbf{24 / 32 = 75.00\%}\) — the only mode that fills both <b>vertical</b> and <b>horizontal</b> issue slots in the same cycle.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) MESI 缓存一致性追踪、False Sharing 与 Amdahl 反算 [5 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 双核处理器（P0、P1）拥有私有写回缓存，通过共享总线运行 <b>MESI</b> 侦听协议。初始时主存块 <code>X</code> 在两核缓存中均为 <code>I</code>（无效）。依次执行以下 4 步，写出每步结束后 P0、P1 中块 <code>X</code> 的状态及产生的总线事务：
+<br><code>1. P0 reads X</code> → <code>2. P0 writes X</code> → <code>3. P1 reads X</code> → <code>4. P1 writes X</code>。并指出第 2 步体现的 MESI 相对 MSI 的核心优势。
+<br>(ii) 解释当 P0 反复写 <code>arr[0]</code>、P1 反复写 <code>arr[1]</code>（4 字节整数，位于同一条 \(64\text{ B}\) 缓存行）时为何发生 <b>False Sharing</b>，并给出一种软件修复方法。
+<br>(iii) <b>Amdahl 定律反算</b>：某并行程序在 <b>\(4\) 核</b>上测得加速比为 <b>\(2.5\times\)</b>（设并行部分完美线性加速且无额外开销）。反推其可并行比例 \(f\) 与串行比例 \(1-f\)，并计算无限核极限加速比 \(S_{\max}\) 以及在 <b>\(16\) 核</b>上的加速比。</div>
+<div class="idea"><span class="il">思路</span>MESI 精髓在第 2 步：因为第 1 步拿到的是独占干净态 <code>E</code>，第 2 步 <code>E→M</code> <b>0 总线事务静默升级</b>！Amdahl 反算直接解 \(\frac{1}{(1-f)+f/4}=2.5 \Rightarrow 1-\frac{3}{4}f = 0.4 \Rightarrow f = 0.80\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) MESI coherence trace (initial: P0 = <code>I</code>, P1 = <code>I</code>):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>Core Action</th><th>Bus Transaction</th><th>P0 State</th><th>P1 State</th><th>Explanation</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td>P0 reads <code>X</code></td><td><code>BusRd</code></td><td><b>E</b></td><td><b>I</b></td><td>No other cache holds <code>X</code> → loaded as Exclusive (clean)</td></tr>
+    <tr><td class="num">2</td><td>P0 writes <code>X</code></td><td><b>None (silent!)</b></td><td><b>M</b></td><td><b>I</b></td><td><b>MESI advantage:</b> <code>E → M</code> needs 0 bus traffic (MSI would emit <code>BusUpgr</code>)</td></tr>
+    <tr><td class="num">3</td><td>P1 reads <code>X</code></td><td><code>BusRd</code> + <code>Flush</code></td><td><b>S</b></td><td><b>S</b></td><td>P0 snoops <code>BusRd</code>, flushes dirty <code>X</code> to bus/RAM, downgrades <code>M → S</code></td></tr>
+    <tr><td class="num">4</td><td>P1 writes <code>X</code></td><td><code>BusUpgr</code></td><td><b>I</b></td><td><b>M</b></td><td>P1 broadcasts upgrade to invalidate P0's copy (<code>S → I</code>), enters <code>M</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) False Sharing &amp; fix:</b> Although <code>arr[0]</code> and <code>arr[1]</code> are distinct logical variables, coherence operates at <b>cache-line granularity (64 B)</b>. Each write by P0 or P1 invalidates the other core's entire line, causing continuous line ping-pong across the interconnect. <b>Fix:</b> Pad/align each per-core variable to its own 64 B cache line (e.g., <code>alignas(64) int counter;</code>) or accumulate into private stack locals and merge once at the end.</p>
+<p><b>(iii) Inverse &amp; forward Amdahl's Law:</b></p>
+<ul>
+  <li>Given \(S(4) = 2.5\): \(\dfrac{1}{(1 - f) + f/4} = 2.5 \implies 1 - \dfrac{3}{4}f = \dfrac{1}{2.5} = 0.40 \implies \dfrac{3}{4}f = 0.60 \implies \mathbf{f = 0.80\;(80\%)}\), so serial fraction \(1 - f = \mathbf{0.20\;(20\%)}\).</li>
+  <li><b>Maximum theoretical speedup (\(P \to \infty\)):</b> \(S_{\max} = \dfrac{1}{1 - f} = \dfrac{1}{0.20} = \mathbf{5.0\times}\).</li>
+  <li><b>Speedup on 16 cores:</b> \(S(16) = \dfrac{1}{0.20 + 0.80 / 16} = \dfrac{1}{0.20 + 0.05} = \dfrac{1}{0.25} = \mathbf{4.0\times}\).</li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 嵌入式处理器、DSP（MAC / 循环缓冲 / VLIW）与 GPU SIMT 并行 <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 03 · Embedded Processors (H&amp;P Ch. 4; Valvano Ch. 2)</span>
+  <span class="tag">Harvard &amp; ARM Cortex-M</span>
+  <span class="tag">DSP MAC / Circular / FFT</span>
+  <span class="tag">GPU SIMT &amp; Warp Divergence</span>
+  <span class="tag">Coalescing &amp; Offload Crossover</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(M\) = FIR 滤波器抽头数（taps）；\(N_{\text{MAC}}\) = 硬件 MAC 单元数；\(N_{\text{reads/cyc}}\) = 每周期片上 SRAM 可并行读取的数据操作数个数；\(R_{\text{MAC}} = \min(N_{\text{MAC}}, N_{\text{reads/cyc}}/2)\) = 有效每周期完成 MAC 数；\(C_{\text{setup}}, C_{\text{sample}}\) = 每样本固定开销与总周期数；\(f_{s,\max}\) = 最高实时采样率；\(W_{\text{warp}} = 32\) = GPU Warp 线程宽；\(N^*\) = GPU 加速盈亏平衡点。</div>
+</div>
+
+<h4>1. 嵌入式微控制器（MCU）架构特征与 ARM Cortex-M</h4>
+<ul>
+  <li><b>Von Neumann vs Harvard / Modified Harvard</b>：冯·诺依曼架构指令与数据共用一条总线，无法同周期取指又访数（<b>Von Neumann Bottleneck</b>）；<b>Harvard 架构</b>将指令总线与数据总线分离，实现同周期并行；<b>Modified Harvard（如 ARM Cortex-M 的 ICode/DCode 总线）</b>在保留双总线同时，通过桥接允许从代码 Flash 读取常量查找表。</li>
+  <li><b>RISC vs CISC 与嵌入式目标</b>：桌面 CPU 追求<b>最高平均吞吐</b>（深乱序、大缓存、强推测）；而嵌入式 MCU（如 <b>ARM Cortex-M</b>）追求<b>低功耗、低成本、高集成度（片上 Flash/SRAM/外设）与确定性最坏延迟（Tight WCET）</b>：采用 <b>Thumb-2</b> 混合 16/32 位指令节省 \(\sim 30\%\) Flash、短顺序流水线保确定性、<b>NVIC 硬件向量中断</b>（固定低延迟如 12 周期 + Tail-Chaining 尾链）与 <code>WFI</code> 休眠省电。</li>
+</ul>
+
+<h4>2. 数字信号处理器（DSP）五大专用硬件与带宽瓶颈</h4>
+<ul>
+  <li><b>① 单周期 MAC + 宽累加器保护位 + 饱和运算（Saturating Arithmetic）</b>：1 周期内完成 \(a \leftarrow a + h[k]\cdot x[n-k]\)；溢出时<b>钳位在极值</b>（如 16 位有符号 <code>+32767</code>），防止普通补码回绕（wrap-around）成 <code>-32768</code> 引发剧烈音频爆音或控制失稳！</li>
+  <li><b>② 多总线 Harvard + 双 Bank SRAM + 双地址生成单元（Dual AGUs）</b>：单周期并行取 1 条指令 + 2 个数据（<code>x[n-k]</code> 和 <code>h[k]</code>）并由独立 AGU 自动更新指针。<b>核心考点</b>：若把 <code>x[]</code> 和 <code>h[]</code> 放在同一个单口 SRAM Bank，每周期只能读 1 个数，直接把单周期 MAC 拖慢一半（\(R_{\text{MAC}} = 0.5\)）！</li>
+  <li><b>③ 零开销硬件循环（Zero-Overhead Hardware Loops）</b>：硬件循环计数寄存器自动重复内层 MAC，<b>0 周期</b>浪费在计数器自减、比较和跳转指令上。</li>
+  <li><b>④ 循环/模寻址（Circular / Modulo Addressing）</b>：硬件自动将指针在 FIR 滑动窗口边界回绕，省去 <code>if (ptr &gt;= end) ptr = start;</code> 判断；<b>⑤ 位反转寻址（Bit-Reversed Addressing）</b>：专为 <b>Radix-2 FFT</b> 蝶形重排零开销生成索引（如 <code>001 → 100</code>）。高端 DSP 还利用 <b>SIMD / VLIW</b>（静态超长指令字，编译器打包多条独立操作同周期发射）实现每周期多 MAC。</li>
+  <li><b>定点（Fixed-point, 如 Q15）vs 浮点（Floating-point）DSP</b>：定点面积小、便宜、功耗极低（消费电子/电机主力），但动态范围窄、需手工定标防溢出；浮点动态范围极大、开发快，但芯片面积和功耗更高。</li>
+</ul>
+
+<div class="f">
+  <div class="fm">\[R_{\text{MAC}} = \min\!\left(N_{\text{MAC}},\; \frac{N_{\text{reads/cyc}}}{2}\right),\qquad C_{\text{sample}} = C_{\text{setup}} + \left\lceil\frac{M}{R_{\text{MAC}}}\right\rceil,\qquad f_{s,\max} = \frac{f_{\text{clk}}}{C_{\text{sample}}}\]</div>
+  <div class="lg">
+    <div>每 1 次 MAC 必须吃进 <b>2 个操作数</b>（1 个样本 + 1 个系数），所以内存 Bank 带宽往往是决定 DSP 实际吞吐的真正上限！</div>
+  </div>
+</div>
+
+<h4>3. GPU SIMT 并行模型、Warp 分支发散与访存优化</h4>
+<ul>
+  <li><b>CPU（延迟导向）vs GPU（吞吐导向）</b>：CPU 把晶体管花在大容量缓存、分支预测与乱序控制上以降低单线程延迟；GPU 把晶体管花在海量简化 ALU 与超大寄存器堆上，靠<b>SM（Streaming Multiprocessor）内零开销切换数十个常驻 Warp</b> 来隐藏数百周期的 DRAM 延迟！</li>
+  <li><b>SIMT（Single Instruction, Multiple Threads）与 Warp Branch Divergence</b>：GPU 将每 <b>32 个相邻线程</b>打包成一个 <b>Warp</b> 锁步执行同一条 PC。若同一个 Warp 内部分线程走 <code>if</code>、另一部分走 <code>else</code>，硬件只能用 Active Mask <b>串行执行两条路径</b>，不活跃的通道空转浪费：</li>
+</ul>
+
+<div class="f">
+  <div class="fm">\[T_{\text{warp}} = T_{\text{common}} + T_{\text{if}} + T_{\text{else}},\qquad \text{SIMT Efficiency} = \frac{32\,T_{\text{common}} + n_{\text{if}}\,T_{\text{if}} + n_{\text{else}}\,T_{\text{else}}}{32\,T_{\text{warp}}}\]</div>
+  <div class="lg">
+    <div><b>优化铁律</b>：把分支条件按 <b>Warp 边界对齐</b>（如 <code>(tid / 32) % 2 == 0</code>），整条 Warp 同走一支，发散立即归零！</div>
+    <div><b>Global Memory Coalescing（合并访存）</b>：同 Warp 32 个线程访问连续对齐地址（stride-1）可合并成 1 条 128 B 缓存行事务；stride-32 离散访问会放大成 32 次独立事务！<b>Shared Memory Bank Conflicts</b>：片上 Shared Memory 划分为 32 个 4 B 宽 Bank；同 Warp 访问不同 Bank（stride-1）或同地址广播无冲突，而 stride-32 令 32 线程全撞 Bank 0 触发 <b>32 路串行化冲突</b>！</div>
+    <div><b>Offload 盈亏平衡点 \(N^*\)</b>：GPU 计算虽快，但必须支付<b>固定 Kernel 启动延迟 + PCIe 主机/设备往返传输耗时</b>，数据量 \(N &lt; N^*\) 时<b>CPU 反而更快</b>！</div>
+  </div>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 258" width="760" height="258" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="p5-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+    <marker id="p5-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    <marker id="p5-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b45309"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="258" fill="#ffffff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">DSP Dual-Bank Harvard MAC Engine (Left) vs GPU SIMT Warp Branch Divergence (Right)</text>
+
+  <!-- Left panel: DSP Harvard MAC -->
+  <rect x="14" y="34" width="356" height="212" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="192" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">DSP Dual-Bank Harvard + Zero-Overhead Loop</text>
+
+  <rect x="28" y="66" width="102" height="44" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="79" y="84" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1d4ed8">SRAM Bank A</text>
+  <text x="79" y="100" text-anchor="middle" font-size="10.2" fill="#334155">x[n-k] (Circular)</text>
+
+  <rect x="28" y="124" width="102" height="44" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.4"/>
+  <text x="79" y="142" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">SRAM Bank B</text>
+  <text x="79" y="158" text-anchor="middle" font-size="10.2" fill="#334155">h[k] (Coeff)</text>
+
+  <rect x="28" y="182" width="102" height="48" rx="5" fill="#fff6e0" stroke="#b45309" stroke-width="1.3"/>
+  <text x="79" y="201" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">Dual AGUs +</text>
+  <text x="79" y="217" text-anchor="middle" font-size="10.2" fill="#334155">HW Loop Regs</text>
+
+  <!-- Multiplier & Adder (1-cycle MAC) -->
+  <rect x="166" y="76" width="84" height="82" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="208" y="103" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">1-Cycle</text>
+  <text x="208" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">MAC</text>
+  <text x="208" y="141" text-anchor="middle" font-size="10" fill="#475569">a ← a + x·h</text>
+
+  <line x1="130" y1="88" x2="163" y2="98" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#p5-b)"/>
+  <line x1="130" y1="146" x2="163" y2="134" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p5-g)"/>
+  <text x="148" y="83" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Bus 1</text>
+  <text x="148" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f7a4a">Bus 2</text>
+
+  <!-- Guard-bit Accumulator -->
+  <rect x="272" y="76" width="86" height="82" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="315" y="102" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f7a4a">Wide ACC</text>
+  <text x="315" y="119" text-anchor="middle" font-size="10.2" fill="#334155">+ Guard bits</text>
+  <text x="315" y="136" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b42318">Saturate!</text>
+  <line x1="250" y1="117" x2="269" y2="117" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p5-g)"/>
+
+  <rect x="146" y="182" width="212" height="48" rx="5" fill="#eef3fe" stroke="#bfd3fb"/>
+  <text x="252" y="201" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1d4ed8">2 reads/cyc → 1.0 MAC/cyc</text>
+  <text x="252" y="218" text-anchor="middle" font-size="10" fill="#334155">1 shared bank halves R_MAC to 0.5!</text>
+
+  <!-- Right panel: GPU SIMT Divergence -->
+  <rect x="386" y="34" width="360" height="212" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="566" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">GPU 32-Thread Warp Divergence (Serialized = 70 cyc)</text>
+
+  <!-- Phase 1: Common (10 cyc) -->
+  <text x="400" y="80" font-size="10.8" font-weight="700" fill="#334155">1. Common (10 cyc)</text>
+  <rect x="520" y="66" width="214" height="22" rx="4" fill="#0f7a4a"/>
+  <text x="627" y="81" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">All 32 lanes active (100%)</text>
+
+  <!-- Phase 2: Path A if (40 cyc) -->
+  <text x="400" y="114" font-size="10.8" font-weight="700" fill="#1d4ed8">2. Path A (40 cyc)</text>
+  <rect x="520" y="100" width="54" height="22" rx="4" fill="#1d4ed8"/>
+  <text x="547" y="115" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">8 active</text>
+  <rect x="576" y="100" width="158" height="22" rx="4" fill="#fef3f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+  <text x="655" y="115" text-anchor="middle" font-size="10.2" font-weight="600" fill="#b42318">24 lanes masked (idle)</text>
+
+  <!-- Phase 3: Path B else (20 cyc) -->
+  <text x="400" y="148" font-size="10.8" font-weight="700" fill="#8a5a00">3. Path B (20 cyc)</text>
+  <rect x="520" y="134" width="54" height="22" rx="4" fill="#fef3f2" stroke="#fca5a5" stroke-dasharray="3,2"/>
+  <text x="547" y="149" text-anchor="middle" font-size="10" font-weight="600" fill="#b42318">8 idle</text>
+  <rect x="576" y="134" width="158" height="22" rx="4" fill="#e3a008"/>
+  <text x="655" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">24 lanes active (75%)</text>
+
+  <!-- Reconverge -->
+  <text x="400" y="180" font-size="10.8" font-weight="700" fill="#0f7a4a">4. Reconverge</text>
+  <rect x="520" y="166" width="214" height="20" rx="4" fill="#edf8f2" stroke="#0f7a4a"/>
+  <text x="627" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">All 32 lanes resume in lockstep</text>
+
+  <!-- Efficiency box -->
+  <rect x="400" y="196" width="334" height="38" rx="5" fill="#fef3f2" stroke="#fca5a5"/>
+  <text x="567" y="212" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b42318">T_warp = 10 + 40 + 20 = 70 cyc (NOT max(40,20)!)</text>
+  <text x="567" y="227" text-anchor="middle" font-size="10.3" fill="#334155">Overall active-lane eff = 1,120 / 2,240 = 50.0% (div-only: 41.7%)</text>
+</svg>
+<figcaption>图 5-1：左：DSP 双 Bank 哈佛结构与单周期 MAC 供数引擎；右：GPU 32 线程 Warp 分支发散导致的串行执行与通道效率损失。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) DSP 架构特性与 FIR 滤波器存储 Bank 带宽瓶颈 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>某实时音频 DSP 主频 \(f_{\text{clk}} = 240\text{ MHz}\)，拥有 1 个单周期 MAC 单元（\(N_{\text{MAC}} = 1\)）和零开销硬件循环，执行一个 <b>\(96\)-tap FIR 滤波器</b>（\(M = 96\)，每样本固定开销 \(C_{\text{setup}} = 4\) 周期）。
+<br>(i) 分别计算以下两种存储布局下的每样本周期数 \(C_{\text{sample}}\)、最高实时采样率 \(f_{s,\max}\)，以及处理 <b>\(96\text{ kHz}\) 立体声（\(2 \times 96{,}000 = 192{,}000\text{ samples/s}\)）</b>的 DSP 占用率：(1) <code>x[]</code> 和 <code>h[]</code> 放在<b>同一个单口 SRAM Bank</b>（\(N_{\text{reads/cyc}} = 1\)）；(2) <code>x[]</code> 放 Bank A、<code>h[]</code> 放 Bank B（\(N_{\text{reads/cyc}} = 2\)）。
+<br>(ii) 各用一句话说明以下三项 DSP 硬件特性的作用：<b>Circular (modulo) addressing</b>、<b>Bit-reversed addressing</b> 与 <b>Saturating arithmetic</b>（并对比普通 16 位有符号补码回绕）。</div>
+<div class="idea"><span class="il">思路</span>先算有效 MAC 速率 \(R_{\text{MAC}} = \min(1, N_{\text{reads/cyc}}/2)\)：单 Bank 仅 \(0.5\)（每 tap 2 周期），双 Bank 满速 \(1.0\)（每 tap 1 周期）；再用 \(f_{\text{clk}}/C_{\text{sample}}\) 求最大采样率！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) 96-tap FIR filter performance (\(f_{\text{clk}} = 240\text{ MHz}\), \(C_{\text{setup}} = 4\)):</b></p>
+<ul>
+  <li><b>Single-bank SRAM (\(N_{\text{reads/cyc}} = 1 \implies R_{\text{MAC}} = \min(1,\, 1/2) = 0.5\text{ MAC/cycle}\)):</b>
+    \[C_{\text{sample}} = 4 + \frac{96}{0.5} = \mathbf{196\text{ cycles}},\quad f_{s,\max} = \frac{240\times 10^6}{196} \approx \mathbf{1{,}224.49\text{ kHz}\;(1.224\text{ MHz})}.\]
+    Stereo \(96\text{ kHz}\) utilization \(= \dfrac{192{,}000 \times 196}{240\times 10^6} = \mathbf{15.68\%}\).</li>
+  <li><b>Dual-bank SRAM (\(N_{\text{reads/cyc}} = 2 \implies R_{\text{MAC}} = \min(1,\, 2/2) = 1.0\text{ MAC/cycle}\)):</b>
+    \[C_{\text{sample}} = 4 + \frac{96}{1.0} = \mathbf{100\text{ cycles}},\quad f_{s,\max} = \frac{240\times 10^6}{100} = \mathbf{2{,}400.0\text{ kHz}\;(2.40\text{ MHz})}.\]
+    Stereo \(96\text{ kHz}\) utilization \(= \dfrac{192{,}000 \times 100}{240\times 10^6} = \mathbf{8.00\%}\) (\(1.96\times\) faster than single-bank).</li>
+</ul>
+<p><b>(ii) Roles of specialized DSP hardware features:</b></p>
+<ol>
+  <li><b>Circular (modulo) addressing:</b> Hardware automatically wraps the buffer pointer around an \(M\)-sample FIR delay line without software branch instructions.</li>
+  <li><b>Bit-reversed addressing:</b> Hardware reverses index bit order (e.g., <code>001 → 100</code>) to reorder radix-2 <b>FFT</b> butterfly inputs/outputs in zero extra cycles.</li>
+  <li><b>Saturating arithmetic:</b> Clips overflow at the extreme representable value (e.g., <code>+32767</code> in 16-bit signed) instead of wrapping around to <code>-32768</code>, preventing loud audio pops or control-loop instability.</li>
+</ol>
+</div>
+</div>
+
+<h4>(b) GPU SIMT Warp 分支发散、全局内存合并与共享内存 Bank 冲突 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>某 GPU 的 Warp 宽度为 <b>32 线程</b>。某核函数每条线程先执行 \(10\) 周期公共代码，随后执行分支：
+<pre><code>if ((tid % 4) == 0) { /* Path A: 40 cycles */ }
+else                { /* Path B: 20 cycles */ }</code></pre>
+(i) 求整个 Warp 的总执行周期数 \(T_{\text{warp}}\)、整个核函数的<b>平均活跃通道利用率（SIMT Efficiency）</b>与仅分支区间的通道利用率；解释为何 <code>(tid &lt; 16)</code> 依然发散，而 <code>((tid / 32) % 2) == 0</code> 彻底消除发散。
+<br>(ii) 简述 <b>Global Memory Coalescing</b> 与 <b>Shared Memory Bank Conflicts</b>（32 Banks × 4 B）中 stride-1 与 stride-32 的性能差异。</div>
+<div class="idea"><span class="il">思路</span>每条 Warp 里 <code>tid % 4 == 0</code> 恰有 \(32/4 = 8\) 个线程走 A、\(24\) 个线程走 B；分支发散下两路径<b>时间相加</b>（\(10+40+20=70\)），再拿有用通道-周期数除以 \(32\times 70\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Warp execution cycles and SIMT lane efficiency:</b></p>
+<ul>
+  <li>Within every 32-thread warp, \(n_{\text{A}} = 32 / 4 = 8\) threads take Path A and \(n_{\text{B}} = 24\) threads take Path B. Because SIMT serializes divergent paths:
+    \[T_{\text{warp}} = T_{\text{common}} + T_{\text{A}} + T_{\text{B}} = 10 + 40 + 20 = \mathbf{70\text{ cycles}}.\]</li>
+  <li>Useful lane-cycles \(= 32 \times 10 + 8 \times 40 + 24 \times 20 = 320 + 320 + 480 = 1{,}120\). Total lane-cycles \(= 32 \times 70 = 2{,}240\).</li>
+  <li><b>Overall SIMT efficiency:</b> \(1{,}120 / 2{,}240 = \mathbf{50.00\%}\). <b>Divergent-region efficiency:</b> \((320 + 480) / (32 \times 60) = 800 / 1{,}920 = \mathbf{41.67\%}\).</li>
+  <li><b>Warp alignment:</b> <code>tid &lt; 16</code> splits Warp 0 into 16/16 threads, so Warp 0 still serializes both paths. By contrast, <code>(tid / 32) % 2 == 0</code> assigns every thread in a 32-thread warp the same branch direction (even warps take A, odd warps take B), achieving <b>zero divergence</b>.</li>
+</ul>
+<p><b>(ii) Coalescing vs Shared-Memory Bank Conflicts (32 banks, 4 B/bank):</b></p>
+<ul>
+  <li><b>Global Memory Coalescing:</b> With <b>stride-1</b> (4 B floats), all 32 threads in a warp access one contiguous 128 B cache line, coalesced into <b>1 memory transaction</b>. With <b>stride-32</b>, each thread hits a different 128 B line, causing up to <b>32 separate transactions</b> (severe DRAM bandwidth waste).</li>
+  <li><b>Shared Memory Bank Conflicts:</b> With <b>stride-1</b>, thread \(i\) accesses Bank \(i \bmod 32\) (32 distinct banks → <b>0 conflicts</b>, 1 cycle). With <b>stride-32</b>, all 32 threads map to <b>Bank 0</b> at different addresses, causing a <b>32-way bank conflict</b> that serializes access into 32 cycles.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 加速器 Offload 盈亏平衡点（为什么小任务上 GPU 会输给 CPU）[3 分]</h4>
+<div class="q"><span class="ql">题目</span>CPU 处理一个含 \(N\) 个元素的向量需 <b>\(20\text{ ns/element}\)</b>（无传输开销）。GPU 计算同样任务只需 <b>\(2\text{ ns/element}\)</b>，但每次调用需要 <b>\(28\,\mu\text{s}\)</b> 的固定核函数启动开销，以及 <b>\(4\text{ ns/element}\)</b> 的 PCIe 往返数据传输开销（H2D + D2H）。求 GPU 超过 CPU 的精确盈亏平衡规模 \(N^*\)，并比较 \(N = 1{,}000\) 与 \(N = 10{,}000\) 时谁更快。</div>
+<div class="idea"><span class="il">思路</span>列总时间不等式 \(T_{\text{GPU}}(N) = T_{\text{launch}} + (t_{\text{xfer}} + t_{\text{gpu}})N &lt; t_{\text{cpu}}N\)，先把 \(28\,\mu\text{s}\) 统一换算成 \(28{,}000\text{ ns}\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>Timing models (in ns):</b> \(T_{\text{CPU}}(N) = 20N\); \(T_{\text{GPU}}(N) = 28{,}000 + (4 + 2)N = 28{,}000 + 6N\).</li>
+  <li><b>Break-even point \(N^*\):</b> Set \(T_{\text{CPU}}(N^*) = T_{\text{GPU}}(N^*)\):
+    \[20N^* = 28{,}000 + 6N^* \implies 14N^* = 28{,}000 \implies \mathbf{N^* = 2{,}000\text{ elements}}.\]
+    The GPU is strictly faster only for \(N &gt; 2{,}000\).</li>
+  <li><b>\(N = 1{,}000\):</b> \(T_{\text{CPU}} = 20.0\,\mu\text{s}\) vs \(T_{\text{GPU}} = 28.0 + 6.0 = 34.0\,\mu\text{s}\) → <b>CPU wins</b> (launch + PCIe overhead dominates small problems).</li>
+  <li><b>\(N = 10{,}000\):</b> \(T_{\text{CPU}} = 200.0\,\mu\text{s}\) vs \(T_{\text{GPU}} = 28.0 + 60.0 = 88.0\,\mu\text{s}\) → <b>GPU wins</b> (\(2.27\times\) faster).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> 片上存储映射、MMIO（<code>volatile</code> / W1C）、中断 vs 轮询与非一致 DMA <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 03 · Embedded Processors (Valvano Ch. 2)</span>
+  <span class="tag">SRAM / Flash / TCM</span>
+  <span class="tag">ARM Cortex-M Memory Map &amp; Aliasing</span>
+  <span class="tag">MMIO volatile &amp; W1C Bug</span>
+  <span class="tag">Polling / IRQ / Non-Coherent DMA</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(\text{Start}, \text{End}\) = 存储区间起止字节地址；\(\text{Size} = \text{End} - \text{Start} + 1\)（<b>务必加 1！</b>）；\(A_{k-1}\dots A_0\) = 区间内部译码地址线（\(k = \log_2 \text{Size}\)）；\(U_{\text{CPU}} = (\text{I/O cycles/s}) / f_{\text{clk}}\) = I/O 占用 CPU 百分比。</div>
+</div>
+
+<h4>1. 片上存储器选型与 ARM Cortex-M 4 GiB 统一内存映射</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>片上存储类型</th><th>易失性</th><th>访问速度与可预测性</th><th>嵌入式典型用途</th></tr></thead>
+  <tbody>
+    <tr><td><b>On-Chip SRAM</b></td><td>易失</td><td>极快（1 周期），无限次读写</td><td>堆栈（Stack/Heap）、全局变量、DMA 缓冲区</td></tr>
+    <tr><td><b>TCM / Scratchpad</b></td><td>易失</td><td><b>确定性 1 周期（无 Cache 缺失抖动！）</b></td><td>硬实时中断服务程序（ISR）与关键控制数据</td></tr>
+    <tr><td><b>NOR Flash</b></td><td><b>非易失</b></td><td>读快支持 <b>XIP（就地执行）</b>；按块擦写慢、寿命 \(10^4\text{–}10^5\) 次</td><td>固件代码、常量查找表</td></tr>
+    <tr><td><b>EEPROM / Mask ROM</b></td><td><b>非易失</b></td><td>EEPROM 按字节慢写；Mask ROM 出厂只读</td><td>配置参数（EEPROM）/ 固化 Bootloader（ROM）</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>ARM Cortex-M 4 GiB 固定映射</b>：<code>0x0000_0000–0x1FFF_FFFF</code>（Code/Flash，512 MiB）；<code>0x2000_0000–0x3FFF_FFFF</code>（SRAM，512 MiB）；<code>0x4000_0000–0x5FFF_FFFF</code>（外设 MMIO，512 MiB）；<code>0xE000_0000–0xFFFF_FFFF</code>（PPB：NVIC、SysTick、调试模块）。</li>
+  <li><b>地址别名 / 镜像（Address Aliasing）</b>：如果外设实际只需 \(k\) 根低位地址线，而地址译码器<b>忽略了某些高位</b>（未完全译码），则把被忽略位任意置 0/1 得到的多个地址会指向<b>同一个物理硬件寄存器</b>！</li>
+</ul>
+
+<h4>2. MMIO vs PMIO 及驱动代码四大必考陷阱</h4>
+<ul>
+  <li><b>Memory-Mapped I/O (MMIO)</b> 把外设寄存器映射到普通内存地址空间，直接用常规 <code>LDR/STR</code> 和 C 指针访问（需将该段标为 <b>Non-Cacheable / Device Memory</b>）；<b>Port-Mapped I/O (PMIO，如 x86 <code>IN/OUT</code>)</b> 拥有独立 I/O 地址空间与专用指令，不占用主存地址空间。</li>
+</ul>
+
+<div class="api">
+  <div class="sig"><b>volatile</b> uint32_t *STAT = (<b>volatile</b> uint32_t *)0x40010000; &nbsp;&nbsp; *STAT = BIT0; <span class="c">// W1C!</span></div>
+  <div class="bd">
+    <div class="use">嵌入式 C 驱动面试与 WQE 必查三件套：<code>volatile</code>、<b>W1C 清除方式</b>、与<b>原子 SET/CLR</b>。</div>
+    <div class="pl"><code>volatile</code> — 告诉编译器该地址可能被硬件/ISR 异步修改，<b>禁止将读操作提到循环外缓存到寄存器，也禁止合并或删掉重复写</b>。若漏写 <code>volatile</code>，<code>while ((*STAT &amp; 1) == 0);</code> 会被优化成只读一次的<b>死循环</b>！注意：<code>volatile</code> <b>不是互斥锁，不保证 <code>x++</code> 原子性！</b></div>
+    <div class="pl"><code>W1C (Write-1-to-Clear)</code> — 硬件中断状态寄存器：写 <code>1</code> 清除该位、写 <code>0</code> 保持原样。<b>绝不能写 <code>*STAT |= BIT0</code> 或 <code>*STAT &amp;= ~BIT0</code>！</b>因为读-改-写会把其他碰巧置 <code>1</code> 的待处理中断标志位写回 <code>1</code> 从而<b>意外清零丢中断</b>！正确写法永远是直接赋值 <b><code>*STAT = BIT0;</code></b>。</div>
+    <div class="pl"><code>Atomic SET/CLR</code> — 普通 GPIO 寄存器做 <code>*GPIO_OUT |= PIN3</code> 是 3 步 Read-Modify-Write，若中途被 ISR 改写其他引脚会丢更新；应使用硬件原子 <code>*GPIO_SET = PIN3</code> 别名寄存器或临界区关中断。</div>
+  </div>
+</div>
+
+<h4>3. Polling vs Interrupts vs DMA 与非一致 DMA 缓存维护铁律</h4>
+<div class="trap"><span class="nt">Non-Coherent DMA 必背两条黄金规则（写反必扣分！）</span>DMA 控制器直接绕过 CPU 的写回式数据缓存（Write-Back D-Cache）访问主存 RAM，若无硬件一致性（Non-Coherent DMA），软件必须手工维护缓存：
+<br>• <b>DMA 发送 TX（RAM → 外设）之前</b>：执行 <b>Cache Clean / Flush</b>，把 CPU 刚写入缓存的脏行刷回 RAM，否则 DMA 会发走 RAM 里的旧垃圾数据！
+<br>• <b>DMA 接收 RX（外设 → RAM）之后、CPU 读之前</b>：执行 <b>Cache Invalidate</b>，作废 CPU 缓存里的过期旧行，强迫 CPU 从 RAM 重读 DMA 刚写进来的新数据！</div>
+
+<figure>
+<svg viewBox="0 0 760 258" width="760" height="258" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="p6-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#1d4ed8"/></marker>
+    <marker id="p6-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#0f7a4a"/></marker>
+    <marker id="p6-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b45309"/></marker>
+    <marker id="p6-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#b42318"/></marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="258" fill="#ffffff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">ARM Cortex-M 4 GiB Memory Map (Left) &amp; Non-Coherent DMA Cache Maintenance Path (Right)</text>
+
+  <!-- Left: ARM Cortex-M Memory Map -->
+  <text x="155" y="42" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">ARM Cortex-M Address Space</text>
+  <rect x="92" y="50" width="148" height="34" fill="#fef3f2" stroke="#b42318"/><text x="166" y="71" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">PPB (NVIC / SysTick)</text>
+  <text x="86" y="61" text-anchor="end" font-size="9.8" font-family="monospace" fill="#475569">0xFFFF_FFFF</text>
+  <text x="86" y="82" text-anchor="end" font-size="9.8" font-family="monospace" fill="#475569">0xE000_0000</text>
+
+  <rect x="92" y="84" width="148" height="30" fill="#f1f5f9" stroke="#94a3b8"/><text x="166" y="103" text-anchor="middle" font-size="10.5" fill="#475569">External RAM / Dev</text>
+
+  <rect x="92" y="114" width="148" height="40" fill="#fff6e0" stroke="#b45309"/><text x="166" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">Peripherals (MMIO)</text>
+  <text x="86" y="152" text-anchor="end" font-size="9.8" font-family="monospace" fill="#475569">0x4000_0000</text>
+
+  <rect x="92" y="154" width="148" height="40" fill="#edf8f2" stroke="#0f7a4a"/><text x="166" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">On-Chip SRAM</text>
+  <text x="86" y="192" text-anchor="end" font-size="9.8" font-family="monospace" fill="#475569">0x2000_0000</text>
+
+  <rect x="92" y="194" width="148" height="40" fill="#eef3fe" stroke="#1d4ed8"/><text x="166" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Code / Flash (XIP)</text>
+  <text x="86" y="232" text-anchor="end" font-size="9.8" font-family="monospace" fill="#475569">0x0000_0000</text>
+
+  <!-- Vertical separator -->
+  <line x1="262" y1="36" x2="262" y2="244" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Right: Non-Coherent DMA -->
+  <text x="510" y="42" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1c2430">Non-Coherent DMA Bypasses CPU Write-Back D-Cache</text>
+
+  <rect x="284" y="58" width="108" height="52" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="338" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">CPU Core</text>
+  <text x="338" y="98" text-anchor="middle" font-size="10.2" fill="#475569">volatile MMIO</text>
+
+  <line x1="392" y1="84" x2="434" y2="84" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#p6-b)"/>
+
+  <rect x="438" y="58" width="132" height="52" rx="6" fill="#fff6e0" stroke="#b45309" stroke-width="1.6"/>
+  <text x="504" y="80" text-anchor="middle" font-size="11.8" font-weight="700" fill="#8a5a00">Write-Back D-Cache</text>
+  <text x="504" y="98" text-anchor="middle" font-size="10.2" fill="#b42318">Dirty TX / Stale RX!</text>
+
+  <rect x="614" y="58" width="126" height="52" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="677" y="81" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0f7a4a">Main RAM / SRAM</text>
+  <text x="677" y="98" text-anchor="middle" font-size="10.2" fill="#475569">tx_buf / rx_buf</text>
+
+  <!-- System bus -->
+  <rect x="284" y="138" width="456" height="16" rx="4" fill="#1c2430"/>
+  <text x="512" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">SYSTEM INTERCONNECT BUS (AHB / AXI)</text>
+
+  <line x1="504" y1="110" x2="504" y2="135" stroke="#b45309" stroke-width="1.6" marker-end="url(#p6-o)"/>
+  <line x1="677" y1="138" x2="677" y2="113" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#p6-g)"/>
+
+  <!-- DMA Controller -->
+  <rect x="284" y="178" width="164" height="58" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="366" y="199" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1d4ed8">DMA + SPI Peripheral</text>
+  <text x="366" y="216" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b42318">No cache snooping!</text>
+  <text x="366" y="230" text-anchor="middle" font-size="9.8" fill="#475569">Reads/writes RAM directly</text>
+  <line x1="366" y1="178" x2="366" y2="157" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#p6-b)"/>
+
+  <!-- Cache rules box -->
+  <rect x="468" y="178" width="272" height="58" rx="6" fill="#fef3f2" stroke="#b42318" stroke-width="1.4"/>
+  <text x="604" y="196" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b42318">Mandatory Software Cache Rules:</text>
+  <text x="478" y="213" font-size="10.6" fill="#1c2430">1. Before TX DMA: Clean/Flush tx_buf to RAM</text>
+  <text x="478" y="229" font-size="10.6" fill="#1c2430">2. After RX DMA: Invalidate rx_buf before read</text>
+</svg>
+<figcaption>图 6-1：ARM Cortex-M 4 GiB 地址空间划分（左）与写回缓存下非一致 DMA 的数据通路及维护规则（右）。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 片上存储映射容量解码、地址镜像与 TCM 选型 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 某 ARM Cortex-M MCU 将片上 SRAM 映射到 <code>0x2000_0000–0x2003_FFFF</code>，将定时器外设映射到 <code>0x4001_0000–0x4001_1FFF</code>。计算两个区域的精确容量（KiB）及所需内部地址位数。
+<br>(ii) 若该定时器硬件仅实际使用 \(1\text{ KiB}\)（\(A_9\dots A_0\)），其地址译码器忽略了 \(A_{12}, A_{11}, A_{10}\)，请写出寄存器 <code>0x4001_0008</code> 的<b>两个不同镜像别名地址</b>，并简述为何硬实时 ISR 代码常放入片上 <b>TCM / Scratchpad</b> 而非带缓存的外部 DRAM。</div>
+<div class="idea"><span class="il">思路</span>区间大小记住加 1：<code>End - Start + 1</code>；把被忽略的高位 \(A_{10}\)（<code>+0x0400</code>）、\(A_{11}\)（<code>+0x0800</code>）、\(A_{12}\)（<code>+0x1000</code>）任意翻转即得镜像地址！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(i) Memory-map region sizes and internal address bits:</b>
+    <ul>
+      <li><b>SRAM:</b> \(\text{Size} = \text{0x2003\_FFFF} - \text{0x2000\_0000} + 1 = \text{0x40000} = 262{,}144\text{ B} = \mathbf{256\text{ KiB}}\); internal address lines \(= \log_2(262{,}144) = \mathbf{18\text{ bits}}\;(A_{17}\dots A_0)\).</li>
+      <li><b>Timer peripheral:</b> \(\text{Size} = \text{0x4001\_1FFF} - \text{0x4001\_0000} + 1 = \text{0x2000} = 8{,}192\text{ B} = \mathbf{8\text{ KiB}}\); internal address lines \(= \log_2(8{,}192) = \mathbf{13\text{ bits}}\;(A_{12}\dots A_0)\).</li>
+    </ul>
+  </li>
+  <li><b>(ii) Address aliasing &amp; TCM rationale:</b>
+    Because bits \(A_{12}\) (<code>0x1000</code>), \(A_{11}\) (<code>0x0800</code>), and \(A_{10}\) (<code>0x0400</code>) are ignored, any of the 7 mirrored addresses such as <b><code>0x4001_0408</code></b> and <b><code>0x4001_0808</code></b> (or <code>0x4001_1008</code>) access the exact same physical register as <code>0x4001_0008</code>.
+    Hard real-time ISRs are placed in <b>TCM / Scratchpad</b> because TCM guarantees fixed, deterministic <b>1-cycle access latency</b> with zero cache-miss jitter, whereas cached external DRAM suffers unpredictable worst-case miss penalties.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) MMIO 与非一致 DMA 驱动排错（<code>volatile</code> / W1C / Cache Clean &amp; Invalidate）[5 分]</h4>
+<div class="q"><span class="ql">题目</span>下面的 C 驱动运行在一颗配备<b>写回式 D-Cache</b> 和<b>非一致 DMA SPI 控制器</b>的微控制器上，其中状态寄存器 <code>SPI_STAT</code> 的 <code>bit 0 (TX_DONE)</code> 与 <code>bit 1 (RX_OVF)</code> 均为 <b>W1C（Write-1-to-Clear）</b>位：
+<pre><code>#define SPI_STAT_ADDR 0x40010000   // bit 0 = TX_DONE (W1C), bit 1 = RX_OVF (W1C)
+uint32_t *SPI_STAT = (uint32_t *)SPI_STAT_ADDR;
+
+void spi_send_and_recv(uint8_t *tx_buf, uint8_t *rx_buf, int len) {
+    tx_buf[0] = 0xA5;                        // CPU writes packet header
+    start_dma_tx(tx_buf, len);               // DMA reads tx_buf from RAM
+    while ((*SPI_STAT &amp; 0x1) == 0) { }       // wait for TX_DONE
+    *SPI_STAT |= 0x1;                        // attempt to clear TX_DONE
+    start_dma_rx(rx_buf, len);               // DMA writes rx_buf into RAM
+    wait_rx_done();
+    use_byte(rx_buf[0]);                     // CPU reads received byte
+}</code></pre>
+找出并修复代码中的<b>全部 4 个硬件接口缺陷</b>；并说明为什么单独加 <code>volatile</code> 仍不能使共享变量 <code>count++</code> 具备线程安全性。</div>
+<div class="idea"><span class="il">思路</span>按四步扫描驱动代码：① 指针缺 <code>volatile</code>；② W1C 误用 <code>|=</code> 清掉 <code>RX_OVF</code>；③ TX DMA 前缺 <code>Cache Clean/Flush</code>；④ RX DMA 后缺 <code>Cache Invalidate</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Four hardware-interface bugs and exact fixes:</b></p>
+<ol>
+  <li><b>Missing <code>volatile</code> on MMIO pointer:</b> Without <code>volatile</code>, an optimizing compiler assumes <code>*SPI_STAT</code> does not change inside the loop, hoists the read once into a register, and turns <code>while ((*SPI_STAT &amp; 0x1) == 0)</code> into an <b>infinite loop</b>. <b>Fix:</b> <code>volatile uint32_t *SPI_STAT = (volatile uint32_t *)SPI_STAT_ADDR;</code>.</li>
+  <li><b>W1C Read-Modify-Write bug (<code>*SPI_STAT |= 0x1</code>):</b> Reading <code>*SPI_STAT</code> reads back any other pending flag that happens to be <code>1</code> (such as bit 1 <code>RX_OVF</code>), and writing it back with <code>|=</code> writes <code>1</code> to bit 1 too, <b>accidentally clearing <code>RX_OVF</code></b>! <b>Fix:</b> Write <code>1</code> strictly to the target bit: <code>*SPI_STAT = 0x1;</code> (zeros leave other W1C bits untouched).</li>
+  <li><b>Missing D-Cache Clean/Flush before TX DMA:</b> Because the D-cache is write-back, <code>tx_buf[0] = 0xA5</code> may remain dirty inside the CPU cache while RAM still holds stale bytes; the non-coherent DMA will transmit stale data. <b>Fix:</b> Call <code>dcache_clean(tx_buf, len);</code> <em>before</em> <code>start_dma_tx(...)</code>.</li>
+  <li><b>Missing D-Cache Invalidate before reading RX DMA buffer:</b> DMA writes fresh bytes directly into RAM, bypassing the D-cache. When the CPU reads <code>rx_buf[0]</code>, it may hit a stale cached line. <b>Fix:</b> Call <code>dcache_invalidate(rx_buf, len);</code> after <code>wait_rx_done()</code> and <em>before</em> <code>use_byte(rx_buf[0])</code>.</li>
+</ol>
+<p><b>Why <code>volatile</code> is NOT thread-safe for <code>count++</code>:</b> <code>volatile</code> only prevents compiler caching/reordering; it does <em>not</em> make the 3-instruction Read–Modify–Write sequence (<code>LOAD → ADD → STORE</code>) atomic. An ISR or higher-priority task can still preempt between <code>LOAD</code> and <code>STORE</code> and cause a lost update (use a mutex, atomic instruction, or critical section).</p>
+</div>
+</div>
+
+<h4>(c) 轮询 vs 中断 vs DMA 的 CPU 占用率量化对比 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>一颗 <b>\(120\text{ MHz}\)</b> 的嵌入式处理器以 <b>\(2{,}400{,}000\text{ B/s}\)</b> 的速率连续接收雷达采样数据，每个采样字为 \(4\text{ B}\)（即 \(600{,}000\text{ words/s}\)）。计算以下三种 I/O 方式占用的 CPU 时间百分比，并选出最佳方案：
+<br>(i) <b>轮询（Polling）</b>：每秒轮询 \(1{,}200{,}000\) 次，每次耗时 \(30\) 周期；
+<br>(ii) <b>中断驱动（Interrupts）</b>：每收到一个 \(4\text{ B}\) 字触发 1 次 ISR，每次 ISR 耗时 \(150\) 周期；
+<br>(iii) <b>DMA</b>：每传输 \(4{,}000\text{ B}\) 块（\(600\text{ blocks/s}\)）仅需 CPU 做一次配置加一次完成中断，共耗时 \(800\) 周期/块。</div>
+<div class="idea"><span class="il">思路</span>全部统一换算成「每秒消耗 CPU 周期数 ÷ \(120\times 10^6\)」：按字中断直接吃掉 75% CPU（中断风暴），而 DMA 按块搬运骤降至 0.40%！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>Total available CPU cycles per second \(= f_{\text{clk}} = 120 \times 10^6\text{ cycles/s}\):</p>
+<ul>
+  <li><b>(i) Polling:</b> \(U_{\text{poll}} = \dfrac{1{,}200{,}000 \times 30}{120 \times 10^6} = \dfrac{36 \times 10^6}{120 \times 10^6} = \mathbf{30.00\%}\).</li>
+  <li><b>(ii) Per-word Interrupts:</b> \(U_{\text{irq}} = \dfrac{600{,}000 \times 150}{120 \times 10^6} = \dfrac{90 \times 10^6}{120 \times 10^6} = \mathbf{75.00\%}\) (severe interrupt storm leaving little CPU headroom).</li>
+  <li><b>(iii) Block DMA (\(2{,}400{,}000 / 4{,}000 = 600\text{ blocks/s}\)):</b> \(U_{\text{dma}} = \dfrac{600 \times 800}{120 \times 10^6} = \dfrac{480{,}000}{120 \times 10^6} = \mathbf{0.40\%}\).</li>
+  <li><b>Recommendation:</b> <b>DMA</b> is overwhelmingly best — it cuts CPU overhead by <b>\(187.5\times\)</b> compared to per-word interrupts (\(75\times\) vs polling), freeing \(99.6\%\) of the CPU for signal processing while requiring only software cache maintenance if non-coherent.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 实时调度全家桶：WCET、RM / RTA / DM、EDF、LLF、SRTF 与带 I/O 开销的 RR <span class="pm">14 分 · 25 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04 · RTOS Scheduling (Valvano Ch. 2 &amp; 6; Siewert &amp; Pratt)</span>
+  <span class="tag">Hard / Firm / Soft &amp; Feasible WCET</span>
+  <span class="tag">RM (ln 2) / Exact RTA / DM</span>
+  <span class="tag">EDF &amp; LLF</span>
+  <span class="tag">SRTF &amp; RR with I/O + CS</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>周期任务 \(\tau_i = (C_i, T_i, D_i)\)：\(C_i\) = 最坏执行时间 <b>WCET</b>，\(T_i\) = 周期，\(D_i\) = 相对截止期（缺省为隐式截止期 \(D_i = T_i\)），绝对截止期 \(d_i = t_{\text{rel}} + D_i\)；利用率 \(U = \sum C_i/T_i\)；\(R_i\) = 最坏响应时间；\(L_i(t) = d_i - t - c_{i,\text{rem}}(t)\) = \(t\) 时刻松弛度（Laxity / Slack）；\(q\) = RR 时间片；\(t_{\text{cs}}\) = 上下文切换开销。</div>
+</div>
+
+<h4>1. 实时系统分类、可行路径 WCET 与前后台架构</h4>
+<ul>
+  <li><b>Hard vs Firm vs Soft Real-Time 严格定义</b>：分类标准<b>完全取决于错过截止期的后果</b>，<b>绝不是“处理器更快”或“抖动更小”</b>！
+    <b>Hard（硬实时）</b>：错过一次截止期即灾难性/安全失效（安全气囊、ABS、飞控、起搏器）；
+    <b>Firm（固实时）</b>：偶发超时可容忍，但迟到结果<b>价值立刻归零</b>并直接丢弃（产线质检丢帧）；
+    <b>Soft（软实时）</b>：迟到结果价值<b>平滑下降</b>、服务质量渐进退化（流媒体解码、UI 响应）。</li>
+  <li><b>可行路径 WCET 原则</b>：计算含多个 <code>if/else</code> 的函数 WCET 时，<b>必须按共享变量划分互斥取值区间，只累加能同时走到的可行控制流路径</b>，绝不能把互斥分支的局部最大值瞎加在一起！同时切记：<b>WCET (\(C_i\)) ≠ 墙钟响应时间 (\(R_i\))</b>（\(R_i\) 还包含高优先级抢占、中断干扰和锁阻塞），且<b>平均访存时间 AMAT 不能用来证明硬实时截止期一定满足</b>。</li>
+  <li><b>嵌入式软件模式</b>：<b>Foreground/Background（超级循环 + ISR）</b>开销极小，但有限后台作业的精确完成时间取决于离散中断到达相位，不能只用平均公式 \(C_{\text{bg}}/(1-U_{\text{fg}})\) 蒙混；<b>Cyclic Executive</b> 静态查表确定性极高但难扩展；<b>Preemptive RTOS</b> 模块化隔离各任务独立截止期。</li>
+</ul>
+
+<h4>2. 周期实时调度核心公式（RM / RTA / DM / EDF / LLF）</h4>
+<div class="f">
+  <div class="fm">\[\textbf{RM Liu–Layland 充分界：}\quad U = \sum_{i=1}^{n}\frac{C_i}{T_i} \le n\bigl(2^{1/n}-1\bigr) \xrightarrow{n\to\infty} \mathbf{\ln 2 \approx 0.6931}\]</div>
+  <div class="fm">\[\textbf{精确响应时间分析 RTA：}\quad R_i^{(0)} = C_i,\qquad R_i^{(k+1)} = C_i + \sum_{j \in hp(i)} \left\lceil\frac{R_i^{(k)}}{T_j}\right\rceil C_j\]</div>
+  <div class="fm">\[\textbf{EDF（\(D_i=T_i\) 充要）：}\; U \le 1 \qquad\Big|\qquad \textbf{LLF 松弛度：}\; L_i(t) = d_i - t - c_{i,\text{rem}}(t)\]</div>
+  <div class="lg">
+    <div><b>RM 规则</b>：静态优先级，<b>周期 \(T_i\) 越小优先级越高</b>（与 \(C_i\) 无关！）。\(n=1,2,3\) 的界为 \(1.000,\; 0.8284,\; 0.7798\)。<b>谐波周期特例</b>（如 \(5,10,20\) 互为整数倍）可直接达到 <b>\(U \le 1.0\)</b>！</div>
+    <div><b>RTA 终止条件</b>：迭代至收敛 \(R_i^{(k+1)} = R_i^{(k)} \le D_i\)（<b>可调度</b>）或一旦超过 \(D_i\)（<b>不可调度</b>）。若 \(D_i &lt; T_i\)，RM 不再静态最优，必须改用按<b>相对截止期 \(D_i\) 越小优先级越高</b>的 <b>Deadline Monotonic (DM)</b>！</div>
+  </div>
+</div>
+
+<div class="trap"><span class="nt">KU 往年课件与真题三大纠错</span>① RM 利用率极限是 <b>\(\ln 2 \approx 0.6931\)</b>（不是旧讲义里的错误数字 <code>0.682</code>！）；② <b>\(U &gt; U_{\text{RM}}(n)\) 绝不等于不可调度</b>！Liu-Layland 只是充分条件，超界但 \(\le 1\) 时必须运行 <b>精确 RTA</b> 判定；③ EDF 虽可调度至 \(U=1\)，但过载（\(U&gt;1\)）时会出现<b>多米诺骨牌式全员违约</b>，而 RM 至少能保住最高优先级任务！</div>
+
+<figure>
+<svg viewBox="0 0 760 248" width="760" height="248" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="248" fill="#ffffff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">RM vs EDF Gantt Chart on τ_A = (C=2, T=5) and τ_B = (C=4, T=7)  [U = 2/5 + 4/7 = 97.1% ≤ 1]</text>
+
+  <!-- Grid: x = 76 + t*46 for t=0..14 (76..720) -->
+  <!-- Panel A: RM (y=46..114) -->
+  <text x="20" y="42" font-size="11.8" font-weight="700" fill="#b42318">A. Rate Monotonic (Fixed Priority: τ_A &gt; τ_B) — τ_B MISSES deadline at t = 7!</text>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="76" y1="50" x2="76" y2="114"/><line x1="122" y1="50" x2="122" y2="114"/><line x1="168" y1="50" x2="168" y2="114"/>
+    <line x1="214" y1="50" x2="214" y2="114"/><line x1="260" y1="50" x2="260" y2="114"/><line x1="306" y1="50" x2="306" y2="114"/>
+    <line x1="352" y1="50" x2="352" y2="114"/><line x1="398" y1="50" x2="398" y2="114"/><line x1="444" y1="50" x2="444" y2="114"/>
+    <line x1="490" y1="50" x2="490" y2="114"/><line x1="536" y1="50" x2="536" y2="114"/><line x1="582" y1="50" x2="582" y2="114"/>
+    <line x1="628" y1="50" x2="628" y2="114"/><line x1="674" y1="50" x2="674" y2="114"/><line x1="720" y1="50" x2="720" y2="114"/>
+  </g>
+  <text x="66" y="73" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">τ_A (T=5)</text>
+  <text x="66" y="102" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f7a4a">τ_B (T=7)</text>
+
+  <!-- RM bars: A[0,2], B[2,5], A[5,7], B[7,10] (late!), A[10,12], B[12,14] -->
+  <rect x="76" y="57" width="92" height="22" rx="3" fill="#1d4ed8"/><text x="122" y="72" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">A1 (2)</text>
+  <rect x="168" y="86" width="138" height="22" rx="3" fill="#0f7a4a"/><text x="237" y="101" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">B1 (3/4, 1 left)</text>
+  <rect x="306" y="57" width="92" height="22" rx="3" fill="#1d4ed8"/><text x="352" y="72" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">A2 preempts</text>
+  <!-- Deadline miss marker at t=7 (x=398) -->
+  <line x1="398" y1="48" x2="398" y2="118" stroke="#b42318" stroke-width="2.4"/>
+  <rect x="398" y="86" width="46" height="22" rx="3" fill="#b42318"/><text x="421" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">MISS!</text>
+  <rect x="444" y="86" width="92" height="22" rx="3" fill="#0f7a4a" opacity="0.75"/><text x="490" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">B2 (2/4)</text>
+  <rect x="536" y="57" width="92" height="22" rx="3" fill="#1d4ed8"/><text x="582" y="72" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">A3 (2)</text>
+  <rect x="628" y="86" width="92" height="22" rx="3" fill="#0f7a4a" opacity="0.75"/><text x="674" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">B2 (4/4)</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="128" x2="740" y2="128" stroke="#cbd5e1"/>
+
+  <!-- Panel B: EDF (y=146..214) -->
+  <text x="20" y="146" font-size="11.8" font-weight="700" fill="#0f7a4a">B. Earliest Deadline First (Dynamic Priority) — At t = 5, d_B=7 &lt; d_A=10 so B1 finishes on time! (0 misses)</text>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="76" y1="154" x2="76" y2="218"/><line x1="122" y1="154" x2="122" y2="218"/><line x1="168" y1="154" x2="168" y2="218"/>
+    <line x1="214" y1="154" x2="214" y2="218"/><line x1="260" y1="154" x2="260" y2="218"/><line x1="306" y1="154" x2="306" y2="218"/>
+    <line x1="352" y1="154" x2="352" y2="218"/><line x1="398" y1="154" x2="398" y2="218"/><line x1="444" y1="154" x2="444" y2="218"/>
+    <line x1="490" y1="154" x2="490" y2="218"/><line x1="536" y1="154" x2="536" y2="218"/><line x1="582" y1="154" x2="582" y2="218"/>
+    <line x1="628" y1="154" x2="628" y2="218"/><line x1="674" y1="154" x2="674" y2="218"/><line x1="720" y1="154" x2="720" y2="218"/>
+  </g>
+  <text x="66" y="177" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">τ_A (T=5)</text>
+  <text x="66" y="206" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f7a4a">τ_B (T=7)</text>
+
+  <!-- EDF bars: A[0,2], B[2,6], A[6,8], B[8,12], A[12,14] -->
+  <rect x="76" y="161" width="92" height="22" rx="3" fill="#1d4ed8"/><text x="122" y="176" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">A1 (d=5)</text>
+  <rect x="168" y="190" width="184" height="22" rx="3" fill="#0f7a4a"/><text x="260" y="205" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">B1 (d=7 &lt; d_A2=10) ✓</text>
+  <rect x="352" y="161" width="92" height="22" rx="3" fill="#1d4ed8"/><text x="398" y="176" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">A2 (d=10) ✓</text>
+  <rect x="444" y="190" width="184" height="22" rx="3" fill="#0f7a4a"/><text x="536" y="205" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">B2 (d=14 &lt; d_A3=15) ✓</text>
+  <rect x="628" y="161" width="92" height="22" rx="3" fill="#1d4ed8"/><text x="674" y="176" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">A3 (d=15) ✓</text>
+
+  <!-- Shared time axis -->
+  <g font-size="10.5" fill="#475569" text-anchor="middle">
+    <text x="76" y="236">0</text><text x="122" y="236">1</text><text x="168" y="236">2</text>
+    <text x="214" y="236">3</text><text x="260" y="236">4</text><text x="306" y="236" font-weight="700" fill="#1d4ed8">5(A)</text>
+    <text x="352" y="236">6</text><text x="398" y="236" font-weight="700" fill="#b42318">7(B)</text><text x="444" y="236">8</text>
+    <text x="490" y="236">9</text><text x="536" y="236" font-weight="700" fill="#1d4ed8">10(A)</text><text x="582" y="236">11</text>
+    <text x="628" y="236">12</text><text x="674" y="236">13</text><text x="720" y="236" font-weight="700" fill="#0f7a4a">14 ms</text>
+  </g>
+</svg>
+<figcaption>图 7-1：RM 与 EDF 在同一高利用率任务集（97.1%）上的调度对比：RM 因固定优先级令 A2 在 t=5 抢占 B1 导致 B1 在 t=7 违约；EDF 比较绝对截止期（7 &lt; 10）令 B1 顺利完结。</figcaption>
+</figure>
+
+<h4>3. 经典 CPU 调度：Preemptive SRTF 与带 I/O 及切换开销的 Round-Robin</h4>
+<ul>
+  <li><b>SRTF（Shortest Remaining Time First）</b>：SJF 的<b>抢占版</b>。每当新任务到达，若其 CPU 突发时间<b>严格小于</b>当前运行任务的<b>剩余时间</b>，立刻抢占！</li>
+  <li><b>带 I/O 阻塞与切换开销 \(t_{\text{cs}}\) 的 Round-Robin</b>：任务在时间片 \(q\) 用完前若发起 I/O，立即主动让出 CPU 进入 Blocked，I/O 完成后回到 Ready 队尾；每发生一次任务切换，必须插入 \(t_{\text{cs}}\) 毫秒纯开销！</li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 实时系统分类辨析与可行路径 WCET 计算 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 反驳说法：「硬实时系统就是指处理器更快、抖动比软实时系统更小。」并准确定义 <b>Hard / Firm / Soft</b> 实时系统，各举 1 例。
+<br>(ii) 计算下列 C 函数的<b>真实可行路径 WCET</b>（设 <code>sensor_mode</code> 在函数内不变、条件判断耗时 0 周期、循环严格执行 4 次），并指出直接把各局部最慢分支相加错在哪里：
+<pre><code>void step_ctrl(int sensor_mode) {
+    read_adc();                         // 20 cycles
+    if (sensor_mode == 2) { high_g(); } // 90 cycles
+    else                  { norm_g(); } // 35 cycles
+    if (sensor_mode == 0) { calib(); }  // 70 cycles
+    for (int i = 0; i &lt; 4; i++) {
+        if (sensor_mode == 2) { fast_f(); } // 10 cycles/iter
+        else                  { full_f(); } // 25 cycles/iter
+    }
+}</code></pre></div>
+<div class="idea"><span class="il">思路</span>把 <code>sensor_mode</code> 分成 3 个互斥取值（<code>== 2</code>、<code>== 0</code>、其它），分别算总周期后取最大；千万不能把 <code>high_g(90)</code>、<code>calib(70)</code> 和 <code>full_f(100)</code> 拼成不可能同时发生的 280！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Real-time classification (defined strictly by deadline-miss consequence, NOT speed or jitter):</b></p>
+<ul>
+  <li><b>Refutation:</b> A slow industrial furnace controller (\(D = 2\text{ s}\)) can be hard real-time while a fast 60 fps video decoder (\(D = 16\text{ ms}\)) is soft real-time. Real-time class depends solely on the <b>consequence of missing a deadline</b>.</li>
+  <li><b>Hard real-time:</b> Any deadline miss causes catastrophic/safety failure (e.g., automotive airbag, ABS, flight control).</li>
+  <li><b>Firm real-time:</b> Occasional misses are tolerated, but a late result has <b>zero utility</b> and is discarded (e.g., conveyor vision inspection frame).</li>
+  <li><b>Soft real-time:</b> Late results remain useful with gradually degrading QoS (e.g., live audio/video streaming).</li>
+</ul>
+<p><b>(ii) Feasible-path WCET analysis:</b></p>
+<ul>
+  <li>Case <code>sensor_mode == 2</code>: \(20 + 90 + 0 + 4 \times 10 = \mathbf{150\text{ cycles}}\).</li>
+  <li>Case <code>sensor_mode == 0</code>: \(20 + 35 + 70 + 4 \times 25 = \mathbf{225\text{ cycles}}\).</li>
+  <li>Case <code>sensor_mode</code> other: \(20 + 35 + 0 + 4 \times 25 = \mathbf{155\text{ cycles}}\).</li>
+  <li><b>True feasible WCET \(= \max(150, 225, 155) = \mathbf{225\text{ cycles}}\)</b> (along <code>sensor_mode == 0</code>). The naive sum \(20 + 90 + 70 + 100 = 280\) cycles is <b>infeasible</b> because <code>sensor_mode</code> cannot equal <code>2</code> and <code>0</code> simultaneously.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) RM（Liu–Layland 界与谐波）、精确 RTA、DM（\(D_i &lt; T_i\)）、EDF 与 LLF [5 分]</h4>
+<div class="q"><span class="ql">题目</span>3 个周期任务于 \(t = 0\) 同时释放：\(\tau_1 = (C_1=2,\; T_1=5,\; D_1=5)\)，\(\tau_2 = (2,\; 9,\; 9)\)，\(\tau_3 = (3,\; 15,\; 15)\)。
+<br>(i) 计算总利用率 \(U\)，与 3 任务 RM Liu–Layland 充分界及极限界（写清 \(\ln 2\) 精确值）对比，说明超界是否意味着 RM 不可调度；说明何种周期关系可使 RM 放宽到 \(U \le 1\)。
+<br>(ii) 对 \(\tau_1, \tau_2, \tau_3\) 运行 <b>精确响应时间分析（RTA）</b>，判定 RM 可调度性。
+<br>(iii) 若将 \(\tau_3\) 的相对截止期收紧为 <b>\(D_3 = 6\)</b>（\(T_3 = 15\) 不变），用 RTA 验证 RM 失败而 <b>Deadline Monotonic (DM)</b> 成功！
+<br>(iv) 回到原任务集（\(D_i = T_i\)），判断 <b>EDF</b> 可调度性，并计算 <b>LLF</b> 在 \(t = 0, 2, 4, 5\) 时刻各就绪任务的松弛度及调度决策。</div>
+<div class="idea"><span class="il">思路</span>先算 \(U = 2/5+2/9+3/15 = 82.22\% &gt; 77.98\%\)，再用 RTA 逐一迭代得 \(R_1=2, R_2=4, R_3=9 \le 15\)（RM 居然能过！）；收紧 \(D_3=6\) 后，DM 按 \(D\) 把 \(\tau_3\) 提到 \(\tau_2\) 前面，再算 RTA 发现全部达标！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Utilization and Liu–Layland bound:</b></p>
+<ul>
+  <li>\(U = \dfrac{2}{5} + \dfrac{2}{9} + \dfrac{3}{15} = 0.4000 + 0.2222 + 0.2000 = \dfrac{37}{45} \approx \mathbf{82.22\%}\).</li>
+  <li>RM sufficient bound for \(n = 3\): \(U_{\text{RM}}(3) = 3(2^{1/3} - 1) \approx \mathbf{77.98\%}\); asymptotic limit as \(n \to \infty\) is \(\mathbf{\ln 2 \approx 69.31\%}\) (NOT \(68.2\%\)).</li>
+  <li>Because \(U = 82.22\% &gt; 77.98\%\), the Liu–Layland test is <b>inconclusive</b> (it is sufficient only, NOT necessary) — we must run exact RTA. If all periods are <b>harmonic</b> (each period evenly divides larger periods, e.g., \(5, 10, 20\)), RM is schedulable up to \(U \le \mathbf{1.0}\).</li>
+</ul>
+<p><b>(ii) Exact RTA under RM (priority \(\tau_1 &gt; \tau_2 &gt; \tau_3\)):</b></p>
+<ul>
+  <li>\(R_1 = C_1 = \mathbf{2 \le 5}\) ✓.</li>
+  <li>\(R_2^{(0)} = 2 \to R_2^{(1)} = 2 + \lceil 2/5 \rceil 2 = 4 \to R_2^{(2)} = 2 + \lceil 4/5 \rceil 2 = \mathbf{4 \le 9}\) ✓.</li>
+  <li>\(R_3^{(0)} = 3 \to R_3^{(1)} = 3 + \lceil 3/5 \rceil 2 + \lceil 3/9 \rceil 2 = 7 \to R_3^{(2)} = 3 + \lceil 7/5 \rceil 2 + \lceil 7/9 \rceil 2 = 9 \to R_3^{(3)} = 3 + \lceil 9/5 \rceil 2 + \lceil 9/9 \rceil 2 = \mathbf{9 \le 15}\) ✓.</li>
+  <li><b>Conclusion:</b> Every task converges with \(R_i \le D_i\), so the set is <b>RM-schedulable</b>!</li>
+</ul>
+<p><b>(iii) Tightened deadline \(D_3 = 6\) (RM vs DM):</b></p>
+<ul>
+  <li><b>Under RM (\(\tau_1 &gt; \tau_2 &gt; \tau_3\)):</b> \(R_3 = 9 &gt; D_3 = 6\) (already \(R_3^{(1)} = 7 &gt; 6\)) → <b>FAILS</b>.</li>
+  <li><b>Under DM (sort by \(D_i\): \(\tau_1\,(D=5) &gt; \tau_3\,(D=6) &gt; \tau_2\,(D=9)\)):</b>
+    <ul>
+      <li>\(R_1 = \mathbf{2 \le 5}\) ✓.</li>
+      <li>\(R_3^{(0)} = 3 \to R_3^{(1)} = 3 + \lceil 3/5 \rceil 2 = 5 \to R_3^{(2)} = 3 + \lceil 5/5 \rceil 2 = \mathbf{5 \le 6}\) ✓.</li>
+      <li>\(R_2^{(0)} = 2 \to R_2^{(1)} = 2 + \lceil 2/5 \rceil 2 + \lceil 2/15 \rceil 3 = 7 \to R_2^{(2)} = 2 + \lceil 7/5 \rceil 2 + \lceil 7/15 \rceil 3 = 9 \to R_2^{(3)} = 2 + \lceil 9/5 \rceil 2 + \lceil 9/15 \rceil 3 = \mathbf{9 \le 9}\) ✓.</li>
+    </ul>
+    All three tasks meet deadlines — <b>DM succeeds</b> where RM fails!</li>
+</ul>
+<p><b>(iv) EDF and LLF on the original set (\(D_i = T_i\)):</b></p>
+<ul>
+  <li><b>EDF:</b> Since \(D_i = T_i\) and \(U = 0.8222 \le 1.0\), the set is guaranteed <b>EDF-schedulable</b>.</li>
+  <li><b>LLF (\(L_i(t) = d_i - t - c_{i,\text{rem}}\)):</b>
+    <ul>
+      <li>\(t = 0\): \(L_1 = 5-0-2=\mathbf{3},\; L_2 = 9-0-2=7,\; L_3 = 15-0-3=12 \implies\) run <b>\(\tau_1\)</b> on \([0,2)\).</li>
+      <li>\(t = 2\): \(\tau_1\) done; \(L_2 = 9-2-2=\mathbf{5},\; L_3 = 15-2-3=10 \implies\) run <b>\(\tau_2\)</b> on \([2,4)\).</li>
+      <li>\(t = 4\): \(\tau_2\) done; \(L_3 = 15-4-3=\mathbf{8} \implies\) run <b>\(\tau_3\)</b> on \([4,5)\).</li>
+      <li>\(t = 5\): new \(\tau_1\) arrives (\(d_1=10, c=2 \implies L_1 = 10-5-2 = \mathbf{3}\)) vs \(\tau_3\) (\(L_3 = 15-5-2 = 8\)) \(\implies\) <b>\(\tau_1\) preempts \(\tau_3\)</b>!</li>
+    </ul>
+  </li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 抢占式 SRTF 与带 I/O 阻塞及切换开销的 Round-Robin [6 分]</h4>
+<div class="q"><span class="ql">题目</span><b>(i) Preemptive SRTF [3 分]：</b>追踪以下 4 个任务在抢占式 SRTF 下的完整执行区间，计算每个任务的完成时间、周转时间（TAT）、等待时间（WT）及其平均值：
+<code>P1 (arr=0, burst=7)</code>，<code>P2 (arr=2, burst=4)</code>，<code>P3 (arr=4, burst=1)</code>，<code>P4 (arr=5, burst=4)</code>。
+<br><b>(ii) RR with I/O &amp; Context-Switch Cost [3 分]：</b>任务 <code>A</code>、<code>B</code> 于 \(t=0\) 同时就绪（队列顺序 <code>[A, B]</code>），采用 Round-Robin，时间片 <b>\(q = 3\text{ ms}\)</b>，每次任务切换耗时 <b>\(t_{\text{cs}} = 1\text{ ms}\)</b>（首个任务启动不计切换开销）。已知 <code>A</code> 的行为为 <code>CPU 2 ms → I/O 3 ms → CPU 2 ms</code>，<code>B</code> 为 <code>CPU 5 ms</code>（无 I/O）。写出完整时间线、总完成时间、上下文切换开销占比以及 <code>A</code>、<code>B</code> 的周转时间。</div>
+<div class="idea"><span class="il">思路</span>SRTF 在每次新任务到达时刻比较剩余时间（\(t=2\) 时 P2(4) &lt; P1 剩 5 抢占；\(t=4\) 时 P3(1) &lt; P2 剩 2 再抢占！）；RR 注意 <code>A</code> 在 \(t=2\) 阻塞做 I/O，于 \(t=5\) 醒来进入 Ready 队尾，正好赶在 <code>B</code> 于 \(t=6\) 时间片到期之前，零平局歧义！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Preemptive SRTF Gantt timeline &amp; metrics:</b></p>
+<ul>
+  <li><b>Timeline:</b> <code>[0,2) P1</code> (rem 5) → <code>[2,4) P2</code> (preempts \(4 &lt; 5\); rem 2) → <code>[4,5) P3</code> (preempts \(1 &lt; 2\); finishes) → <code>[5,7) P2</code> (rem \(2 &lt; 4\) of P4; finishes) → <code>[7,11) P4</code> (rem \(4 &lt; 5\) of P1; finishes) → <code>[11,16) P1</code> (finishes).</li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>Task</th><th>Arrival</th><th>Burst</th><th>Finish</th><th>Turnaround (\(\text{Finish}-\text{Arr}\))</th><th>Waiting (\(\text{TAT}-\text{Burst}\))</th></tr></thead>
+  <tbody>
+    <tr><td><b>P1</b></td><td class="num">0</td><td class="num">7</td><td class="num">16</td><td class="num">16</td><td class="num">9</td></tr>
+    <tr><td><b>P2</b></td><td class="num">2</td><td class="num">4</td><td class="num">7</td><td class="num">5</td><td class="num">1</td></tr>
+    <tr><td><b>P3</b></td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">1</td><td class="num">0</td></tr>
+    <tr><td><b>P4</b></td><td class="num">5</td><td class="num">4</td><td class="num">11</td><td class="num">6</td><td class="num">2</td></tr>
+    <tr><td><b>Average</b></td><td>—</td><td>—</td><td>—</td><td class="num"><b>7.00</b></td><td class="num"><b>3.00</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Round-Robin with I/O blocking and \(t_{\text{cs}} = 1\text{ ms}\) (\(q = 3\text{ ms}\)):</b></p>
+<ul>
+  <li><code>[0, 2)</code>: <b>A</b> runs \(2\text{ ms}\), then blocks for I/O over \([2, 5)\).</li>
+  <li><code>[2, 3)</code>: <b>CS #1</b> (A → B, \(1\text{ ms}\)).</li>
+  <li><code>[3, 6)</code>: <b>B</b> runs full quantum \(3\text{ ms}\) (\(2\text{ ms}\) left). Meanwhile at \(t = 5\), <b>A</b> completes I/O and enters <code>Ready = [A]</code>; at \(t = 6\), B's quantum expires and B appends behind A: <code>Ready = [A, B]</code>.</li>
+  <li><code>[6, 7)</code>: <b>CS #2</b> (B → A, \(1\text{ ms}\)).</li>
+  <li><code>[7, 9)</code>: <b>A</b> runs its final \(2\text{ ms}\) and <b>finishes at \(t = 9\text{ ms}\)</b> (\(\text{TAT}_{\text{A}} = \mathbf{9\text{ ms}}\)).</li>
+  <li><code>[9, 10)</code>: <b>CS #3</b> (A → B, \(1\text{ ms}\)).</li>
+  <li><code>[10, 12)</code>: <b>B</b> runs its remaining \(2\text{ ms}\) and <b>finishes at \(t = 12\text{ ms}\)</b> (\(\text{TAT}_{\text{B}} = \mathbf{12\text{ ms}}\)).</li>
+  <li><b>Summary:</b> Total elapsed time \(= \mathbf{12\text{ ms}}\); useful CPU work \(= 4 + 5 = 9\text{ ms}\); total context-switch overhead \(= 3 \times 1 = \mathbf{3\text{ ms}\;(25.0\%)}\).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> RTOS 同步机制、优先级反转与继承（PIP / PCP）、死锁与 FreeRTOS 代码分析 <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04 · RTOS Sync &amp; FreeRTOS (Valvano Ch. 6; Siewert &amp; Pratt)</span>
+  <span class="tag">Mutex vs Semaphores</span>
+  <span class="tag">Priority Inversion / PIP / PCP</span>
+  <span class="tag">Coffman Deadlock &amp; Queue Trap</span>
+  <span class="tag">FreeRTOS States / DelayUntil / ISR</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span><code>P(S)</code> / <code>wait</code> / <code>Take</code> = 信号量减 1（若为 0 则阻塞）；<code>V(S)</code> / <code>signal</code> / <code>Give</code> = 信号量加 1 并唤醒等待任务；\(P_H &gt; P_M &gt; P_L\) = 高、中、低三任务固定优先级；<b>PIP</b> = 优先级继承协议；<b>PCP</b> = 优先级天花板协议；<b>TCB</b> = 任务控制块。</div>
+</div>
+
+<h4>1. Mutex vs Binary / Counting Semaphore 与两大抢占误区</h4>
+<ul>
+  <li><b>单核 MCU 同样会发生竞态条件（Race Condition）</b>：一条 <code>counter++</code> 编译成 <code>LOAD → ADD → STORE</code> 三条指令，单核上的高优先级任务抢占或硬件 ISR 打断足以导致更新丢失！</li>
+  <li><b>铁律：持有 Mutex 绝不等于禁止抢占！</b>不需要该锁的高优先级任务随时可以抢占持锁任务；只有关中断或挂起调度器才禁止抢占。</li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>机制</th><th>核心用途</th><th>所有权 (Ownership)</th><th>优先级继承 (PIP)</th><th>能否在 ISR 中 Give?</th></tr></thead>
+  <tbody>
+    <tr><td><b>Mutex（互斥锁）</b></td><td>保护共享临界区（互斥访问）</td><td><b>有</b>（谁加锁谁解锁）</td><td><b>支持</b></td><td><b>严禁！</b>（ISR 无任务身份）</td></tr>
+    <tr><td><b>Binary Semaphore</b></td><td>事件通知（ISR → 任务 / 任务同步）</td><td><b>无</b>（任意任务/ISR 可 Give）</td><td>不支持</td><td><b>支持</b>（<code>xSemaphoreGiveFromISR</code>）</td></tr>
+    <tr><td><b>Counting Semaphore</b></td><td>管理 \(N\) 个同类资源或累积事件计数</td><td><b>无</b></td><td>不支持</td><td><b>支持</b>（<code>xSemaphoreGiveFromISR</code>）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>2. 无界优先级反转（Unbounded Priority Inversion）、PIP 与 PCP</h4>
+<ul>
+  <li><b>无界优先级反转</b>：低优先级任务 \(L\) 持有共享锁 <code>M_bus</code> → 高优先级 \(H\) 到达并申请 <code>M_bus</code> 被阻塞 → 无关的中优先级任务 \(M\)（不用该锁！）到达并<b>抢占 \(L\)</b> → \(H\) 被迫等所有中优先级任务全部跑完，阻塞时间<b>无上界</b>！</li>
+  <li><b>PIP（Priority Inheritance Protocol，优先级继承）</b>：\(H\) 因等 \(L\) 的锁而阻塞的瞬间，内核临时把 \(L\) 的有效优先级提升至 \(P_H\)，使 \(M\) <b>无法抢占 \(L\)</b>；\(L\) 解锁瞬间立刻恢复原优先级 \(P_L\) 并唤醒 \(H\)。<b>局限</b>：多把嵌套锁下仍可能发生<b>链式阻塞（Chained Blocking）</b>和<b>交叉加锁死锁</b>！</li>
+  <li><b>PCP（Priority Ceiling Protocol，优先级天花板）</b>：每把互斥锁预设静态天花板优先级 = 所有可能使用该锁的任务中的最高优先级。任务一拿锁立刻升至天花板（Immediate PCP），保证高优先级任务<b>最多只被 1 个低优先级临界区阻塞</b>，并且<b>彻底消除 PCP 锁之间的死锁</b>！</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 760 284" width="760" height="284" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <rect x="0" y="0" width="760" height="284" fill="#ffffff"/>
+  <text x="380" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Unbounded Priority Inversion (Top) vs Priority Inheritance Protocol PIP (Bottom)</text>
+
+  <!-- Grid: x = 76 + t*46 for t=0..14 (76..720) -->
+  <!-- Top panel: Without PIP -->
+  <text x="20" y="41" font-size="11.8" font-weight="700" fill="#b42318">A. Without PIP — M preempts L for 5 ms! (H finishes at t = 13 ms, response = 11 ms)</text>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="76" y1="49" x2="76" y2="128"/><line x1="122" y1="49" x2="122" y2="128"/><line x1="168" y1="49" x2="168" y2="128"/>
+    <line x1="214" y1="49" x2="214" y2="128"/><line x1="260" y1="49" x2="260" y2="128"/><line x1="306" y1="49" x2="306" y2="128"/>
+    <line x1="352" y1="49" x2="352" y2="128"/><line x1="398" y1="49" x2="398" y2="128"/><line x1="444" y1="49" x2="444" y2="128"/>
+    <line x1="490" y1="49" x2="490" y2="128"/><line x1="536" y1="49" x2="536" y2="128"/><line x1="582" y1="49" x2="582" y2="128"/>
+    <line x1="628" y1="49" x2="628" y2="128"/><line x1="674" y1="49" x2="674" y2="128"/><line x1="720" y1="49" x2="720" y2="128"/>
+  </g>
+  <text x="66" y="67" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">H (High)</text>
+  <text x="66" y="93" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">M (Med)</text>
+  <text x="66" y="119" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f7a4a">L (Low)</text>
+
+  <!-- No PIP bars: L[0,1], L(M)[1,3], M[3,8], L(M)[8,10], H[10,13], L[13,14] -->
+  <rect x="76" y="105" width="46" height="19" rx="3" fill="#d1fae5" stroke="#0f7a4a"/><text x="99" y="118" text-anchor="middle" font-size="10.2" fill="#1c2430">L</text>
+  <rect x="122" y="105" width="92" height="19" rx="3" fill="#0f7a4a"/><text x="168" y="118" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">L(M_bus) 2ms</text>
+  <rect x="168" y="53" width="368" height="19" rx="3" fill="#fef3f2" stroke="#b42318" stroke-dasharray="4,2"/>
+  <text x="352" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b42318">H BLOCKED 8 ms (incl. 5 ms inversion by M!)</text>
+  <rect x="214" y="79" width="230" height="19" rx="3" fill="#e3a008"/><text x="329" y="92" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">M preempts L (3..8 ms)</text>
+  <rect x="444" y="105" width="92" height="19" rx="3" fill="#0f7a4a"/><text x="490" y="118" text-anchor="middle" font-size="10.2" font-weight="700" fill="#fff">L(M_bus) 2ms</text>
+  <rect x="536" y="53" width="138" height="19" rx="3" fill="#1d4ed8"/><text x="605" y="66" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">H runs (10..13)</text>
+  <rect x="674" y="105" width="46" height="19" rx="3" fill="#d1fae5" stroke="#0f7a4a"/><text x="697" y="118" text-anchor="middle" font-size="10.2" fill="#1c2430">L</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="143" x2="740" y2="143" stroke="#cbd5e1"/>
+
+  <!-- Bottom panel: With PIP -->
+  <text x="20" y="163" font-size="11.8" font-weight="700" fill="#0f7a4a">B. With Priority Inheritance (PIP) — L inherits P_H at t = 2! (H finishes at t = 8 ms, saves 5 ms)</text>
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="76" y1="171" x2="76" y2="250"/><line x1="122" y1="171" x2="122" y2="250"/><line x1="168" y1="171" x2="168" y2="250"/>
+    <line x1="214" y1="171" x2="214" y2="250"/><line x1="260" y1="171" x2="260" y2="250"/><line x1="306" y1="171" x2="306" y2="250"/>
+    <line x1="352" y1="171" x2="352" y2="250"/><line x1="398" y1="171" x2="398" y2="250"/><line x1="444" y1="171" x2="444" y2="250"/>
+    <line x1="490" y1="171" x2="490" y2="250"/><line x1="536" y1="171" x2="536" y2="250"/><line x1="582" y1="171" x2="582" y2="250"/>
+    <line x1="628" y1="171" x2="628" y2="250"/><line x1="674" y1="171" x2="674" y2="250"/><line x1="720" y1="171" x2="720" y2="250"/>
+  </g>
+  <text x="66" y="189" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d4ed8">H (High)</text>
+  <text x="66" y="215" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">M (Med)</text>
+  <text x="66" y="241" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f7a4a">L (Low)</text>
+
+  <!-- PIP bars: L[0,1], L(M)[1,2], L(M@P_H)[2,5], H[5,8], M[8,13], L[13,14] -->
+  <rect x="76" y="227" width="46" height="19" rx="3" fill="#d1fae5" stroke="#0f7a4a"/><text x="99" y="240" text-anchor="middle" font-size="10.2" fill="#1c2430">L</text>
+  <rect x="122" y="227" width="46" height="19" rx="3" fill="#0f7a4a"/><text x="145" y="240" text-anchor="middle" font-size="9.8" font-weight="700" fill="#fff">L(M)</text>
+  <rect x="168" y="227" width="138" height="19" rx="3" fill="#1d4ed8" stroke="#1c2430" stroke-width="1.2"/><text x="237" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">L(M_bus) @ P_H!</text>
+  <rect x="168" y="175" width="138" height="19" rx="3" fill="#eef3fe" stroke="#1d4ed8" stroke-dasharray="4,2"/><text x="237" y="188" text-anchor="middle" font-size="10" fill="#1d4ed8">Bounded wait (3ms)</text>
+  <rect x="306" y="175" width="138" height="19" rx="3" fill="#1d4ed8"/><text x="375" y="188" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">H runs (5..8 ms)</text>
+  <rect x="214" y="201" width="230" height="19" rx="3" fill="#fff6e0" stroke="#e3a008" stroke-dasharray="4,2"/><text x="329" y="214" text-anchor="middle" font-size="10" fill="#8a5a00">M waits (P_M &lt; P_H)</text>
+  <rect x="444" y="201" width="230" height="19" rx="3" fill="#e3a008"/><text x="559" y="214" text-anchor="middle" font-size="10.8" font-weight="700" fill="#fff">M runs (8..13 ms)</text>
+  <rect x="674" y="227" width="46" height="19" rx="3" fill="#d1fae5" stroke="#0f7a4a"/><text x="697" y="240" text-anchor="middle" font-size="10.2" fill="#1c2430">L</text>
+
+  <!-- Time ticks -->
+  <g font-size="10.5" fill="#475569" text-anchor="middle">
+    <text x="76" y="270">0</text><text x="122" y="270">1</text><text x="168" y="270" font-weight="700" fill="#1d4ed8">2(H)</text>
+    <text x="214" y="270" font-weight="700" fill="#b45309">3(M)</text><text x="260" y="270">4</text><text x="306" y="270">5</text>
+    <text x="352" y="270">6</text><text x="398" y="270">7</text><text x="444" y="270">8</text>
+    <text x="490" y="270">9</text><text x="536" y="270">10</text><text x="582" y="270">11</text>
+    <text x="628" y="270">12</text><text x="674" y="270">13</text><text x="720" y="270">14 ms</text>
+  </g>
+</svg>
+<figcaption>图 8-1：无保护的优先级反转（上，H 被 M 拖延 5 ms 至 t=13 完成）vs 优先级继承 PIP（下，L 继承 P_H 阻止 M 抢占，H 提前至 t=8 完成）。</figcaption>
+</figure>
+
+<h4>3. 死锁四条件、单锁有界队列陷阱与 FreeRTOS 核心 API</h4>
+<ul>
+  <li><b>Coffman 死锁 4 个必要条件</b>：① <b>Mutual Exclusion（互斥）</b>；② <b>Hold and Wait（占有并等待）</b>；③ <b>No Preemption（不可剥夺）</b>；④ <b>Circular Wait（循环等待）</b>。破坏任一条件即可预防死锁（工程中最常用<b>全局加锁顺序</b>破坏循环等待）。</li>
+  <li><b>单锁死锁陷阱</b>：生产者-消费者模型里如果先 <code>P(mutex)</code> 再 <code>P(empty)</code>，缓冲区满时生产者会<b>抱着 <code>mutex</code> 睡死</b>，导致消费者永远拿不到 <code>mutex</code> 来腾空位！正确顺序永远是<b>先 <code>P(empty/full)</code>，再 <code>P(mutex)</code></b>！</li>
+  <li><b>FreeRTOS 4 状态与两大非法转换</b>：<code>Running / Ready / Blocked / Suspended</code>。两大必考非法转换：<b><code>Ready → Blocked</code>（非法！没在 CPU 上跑怎么调阻塞 API？）</b>与 <b><code>Blocked → Running</code>（非法！唤醒必须先回 Ready 队列由调度器裁决！）</b>。此外：内核本身不是常驻任务，TCB 不存机器指令代码。</li>
+</ul>
+
+<div class="api">
+  <div class="sig"><b>vTaskDelayUntil</b>(&amp;xLastWakeTime, xPeriod); &nbsp;&nbsp;|&nbsp;&nbsp; <b>xSemaphoreGiveFromISR</b>(sem, &amp;xHigherPrioWoken); <b>portYIELD_FROM_ISR</b>(xHigherPrioWoken);</div>
+  <div class="bd">
+    <div class="use">FreeRTOS 读代码题必背三铁律：零漂移周期延时、不锁存的 Resume、与非阻塞 ISR 安全范式。</div>
+    <div class="pl"><code>vTaskDelay(T)</code> vs <code>vTaskDelayUntil(&amp;last, T)</code> — <code>vTaskDelay</code> 是<b>相对延时</b>，实际周期变成 \(T_{\text{work}} + T\) 引发<b>累积周期漂移（Periodic Drift）</b>；<code>vTaskDelayUntil</code> 按<b>绝对时刻</b>唤醒，只要 \(T_{\text{work}} \le T\) 即零漂移！而裸机 <code>delay()</code> 是忙等死循环，直接饿死低优先级任务。</div>
+    <div class="pl"><code>vTaskResume()</code> — <b>不锁存事件（Not Latched）</b>！若在目标任务尚未挂起前就调用它，唤醒信号会静默丢失；可靠事件通知必须用二值信号量或任务通知。</div>
+    <div class="pl"><code>...FromISR()</code> — ISR 中<b>严禁调用任何可能阻塞的 API</b>（如 <code>xSemaphoreTake</code>、<code>vTaskDelay</code>、<code>malloc</code>），必须使用 <code>xSemaphoreGiveFromISR</code> + <code>portYIELD_FROM_ISR</code> 把重活延后交给高优先级处理任务（Deferred Interrupt Processing）。</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 优先级反转完整追踪、PIP 与 PCP 对比 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>单核 RTOS 上有固定优先级任务 \(P_H &gt; P_M &gt; P_L\)，其中 \(H\) 和 \(L\) 共享互斥锁 <code>M_bus</code>：
+<br>• \(L\) 于 \(t=0\) 到达：\(1\text{ ms}\) 非临界区 → \(t=1\) 锁 <code>M_bus</code> 执行 \(4\text{ ms}\) 临界区 → \(1\text{ ms}\) 善后；
+<br>• \(H\) 于 \(t=2\) 到达：立即申请 <code>M_bus</code> 执行 \(2\text{ ms}\) 临界区 → \(1\text{ ms}\) 善后；
+<br>• \(M\) 于 \(t=3\) 到达：执行 \(5\text{ ms}\) 普通计算（<b>不用</b> <code>M_bus</code>）。
+<br>(i) 分别追踪<b>无 PIP</b>与<b>启用 PIP</b>下的执行时间线，计算 \(H\) 的完成时间、响应时间及被消除的优先级反转延迟；
+<br>(ii) 指出 PIP 仍存在的一条局限，并说明 <b>Priority Ceiling Protocol (PCP)</b> 如何解决它。</div>
+<div class="idea"><span class="il">思路</span>对照图 8-1：无 PIP 时 \(M\) 在 \([3,8)\) 抢占持锁的 \(L\)，白白拖延 \(H\) 整整 \(5\text{ ms}\)；开 PIP 后 \(L\) 在 \(t=2\) 继承 \(P_H\) 一直跑完临界区，\(H\) 立刻在 \([5,8)\) 跑完！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Timeline trace and \(H\)'s response time:</b></p>
+<ul>
+  <li><b>Without PIP (Unbounded Priority Inversion):</b>
+    <code>[0,1) L</code> (non-CS) → <code>[1,2) L</code> (CS 1/4) → at \(t=2\), \(H\) arrives, requests <code>M_bus</code>, and blocks → <code>[2,3) L</code> (CS 2/4) → at \(t=3\), \(M\) arrives and <b>preempts \(L\)</b> because \(P_M &gt; P_L\) → <code>[3,8) M</code> (\(5\text{ ms}\) inversion!) → <code>[8,10) L</code> (CS 4/4, unlocks <code>M_bus</code> at \(t=10\)) → <code>[10,13) H</code> (2 ms CS + 1 ms post) → <code>[13,14) L</code>.
+    <br>→ \(H\) finishes at <b>\(t = 13\text{ ms}\)</b>; \(H\) response time \(= 13 - 2 = \mathbf{11\text{ ms}}\) (includes <b>\(5\text{ ms}\)</b> of priority inversion by \(M\)).</li>
+  <li><b>With Priority Inheritance Protocol (PIP):</b>
+    <code>[0,1) L</code> → <code>[1,2) L</code> (CS 1/4) → at \(t=2\), \(H\) blocks on <code>M_bus</code> so <b>\(L\) inherits \(P_H\)</b> → <code>[2,5) L @ P_H</code> (prevents \(M\) from preempting at \(t=3\), finishes CS 4/4 and unlocks <code>M_bus</code> at \(t=5\), reverting to \(P_L\)) → <code>[5,8) H</code> → <code>[8,13) M</code> → <code>[13,14) L</code>.
+    <br>→ \(H\) finishes at <b>\(t = 8\text{ ms}\)</b>; \(H\) response time \(= 8 - 2 = \mathbf{6\text{ ms}}\) (eliminates the full <b>\(5\text{ ms}\)</b> inversion delay, independent of \(M\)'s burst!).</li>
+</ul>
+<p><b>(ii) PIP limitation and PCP solution:</b></p>
+<p>PIP does <em>not</em> prevent <b>chained blocking</b> (if \(H\) needs \(k\) distinct locks held by \(k\) lower-priority tasks) or <b>deadlock</b> across nested mutexes. <b>Priority Ceiling Protocol (PCP)</b> assigns each mutex a static ceiling equal to the highest priority of any task that ever locks it, immediately elevating a lock holder to that ceiling (Immediate PCP) — guaranteeing at most <b>one</b> lower-priority critical section blocks \(H\) and preventing circular-wait deadlocks among PCP mutexes.</p>
+</div>
+</div>
+
+<h4>(b) Coffman 死锁四条件、单锁有界队列陷阱与信号量 <code>P/V</code> 分析 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 写出死锁的 <b>4 个 Coffman 必要条件</b>；并分析下面仅用<b>一把 <code>mutex</code></b> 的有界队列生产者代码（<code>mutex=1, empty=N, full=0</code>）为何会死锁，给出修复后的正确顺序：
+<pre><code>void producer(item_t x) {
+    P(mutex);          // &lt;-- BUG!
+    P(empty);
+    enqueue(x);
+    V(mutex);
+    V(full);
+}</code></pre>
+(ii) 两任务共享信号量 <code>A = 1</code>（互斥）和 <code>B = 0</code>（同步）：
+<pre><code>Task 1: S1; P(A); S2; V(A); S3; V(B);
+Task 2: T1; P(B); P(A); T2; V(A); T3;</code></pre>
+逐项回答并一句话说明理由：(1) <code>S2</code> 与 <code>T2</code> 能否并发执行？(2) <code>T2</code> 能否在 <code>S3</code> 完成前开始？(3) 该程序能否死锁？</div>
+<div class="idea"><span class="il">思路</span>队列满时 <code>empty == 0</code>，生产者先锁 <code>mutex</code> 再等 <code>empty</code> 就占锁睡死；看 <code>P/V</code> 题记住：初值 1 保互斥、初值 0 保先后，且两任务都不存在“持一等另一”的循环！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Four Coffman conditions &amp; single-mutex bounded-queue deadlock:</b></p>
+<ul>
+  <li><b>Coffman conditions:</b> (1) <b>Mutual Exclusion</b>, (2) <b>Hold and Wait</b>, (3) <b>No Preemption</b>, (4) <b>Circular Wait</b>.</li>
+  <li><b>Why one mutex deadlocks:</b> When the buffer is full (<code>empty == 0</code>), the producer acquires <code>mutex</code> via <code>P(mutex)</code> and then blocks indefinitely inside <code>P(empty)</code> <b>while still holding <code>mutex</code></b>. The consumer cannot acquire <code>mutex</code> to dequeue an item and call <code>V(empty)</code> — a classic hold-and-wait circular deadlock!</li>
+  <li><b>Fix:</b> Always wait on the counting semaphore <em>before</em> locking the mutex: <code>P(empty); P(mutex); enqueue(x); V(mutex); V(full);</code>.</li>
+</ul>
+<p><b>(ii) Semaphore <code>P/V</code> analysis (<code>A = 1, B = 0</code>):</b></p>
+<ol>
+  <li><b>Can <code>S2</code> and <code>T2</code> run concurrently? No.</b> Both are protected by <code>P(A) ... V(A)</code> with initial <code>A = 1</code> (mutual exclusion).</li>
+  <li><b>Can <code>T2</code> start before <code>S3</code> finishes? No.</b> <code>T2</code> is gated by <code>P(B)</code> with initial <code>B = 0</code>, which unblocks only after Task 1 finishes <code>S3</code> and executes <code>V(B)</code>.</li>
+  <li><b>Can it deadlock? No.</b> Task 1 releases <code>A</code> before calling <code>V(B)</code>, and Task 2 finishes <code>P(B)</code> before requesting <code>A</code>, so neither task ever holds one semaphore while waiting for the other (no hold-and-wait or circular wait).</li>
+</ol>
+</div>
+</div>
+
+<h4>(c) FreeRTOS 周期漂移、任务状态合法性与 ISR 安全代码排错 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) 某 FreeRTOS 周期采样任务每次需执行 <b>\(3\text{ ms}\)</b> CPU 计算，设计目标为严格 <b>\(50\text{ Hz}\)</b>（周期 \(20\text{ ms}\)）。若工程师误用 <code>vTaskDelay(pdMS_TO_TICKS(20))</code>，求其实际周期、实际采样频率及 <b>100 次迭代后的累积时间漂移</b>，并写出正确的 2 行 <code>vTaskDelayUntil</code> 修复代码。
+<br>(ii) 判定下列 4 条 FreeRTOS 任务状态转换是 <b>Valid</b> 还是 <b>Illegal</b>：<code>(1) Ready → Blocked</code>，<code>(2) Blocked → Ready</code>，<code>(3) Blocked → Running</code>，<code>(4) Running → Blocked</code>。
+<br>(iii) 找出并修复下面 FreeRTOS UART 中断服务程序中的 <b>2 处致命错误</b>：
+<pre><code>void UART_IRQHandler(void) {
+    xSemaphoreTake(xUartMutex, portMAX_DELAY);  // Bug 1
+    read_uart_fifo();
+    xSemaphoreGive(xDataReadySem);              // Bug 2
+}</code></pre></div>
+<div class="idea"><span class="il">思路</span><code>vTaskDelay</code> 把 \(3\text{ ms}\) 计算叠加到 \(20\text{ ms}\) 里变成 \(23\text{ ms}\)（每轮漂 \(3\text{ ms}\)）；FreeRTOS 状态机记住「非运行不能自我阻塞，唤醒必先入 Ready」；ISR 严禁阻塞且必须用 <code>FromISR</code> + <code>portYIELD_FROM_ISR</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Periodic drift with <code>vTaskDelay</code> vs drift-free <code>vTaskDelayUntil</code>:</b></p>
+<ul>
+  <li>Because <code>vTaskDelay</code> delays <em>relatively</em> from the call instant, each iteration takes \(T_{\text{actual}} = 3 + 20 = \mathbf{23\text{ ms}}\).</li>
+  <li>Actual sampling frequency \(= 1{,}000 / 23 \approx \mathbf{43.48\text{ Hz}}\) (instead of \(50\text{ Hz}\)).</li>
+  <li>Cumulative drift after 100 iterations \(= 100 \times (23 - 20) = \mathbf{300\text{ ms}\;(0.30\text{ s})}\).</li>
+  <li><b>Drift-free fix (absolute wake time):</b>
+<pre><code>TickType_t xLastWake = xTaskGetTickCount();
+for (;;) { sample_sensor(); <b>vTaskDelayUntil(&amp;xLastWake, pdMS_TO_TICKS(20));</b> }</code></pre>
+  </li>
+</ul>
+<p><b>(ii) FreeRTOS task state transitions:</b></p>
+<ul>
+  <li><code>(1) Ready → Blocked</code>: <b>Illegal</b> (only a Running task on the CPU can invoke a blocking API).</li>
+  <li><code>(2) Blocked → Ready</code>: <b>Valid</b> (delay expires on tick or awaited event arrives).</li>
+  <li><code>(3) Blocked → Running</code>: <b>Illegal</b> (a woken task must enter Ready first; the scheduler decides whether it preempts to Running).</li>
+  <li><code>(4) Running → Blocked</code>: <b>Valid</b> (task calls <code>vTaskDelay</code>, <code>xSemaphoreTake</code>, etc.).</li>
+</ul>
+<p><b>(iii) Fixing the FreeRTOS ISR bugs:</b></p>
+<ol>
+  <li><b>Bug 1 (blocking &amp; mutex in ISR):</b> Never call blocking APIs (<code>portMAX_DELAY</code>) or take/give a <b>mutex</b> inside an ISR (ISRs cannot sleep and have no task ownership/PIP). Read the hardware FIFO directly (or use lock-free ring buffer / critical section) and defer heavy work to a handler task.</li>
+  <li><b>Bug 2 (non-ISR API):</b> Must use the ISR-safe variant <b><code>xSemaphoreGiveFromISR</code></b> and invoke <b><code>portYIELD_FROM_ISR</code></b> so a woken higher-priority handler task runs immediately on ISR exit:</li>
+</ol>
+<pre><code>void UART_IRQHandler(void) {
+    BaseType_t xHigherPrioWoken = pdFALSE;
+    read_uart_fifo_into_ringbuf();
+    <b>xSemaphoreGiveFromISR(xDataReadySem, &amp;xHigherPrioWoken);</b>
+    <b>portYIELD_FROM_ISR(xHigherPrioWoken);</b>
+}</code></pre>
+</div>
+</div>
+</section>
+
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

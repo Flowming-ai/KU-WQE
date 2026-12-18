@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design and Analysis of Algorithms · WQE 考纲全覆盖串讲与精讲</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:232px; flex:0 0 232px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.8px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:25px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.5px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 考纲全覆盖串讲地图 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19.5px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片 ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.note .nt{font-weight:700; color:var(--amber); margin-right:4px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:4px}
+
+/* ---------- 模板 / 算法 / 协议卡片 ---------- */
+.api{border:1px solid #d7deeb; border-radius:9px; margin:12px 0; background:#fbfcfe; overflow:hidden}
+.api .sig{
+  background:#eaf0fd; border-bottom:1px solid #d7deeb; padding:8px 13px;
+  font-family:var(--mono); font-size:13.1px; color:#17305e; line-height:1.6; overflow-wrap:anywhere;
+}
+.api .sig b{background:#ffe9a8; padding:0 2px; border-radius:2px}
+.api .bd{padding:8px 13px 10px}
+.api .use{font-size:14px; margin:0 0 6px}
+.api .pl{font-size:13.6px; line-height:1.72; margin:3px 0; padding-left:15px; text-indent:-15px}
+.api .pl > code:first-child{color:#8a3b00; background:#fdf0e3}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.ln{margin:4px 0 4px 2px; line-height:1.8}
+.ln .lb{font-weight:700; color:#15466b; margin-right:6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+table.kv td:first-child{width:28%; font-weight:600}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:13px 15px; overflow-x:auto; margin:11px 0; font-size:13.2px; line-height:1.6}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+pre .c{color:#8fa3bf}
+pre b{background:none; padding:0; color:#ffd479}
+.ans pre{margin:10px 0}
+.q code,.ans code,table code{font-size:.88em}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">ALG WQE 串讲目录</div>
+  <a href="#cov"><span class="n">0</span>考纲全覆盖地图</a>
+    <a href="#p1"><span class="n">1</span>渐近记号与递归式求解</a>
+  <a href="#p2"><span class="n">2</span>概率分析与随机快排</a>
+  <a href="#p3"><span class="n">3</span>排序下界与线性顺序统计</a>
+  <a href="#p4"><span class="n">4</span>散列表与开放寻址探测</a>
+  <a href="#p5"><span class="n">5</span>BST、红黑树与树扩张</a>
+  <a href="#p6"><span class="n">6</span>动态规划：矩阵链与 LCS</a>
+  <a href="#p7"><span class="n">7</span>贪心、霍夫曼与摊还分析</a>
+  <a href="#p8"><span class="n">8</span>BFS/DFS、SCC 与 MST</a>
+  <a href="#p9"><span class="n">9</span>最短路径与最大流最小割</a>
+  <a href="#p10"><span class="n">10</span>数论/RSA 与 NP 完全性</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="Algorithms_WQE_notes.html">← 返回分章复习笔记</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Design and Analysis of Algorithms · WQE 串讲精讲（10 题全覆盖）</h1>
+  <p>Khalifa University · COSC 795 PhD Written Qualifying Exam (COSC 312 / CLRS 4th ed.) · 10 题 / 100 分 / 180 分钟</p>
+  <div class="how">
+    每道题的结构都一样：<b>知识精讲</b>（把考纲里相关的概念、公式、易错点压缩成考前一眼看懂的干货）→ <b>题目</b>（按 KU WQE 真题风格串起多个考点）→ <b>解答</b>（思路一两句中文，<b>ANSWER</b> 用考场可直接复用的清晰英语）。
+    <b>黄色高亮的加粗字是必须背下来的核心结论</b>。左侧可一键切换「隐藏答案」刷题自测。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">100% 考纲覆盖</span> 考纲知识点 → 串讲大题映射表</h2>
+  <p class="sub">下面每一行对应 Khalifa University 官方 WQE 大纲中的一个主题，确保无遗漏。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>大纲主题</th><th>核心考点与题型</th><th>对应串讲题</th></tr></thead>
+    <tbody>
+            <tr>
+        <td><b>01 · Worst-Case Analysis: Recurrences &amp; Asymptotic Behavior</b><br><small>CLRS Ch. 1–3, 4.3–4.5</small></td>
+        <td>\(O,\Omega,\Theta,o,\omega\) 排序与极限判别；Insertion Sort 循环不变式与 Merge Sort；CLRS 4e 主定理（含 \(\lg^k n\) 与正则条件）、递归树、代入法减低阶项；Strassen \(O(n^{\lg 7})\)</td>
+        <td><a href="#p1">Problem 1</a> (10 分)</td>
+      </tr>
+      <tr>
+        <td><b>02 · Probabilistic Analysis: Average-Case Analysis</b><br><small>CLRS Ch. 5.1–5.3, Ch. 7</small></td>
+        <td>指示器随机变量与期望线性性；Hiring Problem \(H_n=O(\ln n)\) 与期望逆序对；Lomuto <code>PARTITION</code> 追踪；随机快排期望比较次数 \(O(n\lg n)\) 证明</td>
+        <td><a href="#p2">Problem 2</a> (9 分)</td>
+      </tr>
+      <tr>
+        <td><b>03 · Sorting and Order Statistics</b><br><small>CLRS Ch. 7–9</small></td>
+        <td>决策树 \(\Omega(n\lg n)\) 下界；Counting Sort 稳定性追踪、Radix Sort、Bucket Sort；<code>RANDOMIZED-SELECT</code> 期望 \(O(n)\) 与五元组最坏线性 <code>SELECT</code></td>
+        <td><a href="#p3">Problem 3</a> (9 分)</td>
+      </tr>
+      <tr>
+        <td><b>04 · Balanced Binary Search Trees</b><br><small>CLRS Ch. 12, 13, 17</small></td>
+        <td>BST 后继与删除；红黑树 5 性质与 \(h\le 2\lg(n+1)\) 证明；<code>RB-INSERT-FIXUP</code> Case 1/2/3 与旋转（配 SVG）；四步法扩张：OS-Tree 与 Interval Tree</td>
+        <td><a href="#p5">Problem 5</a> (10 分)</td>
+      </tr>
+      <tr>
+        <td><b>05 · Hash Tables</b><br><small>CLRS Ch. 11</small></td>
+        <td>链接法 \(\Theta(1+\alpha)\) 与独立均匀散列；除法/乘法/全域散列（\(\Pr\le 1/m\)）；开放寻址线性/二次/双重散列探测追踪、期望上界与 <code>DELETED</code> 墓碑陷阱</td>
+        <td><a href="#p4">Problem 4</a> (9 分)</td>
+      </tr>
+      <tr>
+        <td><b>06 · Algorithm Design: Divide-and-Conquer, DP &amp; Greedy</b><br><small>CLRS 4.1–4.2, Ch. 14–15</small></td>
+        <td>分治与 Strassen；DP 最优子结构/重叠子问题、钢条切割、矩阵链乘、LCS、Optimal BST 与 0-1 背包模板；活动选择交换论证、分数 vs 0-1 背包、霍夫曼编码（配 SVG）</td>
+        <td><a href="#p1">P1</a> · <a href="#p6">Problem 6</a> (11 分) · <a href="#p7">P7</a></td>
+      </tr>
+      <tr>
+        <td><b>07 · Amortized Analysis</b><br><small>CLRS Ch. 16</small></td>
+        <td>聚合分析、记账法、势能法三大方法贯通：二进制计数器、Multipop 栈、动态表倍增与 1/4 减半缩容防抖动及分段势能证明</td>
+        <td><a href="#p7">Problem 7</a> (10 分)</td>
+      </tr>
+      <tr>
+        <td><b>08 · Graph Algorithms</b><br><small>CLRS Ch. 20–24</small></td>
+        <td>BFS/DFS 时间戳、4 类边与拓扑排序、Kosaraju SCC；MST 割定理、Kruskal &amp; Prim（配 SVG）；Bellman-Ford/差分约束、DAG-SP、Dijkstra、Floyd-Warshall；Edmonds-Karp 最大流与最小割验证（配 SVG）、二分图匹配</td>
+        <td><a href="#p8">Problem 8</a> (11 分) · <a href="#p9">Problem 9</a> (11 分)</td>
+      </tr>
+      <tr>
+        <td><b>09 · Number-Theoretic Algorithms</b><br><small>CLRS Ch. 31.1–31.7</small></td>
+        <td>扩展欧几里得 \(ax+by=d\) 与模逆元、模线性方程全部解；中国剩余定理（CRT）；欧拉/费马定理、反复平方法与 RSA 小数值加解密</td>
+        <td><a href="#p10">Problem 10(a–b)</a> (5 分)</td>
+      </tr>
+      <tr>
+        <td><b>10 · Complexity Theory: P, NP, NP-Completeness &amp; Reductions</b><br><small>CLRS Ch. 34</small></td>
+        <td>P / NP / co-NP / NP-Hard / NP-Complete 定义与归约方向陷阱；CLRS 完整归约链（配 SVG）；完整两步法归约证明 <code>CLIQUE</code> \(\le_p\) <code>VERTEX-COVER</code> 与 <code>3-SAT</code> \(\le_p\) <code>CLIQUE</code> 思路</td>
+        <td><a href="#p10">Problem 10(c–d)</a> (5 分)</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> 渐近记号、循环不变式与递归式求解 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 01 · CLRS Ch. 1–3, 4.2–4.5</span>
+  <span class="tag">Asymptotic Notation</span>
+  <span class="tag">Loop Invariant</span>
+  <span class="tag">Master Theorem (4e)</span>
+  <span class="tag">Recursion Tree &amp; Substitution</span>
+  <span class="tag">Strassen</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(T(n)\) = 输入规模为 \(n\) 时的最坏运行时间；\(\lg n = \log_2 n\)（CLRS 全书默认以 2 为底），\(\ln n = \log_e n\)。</div>
+  <div>\(a\) = 子问题个数，\(b\) = 子问题规模缩小因子，\(f(n)\) = <b>驱动函数（driving function）</b>（划分与合并代价），\(n^{\log_b a}\) = <b>分水岭函数（watershed function）</b>（递归树叶节点数量）。</div>
+  <div>\(\epsilon \gt 0\) = 任意正常数（衡量“多项式差距”）；\(k \ge 0\) = 对数幂次，\(\lg^k n = (\lg n)^k\)。</div>
+</div>
+
+<h4>1. 五大渐近记号与增长率排序</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>记号</th><th>直觉类比</th><th>形式化定义（存在正常数 \(c, c_1, c_2, n_0\)）</th><th>极限判别 \(\lim_{n\to\infty} f(n)/g(n)\)</th></tr></thead>
+  <tbody>
+    <tr><td>\(f(n) = O(g(n))\)</td><td>\(\le\)</td><td>\(\exists\, c \gt 0, n_0 \gt 0:\; 0 \le f(n) \le c\,g(n)\;\forall n \ge n_0\)</td><td>有限常数（含 0）</td></tr>
+    <tr><td>\(f(n) = \Omega(g(n))\)</td><td>\(\ge\)</td><td>\(\exists\, c \gt 0, n_0 \gt 0:\; 0 \le c\,g(n) \le f(n)\;\forall n \ge n_0\)</td><td>正实数或 \(+\infty\)</td></tr>
+    <tr><td>\(f(n) = \Theta(g(n))\)</td><td>\(=\)</td><td>\(\exists\, c_1, c_2, n_0 \gt 0:\; c_1 g(n) \le f(n) \le c_2 g(n)\;\forall n \ge n_0\)</td><td>严格正的有限常数 \(0 \lt L \lt \infty\)</td></tr>
+    <tr><td>\(f(n) = o(g(n))\)</td><td>\(\lt\)</td><td><b>对任意</b> \(c \gt 0\)，\(\exists\, n_0:\; 0 \le f(n) \lt c\,g(n)\;\forall n \ge n_0\)</td><td>\(0\)</td></tr>
+    <tr><td>\(f(n) = \omega(g(n))\)</td><td>\(\gt\)</td><td><b>对任意</b> \(c \gt 0\)，\(\exists\, n_0:\; 0 \le c\,g(n) \lt f(n)\;\forall n \ge n_0\)</td><td>\(+\infty\)</td></tr>
+  </tbody>
+</table>
+</div>
+<ul>
+  <li><b>常见函数增长阶梯（必背）</b>：\(1 \prec \lg\lg n \prec \lg n \prec \lg^k n \prec 2^{\sqrt{2\lg n}} \prec n^{\epsilon} \prec n \prec n\lg n \equiv \lg(n!) \prec n^2 \prec n^k \prec (\lg n)^{\lg n} \prec 2^n \prec n! \prec n^n\)。</li>
+  <li><b>化简变形绝招</b>：见到指数含 \(\lg n\)，立刻用换底恒等式 <b>\(a^{\log_b c} = c^{\log_b a}\)</b>（例如 \(4^{\lg n} = n^{\lg 4} = n^2\)，\((\sqrt{2})^{\lg n} = n^{\lg\sqrt{2}} = n^{1/2}\)）；见到幂套幂先<b>两边取 \(\lg\) 再比较</b>！</li>
+  <li><b>Stirling 近似</b>：\(n! = \sqrt{2\pi n}\,(n/e)^n\bigl(1 + \Theta(1/n)\bigr) \implies\) <b>\(\lg(n!) = \Theta(n\lg n)\)</b>。</li>
+</ul>
+
+<h4>2. 循环不变式三步法与基础排序对比</h4>
+<div class="api">
+  <div class="sig">INSERTION-SORT(A, n) &nbsp;&amp;&nbsp; MERGE-SORT(A, p, r)</div>
+  <div class="bd">
+    <div class="use"><b>循环不变式（Loop Invariant）证明三步法</b>：用数学归纳法的思想证明算法正确性。</div>
+    <div class="pl"><code>1. Initialization</code> — <b>初始化</b>：在第一次循环迭代开始前，不变式成立。</div>
+    <div class="pl"><code>2. Maintenance</code> — <b>保持</b>：若某次迭代开始前不变式成立，则本次迭代结束后（下一次开始前）不变式依然成立。</div>
+    <div class="pl"><code>3. Termination</code> — <b>终止</b>：循环终止时，结合终止条件与不变式即可推出整个算法输出正确结果。</div>
+    <div class="pl"><code>复杂度对比</code> — Insertion Sort：最佳（已排好序）<b>\(\Theta(n)\)</b>，最坏（完全逆序）<b>\(\Theta(n^2)\)</b>，原地稳定。Merge Sort：每层合并 \(\Theta(n)\)，\(T(n) = 2T(n/2) + \Theta(n) \implies\) 任何情况均 <b>\(\Theta(n\lg n)\)</b>，需 \(\Theta(n)\) 辅助空间，稳定。</div>
+  </div>
+</div>
+
+<h4>3. 递归式求解三大方法（严格对齐 CLRS 第 4 版）</h4>
+<div class="f">
+  <div class="fm"><b>CLRS 4e Master Theorem（主定理）</b>：\(T(n) = a\,T(n/b) + f(n)\quad (a \gt 0,\; b \gt 1)\)</div>
+  <div class="lg">
+    <div>将驱动函数 \(f(n)\) 与<b>分水岭函数（watershed function）</b> \(n^{\log_b a}\) 作比较：</div>
+    <div><b>Case 1</b>（叶子主导）：若 \(f(n) = O(n^{\log_b a - \epsilon})\)（多项式意义上更小，\(\epsilon \gt 0\)），则 <b>\(T(n) = \Theta(n^{\log_b a})\)</b>。</div>
+    <div><b>Case 2</b>（各层均衡，CLRS 4e 推广版）：若 \(f(n) = \Theta(n^{\log_b a}\lg^k n)\)（<b>\(k \ge 0\)</b>），则 <b>\(T(n) = \Theta(n^{\log_b a}\lg^{k+1} n)\)</b>。</div>
+    <div><b>Case 3</b>（根部主导）：若 \(f(n) = \Omega(n^{\log_b a + \epsilon})\)（多项式意义上更大，\(\epsilon \gt 0\)）<b>且满足正则条件（regularity condition）</b> \(a\,f(n/b) \le c\,f(n)\)（存在常数 \(c \lt 1\) 且 \(n\) 充分大），则 <b>\(T(n) = \Theta(f(n))\)</b>。</div>
+  </div>
+</div>
+
+<div class="trap"><span class="nt">必考陷阱</span>
+  (1) <b>“多项式差距”缺一不可</b>：\(n\lg n\) 比 \(n\) 大但不是多项式大，它落入 <b>Case 2（\(k=1\)）</b>得 \(\Theta(n\lg^2 n)\)，绝不是 Case 3！而 \(n/\lg n\) 比 \(n\) 小却不是多项式小（\(k=-1 \lt 0\)），落入 Case 1 与 Case 2 之间的 <b>Gap</b>，标准主定理<b>不适用</b>（需用递归树或扩展版得 \(\Theta(n\lg\lg n)\)）。<br>
+  (2) <b>Case 3 必须显式写出正则条件验证</b>，不写会扣分！<br>
+  (3) <b>代入法（Substitution Method）严禁把 \(O(n)\) 写进归纳假设</b>（必须写具体常数 \(cn\)），且若归纳步骤多出一个低阶正项（如 \(+1\)），要把猜想<b>加强为减去低阶项 \(cn - d\)</b>！
+</div>
+
+<ul>
+  <li><b>Strassen 矩阵乘法（CLRS 4.2）</b>：把 \(n\times n\) 矩阵拆成 4 块 \((n/2)\times(n/2)\)，普通分治做 8 次子矩阵乘得 \(T(n)=8T(n/2)+\Theta(n^2)=\Theta(n^3)\)；Strassen 通过构造 10 个和差矩阵 \(S_1\dots S_{10}\) 只需 <b>7 次递归乘法</b>与 \(\Theta(n^2)\) 次加减，\(T(n) = 7T(n/2) + \Theta(n^2) \implies\) <b>\(\Theta(n^{\lg 7}) \approx \Theta(n^{2.807})\)</b>。</li>
+  <li><b>递归树法（Recursion Tree）</b>：对 \(T(n) = T(\alpha n) + T(\beta n) + cn\) 这类不对称递归式，逐层算出每层代价和与最长/最短叶深，再给出猜想并用代入法严谨验证。</li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 渐近增长率排序与严格关系判别 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>将以下 6 个正函数按渐近增长率<b>从小到大</b>排序（用 \(o(\cdot)\) 标出严格阶关系）：
+\[f_1(n) = (\lg n)^{\lg n},\quad f_2(n) = n^{\lg 7},\quad f_3(n) = \lg(n!),\quad f_4(n) = 2^{\sqrt{2\lg n}},\quad f_5(n) = 4^{\lg n},\quad f_6(n) = (\sqrt{2})^{\lg n}.\]
+此外，简要证明 \(\lg(n!) = \Theta(n\lg n)\)，并判断 \(n^{2.5}\) 与 \(f_2(n)=n^{\lg 7}\) 之间的严格渐近关系。</div>
+<div class="idea"><span class="il">思路</span>先把所有函数化成同底或取 \(\lg\) 对比指数：\(f_4 \to \sqrt{2\lg n}\)，\(f_6 = n^{1/2}\)，\(f_3 = \Theta(n\lg n)\)，\(f_5 = n^2\)，\(f_2 \approx n^{2.807}\)，\(f_1 = 2^{\lg n \cdot \lg\lg n} = n^{\lg\lg n}\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Step 1 — Simplify each function (and compare their \(\lg\) values for large \(n\)):</b></p>
+<ul>
+  <li>\(f_4(n) = 2^{\sqrt{2\lg n}} \implies \lg f_4(n) = \sqrt{2\lg n}\).</li>
+  <li>\(f_6(n) = (\sqrt{2})^{\lg n} = (2^{1/2})^{\lg n} = n^{1/2} \implies \lg f_6(n) = \tfrac{1}{2}\lg n\).</li>
+  <li>\(f_3(n) = \lg(n!) = \Theta(n\lg n) \implies \lg f_3(n) = \lg n + \lg\lg n + O(1)\).</li>
+  <li>\(f_5(n) = 4^{\lg n} = (2^2)^{\lg n} = n^2 \implies \lg f_5(n) = 2\lg n\).</li>
+  <li>\(f_2(n) = n^{\lg 7} \approx n^{2.807} \implies \lg f_2(n) = (\lg 7)\lg n\).</li>
+  <li>\(f_1(n) = (\lg n)^{\lg n} = 2^{\lg n \cdot \lg\lg n} = n^{\lg\lg n} \implies \lg f_1(n) = (\lg n)(\lg\lg n)\).</li>
+</ul>
+<p>Since \(\sqrt{2\lg n} = o(\tfrac{1}{2}\lg n)\), and \(\tfrac{1}{2} \lt 1 \lt 2 \lt \lg 7 \lt \lg\lg n\) as \(n\to\infty\), the strictly increasing asymptotic order is:</p>
+<p>\[f_4(n) = 2^{\sqrt{2\lg n}} \;\prec\; f_6(n) = (\sqrt{2})^{\lg n} \;\prec\; f_3(n) = \lg(n!) \;\prec\; f_5(n) = 4^{\lg n} \;\prec\; f_2(n) = n^{\lg 7} \;\prec\; f_1(n) = (\lg n)^{\lg n},\]</p>
+<p>where each adjacent pair satisfies \(g(n) = o(h(n))\).</p>
+<p><b>Step 2 — Proof that \(\lg(n!) = \Theta(n\lg n)\):</b></p>
+<ul>
+  <li><b>Upper bound:</b> \(n! = \prod_{i=1}^{n} i \le n^n \implies \lg(n!) \le n\lg n = O(n\lg n)\).</li>
+  <li><b>Lower bound:</b> Dropping the smaller half of the factors, \(n! \ge \prod_{i=\lceil n/2\rceil}^{n} i \ge (n/2)^{n/2}\), so \(\lg(n!) \ge \frac{n}{2}\lg(n/2) = \frac{n}{2}(\lg n - 1) \ge \frac{1}{4}n\lg n\) for all \(n \ge 4\). Hence \(\lg(n!) = \Omega(n\lg n)\).</li>
+</ul>
+<p>Combining both bounds gives \(\lg(n!) = \Theta(n\lg n)\).</p>
+<p><b>Step 3 — Comparing \(n^{2.5}\) and \(n^{\lg 7}\):</b> Since \(2^{2.5} = \sqrt{32} \approx 5.657 \lt 7\), we have \(\lg 7 \approx 2.807 \gt 2.5\). Therefore \(\lim_{n\to\infty} \frac{n^{2.5}}{n^{\lg 7}} = \lim_{n\to\infty} n^{2.5 - \lg 7} = 0\), so <b>\(n^{2.5} = o(n^{\lg 7})\)</b> (equivalently \(n^{\lg 7} = \omega(n^{2.5})\)).</p>
+</div>
+</div>
+
+<h4>(b) Insertion Sort 循环不变式正确性证明与复杂度 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>对 CLRS 标准的 <code>INSERTION-SORT(A, n)</code>（下标 \(1\dots n\)，外循环 <code>for i = 2 to n</code> 将 <code>key = A[i]</code> 插入已排序前缀），写出其循环不变式，严格完成三步正确性证明，并给出最佳与最坏情况的时间复杂度及对应输入特征。</div>
+<div class="idea"><span class="il">思路</span>不变式必须同时包含“有序”和“由原数组前 \(i-1\) 个元素构成”两部分，缺后者会被判不严谨！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Loop Invariant:</b> At the start of each iteration of the outer <code>for</code> loop (with index \(i = 2, \dots, n\)), the subarray <code>A[1..i-1]</code> consists of the elements originally in <code>A[1..i-1]</code>, but in sorted (non-decreasing) order.</p>
+<ol>
+  <li><b>Initialization:</b> Before the first iteration (\(i = 2\)), the subarray <code>A[1..1]</code> has only one element (the original <code>A[1]</code>). Any single-element subarray is trivially sorted, so the invariant holds.</li>
+  <li><b>Maintenance:</b> Assume the invariant holds at the start of iteration \(i\): <code>A[1..i-1]</code> holds its original elements in sorted order. The inner <code>while</code> loop shifts elements <code>A[i-1], A[i-2], ...</code> that are strictly greater than <code>key = A[i]</code> one position to the right until finding the proper position for <code>key</code>, and then inserts <code>key</code> there. Consequently, <code>A[1..i]</code> contains the original elements of <code>A[1..i]</code> in sorted order. Incrementing \(i\) to \(i+1\) preserves the invariant for the next iteration.</li>
+  <li><b>Termination:</b> The outer loop terminates when \(i = n + 1\). Substituting \(i = n + 1\) into the invariant shows that <code>A[1..n]</code> consists of all original elements of \(A\) in sorted order. Hence the algorithm is correct.</li>
+</ol>
+<p><b>Running time:</b></p>
+<ul>
+  <li><b>Best case \(\Theta(n)\):</b> Input is already sorted; the inner <code>while</code> test fails immediately at each \(i\), costing \(O(1)\) per iteration.</li>
+  <li><b>Worst case \(\Theta(n^2)\):</b> Input is strictly reverse-sorted; iteration \(i\) shifts all \(i-1\) elements, costing \(\sum_{i=2}^{n} (i-1) = \frac{n(n-1)}{2} = \Theta(n^2)\).</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 用 CLRS 4e Master Theorem 求解四个递归式 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>用 CLRS 第 4 版主定理求解下列 4 个递归式（写出 \(a, b\)、分水岭函数 \(n^{\log_b a}\)、适用 Case 与必要验证；若不适用，说明精确原因并给出渐近解）：
+(1) \(T(n) = 7T(n/2) + n^2\)；
+(2) \(T(n) = 4T(n/2) + n^2 \lg^2 n\)；
+(3) \(T(n) = 3T(n/4) + n\lg n\)；
+(4) \(T(n) = 2T(n/2) + n / \lg n\)。</div>
+<div class="idea"><span class="il">思路</span>四题分别对应 Case 1（Strassen）、Case 2（\(k=2\) 升幂到 \(\lg^3 n\)）、Case 3（必验正则条件）和 Case 1–2 之间的 Gap！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>\(T(n) = 7T(n/2) + n^2\) (Strassen's recurrence):</b> Here \(a = 7,\; b = 2,\; f(n) = n^2\). The watershed function is \(n^{\lg 7} \approx n^{2.807}\). Since \(f(n) = n^2 = O(n^{\lg 7 - \epsilon})\) for \(\epsilon = 0.8 \gt 0\), <b>Case 1</b> applies: <b>\(T(n) = \Theta(n^{\lg 7})\)</b>.</li>
+  <li><b>\(T(n) = 4T(n/2) + n^2\lg^2 n\):</b> Here \(a = 4,\; b = 2,\; f(n) = n^2\lg^2 n\). The watershed function is \(n^{\lg 4} = n^2\). Since \(f(n) = \Theta(n^{\lg 4}\lg^2 n)\) with \(k = 2 \ge 0\), <b>Case 2 (CLRS 4e)</b> applies: <b>\(T(n) = \Theta(n^2 \lg^{2+1} n) = \Theta(n^2 \lg^3 n)\)</b>.</li>
+  <li><b>\(T(n) = 3T(n/4) + n\lg n\):</b> Here \(a = 3,\; b = 4,\; f(n) = n\lg n\). The watershed function is \(n^{\log_4 3} \approx n^{0.792}\). Since \(f(n) = n\lg n = \Omega(n^{\log_4 3 + \epsilon})\) for \(\epsilon = 0.2 \gt 0\), we check the <b>regularity condition</b>:
+  \[a\,f(n/b) = 3\cdot \frac{n}{4}\lg\left(\frac{n}{4}\right) = \frac{3}{4}n(\lg n - 2) \le \frac{3}{4}\,n\lg n = c\,f(n)\]
+  with constant \(c = 3/4 \lt 1\) for all \(n \ge 4\). Both conditions of <b>Case 3</b> hold, so <b>\(T(n) = \Theta(n\lg n)\)</b>.</li>
+  <li><b>\(T(n) = 2T(n/2) + n/\lg n\):</b> Here \(a = 2,\; b = 2\), watershed function \(n^{\lg 2} = n\), and \(f(n) = n/\lg n\).
+  The ratio \(n / f(n) = \lg n\) grows slower than \(n^{\epsilon}\) for every \(\epsilon \gt 0\), so \(f(n)\) is <b>not polynomially smaller</b> than \(n\) (Case 1 fails). Also \(f(n) = \Theta(n\lg^{-1} n)\) has \(k = -1 \lt 0\) (standard Case 2 requires \(k \ge 0\)). Thus this falls in the <b>gap between Case 1 and Case 2</b>, so the standard Master Theorem <b>does not apply</b>.<br>
+  <i>Solution via recursion tree:</i> The tree has \(\lg n\) levels; level \(j\) (\(0 \le j \le \lg n - 1\)) has \(2^j\) nodes each costing \(\frac{n/2^j}{\lg(n/2^j)}\), so level \(j\) costs \(\frac{n}{\lg n - j}\). Summing over \(j\) gives \(n\sum_{m=1}^{\lg n} \frac{1}{m} = n\,H_{\lg n} = \mathbf{\Theta(n\lg\lg n)}\).</li>
+</ol>
+</div>
+</div>
+
+<h4>(d) 递归树法与代入法（减低阶项） [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 用递归树法求 \(T(n) = T(n/3) + T(2n/3) + n\) 的渐近紧确界 \(\Theta(\cdot)\)；(2) 用代入法证明 \(T(n) = 2T(\lfloor n/2\rfloor) + 1\)（\(T(1)=1\)）满足 \(T(n) = O(n)\)，并指出为何直接假设 \(T(n) \le cn\) 会失败。</div>
+<div class="idea"><span class="il">思路</span>(1) 每层满节点代价和都是 \(n\)，最短路径深 \(\log_3 n\)，最长路径深 \(\log_{3/2} n\)，夹逼得 \(\Theta(n\lg n)\)；(2) 改假设 \(T(n) \le cn - d\)（取 \(d \ge 1\)），多出的 \(+1\) 立刻被 \(-2d\) 抵消！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Recursion tree for \(T(n) = T(n/3) + T(2n/3) + n\):</b></p>
+<ul>
+  <li>Root (depth 0) costs \(n\); depth 1 has nodes \(n/3\) and \(2n/3\), sum \(= n\); every full level sums to \(n\), and partial levels near the bottom sum to \(\le n\).</li>
+  <li>The shortest root-to-leaf path shrinks by \(1/3\) per step, reaching size 1 at depth \(\log_3 n\). The longest path shrinks by \(2/3\) per step, reaching size 1 at depth \(\log_{3/2} n\).</li>
+  <li><b>Upper bound:</b> At most \(\log_{3/2} n + 1\) levels, each costing \(\le n \implies T(n) \le n(\log_{3/2} n + 1) = O(n\lg n)\).</li>
+  <li><b>Lower bound:</b> At least \(\lfloor \log_3 n\rfloor\) completely full levels, each costing \(n \implies T(n) \ge n\lfloor \log_3 n\rfloor = \Omega(n\lg n)\).</li>
+  <li>Combining both bounds gives <b>\(T(n) = \Theta(n\lg n)\)</b>.</li>
+</ul>
+<p><b>(2) Substitution method for \(T(n) = 2T(\lfloor n/2\rfloor) + 1\):</b></p>
+<ul>
+  <li><b>Why \(T(n) \le cn\) fails:</b> Substituting \(T(\lfloor n/2\rfloor) \le c\lfloor n/2\rfloor \le cn/2\) yields \(T(n) \le 2(cn/2) + 1 = cn + 1\), which is <b>not</b> \(\le cn\) for any constant \(c \gt 0\).</li>
+  <li><b>Strengthened inductive hypothesis (subtracting a lower-order term):</b> Assume \(T(k) \le ck - d\) for all \(1 \le k \lt n\), with constants \(c, d \gt 0\) to be chosen. Then for \(n \ge 2\):
+  \[T(n) = 2T(\lfloor n/2\rfloor) + 1 \le 2\bigl(c\lfloor n/2\rfloor - d\bigr) + 1 \le 2(cn/2 - d) + 1 = cn - 2d + 1 = (cn - d) - (d - 1) \le cn - d\]
+  whenever <b>\(d \ge 1\)</b>.</li>
+  <li><b>Base case (\(n = 1\)):</b> We need \(T(1) = 1 \le c\cdot 1 - d\). Choosing \(d = 1\) and \(c = 2\) satisfies \(1 \le 2 - 1 = 1\). By strong induction, \(T(n) \le 2n - 1 = O(n)\) for all \(n \ge 1\).</li>
+</ul>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 概率分析、指示器随机变量与随机快排 <span class="pm">9 分 · 16 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 02 · CLRS Ch. 5.1–5.3, Ch. 7</span>
+  <span class="tag">Indicator Random Variables</span>
+  <span class="tag">Hiring Problem &amp; Inversions</span>
+  <span class="tag">Lomuto PARTITION</span>
+  <span class="tag">Randomized Quicksort</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(I\{A\}\) = 事件 \(A\) 的<b>指示器随机变量</b>（\(A\) 发生取 1，否则取 0）；\(H_n = \sum_{i=1}^n \frac{1}{i} = \ln n + O(1)\)（第 \(n\) 个调和数）。</div>
+  <div>\(z_1 \lt z_2 \lt \dots \lt z_n\) = 数组排序后的元素；\(Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}\)；\(X_{ij} = I\{z_i \text{ 在整个快排中与 } z_j \text{ 比较过}\}\)。</div>
+</div>
+
+<h4>1. 概率分析、随机算法与指示器随机变量</h4>
+<ul>
+  <li><b>概率分析（Probabilistic Analysis）</b>假设<b>输入服从某种分布</b>（例如所有 \(n!\) 种排列等概率），分析确定性算法的平均运行时间；<b>随机算法（Randomized Algorithm）</b>由算法自身调用随机数（如随机选 pivot 或用 <code>RANDOMIZE-IN-PLACE</code> 洗牌），<b>期望界对任意最坏输入都成立</b>！</li>
+  <li><b>指示器随机变量（Indicator Random Variables）两大利器</b>：
+    <div class="f">
+      <div class="fm">\(E\bigl[I\{A\}\bigr] = \Pr\{A\},\qquad E\!\left[\sum_{i=1}^{n} X_i\right] = \sum_{i=1}^{n} E[X_i]\)</div>
+      <div class="lg">
+        <div><b>期望的线性性（Linearity of Expectation）不要求随机变量之间相互独立！</b>这是概率分析最核心的武器。</div>
+      </div>
+    </div>
+  </li>
+  <li><b>两大经典应用</b>：
+    <ul>
+      <li><b>Hiring Problem（雇用问题）</b>：第 \(i\) 个应聘者被雇用 \(\iff\) 他比前 \(i-1\) 个人都优秀；均匀随机顺序下概率恰为 \(1/i\)，故期望雇用次数 <b>\(E[X] = \sum_{i=1}^n \frac{1}{i} = H_n = \ln n + O(1)\)</b>。</li>
+      <li><b>期望逆序对（Expected Inversions）</b>：对任意 \(1 \le i \lt j \le n\)，随机排列中 \(A[i] \gt A[j]\) 与 \(A[i] \lt A[j]\) 等概率，各为 \(1/2\)；共 \(\binom{n}{2}\) 对，故期望逆序对数 <b>\(E[\text{inv}] = \frac{1}{2}\binom{n}{2} = \frac{n(n-1)}{4}\)</b>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h4>2. Quicksort 与 Lomuto 划分算法</h4>
+<div class="api">
+  <div class="sig">PARTITION(A, p, r) &nbsp;// Lomuto partition, pivot x = A[r]</div>
+  <div class="bd">
+    <div class="use">在 \(\Theta(n)\) 原地将子数组 <code>A[p..r]</code> 按主元 \(x = A[r]\) 分为两段：左段 \(\le x\)，右段 \(\gt x\)，返回主元最终下标 \(q\)。</div>
+    <pre><code>x = A[r]
+i = p - 1
+for j = p to r - 1:
+    if A[j] &lt;= x:
+        i = i + 1
+        exchange A[i] with A[j]
+exchange A[i + 1] with A[r]
+return i + 1</code></pre>
+    <div class="pl"><code>循环不变式</code> — 每轮 <code>j</code> 开始时：① <code>A[p..i] &lt;= x</code>；② <code>A[i+1..j-1] &gt; x</code>；③ <code>A[r] == x</code>。</div>
+    <div class="pl"><code>性能汇总</code> — <b>最坏 \(\Theta(n^2)\)</b>（每次划成 \(0\) 与 \(n-1\)，例如输入已正序/逆序，或<b>所有元素相等</b>时 Lomuto 每步都把所有元素划到左侧！）；<b>最佳 \(\Theta(n\lg n)\)</b>；<b>任意常数比例划分</b>（如 1:9）仍为 <b>\(\Theta(n\lg n)\)</b>！空间复杂度：递归栈最坏 \(O(n)\)、期望 \(O(\lg n)\)，原地、<b>不稳定</b>。</div>
+  </div>
+</div>
+
+<h4>3. 随机快排 \(O(n\lg n)\) 期望比较次数的核心证明</h4>
+<div class="f">
+  <div class="fm">\(\Pr\{z_i \text{ 与 } z_j \text{ 被比较}\} = \dfrac{2}{j - i + 1} \;\Longrightarrow\; E[X] = \sum_{i=1}^{n-1}\sum_{j=i+1}^{n} \dfrac{2}{j-i+1} \lt 2n\ln n = O(n\lg n)\)</div>
+  <div class="lg">
+    <div><b>两句必背洞见</b>：① 元素只在与 pivot 比较时被比较，pivot 选完后不再进入子递归，因此<b>任意两元素至多比较一次</b>；② 集合 \(Z_{ij}=\{z_i,\dots,z_j\}\) 里的元素在首个 pivot 落入 \(Z_{ij}\) 之前一直处于同一子数组；<b>\(z_i\) 与 \(z_j\) 被比较 \(\iff\) \(Z_{ij}\) 中第一个被选作 pivot 的元素恰好是 \(z_i\) 或 \(z_j\)</b>（若选了中间某 \(z_k\)，\(z_i, z_j\) 被永久分开不再比较）。\(Z_{ij}\) 共 \(j-i+1\) 个元素等概率成为首个 pivot，故概率恰为 \(\frac{2}{j-i+1}\)。</div>
+  </div>
+</div>
+<div class="trap"><span class="nt">常考易错点</span>Lomuto <code>PARTITION</code> 遇到<b>全相等数组</b>（如 \([5,5,5,5,5]\)）时，因为条件是 <code>A[j] &lt;= x</code>，每次 \(q=r\)，产生最坏划分 \((n-1, 0)\)，运行时间退化为 <b>\(\Theta(n^2)\)</b>（即使随机选 pivot 也一样！需用三路划分或 Hoare 划分改善）。</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 指示器随机变量：雇用问题与逆序对期望 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>有 \(n = 10\) 位能力互不相同的候选人以均匀随机顺序参加面试（Hiring Problem）。
+(1) 定义指示器随机变量，计算期望雇用人数（给出精确分数与保留 3 位小数的值），并说明为何该推导不要求各次雇用事件相互独立；
+(2) 在这 10 位候选人的随机排列中，求期望逆序对数（\(i \lt j\) 且排名 \(A[i] \gt A[j]\)）。</div>
+<div class="idea"><span class="il">思路</span>(1) \(X_i = I\{\text{第 } i \text{ 人被雇用}\}\)，\(E[X_i]=1/i\)，求和得 \(H_{10}\)；(2) 对 \(\binom{10}{2}=45\) 对各乘概率 \(1/2\) 得 \(22.5\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Expected number of hires:</b> For each \(i \in \{1,\dots,n\}\), define the indicator random variable \(X_i = I\{\text{candidate } i \text{ is hired}\}\). Candidate \(i\) is hired if and only if they are better than all previous \(i-1\) candidates. Under a uniformly random arrival order, each of the first \(i\) candidates is equally likely to be the best among them, so \(\Pr\{\text{candidate } i \text{ is hired}\} = 1/i\), hence \(E[X_i] = 1/i\).</p>
+<p>Let \(X = \sum_{i=1}^{n} X_i\) be the total hires. By <b>linearity of expectation</b> (which holds for <i>any</i> collection of random variables, independent or not),</p>
+<p>\[E[X] = \sum_{i=1}^{10} \frac{1}{i} = H_{10} = 1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{10} = \mathbf{\frac{7381}{2520} \approx 2.929} \quad (\text{generally } H_n = \ln n + O(1)).\]</p>
+<p><b>(2) Expected number of inversions:</b> For every pair \((i, j)\) with \(1 \le i \lt j \le 10\), let \(Y_{ij} = I\{A[i] \gt A[j]\}\). By symmetry of a uniform random permutation, \(\Pr\{A[i] \gt A[j]\} = 1/2\), so \(E[Y_{ij}] = 1/2\). By linearity of expectation across all \(\binom{10}{2} = 45\) pairs:</p>
+<p>\[E\!\left[\sum_{1\le i\lt j\le 10} Y_{ij}\right] = \binom{10}{2}\cdot \frac{1}{2} = \frac{10\cdot 9}{4} = \mathbf{\frac{45}{2} = 22.5}.\]</p>
+</div>
+</div>
+
+<h4>(b) Lomuto <code>PARTITION</code> 逐步手算追踪 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>对 1-indexed 数组 \(A = [13, 5, 10, 7, 2, 11, 4, 8]\) 执行 CLRS 的 <code>PARTITION(A, 1, 8)</code>（主元 \(x = A[8] = 8\)）。列出每轮 \(j = 1 \dots 7\) 后的 \(i\)、是否交换及数组状态，给出最终交换后的数组、返回值 \(q\) 及左右子数组。</div>
+<div class="idea"><span class="il">思路</span>紧盯不变式：遇到 \(A[j] \le 8\) 就把 \(i\) 加 1 并交换 \(A[i]\) 与 \(A[j]\)；循环结束再把主元 \(A[8]=8\) 换到 \(A[i+1]\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>Initially \(x = A[8] = 8\), \(i = 0\), \(A = [13, 5, 10, 7, 2, 11, 4, 8]\).</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>\(A[j]\)</th><th>\(A[j] \le 8\)?</th><th>New \(i\)</th><th>Action</th><th>Array \(A[1..8]\) after step</th></tr></thead>
+  <tbody>
+    <tr><td class="num">\(j=1\)</td><td class="num">13</td><td>No</td><td class="num">0</td><td>None</td><td><code>[13, 5, 10, 7, 2, 11, 4, 8]</code></td></tr>
+    <tr><td class="num">\(j=2\)</td><td class="num">5</td><td>Yes</td><td class="num">1</td><td>swap \(A[1]\leftrightarrow A[2]\)</td><td><code>[5, 13, 10, 7, 2, 11, 4, 8]</code></td></tr>
+    <tr><td class="num">\(j=3\)</td><td class="num">10</td><td>No</td><td class="num">1</td><td>None</td><td><code>[5, 13, 10, 7, 2, 11, 4, 8]</code></td></tr>
+    <tr><td class="num">\(j=4\)</td><td class="num">7</td><td>Yes</td><td class="num">2</td><td>swap \(A[2]\leftrightarrow A[4]\)</td><td><code>[5, 7, 10, 13, 2, 11, 4, 8]</code></td></tr>
+    <tr><td class="num">\(j=5\)</td><td class="num">2</td><td>Yes</td><td class="num">3</td><td>swap \(A[3]\leftrightarrow A[5]\)</td><td><code>[5, 7, 2, 13, 10, 11, 4, 8]</code></td></tr>
+    <tr><td class="num">\(j=6\)</td><td class="num">11</td><td>No</td><td class="num">3</td><td>None</td><td><code>[5, 7, 2, 13, 10, 11, 4, 8]</code></td></tr>
+    <tr><td class="num">\(j=7\)</td><td class="num">4</td><td>Yes</td><td class="num">4</td><td>swap \(A[4]\leftrightarrow A[7]\)</td><td><code>[5, 7, 2, 4, 10, 11, 13, 8]</code></td></tr>
+    <tr><td><b>Final</b></td><td>—</td><td>—</td><td class="num">\(q=5\)</td><td>swap \(A[5]\leftrightarrow A[8]\)</td><td><code>[5, 7, 2, 4, <b>8</b>, 11, 13, 10]</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Result:</b> Returns <b>\(q = 5\)</b>. Left subarray <code>A[1..4] = [5, 7, 2, 4]</code> (all \(\le 8\)), pivot <code>A[5] = 8</code>, right subarray <code>A[6..8] = [11, 13, 10]</code> (all \(\gt 8\)).</p>
+</div>
+</div>
+
+<h4>(c) 最坏情况与 1:9 固定比例划分分析 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 列出导致确定性 <code>QUICKSORT</code>（Lomuto 划分）退化为 \(\Theta(n^2)\) 的三种典型输入；(2) 若每次划分总按 1:9 不均衡切分，给出递归式 \(T(n) = T(n/10) + T(9n/10) + cn\) 并证明其解仍为 \(\Theta(n\lg n)\)。</div>
+<div class="idea"><span class="il">思路</span>1:9 划分的递归树与 Problem 1(d) 完全同构：满层代价均为 \(cn\)，树高介于 \(\log_{10} n\) 与 \(\log_{10/9} n\) 之间，常数底数不同但同为 \(\Theta(\lg n)\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Worst-case \(\Theta(n^2)\) inputs for deterministic Lomuto Quicksort:</b></p>
+<ul>
+  <li>Already sorted (ascending) array: every pivot is the maximum, creating \((n-1, 0)\) splits.</li>
+  <li>Reverse-sorted (descending) array: every pivot is the minimum, creating \((0, n-1)\) splits.</li>
+  <li>All elements equal: because the test is <code>A[j] &lt;= x</code>, all \(n-1\) elements land on the left, again producing \((n-1, 0)\) splits.</li>
+</ul>
+<p>In all three cases \(T(n) = T(n-1) + \Theta(n) = \Theta(n^2)\).</p>
+<p><b>(2) Analysis of 1:9 split \(T(n) = T(n/10) + T(9n/10) + cn\):</b> In the recursion tree, every full level sums to \(cn\) (since \(\frac{1}{10} + \frac{9}{10} = 1\)), and every partial level costs \(\le cn\). The shortest path from root to a leaf has depth \(\log_{10} n\) and the longest path has depth \(\log_{10/9} n\). Therefore:</p>
+<p>\[cn\lfloor \log_{10} n\rfloor \;\le\; T(n) \;\le\; cn(\log_{10/9} n + 1).\]</p>
+<p>Since \(\log_{10} n = \Theta(\lg n)\) and \(\log_{10/9} n = \Theta(\lg n)\), we conclude <b>\(T(n) = \Theta(n\lg n)\)</b>. Even a heavily skewed constant-ratio split keeps Quicksort \(O(n\lg n)\).</p>
+</div>
+</div>
+
+<h4>(d) <code>RANDOMIZED-QUICKSORT</code> 期望比较次数完整证明 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>设输入为 \(n\) 个互异元素，排序后的结果为 \(z_1 \lt z_2 \lt \dots \lt z_n\)。用指示器随机变量 \(X_{ij} = I\{z_i \text{ is compared to } z_j\}\) 完整证明 <code>RANDOMIZED-QUICKSORT</code> 的期望比较次数为 \(O(n\lg n)\)。</div>
+<div class="idea"><span class="il">思路</span>三步法：总比较数 \(X = \sum_{i \lt j} X_{ij}\)（因每对至多比一次）→ 证 \(\Pr\{X_{ij}=1\} = \frac{2}{j-i+1}\) → 换元 \(k = j-i\) 放缩求和得 \(2n H_n = O(n\lg n)\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Step 1 — Express total comparisons via indicators:</b> Every comparison in Quicksort compares some element against the current pivot. After <code>PARTITION</code> finishes, that pivot is never included in any subsequent recursive call. Therefore, any two distinct elements \(z_i\) and \(z_j\) (\(i \lt j\)) are compared <b>at most once</b> during the entire execution. Letting \(X_{ij} = I\{z_i \text{ is compared to } z_j\}\), the total number of comparisons is \(X = \sum_{i=1}^{n-1}\sum_{j=i+1}^{n} X_{ij}\).</p>
+<p><b>Step 2 — Compute \(\Pr\{X_{ij}=1\}\):</b> Consider the contiguous set \(Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}\) of size \(j - i + 1\). Until some element of \(Z_{ij}\) is chosen as a pivot, all elements of \(Z_{ij}\) stay together in the same subarray. Let \(x\) be the <b>first</b> element of \(Z_{ij}\) chosen as a pivot:</p>
+<ul>
+  <li>If \(x = z_i\) or \(x = z_j\), then \(z_i\) and \(z_j\) are compared during that partition.</li>
+  <li>If \(x = z_k\) with \(i \lt k \lt j\), then \(z_i\) goes to the left subarray and \(z_j\) goes to the right subarray, so they are <b>never compared</b>.</li>
+</ul>
+<p>Because pivots are chosen uniformly at random from the current subarray, every element of \(Z_{ij}\) is equally likely to be chosen first. Hence:</p>
+<p>\[\Pr\{X_{ij} = 1\} = \Pr\{x = z_i \text{ or } x = z_j\} = \frac{2}{j - i + 1}.\]</p>
+<p><b>Step 3 — Bound \(E[X]\) via linearity of expectation:</b> Substituting \(k = j - i\) (so \(k\) runs from \(1\) to \(n - i\)):</p>
+<p>\[E[X] = \sum_{i=1}^{n-1}\sum_{j=i+1}^{n} \frac{2}{j - i + 1} = \sum_{i=1}^{n-1}\sum_{k=1}^{n-i} \frac{2}{k+1} \;\lt\; \sum_{i=1}^{n-1}\sum_{k=1}^{n} \frac{2}{k} = 2(n-1)H_n = O(n\lg n).\]</p>
+<p>Since the total work of <code>RANDOMIZED-QUICKSORT</code> is \(O(n + X)\), its expected running time is <b>\(O(n\lg n)\)</b> for every input.</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> 排序下界、线性时间排序与线性顺序统计 <span class="pm">9 分 · 16 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 03 · CLRS Ch. 8–9</span>
+  <span class="tag">Decision Tree Lower Bound</span>
+  <span class="tag">Counting / Radix / Bucket Sort</span>
+  <span class="tag">RANDOMIZED-SELECT</span>
+  <span class="tag">Median-of-Medians SELECT</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(l\) = 决策树叶节点个数，\(h\) = 决策树高度（即最坏比较次数）；\(k\) = 计数排序值域上限（整数在 \(0\dots k\)）；\(d\) = 基数排序的位数；\(g = \lceil n/5\rceil\) = 5 元分组数。</div>
+</div>
+
+<h4>1. 比较排序的 \(\Omega(n\lg n)\) 下界（决策树模型）</h4>
+<div class="f">
+  <div class="fm">\(n! \le l \le 2^h \;\Longrightarrow\; h \ge \lg(n!) = \Omega(n\lg n)\)</div>
+  <div class="lg">
+    <div><b>决策树（Decision Tree）</b>是一棵满二叉树：每个内部节点表示一次比较 \(a_i \le a_j\)，每片叶子对应一种输出排列 \(\langle \pi(1),\dots,\pi(n)\rangle\)，根到叶路径长度 = 该输入的比较次数，<b>树高 \(h\) = 最坏情况比较次数</b>。</div>
+    <div>因为任意正确排序算法必须能输出全部 \(n!\) 种排列，至少需要 \(n!\) 片叶子；高度为 \(h\) 的二叉树至多有 \(2^h\) 片叶子，取对数结合 Stirling 近似即得 <b>\(\Omega(n\lg n)\)</b>（同时也是平均深度下界）。</div>
+  </div>
+</div>
+
+<h4>2. 三大线性时间（非比较）排序核心对比</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>算法</th><th>输入假设</th><th>运行时间</th><th>额外空间</th><th>稳定性与关键要点</th></tr></thead>
+  <tbody>
+    <tr><td><b>Counting Sort</b></td><td>整数键 \(\in \{0,1,\dots,k\}\)</td><td>\(\Theta(n+k)\)（\(k=O(n)\) 时 \(\Theta(n)\)）</td><td>\(\Theta(n+k)\)</td><td><b>稳定</b>；最后一步<b>必须从右往左 <code>j = n downto 1</code></b> 写入 \(B\)，否则破坏稳定性！</td></tr>
+    <tr><td><b>Radix Sort</b></td><td>\(d\) 位数字，每位 \(0\dots k\)</td><td>\(\Theta(d(n+k))\)</td><td>\(\Theta(n+k)\)</td><td><b>从低位 LSD 到高位 MSD</b> 依次排序；按位排序子程序<b>必须稳定</b>！对 \(b\)-bit 整数分 \(r\)-bit 段：\(\Theta\bigl((b/r)(n+2^r)\bigr)\)，取 \(r=\lfloor\lg n\rfloor\)。</td></tr>
+    <tr><td><b>Bucket Sort</b></td><td>独立均匀分布于 \([0,1)\)</td><td>期望 \(\Theta(n)\)（最坏 \(\Theta(n^2)\)）</td><td>\(\Theta(n)\)</td><td>分 \(n\) 桶、桶内插排再拼接；由 \(E[n_i^2] = 2 - 1/n\) 得总期望时间为线性。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. 顺序统计量：同时找最值、<code>RANDOMIZED-SELECT</code> 与最坏线性 <code>SELECT</code></h4>
+<ul>
+  <li><b>同时找 Min 和 Max</b>：两两成对先比 1 次，小者与当前 min 比、大者与当前 max 比，每 2 个元素仅需 3 次比较，总共至多 <b>\(3\lfloor n/2\rfloor\)</b>（精确 \(\lceil 3n/2\rceil - 2\)）次，优于分别找的 \(2n-2\) 次。</li>
+  <li><b><code>RANDOMIZED-SELECT(A, p, r, i)</code></b>：调用随机划分得主元位置 \(q\)，令 \(k = q - p + 1\)（主元在当前段中的局部秩）：若 \(i = k\) 返回 \(A[q]\)；若 \(i \lt k\) 递归左侧找第 \(i\) 小；若 \(i \gt k\) 递归右侧找第 <b>\(i - k\)</b> 小。因为每次<b>只递归一侧</b>，期望时间 <b>\(\Theta(n)\)</b>（最坏 \(\Theta(n^2)\)）。</li>
+  <li><b>最坏线性时间 <code>SELECT</code>（Median-of-Medians, CLRS 9.3）五步法</b>：
+    <div class="api">
+      <div class="sig">SELECT(A, p, r, i) &nbsp;// Worst-case O(n) via groups of 5</div>
+      <div class="bd">
+        <div class="pl"><code>Step 1</code> — 将 \(n\) 个元素每 <b>5 个一组</b>，共 \(\lceil n/5\rceil\) 组（最后一组可能不足 5 个）。</div>
+        <div class="pl"><code>Step 2</code> — 对每组用插入排序找出中位数（每组 \(O(1)\)，共 \(O(n)\)）。</div>
+        <div class="pl"><code>Step 3</code> — 递归调用 <code>SELECT</code> 求出这 \(\lceil n/5\rceil\) 个中位数的中位数 \(x\)（开销 \(T(\lceil n/5\rceil)\)）。</div>
+        <div class="pl"><code>Step 4</code> — 用 \(x\) 作为 pivot 对原数组做 <code>PARTITION</code>，得秩 \(k\)（开销 \(\Theta(n)\)）。</div>
+        <div class="pl"><code>Step 5</code> — 若 \(i=k\) 返回 \(x\)；否则仅递归左侧或右侧（<b>保证淘汰至少 \(\frac{3n}{10}-6\) 个元素，递归一侧至多 \(\frac{7n}{10}+6\)</b>）。</div>
+      </div>
+    </div>
+    <div class="f">
+      <div class="fm">\(T(n) \le T(\lceil n/5\rceil) + T(7n/10 + 6) + O(n) \;\Longrightarrow\; T(n) = O(n)\)</div>
+      <div class="lg">
+        <div><b>为什么 5 个一组行、3 个一组不行？</b>关键看两次递归的系数之和是否<b>严格小于 1</b>：5 元组 \(\frac{1}{5} + \frac{7}{10} = \frac{9}{10} \lt 1 \implies O(n)\)；7 元组 \(\frac{1}{7} + \frac{5}{7} = \frac{6}{7} \lt 1 \implies O(n)\)；<b>3 元组 \(\frac{1}{3} + \frac{2}{3} = 1 \implies \Omega(n\lg n)\)，退化不再是线性！</b></div>
+      </div>
+    </div>
+  </li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 比较排序决策树下界与变体思考 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 用决策树模型严格证明任何基于比较的排序算法在最坏情况下至少需要 \(\Omega(n\lg n)\) 次比较；(2) 若已知 \(n\) 个输入元素已被分成 \(\sqrt{n}\) 个连续块，每块含 \(\sqrt{n}\) 个元素，且任意前一块中的元素都小于后一块中的元素（只需在块内排序），则比较排序的最坏下界变为多少？</div>
+<div class="idea"><span class="il">思路</span>(1) 标准 \(2^h \ge l \ge n!\)；(2) 合法输出排列数变为 \((\sqrt{n}!)^{\sqrt{n}}\)，取对数仍然是 \(\Omega(n\lg n)\)（仅常数因子减半为 \(\frac{1}{2}n\lg n\)）！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Proof of the \(\Omega(n\lg n)\) lower bound:</b> Any deterministic comparison sort on \(n\) distinct elements can be modeled as a binary <b>decision tree</b> whose internal nodes represent comparisons \(a_i \le a_j\) and whose leaves represent output permutations. The worst-case number of comparisons equals the tree height \(h\).</p>
+<ul>
+  <li>To sort every possible input correctly, all \(n!\) permutations must appear as reachable leaves, so the number of leaves satisfies \(l \ge n!\).</li>
+  <li>A binary tree of height \(h\) has at most \(2^h\) leaves, so \(2^h \ge l \ge n!\).</li>
+  <li>Taking base-2 logarithms and using Stirling's approximation (or \(n! \ge (n/2)^{n/2}\)):
+  \[h \ge \lg(n!) = \Omega(n\lg n).\]</li>
+</ul>
+<p><b>(2) Block-ordered variant:</b> Each of the \(\sqrt{n}\) blocks can be permuted independently in \((\sqrt{n})!\) ways, so the number of possible input permutations is \(\bigl((\sqrt{n})!\bigr)^{\sqrt{n}}\). Therefore:</p>
+<p>\[h \ge \lg\!\left(\bigl((\sqrt{n})!\bigr)^{\sqrt{n}}\right) = \sqrt{n}\cdot \lg\bigl((\sqrt{n})!\bigr) = \sqrt{n}\cdot \Theta(\sqrt{n}\lg\sqrt{n}) = \Theta\!\left(\tfrac{1}{2}n\lg n\right) = \mathbf{\Omega(n\lg n)}.\]</p>
+<p>The asymptotic lower bound remains \(\Omega(n\lg n)\); only the leading constant drops by a factor of \(1/2\).</p>
+</div>
+</div>
+
+<h4>(b) Counting Sort 稳定性追踪与 Radix Sort 稳定性要求 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>对带标签数组 \(A = [(2,a), (5,b), (3,c), (0,d), (2,e), (3,f), (0,g), (3,h)]\)（值域 \(0..5\)）追踪 CLRS 的 <code>COUNTING-SORT</code>：写出计数数组 \(C\)（原始计数与前缀和）及从右到左放置后每一步的写入位置与最终 \(B\)，验证相同键的相对顺序保持不变；再用一个 2 位数小例子说明 Radix Sort 为何要求按位排序必须稳定。</div>
+<div class="idea"><span class="il">思路</span>先算 \(C=[2,0,2,3,0,1]\)，做前缀和得 \(C=[2,2,4,7,7,8]\)，然后 \(j\) 从 8 倒扫到 1，每放一个就把 \(C[\text{key}]\) 减 1。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Step 1 — Count array \(C[0..5]\) and prefix sums:</b></p>
+<ul>
+  <li>Raw frequencies \(C[0..5]\): <code>[2, 0, 2, 3, 0, 1]</code> (counts of keys \(0,1,2,3,4,5\)).</li>
+  <li>Prefix sums \(C[0..5]\) (number of elements \(\le i\)): <code>[2, 2, 4, 7, 7, 8]</code>.</li>
+</ul>
+<p><b>Step 2 — Backward placement (\(j = 8\) down to \(1\)):</b></p>
+<div class="ln"><span class="lb">\(j=8\):</span>\((3,h)\to B[7],\; C[3]\leftarrow 6\) &nbsp;|&nbsp; <span class="lb">\(j=7\):</span>\((0,g)\to B[2],\; C[0]\leftarrow 1\)</div>
+<div class="ln"><span class="lb">\(j=6\):</span>\((3,f)\to B[6],\; C[3]\leftarrow 5\) &nbsp;|&nbsp; <span class="lb">\(j=5\):</span>\((2,e)\to B[4],\; C[2]\leftarrow 3\)</div>
+<div class="ln"><span class="lb">\(j=4\):</span>\((0,d)\to B[1],\; C[0]\leftarrow 0\) &nbsp;|&nbsp; <span class="lb">\(j=3\):</span>\((3,c)\to B[5],\; C[3]\leftarrow 4\)</div>
+<div class="ln"><span class="lb">\(j=2\):</span>\((5,b)\to B[8],\; C[5]\leftarrow 7\) &nbsp;|&nbsp; <span class="lb">\(j=1\):</span>\((2,a)\to B[3],\; C[2]\leftarrow 2\)</div>
+<p><b>Final sorted array \(B[1..8]\):</b> <code>[(0,d), (0,g), (2,a), (2,e), (3,c), (3,f), (3,h), (5,b)]</code>.</p>
+<p><b>Stability verified:</b> \(d\) precedes \(g\) (key 0), \(a\) precedes \(e\) (key 2), and \(c, f, h\) remain in order (key 3), because scanning right-to-left places later occurrences into higher indices first.</p>
+<p><b>Why Radix Sort needs a stable digit sort:</b> Suppose we sort \([21, 29]\) by LSD first (units digit: \([21, 29]\)) and then by MSD (tens digit: both have tens digit 2). An <b>unstable</b> sort on the tens digit is allowed to swap equal keys, turning \([21, 29]\) into the <b>wrong</b> order \([29, 21]\). Stability preserves the order already established by lower-order digits whenever higher digits tie.</p>
+</div>
+</div>
+
+<h4>(c) Bucket Sort 期望线性时间核心与排序算法选型 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 写出 Bucket Sort 期望运行时间为 \(\Theta(n)\) 的输入假设及证明的核心步骤（为何各桶插排平方和的期望仍为 \(O(n)\)）；(2) 为以下 3 个场景选择最佳排序算法并给出时间复杂度：① 需原地 \(O(1)\) 额外空间且保证最坏 \(O(n\lg n)\)；② \(n\) 个范围在 \([0, n^3 - 1]\) 内的整数；③ 仅少数元素错位的几乎有序数组。</div>
+<div class="idea"><span class="il">思路</span>(1) 关键在每个桶元素数 \(n_i \sim \mathrm{Binomial}(n, 1/n)\)，故 \(E[n_i^2] = 2 - 1/n = O(1)\)；(2) ① Heapsort，② 以 \(n\) 为基数做 3 轮 Radix Sort 得 \(\Theta(n)\)，③ Insertion Sort。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Bucket Sort expected \(\Theta(n)\) analysis:</b> Assume the \(n\) keys are drawn independently and uniformly from \([0, 1)\) and placed into \(n\) equal-width buckets. Let \(n_i\) be the number of keys in bucket \(i\). Total time is \(T(n) = \Theta(n) + \sum_{i=0}^{n-1} O(n_i^2)\). Since \(n_i = \sum_{j=1}^n X_{ij}\) where \(X_{ij} = I\{\text{key } j \text{ falls in bucket } i\}\) are independent \(\mathrm{Bernoulli}(1/n)\) variables:</p>
+<p>\[E[n_i^2] = \mathrm{Var}(n_i) + (E[n_i])^2 = n\cdot \frac{1}{n}\!\left(1 - \frac{1}{n}\right) + 1^2 = 2 - \frac{1}{n}.\]</p>
+<p>Summing over all \(n\) buckets gives \(E[T(n)] = \Theta(n) + n\cdot O(2 - 1/n) = \mathbf{\Theta(n)}\).</p>
+<p><b>(2) Algorithm selection:</b></p>
+<ul>
+  <li><b>In-place \(O(1)\) extra space + worst-case \(O(n\lg n)\):</b> <b>Heapsort</b>, \(\Theta(n\lg n)\) worst-case, in-place.</li>
+  <li><b>\(n\) integers in \([0, n^3 - 1]\):</b> <b>Radix Sort</b> in base \(n\) (so \(d = 3\) digits, each in \(0..n-1\)) using Counting Sort per digit: \(\Theta(3(n + n)) = \mathbf{\Theta(n)}\). (Plain Counting Sort would take \(\Theta(n^3)\)!)</li>
+  <li><b>Nearly sorted array:</b> <b>Insertion Sort</b>, running in \(O(n + I)\) where \(I\) is the number of inversions (approaching \(\Theta(n)\)).</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) 最坏线性时间 <code>SELECT</code>（Median-of-Medians）递归式证明与分组数对比 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>推导 5 个一组时最坏线性时间 <code>SELECT</code> 算法的递归式 \(T(n) \le T(\lceil n/5\rceil) + T(7n/10 + 6) + an\)，用代入法证明 \(T(n) = O(n)\)；再计算若把每组大小从 5 改为 3，递归式变为何种形式，并解释为何不再保证线性时间。</div>
+<div class="idea"><span class="il">思路</span>至少一半组的中位数 \(\ge x\)，每组（除含 \(x\) 组与最后不满组）至少贡献 3 个 \(\ge x\) 的元素，即至少淘汰 \(\frac{3n}{10}-6\) 个；3 个一组时系数为 \(\frac{1}{3} + \frac{2}{3} = 1\)，每层不衰减！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Step 1 — Deriving the guaranteed split for groups of 5:</b> Let \(g = \lceil n/5\rceil\) be the number of groups, and \(x\) be the median of the \(g\) group medians. At least \(\lceil g/2\rceil\) group medians are \(\ge x\). Excluding at most two special groups (the group containing \(x\) and a possibly incomplete last group), each of the remaining \(\lceil g/2\rceil - 2\) groups contributes at least 3 elements \(\ge x\). Thus the number of elements \(\ge x\) is at least:</p>
+<p>\[3\!\left(\left\lceil \frac{1}{2}\left\lceil \frac{n}{5}\right\rceil\right\rceil - 2\right) \;\ge\; \frac{3n}{10} - 6.\]</p>
+<p>By symmetry, at least \(\frac{3n}{10} - 6\) elements are \(\le x\). Therefore, whichever side <code>SELECT</code> recurses on has size at most \(n - (\frac{3n}{10} - 6) = \frac{7n}{10} + 6\). Adding the recursive call to find \(x\) (size \(\lceil n/5\rceil\)) and linear partitioning work \(an\) yields:</p>
+<p>\[T(n) \le T(\lceil n/5\rceil) + T(7n/10 + 6) + an.\]</p>
+<p><b>Step 2 — Proof that \(T(n) = O(n)\) by substitution:</b> Assume \(T(k) \le ck\) for all \(k \lt n\) (with \(T(k) = O(1)\) for \(k \lt 140\)). Using \(\lceil n/5\rceil \le n/5 + 1\):</p>
+<p>\[T(n) \le c\!\left(\frac{n}{5} + 1\right) + c\!\left(\frac{7n}{10} + 6\right) + an = \frac{9}{10}cn + 7c + an = cn - \left(\frac{cn}{10} - 7c - an\right).\]</p>
+<p>We need \(\frac{cn}{10} - 7c - an \ge 0 \iff c\bigl(\frac{n}{10} - 7\bigr) \ge an\). For all \(n \ge 140\), \(\frac{n}{10} - 7 \ge \frac{n}{20}\), so choosing <b>\(c \ge 20a\)</b> (and large enough to cover the base cases \(n \lt 140\)) gives \(T(n) \le cn\). Hence <b>\(T(n) = O(n)\)</b>.</p>
+<p><b>Step 3 — Why groups of 3 fail:</b> With groups of 3, \(g \approx n/3\), and half of those groups each contribute 2 elements \(\ge x\), eliminating only about \(2\cdot \frac{1}{2}\cdot \frac{n}{3} = \frac{n}{3}\) elements. Thus the recursive side has size up to \(\frac{2n}{3}\), giving:</p>
+<p>\[T(n) \le T(n/3) + T(2n/3) + \Theta(n).\]</p>
+<p>Because the fractions sum to <b>\(\frac{1}{3} + \frac{2}{3} = 1\)</b> (not \(\lt 1\)), work does not decay geometrically across recursion levels; as shown in Problem 1(d), this recurrence solves to <b>\(\Theta(n\lg n)\)</b> rather than \(O(n)\).</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 散列表：链接法、全域散列与开放寻址探测 <span class="pm">9 分 · 16 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 05 · CLRS Ch. 11</span>
+  <span class="tag">Chaining &amp; Load Factor</span>
+  <span class="tag">Universal Hashing</span>
+  <span class="tag">Open Addressing</span>
+  <span class="tag">DELETED Tombstone</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(U\) = 关键字全域（Universe）；\(m\) = 散列表槽位数（Slots），\(n\) = 当前存储元素个数；\(\alpha = n/m\) = <b>负载因子（Load Factor）</b>。</div>
+  <div>\(h(k)\) = 散列函数 \(U\to\{0,\dots,m-1\}\)；\(h(k, i)\) = 开放寻址第 \(i\) 次探测的槽位（\(i = 0, 1, \dots, m-1\)）；\(\mathcal{H}\) = 散列函数族。</div>
+</div>
+
+<h4>1. 链接法（Chaining）与独立均匀散列分析（CLRS 4e）</h4>
+<ul>
+  <li><b>直接寻址 vs 散列表</b>：直接寻址需 \(|U|\) 个槽（空间极大）；散列表用 \(m = \Theta(n)\) 个槽将 \(U\) 映射到 \(\{0,\dots,m-1\}\)，不同键落入同一槽称为<b>碰撞（Collision）</b>。</li>
+  <li><b>链接法（Chaining）</b>：每个槽维护一条链表；插入表头 \(O(1)\)，双向链表删除 \(O(1)\)，最坏全部撞在同一槽退化为 \(\Theta(n)\)。允许 <b>\(\alpha \gt 1\)</b>。</li>
+  <li>在 CLRS 第 4 版的<b>独立均匀散列（Independent Uniform Hashing）</b>假设下（每键等概率独立落入任一槽，任意两不同键碰撞概率 \(1/m\)）：
+    <div class="f">
+      <div class="fm">\(\text{期望碰撞对数} = \dfrac{n(n-1)}{2m},\qquad \text{不成功查找检查数} = \alpha,\qquad \text{成功查找检查数} = 1 + \dfrac{\alpha}{2} - \dfrac{\alpha}{2n}\)</div>
+      <div class="lg">
+        <div>加上计算 \(h(k)\) 的 \(O(1)\) 代价，成功与不成功查找的期望运行时间均为 <b>\(\Theta(1 + \alpha)\)</b>；只要 \(n = O(m)\) 即 \(\alpha = O(1)\)，所有字典操作均期望 \(O(1)\)。</div>
+      </div>
+    </div>
+  </li>
+</ul>
+
+<h4>2. 三大散列函数设计与全域散列（Universal Hashing）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>方法</th><th>公式</th><th>参数建议与特点</th></tr></thead>
+  <tbody>
+    <tr><td><b>除法散列</b></td><td>\(h(k) = k \bmod m\)</td><td>\(m\) 选<b>不接近 \(2^p\) 的素数</b>（避免只依赖低位比特）。</td></tr>
+    <tr><td><b>乘法散列 / Multiply-Shift</b></td><td>\(h(k) = \lfloor m (kA \bmod 1)\rfloor\) 或 \((ka \bmod 2^w) \gg (w - \ell)\)</td><td>对 \(m\) 不敏感，常取 \(m = 2^\ell\)（位运算极快），黄金比例 \(A \approx (\sqrt{5}-1)/2 \approx 0.618\)。</td></tr>
+    <tr><td><b>全域散列（Universal）</b></td><td>\(h_{ab}(k) = ((ak + b) \bmod p) \bmod m\)</td><td>\(p \gt |U|\) 为素数，启动时<b>随机等概率</b>选 \(a\in\{1,\dots,p-1\}, b\in\{0,\dots,p-1\}\)；<b>对任意两不同键 \(\Pr_{h\in\mathcal{H}}[h(k_1)=h(k_2)] \le 1/m\)</b>，彻底粉碎对手最坏输入！</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. 开放寻址（Open Addressing）：三种探测与期望探测界</h4>
+<p>所有元素直接存在表内（无指针，故必须 <b>\(\alpha \le 1\)</b>）；每个键拥有一个长度为 \(m\) 的探测序列 \(\langle h(k,0), h(k,1), \dots, h(k,m-1)\rangle\)。</p>
+<div class="tw">
+<table>
+  <thead><tr><th>探测方式</th><th>探测函数 \(h(k, i)\)</th><th>探测序列数</th><th>优缺点与聚集现象</th></tr></thead>
+  <tbody>
+    <tr><td><b>线性探测（Linear）</b></td><td>\((h_1(k) + i) \bmod m\)</td><td>\(m\)</td><td>遍历全表、缓存友好，但产生严重<b>一次聚集（Primary Clustering）</b>（长连续占用块越滚越长）。</td></tr>
+    <tr><td><b>二次探测（Quadratic）</b></td><td>\((h_1(k) + c_1 i + c_2 i^2) \bmod m\)</td><td>\(m\)</td><td>消除一次聚集，但相同 \(h_1(k)\) 的键走完全相同路径导致<b>二次聚集（Secondary Clustering）</b>，且未必能探测到全部 \(m\) 个槽！</td></tr>
+    <tr><td><b>双重散列（Double）</b></td><td>\((h_1(k) + i \cdot h_2(k)) \bmod m\)</td><td>\(\Theta(m^2)\)</td><td><b>要求 \(\gcd(h_2(k), m) = 1\)</b>（常用 \(m\) 为素数配 \(h_2(k) = 1 + (k \bmod (m-1))\)，或 \(m = 2^r\) 配奇数 \(h_2(k)\)），最接近理想均匀散列。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="f">
+  <div class="fm">\(\text{开放寻址期望探测次数（均匀散列，}\alpha \lt 1\text{）：}\quad \text{不成功 / 插入} \le \dfrac{1}{1-\alpha},\qquad \text{成功} \le \dfrac{1}{\alpha}\ln\!\left(\dfrac{1}{1-\alpha}\right)\)</div>
+  <div class="lg">
+    <div>随着 \(\alpha \to 1\) 探测次数急剧飙升（例如 \(\alpha = 0.5 \Rightarrow \le 2\)；\(\alpha = 0.9 \Rightarrow \le 10\)），因此开放寻址表必须保持较低负载因子并在过满时扩容重散列。</div>
+  </div>
+</div>
+
+<div class="trap"><span class="nt">开放寻址删除陷阱（DELETED 墓碑）</span>在开放寻址表中删除元素时，<b>绝不能直接把槽置为 <code>NIL</code></b>！因为查找后续碰撞键时一旦遇到 <code>NIL</code> 就会提前停止并误判“不存在”。正确做法是写入特殊墓碑标记 <b><code>DELETED</code></b>：<code>HASH-SEARCH</code> 遇到 <code>DELETED</code> <b>必须跳过继续探测</b>，而 <code>HASH-INSERT</code> 遇到 <code>DELETED</code> <b>可以覆写复用该槽</b>（但查找时间将不再只依赖 \(\alpha\)，因此删除频繁时优先用链接法）。</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 链接法负载因子、碰撞对数与期望检查数 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>某链接法散列表共有 \(m = 100\) 个槽，存有 \(n = 150\) 个互异关键字，满足独立均匀散列假设。计算：(1) 负载因子 \(\alpha\)；(2) 期望碰撞关键字对数；(3) 不成功查找与成功查找（假设每个已存键等概率被查）各自期望检查的元素个数；(4) 为何链接法允许 \(\alpha \gt 1\) 而开放寻址必须满足 \(\alpha \le 1\)？</div>
+<div class="idea"><span class="il">思路</span>直接套用 CLRS 4e 精确公式：碰撞对数 \(\binom{n}{2}/m\)，不成功 \(\alpha\)，成功 \(1 + \frac{\alpha}{2} - \frac{\alpha}{2n}\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Load factor:</b> \(\alpha = n / m = 150 / 100 = \mathbf{1.5}\).</li>
+  <li><b>Expected number of colliding pairs:</b> There are \(\binom{150}{2} = \frac{150 \times 149}{2} = 11{,}175\) unordered pairs of distinct keys. Under independent uniform hashing, each pair collides with probability \(1/m = 1/100\). By linearity of expectation:
+  \[E[\text{colliding pairs}] = \frac{11{,}175}{100} = \mathbf{111.75}.\]</li>
+  <li><b>Expected elements examined:</b>
+    <ul>
+      <li><b>Unsuccessful search:</b> must scan the entire chain at \(T[h(k)]\), examining \(\alpha = \mathbf{1.5}\) elements on average.</li>
+      <li><b>Successful search:</b> assuming new keys are inserted at the head of each chain, the expected number of elements examined is
+      \[1 + \frac{\alpha}{2} - \frac{\alpha}{2n} = 1 + \frac{1.5}{2} - \frac{1.5}{300} = 1 + 0.75 - 0.005 = \mathbf{1.745}.\]</li>
+    </ul>
+  </li>
+  <li><b>Why \(\alpha \gt 1\) is allowed in chaining but not open addressing:</b> In chaining, each slot points to an external linked list that can hold arbitrarily many colliding keys. In open addressing, every key is stored directly inside the \(m\)-slot table array itself, so the table can hold at most \(m\) keys (\(n \le m \implies \alpha \le 1\)).</li>
+</ol>
+</div>
+</div>
+
+<h4>(b) 全域散列计算与抗对抗原理 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>使用全域散列族 \(h_{ab}(k) = ((ak + b) \bmod 17) \bmod 6\)，程序启动时随机抽得 \(a = 5, b = 3\)。
+(1) 计算关键字 \(k_1 = 10, k_2 = 21, k_3 = 34\) 的散列槽位；
+(2) 简要说明为何任何固定散列函数都存在 \(\Theta(n)\) 的最坏输入，而全域散列能够对<b>任意</b>输入集合保证 \(O(1 + \alpha)\) 期望查找时间。</div>
+<div class="idea"><span class="il">思路</span>先算 \((5k+3)\bmod 17\) 再 \(\bmod 6\)；原理抓住“鸽巢原理使任何固定 \(h\) 必有大小为 \(\ge |U|/m\) 的同槽键集，而全域散列将随机性放在算法启动选 \(h\) 上”。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Hash values for \(h_{5,3}(k) = ((5k + 3)\bmod 17)\bmod 6\):</b></p>
+<ul>
+  <li>\(k_1 = 10:\; 5(10)+3 = 53;\; 53 \bmod 17 = 2;\; 2 \bmod 6 = \mathbf{2}\).</li>
+  <li>\(k_2 = 21:\; 5(21)+3 = 108;\; 108 \bmod 17 = 6\) (since \(17\times 6 = 102\)); \(6 \bmod 6 = \mathbf{0}\).</li>
+  <li>\(k_3 = 34:\; 5(34)+3 = 173;\; 173 \bmod 17 = 3\) (since \(17\times 10 = 170\)); \(3 \bmod 6 = \mathbf{3}\).</li>
+</ul>
+<p><b>(2) Why fixed hashing is vulnerable and universal hashing fixes it:</b> For any fixed hash function \(h: U \to \{0,\dots,m-1\}\), if \(|U| \gt (n-1)m\), then by the pigeonhole principle at least \(n\) keys in \(U\) map to the same slot. An adversary who knows \(h\) can choose those exact \(n\) keys, forcing a single chain of length \(n\) and \(\Theta(n)\) lookup time. In <b>universal hashing</b>, the algorithm chooses \(h\) uniformly at random from \(\mathcal{H}\) at run time, independently of the input. Because \(\Pr_{h\in\mathcal{H}}[h(k_1)=h(k_2)] \le 1/m\) for every pair of distinct keys, for <i>any</i> fixed key set \(K\) of size \(n\), the expected number of keys colliding with a query key \(k\) is at most \(n/m = \alpha\) (if \(k\notin K\)) or \((n-1)/m \lt \alpha\) (if \(k\in K\)), guaranteeing <b>\(O(1+\alpha)\)</b> expected search time regardless of the input.</p>
+</div>
+</div>
+
+<h4>(c) 开放寻址三大探测策略完整插入追踪 [3.5 分]</h4>
+<div class="q"><span class="ql">题目</span>将键序列 \([10, 22, 31, 4, 15, 28, 17, 88, 59]\) 依次插入长度为 \(m = 11\) 的开放寻址散列表，主散列函数 \(h_1(k) = k \bmod 11\)。分别追踪以下三种方法，写出每个键的探测序列、最终表内容（槽 \(0..10\)）与总探测次数：
+(1) 线性探测：\(h(k, i) = (h_1(k) + i) \bmod 11\)；
+(2) 二次探测：\(h(k, i) = (h_1(k) + i + 3i^2) \bmod 11\)；
+(3) 双重散列：\(h(k, i) = (h_1(k) + i\cdot h_2(k)) \bmod 11\)，其中 \(h_2(k) = 1 + (k \bmod 10)\)。</div>
+<div class="idea"><span class="il">思路</span>先算所有键的 \(h_1(k) = k \bmod 11\)（分别为 10, 0, 9, 4, 4, 6, 6, 0, 4），再逐一按 \(i=0,1,2,\dots\) 探测直至空槽；注意二次探测插入 88 时会循环重复命中已占槽直到 \(i=8\) 才落到槽 2！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>First note \(h_1(k) = k \bmod 11\) for the 9 keys: \(10\mapsto 10,\; 22\mapsto 0,\; 31\mapsto 9,\; 4\mapsto 4,\; 15\mapsto 4,\; 28\mapsto 6,\; 17\mapsto 6,\; 88\mapsto 0,\; 59\mapsto 4\).</p>
+<p><b>(1) Linear Probing \(h(k,i) = (h_1(k) + i)\bmod 11\):</b></p>
+<ul>
+  <li>\(10\): \([10]\to 10\);\; \(22\): \([0]\to 0\);\; \(31\): \([9]\to 9\);\; \(4\): \([4]\to 4\);\; \(15\): \([4, 5]\to 5\);\; \(28\): \([6]\to 6\);\; \(17\): \([6, 7]\to 7\);\; \(88\): \([0, 1]\to 1\);\; \(59\): \([4, 5, 6, 7, 8]\to 8\).</li>
+  <li><b>Final table (slots 0..10):</b> <code>[22, 88, –, –, 4, 15, 28, 17, 59, 31, 10]</code>. <b>Total probes = 16</b>. (Notice primary clustering in slots 4..10!)</li>
+</ul>
+<p><b>(2) Quadratic Probing \(h(k,i) = (h_1(k) + i + 3i^2)\bmod 11\):</b> Offsets \((i + 3i^2)\bmod 11\) for \(i = 0,1,\dots,8\) are \(0, 4, 3, 8, 8, 3, 4, 0, 2\).</p>
+<ul>
+  <li>\(10\): \([10]\to 10\);\; \(22\): \([0]\to 0\);\; \(31\): \([9]\to 9\);\; \(4\): \([4]\to 4\);\; \(15\): \([4, 8]\to 8\);\; \(28\): \([6]\to 6\);</li>
+  <li>\(17\) (\(h_1=6\)): \([6, 10, 9, 3]\to 3\) (\(i=3\));</li>
+  <li>\(88\) (\(h_1=0\)): \([0, 4, 3, 8, 8, 3, 4, 0, 2]\to 2\) (\(i=8\), 9 probes!);</li>
+  <li>\(59\) (\(h_1=4\)): \([4, 8, 7]\to 7\) (\(i=2\)).</li>
+  <li><b>Final table (slots 0..10):</b> <code>[22, –, 88, 17, 4, –, 28, 59, 15, 31, 10]</code>. <b>Total probes = 23</b>.</li>
+</ul>
+<div class="note"><span class="nt">考点观察</span>二次探测插入 88 时，由于 \((i+3i^2)\bmod 11\) 仅能覆盖 \((11+1)/2 = 6\) 个不同剩余类 \(\{0,4,3,8,2,10\}\)，在 \(i=4..7\) 重复踩到已占槽后才在 \(i=8\) 命中槽 2；这也是二次探测的经典局限。</div>
+<p><b>(3) Double Hashing \(h(k,i) = (h_1(k) + i\cdot h_2(k))\bmod 11\), \(h_2(k) = 1 + (k\bmod 10)\):</b> Since \(m = 11\) is prime and \(1\le h_2(k)\le 10\), \(\gcd(h_2(k), 11)=1\) always holds.</p>
+<ul>
+  <li>\(10\) (\(h_2=1\)): \([10]\to 10\);\; \(22\) (\(h_2=3\)): \([0]\to 0\);\; \(31\) (\(h_2=2\)): \([9]\to 9\);\; \(4\) (\(h_2=5\)): \([4]\to 4\);</li>
+  <li>\(15\) (\(h_1=4, h_2=6\)): \([4, 10, 5]\to 5\);\; \(28\) (\(h_1=6, h_2=9\)): \([6]\to 6\);</li>
+  <li>\(17\) (\(h_1=6, h_2=8\)): \([6, 3]\to 3\);\; \(88\) (\(h_1=0, h_2=9\)): \([0, 9, 7]\to 7\);</li>
+  <li>\(59\) (\(h_1=4, h_2=10\)): \([4, 3, 2]\to 2\).</li>
+  <li><b>Final table (slots 0..10):</b> <code>[22, –, 59, 17, 4, 15, 28, 88, –, 31, 10]</code>. <b>Total probes = 16</b> (with keys well spread across the table).</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) 开放寻址期望探测上界与 <code>DELETED</code> 墓碑陷阱 [1.5 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 在均匀散列假设下，当开放寻址表负载因子 \(\alpha = 0.75\) 时，求不成功查找与成功查找的期望探测次数上界（保留两位小数）；(2) 结合 (c) 中线性探测所得终表，说明若删除键 <code>22</code> 时把槽 0 直接设为 <code>NIL</code> 而非 <code>DELETED</code>，随后调用 <code>HASH-SEARCH(T, 88)</code> 会出现什么错误。</div>
+<div class="idea"><span class="il">思路</span>(1) 代入 \(\frac{1}{1-0.75} = 4\) 与 \(\frac{1}{0.75}\ln 4 \approx 1.85\)；(2) 88 原本从槽 0 探测到槽 1，若槽 0 变 <code>NIL</code>，查 88 在第 0 步就会误返回 <code>NIL</code>！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Expected probe bounds at \(\alpha = 0.75\):</b></p>
+<ul>
+  <li><b>Unsuccessful search:</b> \(\le \dfrac{1}{1 - \alpha} = \dfrac{1}{0.25} = \mathbf{4.00}\) probes.</li>
+  <li><b>Successful search:</b> \(\le \dfrac{1}{\alpha}\ln\!\left(\dfrac{1}{1 - \alpha}\right) = \dfrac{4}{3}\ln 4 \approx 1.3333 \times 1.3863 \approx \mathbf{1.85}\) probes.</li>
+</ul>
+<p><b>(2) The <code>DELETED</code> tombstone trap:</b> In the linear-probing table from (c), <code>22</code> is at slot 0 and <code>88</code> (which also has \(h_1(88) = 0\)) was displaced to slot 1. If deleting <code>22</code> overwrites slot 0 with <code>NIL</code>, a subsequent <code>HASH-SEARCH(T, 88)</code> probes slot 0 first, sees <code>NIL</code>, assumes <code>88</code> cannot lie further along the probe sequence, and <b>falsely returns <code>NIL</code> (not found)</b> even though <code>88</code> is still stored at slot 1. Marking slot 0 as <b><code>DELETED</code></b> tells search to continue to slot 1 and find <code>88</code>.</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 二叉搜索树、红黑树插入修复与数据结构扩张 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04 · CLRS Ch. 12, 13, 17</span>
+  <span class="tag">BST Successor &amp; Delete</span>
+  <span class="tag">Red-Black Properties &amp; Height</span>
+  <span class="tag">RB-INSERT-FIXUP (Cases 1–3)</span>
+  <span class="tag">OS-Tree &amp; Interval Tree</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(h\) = 树高；\(\mathrm{bh}(x)\) = 节点 \(x\) 的<b>黑高（Black-Height）</b>（从 \(x\) 到任一叶节点 <code>T.nil</code> 的简单路径上的黑节点个数，<b>不含 \(x\) 本身，包含 <code>T.nil</code></b>）；\(x.\mathrm{size}\) = 以 \(x\) 为根的子树节点总数；\(x.\mathrm{max}\) = 以 \(x\) 为根的子树中所有区间高端点的最大值。</div>
+</div>
+
+<h4>1. 二叉搜索树（BST）的核心查询与删除</h4>
+<ul>
+  <li><b>BST 性质</b>：对任意节点 \(x\)，左子树所有键 \(\le x.\mathrm{key}\)，右子树所有键 \(\ge x.\mathrm{key}\)；<b>中序遍历（Inorder Walk）按升序输出全部键</b>，时间 \(\Theta(n)\)。</li>
+  <li><b><code>TREE-SUCCESSOR(x)</code></b>：① 若 \(x\) 有右子树，返回 <code>TREE-MINIMUM(x.right)</code>；② 若无右子树，沿父指针向上爬，返回<b>第一个“\(x\) 所在子树是其左孩子”的祖先</b>。</li>
+  <li><b><code>TREE-DELETE(T, z)</code></b>：① 无左子：用右子替换 \(z\)；② 无右子：用左子替换 \(z\)；③ <b>双子俱全</b>：找后继 \(y = \text{TREE-MINIMUM}(z.\mathrm{right})\)（\(y\) 必无左子）；若 \(y \ne z.\mathrm{right}\)，先用 \(y.\mathrm{right}\) 替换 \(y\) 并把 \(z.\mathrm{right}\) 挂给 \(y\)，再用 \(y\) 替换 \(z\) 并接管 \(z.\mathrm{left}\)。所有基本操作均 \(O(h)\)，但普通 BST 最坏退化为链 \(h = n-1\)。</li>
+</ul>
+
+<h4>2. 红黑树（Red-Black Tree）五大性质与树高上界</h4>
+<ol>
+  <li><b>性质 1</b>：每个节点不是红色就是黑色。</li>
+  <li><b>性质 2</b>：<b>根节点是黑色</b>。</li>
+  <li><b>性质 3</b>：<b>每个叶节点（哨兵 <code>T.nil</code>）是黑色</b>。</li>
+  <li><b>性质 4</b>：<b>如果一个节点是红色，则它的两个子节点都是黑色</b>（路径上不能有两个连续红节点）。</li>
+  <li><b>性质 5</b>：对每个节点，从该节点到其所有后代叶节点的简单路径上，包含<b>相同数目的黑节点</b>（因此黑高 \(\mathrm{bh}(x)\) 良定义）。</li>
+</ol>
+<div class="f">
+  <div class="fm">\(\text{子树内部节点数} \ge 2^{\mathrm{bh}(x)} - 1 \;\Longrightarrow\; n \ge 2^{h/2} - 1 \;\Longrightarrow\; h \le 2\lg(n + 1) = O(\lg n)\)</div>
+  <div class="lg">
+    <div>推导一句话：由性质 4，从根到叶路径（不含根）上至少一半节点是黑的，故 \(\mathrm{bh}(\text{root}) \ge h/2\)；代入归纳引理即得 <b>\(h \le 2\lg(n+1)\)</b>。因此查找/插入/删除最坏均为 <b>\(O(\lg n)\)</b>！</div>
+  </div>
+</div>
+
+<h4>3. 旋转与 <code>RB-INSERT-FIXUP</code> 三大 Case 速查</h4>
+<p>插入新节点 \(z\) 时先按 BST 插入并默认染<b>红色</b>（不破坏最难修的性质 5 黑高！）。若 <code>z.p</code> 为红则破坏性质 4，进入 <code>while z.p.color == RED</code>（以 <code>z.p == z.p.p.left</code> 为例，右侧镜像对称，令叔父 <code>y = z.p.p.right</code>）：</p>
+<div class="tw">
+<table>
+  <thead><tr><th>情况</th><th>判定条件</th><th>操作</th><th>旋转次数与循环走向</th></tr></thead>
+  <tbody>
+    <tr><td><b>Case 1</b></td><td>叔父 \(y\) 为<b>红</b></td><td><code>z.p</code> 与 \(y\) 染黑，祖父 <code>z.p.p</code> 染红；\(z \leftarrow z.p.p\)</td><td><b>0 次旋转</b>；\(z\) 上移两层，<b>唯一可重复的 Case</b>（至多 \(O(\lg n)\) 次）。</td></tr>
+    <tr><td><b>Case 2</b></td><td>叔父 \(y\) 为<b>黑</b>，且 \(z\) 是<b>内侧（右）孩子</b>（折线三角）</td><td>\(z \leftarrow z.p\)，对新的 \(z\) 做 <code>LEFT-ROTATE</code></td><td><b>1 次旋转</b>；拉直成外侧直线，<b>立刻进入 Case 3</b>。</td></tr>
+    <tr><td><b>Case 3</b></td><td>叔父 \(y\) 为<b>黑</b>，且 \(z\) 是<b>外侧（左）孩子</b>（直线）</td><td><code>z.p</code> 染黑，祖父 <code>z.p.p</code> 染红；对祖父做 <code>RIGHT-ROTATE</code></td><td><b>1 次旋转</b>；新父已变黑，<b>循环立即终止</b>！</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">记住两个旋转上限</span><code>RB-INSERT</code> 最多做 <b>2 次旋转</b>（Case 2 + Case 3），<code>RB-DELETE</code> 最多做 <b>3 次旋转</b>；旋转只改指针、<b>严格保持中序遍历（BST 性质）不变</b>！最后别忘了一行 <code>T.root.color = BLACK</code> 修复性质 2。</div>
+
+<figure>
+<svg viewBox="0 0 840 460" width="820" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">
+  <!-- Panel backgrounds -->
+  <rect x="8" y="8" width="406" height="218" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <rect x="426" y="8" width="406" height="218" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <rect x="8" y="234" width="406" height="218" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <rect x="426" y="234" width="406" height="218" rx="8" fill="#f2fbf6" stroke="#b7e2cb"/>
+
+  <!-- Titles -->
+  <text x="20" y="27" font-size="12.5" font-weight="700" fill="#1c2430">(a) 插入 4(红) → 触发 Case 1（叔 8 红）</text>
+  <text x="438" y="27" font-size="12.5" font-weight="700" fill="#1c2430">(b) Case 1 变色后 → 触发 Case 2（折线左旋 2）</text>
+  <text x="20" y="251" font-size="11.8" font-weight="700" fill="#1c2430">(c) Case 2 左旋后 → 触发 Case 3（直线右旋 11）</text>
+  <text x="438" y="251" font-size="11.8" font-weight="700" fill="#0f7a4a">(d) Case 3 变色+右旋 → 合法红黑树（bh=2）</text>
+
+  <!-- ===== PANEL (a) ===== -->
+  <g stroke="#64748b" stroke-width="1.8">
+    <line x1="250" y1="52" x2="155" y2="92"/>
+    <line x1="250" y1="52" x2="335" y2="92"/>
+    <line x1="155" y1="92" x2="95" y2="132"/>
+    <line x1="155" y1="92" x2="215" y2="132"/>
+    <line x1="335" y1="92" x2="375" y2="132"/>
+    <line x1="215" y1="132" x2="170" y2="172"/>
+    <line x1="215" y1="132" x2="260" y2="172"/>
+    <line x1="170" y1="172" x2="130" y2="206"/>
+  </g>
+  <!-- Red-red violation highlight -->
+  <ellipse cx="150" cy="189" rx="38" ry="26" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <!-- Nodes (a) -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">
+    <circle cx="250" cy="52" r="13.5" fill="#1e293b"/><text x="250" y="56">11</text>
+    <circle cx="155" cy="92" r="13.5" fill="#dc2626"/><text x="155" y="96">2</text>
+    <circle cx="335" cy="92" r="13.5" fill="#1e293b"/><text x="335" y="96">14</text>
+    <circle cx="95" cy="132" r="13.5" fill="#1e293b"/><text x="95" y="136">1</text>
+    <circle cx="215" cy="132" r="13.5" fill="#1e293b"/><text x="215" y="136">7</text>
+    <circle cx="375" cy="132" r="13.5" fill="#dc2626"/><text x="375" y="136">15</text>
+    <circle cx="170" cy="172" r="13.5" fill="#dc2626"/><text x="170" y="176">5</text>
+    <circle cx="260" cy="172" r="13.5" fill="#dc2626"/><text x="260" y="176">8</text>
+    <circle cx="130" cy="206" r="13.5" fill="#dc2626"/><text x="130" y="210">4</text>
+  </g>
+  <text x="103" y="211" font-size="11" font-weight="700" fill="#1d4ed8">z</text>
+  <text x="280" y="176" font-size="11" font-weight="700" fill="#b42318">uncle y(R)</text>
+  <text x="22" y="214" font-size="10.5" fill="#b42318">双红违背</text>
+
+  <!-- ===== PANEL (b) ===== -->
+  <g stroke="#64748b" stroke-width="1.8">
+    <line x1="668" y1="52" x2="573" y2="92"/>
+    <line x1="668" y1="52" x2="753" y2="92"/>
+    <line x1="573" y1="92" x2="513" y2="132"/>
+    <line x1="573" y1="92" x2="633" y2="132"/>
+    <line x1="753" y1="92" x2="793" y2="132"/>
+    <line x1="633" y1="132" x2="588" y2="172"/>
+    <line x1="633" y1="132" x2="678" y2="172"/>
+    <line x1="588" y1="172" x2="548" y2="206"/>
+  </g>
+  <ellipse cx="603" cy="112" rx="45" ry="27" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">
+    <circle cx="668" cy="52" r="13.5" fill="#1e293b"/><text x="668" y="56">11</text>
+    <circle cx="573" cy="92" r="13.5" fill="#dc2626"/><text x="573" y="96">2</text>
+    <circle cx="753" cy="92" r="13.5" fill="#1e293b"/><text x="753" y="96">14</text>
+    <circle cx="513" cy="132" r="13.5" fill="#1e293b"/><text x="513" y="136">1</text>
+    <circle cx="633" cy="132" r="13.5" fill="#dc2626"/><text x="633" y="136">7</text>
+    <circle cx="793" cy="132" r="13.5" fill="#dc2626"/><text x="793" y="136">15</text>
+    <circle cx="588" cy="172" r="13.5" fill="#1e293b"/><text x="588" y="176">5</text>
+    <circle cx="678" cy="172" r="13.5" fill="#1e293b"/><text x="678" y="176">8</text>
+    <circle cx="548" cy="206" r="13.5" fill="#dc2626"/><text x="548" y="210">4</text>
+  </g>
+  <text x="655" y="136" font-size="11" font-weight="700" fill="#1d4ed8">new z</text>
+  <text x="720" y="74" font-size="10.5" font-weight="700" fill="#334155">uncle y(B)</text>
+  <text x="440" y="95" font-size="10.5" font-weight="700" fill="#8a5a00">LEFT-ROT(2)</text>
+
+  <!-- ===== PANEL (c) ===== -->
+  <g stroke="#64748b" stroke-width="1.8">
+    <line x1="260" y1="278" x2="165" y2="318"/>
+    <line x1="260" y1="278" x2="340" y2="318"/>
+    <line x1="165" y1="318" x2="105" y2="358"/>
+    <line x1="165" y1="318" x2="220" y2="358"/>
+    <line x1="340" y1="318" x2="378" y2="358"/>
+    <line x1="105" y1="358" x2="65" y2="398"/>
+    <line x1="105" y1="358" x2="145" y2="398"/>
+    <line x1="145" y1="398" x2="110" y2="432"/>
+  </g>
+  <ellipse cx="135" cy="338" rx="46" ry="26" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">
+    <circle cx="260" cy="278" r="13.5" fill="#1e293b"/><text x="260" y="282">11</text>
+    <circle cx="165" cy="318" r="13.5" fill="#dc2626"/><text x="165" y="322">7</text>
+    <circle cx="340" cy="318" r="13.5" fill="#1e293b"/><text x="340" y="322">14</text>
+    <circle cx="105" cy="358" r="13.5" fill="#dc2626"/><text x="105" y="362">2</text>
+    <circle cx="220" cy="358" r="13.5" fill="#1e293b"/><text x="220" y="362">8</text>
+    <circle cx="378" cy="358" r="13.5" fill="#dc2626"/><text x="378" y="362">15</text>
+    <circle cx="65" cy="398" r="13.5" fill="#1e293b"/><text x="65" y="402">1</text>
+    <circle cx="145" cy="398" r="13.5" fill="#1e293b"/><text x="145" y="402">5</text>
+    <circle cx="110" cy="432" r="13.5" fill="#dc2626"/><text x="110" y="436">4</text>
+  </g>
+  <text x="81" y="362" font-size="11" font-weight="700" fill="#1d4ed8">z</text>
+  <text x="282" y="282" font-size="10.5" font-weight="700" fill="#8a5a00">RIGHT-ROT(11)</text>
+  <text x="215" y="434" font-size="10.5" fill="#475569">7→黑, 11→红 再右旋</text>
+
+  <!-- ===== PANEL (d) ===== -->
+  <g stroke="#0f7a4a" stroke-width="1.8">
+    <line x1="630" y1="282" x2="540" y2="328"/>
+    <line x1="630" y1="282" x2="720" y2="328"/>
+    <line x1="540" y1="328" x2="490" y2="378"/>
+    <line x1="540" y1="328" x2="585" y2="378"/>
+    <line x1="720" y1="328" x2="675" y2="378"/>
+    <line x1="720" y1="328" x2="765" y2="378"/>
+    <line x1="585" y1="378" x2="550" y2="424"/>
+    <line x1="765" y1="378" x2="798" y2="424"/>
+  </g>
+  <g font-size="11.5" font-weight="700" text-anchor="middle" fill="#fff">
+    <circle cx="630" cy="282" r="13.5" fill="#1e293b"/><text x="630" y="286">7</text>
+    <circle cx="540" cy="328" r="13.5" fill="#dc2626"/><text x="540" y="332">2</text>
+    <circle cx="720" cy="328" r="13.5" fill="#dc2626"/><text x="720" y="332">11</text>
+    <circle cx="490" cy="378" r="13.5" fill="#1e293b"/><text x="490" y="382">1</text>
+    <circle cx="585" cy="378" r="13.5" fill="#1e293b"/><text x="585" y="382">5</text>
+    <circle cx="675" cy="378" r="13.5" fill="#1e293b"/><text x="675" y="382">8</text>
+    <circle cx="765" cy="378" r="13.5" fill="#1e293b"/><text x="765" y="382">14</text>
+    <circle cx="550" cy="424" r="13.5" fill="#dc2626"/><text x="550" y="428">4</text>
+    <circle cx="798" cy="424" r="13.5" fill="#dc2626"/><text x="798" y="428">15</text>
+  </g>
+  <!-- OS-Tree sizes in tiny green badges -->
+  <g font-size="9.5" fill="#0f7a4a" font-weight="700">
+    <text x="647" y="280">s=9</text>
+    <text x="506" y="326">s=4</text>
+    <text x="738" y="326">s=4</text>
+    <text x="458" y="382">s=1</text>
+    <text x="602" y="382">s=2</text>
+    <text x="642" y="382">s=1</text>
+    <text x="782" y="382">s=2</text>
+    <text x="567" y="428">s=1</text>
+    <text x="758" y="428">s=1</text>
+  </g>
+</svg>
+<figcaption>图 5-1：红黑树插入键 <code>4</code> 连续触发 Case 1（变色）→ Case 2（左旋）→ Case 3（变色+右旋）的完整过程；图 (d) 绿字标出扩张为顺序统计树后的 <code>size</code> 值。</figcaption>
+</figure>
+
+<h4>4. 扩张红黑树四步法（CLRS Ch. 17）</h4>
+<div class="api">
+  <div class="sig">Augmenting a Red-Black Tree: 4-Step Methodology &amp; Theorem 17.1</div>
+  <div class="bd">
+    <div class="pl"><code>Step 1</code> — 选择底层数据结构（红黑树）。</div>
+    <div class="pl"><code>Step 2</code> — 确定要维护的附加信息（如 \(x.\mathrm{size}\) 或 \(x.\mathrm{max}\)）。</div>
+    <div class="pl"><code>Step 3</code> — <b>验证附加信息可在所有基本修改（含旋转！）中高效维护</b>。<b>CLRS 定理 17.1</b>：若属性 \(f(x)\) <b>仅依赖 \(x\) 自身及其左右孩子的信息</b>，则可在不改变 \(O(\lg n)\) 渐近时间的前提下维护！</div>
+    <div class="pl"><code>Step 4</code> — 设计新操作（均为 \(O(\lg n)\)）：
+      <b>Order-Statistic Tree</b>：\(x.\mathrm{size} = x.\mathrm{left}.\mathrm{size} + x.\mathrm{right}.\mathrm{size} + 1\)，支持 <code>OS-SELECT(x, i)</code> 与 <code>OS-RANK(T, x)</code>；
+      <b>Interval Tree</b>：按 \(i.\mathrm{low}\) 排序，\(x.\mathrm{max} = \max(x.\mathrm{int}.\mathrm{high},\; x.\mathrm{left}.\mathrm{max},\; x.\mathrm{right}.\mathrm{max})\)，<code>INTERVAL-SEARCH(T, i)</code> 在 <code>x.left != nil &amp;&amp; x.left.max &gt;= i.low</code> 时走左，否则走右。
+    </div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 红黑树五条性质与树高上界 \(h \le 2\lg(n+1)\) 证明 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>写出红黑树的 5 条定义性质与黑高 \(\mathrm{bh}(x)\) 的定义；用结构归纳法证明以任意节点 \(x\) 为根的子树至少包含 \(2^{\mathrm{bh}(x)} - 1\) 个内部节点，并由此推出含 \(n\) 个内部节点的红黑树高度满足 \(h \le 2\lg(n+1)\)。</div>
+<div class="idea"><span class="il">思路</span>归纳奠基 \(x = T.\mathrm{nil}\)（黑高 0，内部节点 \(2^0-1=0\)）；归纳步每个孩子黑高至少 \(\mathrm{bh}(x)-1\)，相加再加 \(x\) 本身得 \(2(2^{\mathrm{bh}(x)-1}-1)+1 = 2^{\mathrm{bh}(x)}-1\)；最后由性质 4 得 \(\mathrm{bh}(\text{root}) \ge h/2\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Five Red-Black Properties:</b> (1) Every node is red or black. (2) The root is black. (3) Every leaf (<code>T.nil</code>) is black. (4) If a node is red, both its children are black. (5) For each node, all simple paths from the node to descendant leaves contain the same number of black nodes.</p>
+<p><b>Black-height \(\mathrm{bh}(x)\):</b> The number of black nodes on any simple path from \(x\) down to a leaf, <b>excluding</b> \(x\) and <b>including</b> the <code>T.nil</code> leaf (well-defined by Property 5).</p>
+<p><b>Lemma (Subtree size):</b> The subtree rooted at any node \(x\) contains at least \(2^{\mathrm{bh}(x)} - 1\) internal nodes.</p>
+<p><i>Proof by induction on the height of \(x\):</i></p>
+<ul>
+  <li><b>Base case (height 0):</b> \(x\) is a leaf <code>T.nil</code>, so \(\mathrm{bh}(x) = 0\), and the subtree has \(0 = 2^0 - 1\) internal nodes.</li>
+  <li><b>Inductive step (height \(\gt 0\)):</b> \(x\) is an internal node with two children, each of strictly smaller height. A black child has black-height \(\mathrm{bh}(x) - 1\), and a red child has black-height \(\mathrm{bh}(x)\); hence every child has black-height at least \(\mathrm{bh}(x) - 1\). By the inductive hypothesis, each child's subtree has at least \(2^{\mathrm{bh}(x)-1} - 1\) internal nodes. Including \(x\) itself, the subtree rooted at \(x\) contains at least
+  \[2\!\left(2^{\mathrm{bh}(x)-1} - 1\right) + 1 = 2^{\mathrm{bh}(x)} - 1 \text{ internal nodes.}\]</li>
+</ul>
+<p><b>Height bound:</b> By Property 4, no two red nodes are adjacent, so at least half of the nodes on any root-to-leaf path (excluding the root) are black; hence \(\mathrm{bh}(\mathrm{root}) \ge h/2\). Applying the lemma at the root:</p>
+<p>\[n \ge 2^{\mathrm{bh}(\mathrm{root})} - 1 \ge 2^{h/2} - 1 \;\implies\; n + 1 \ge 2^{h/2} \;\implies\; \mathbf{h \le 2\lg(n + 1)}.\]</p>
+</div>
+</div>
+
+<h4>(b) <code>RB-INSERT-FIXUP</code> 全三类 Case 逐步追踪 [3.5 分]</h4>
+<div class="q"><span class="ql">题目</span>初始红黑树如图 5-1(a) 所示（不含节点 4）：根 <code>11(B)</code>，左子 <code>2(R)</code>（左 <code>1(B)</code>、右 <code>7(B)</code>，而 <code>7</code> 有左 <code>5(R)</code>、右 <code>8(R)</code>），右子 <code>14(B)</code>（右 <code>15(R)</code>）。现插入键 <b><code>4</code></b>，完整追踪 <code>RB-INSERT-FIXUP</code> 每一步触发的 Case、变色与旋转动作，给出最终根节点、各节点颜色及黑高。</div>
+<div class="idea"><span class="il">思路</span>插入 4 为红落于 5 左子 → 叔 8 为红（<b>Case 1</b> 变色，\(z\) 升到 7）→ 此时 2、7 双红且叔 14 为黑，7 为 2 右子（<b>Case 2</b> 对 2 左旋）→ 拉直成 11-7-2（<b>Case 3</b> 变色并对 11 右旋），根变为 7(B)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p>Standard BST insertion places <code>z = 4</code> (colored <b>RED</b>) as the left child of <code>5(R)</code>. Since <code>z.p = 5</code> is red, Property 4 is violated and we enter <code>RB-INSERT-FIXUP</code>:</p>
+<ol>
+  <li><b>Iteration 1 — Case 1 (Red Uncle):</b> <code>z = 4(R)</code>, parent <code>z.p = 5(R)</code> is a left child of grandparent <code>7(B)</code>, and uncle <code>y = 8(R)</code> is <b>RED</b>.
+    <ul>
+      <li><i>Action:</i> Recolor <code>5</code> and <code>8</code> to <b>BLACK</b>, recolor <code>7</code> to <b>RED</b>, and move pointer up: <code>z &lt;- 7(R)</code>. (0 rotations.)</li>
+    </ul>
+  </li>
+  <li><b>Iteration 2 — Case 2 (Black Uncle, Inner/Triangle Child):</b> Now <code>z = 7(R)</code>, parent <code>z.p = 2(R)</code> is a left child of grandparent <code>11(B)</code>, and uncle <code>y = 14(B)</code> is <b>BLACK</b>. Since <code>z = 7</code> is the <b>right</b> (inner) child of <code>2</code>:
+    <ul>
+      <li><i>Action:</i> Set <code>z &lt;- 2(R)</code> and perform <b><code>LEFT-ROTATE(T, 2)</code></b>. Node <code>7(R)</code> moves up as left child of <code>11(B)</code>, with <code>2(R)</code> as its left child and <code>5(B)</code> transferred to be <code>2.right</code>.</li>
+    </ul>
+  </li>
+  <li><b>Iteration 2 (continued) — Case 3 (Black Uncle, Outer/Line Child):</b> Now <code>z = 2(R)</code> is the <b>left</b> (outer) child of <code>z.p = 7(R)</code>, with grandparent <code>11(B)</code> and black uncle <code>14(B)</code>.
+    <ul>
+      <li><i>Action:</i> Recolor <code>z.p = 7</code> to <b>BLACK</b>, recolor grandparent <code>11</code> to <b>RED</b>, and perform <b><code>RIGHT-ROTATE(T, 11)</code></b>. Node <code>7(B)</code> becomes the new root; <code>8(B)</code> transfers to become <code>11.left</code>.</li>
+    </ul>
+  </li>
+  <li><b>Termination:</b> <code>z.p = 7</code> is now BLACK, so the <code>while</code> loop exits; <code>T.root.color = BLACK</code> keeps <code>7</code> black.</li>
+</ol>
+<p><b>Final Valid RB-Tree:</b> Root is <b><code>7(B)</code></b> with children <code>2(R)</code> [<code>1(B)</code>, <code>5(B)</code> with left <code>4(R)</code>] and <code>11(R)</code> [<code>8(B)</code>, <code>14(B)</code> with right <code>15(R)</code>]. Total rotations = 2; black-height remains <b>\(\mathrm{bh}(\mathrm{root}) = 2\)</b>.</p>
+</div>
+</div>
+
+<h4>(c) BST 后继/删除 与 顺序统计树（OS-Tree）追踪 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>基于 (b) 最终得到的 9 节点红黑树（见图 5-1(d)）：
+(1) 按普通 BST 规则找出 <code>TREE-SUCCESSOR(5)</code>，并指出若执行普通 BST 的 <code>TREE-DELETE(7)</code> 将由哪个节点替换 7；
+(2) 若将其扩张为顺序统计树（维护 <code>x.size</code>），写出 <code>LEFT-ROTATE(T, x)</code> 末尾维护 <code>size</code> 的两行更新代码，并追踪 <code>OS-SELECT(root, 4)</code> 与 <code>OS-RANK(T, node(8))</code>。</div>
+<div class="idea"><span class="il">思路</span>(1) 5 无右子，沿父指针上爬遇到首个“我是左子”的祖先 7；删 7（双子）用右子树最小节点 8 替代。(2) 左旋后 <code>y.size = x.size</code>，再重算 <code>x.size</code>；<code>OS-SELECT</code> 比较 <code>i</code> 与 <code>r = x.left.size + 1</code>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) BST Successor &amp; Delete:</b></p>
+<ul>
+  <li><code>TREE-SUCCESSOR(5)</code>: Node <code>5</code> has no right child. Climbing up: <code>5</code> is the <i>right</i> child of <code>2</code> (keep climbing), and <code>2</code> is the <i>left</i> child of <code>7</code> (stop). Hence <b>successor is <code>7</code></b>.</li>
+  <li><code>TREE-DELETE(7)</code>: Node <code>7</code> has two children, so BST deletion replaces <code>7</code> with its successor <code>TREE-MINIMUM(7.right) = TREE-MINIMUM(11) = <b>8</b></code>.</li>
+</ul>
+<p><b>(2) Maintaining <code>size</code> in <code>LEFT-ROTATE(T, x)</code> (where <code>y = x.right</code>):</b></p>
+<pre><code>y.size = x.size
+x.size = x.left.size + x.right.size + 1</code></pre>
+<p><b>Subtree sizes in Fig. 5-1(d):</b> <code>7:9, 2:4, 11:4, 1:1, 5:2, 8:1, 14:2, 4:1, 15:1</code>.</p>
+<ul>
+  <li><b><code>OS-SELECT(root=7, i=4)</code>:</b>
+    At <code>7</code>: \(r = 2.\mathrm{size}+1 = 5\); since \(4 \lt 5\), recurse left <code>OS-SELECT(2, 4)</code>.
+    At <code>2</code>: \(r = 1.\mathrm{size}+1 = 2\); since \(4 \gt 2\), recurse right <code>OS-SELECT(5, 4-2=2)</code>.
+    At <code>5</code>: \(r = 4.\mathrm{size}+1 = 2\); since \(i = r = 2\), return <b><code>5</code></b> (the 4th smallest key in \([1,2,4,5,7,8,11,14,15]\)).</li>
+  <li><b><code>OS-RANK(T, node(8))</code>:</b>
+    Start with \(r = 8.\mathrm{left}.\mathrm{size}+1 = 0+1 = 1\), \(y = 8\).
+    <code>8</code> is a <i>left</i> child of <code>11</code> \(\implies r\) stays \(1\); move \(y \leftarrow 11\).
+    <code>11</code> is a <i>right</i> child of <code>7</code> \(\implies r \leftarrow 1 + 7.\mathrm{left}.\mathrm{size} + 1 = 1 + 4 + 1 = 6\); move \(y \leftarrow 7 = \text{root}\), stop.
+    Returns <b>rank \(= 6\)</b>.</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) 区间树（Interval Tree）扩张与搜索正确性核心 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>按 CLRS 扩张四步法说明区间树维护什么附加信息及其在节点 \(x\) 的递推维护式；并简要证明：在 <code>INTERVAL-SEARCH(T, i)</code> 中，当 <code>x.left != T.nil</code> 且 <code>x.left.max &gt;= i.low</code> 时，算法只向左子树搜索（而忽略右子树）绝不会漏掉与 \(i\) 重叠的区间。</div>
+<div class="idea"><span class="il">思路</span>抓住反证/排中思想：若左子树里真没有重叠区间，则达到 <code>x.left.max</code> 的那个区间高端点 \(\ge i.\mathrm{low}\) 却不与 \(i\) 重叠，必意味着它的低端点 \(\gt i.\mathrm{high}\)；而由 BST 性质，右子树所有区间的低端点都 \(\ge\) 左子树该区间的低端点 \(\gt i.\mathrm{high}\)，所以右子树也绝不可能重叠！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Interval Tree Augmentation (4-Step Summary):</b> (1) Underlying structure: Red-Black Tree keyed by interval low endpoint <code>x.int.low</code>. (2) Extra field: <code>x.max</code> = maximum high endpoint in \(x\)'s subtree. (3) Maintenance: \(x.\mathrm{max} = \max(x.\mathrm{int}.\mathrm{high},\; x.\mathrm{left}.\mathrm{max},\; x.\mathrm{right}.\mathrm{max})\), depending only on \(x\) and its two children, so by Theorem 17.1 rotations and updates preserve \(O(\lg n)\) time. (4) New operation: <code>INTERVAL-SEARCH(T, i)</code> in \(O(\lg n)\).</p>
+<p><b>Why going left when <code>x.left.max &gt;= i.low</code> is always safe:</b> Suppose <code>INTERVAL-SEARCH</code> moves left, yet the left subtree contains <b>no</b> interval overlapping \(i\). Let \(j\) be the interval in <code>x.left</code> that achieves \(j.\mathrm{high} = x.\mathrm{left}.\mathrm{max}\). Because \(j.\mathrm{high} \ge i.\mathrm{low}\) and \(j\) does <i>not</i> overlap \(i\), we must have <b>\(i.\mathrm{high} \lt j.\mathrm{low}\)</b>. By the BST ordering property on low endpoints, every interval \(k\) in the right subtree satisfies \(k.\mathrm{low} \ge x.\mathrm{int}.\mathrm{low} \ge j.\mathrm{low} \gt i.\mathrm{high}\). Thus <b>no interval in the right subtree can overlap \(i\) either</b>, so searching left never misses an overlapping interval.</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> 动态规划：最优子结构、LCS 与矩阵链乘 <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 06 (DP) · CLRS Ch. 14</span>
+  <span class="tag">Optimal Substructure</span>
+  <span class="tag">Rod Cutting</span>
+  <span class="tag">Matrix-Chain Multiplication</span>
+  <span class="tag">LCS</span>
+  <span class="tag">Optimal BST &amp; Exam DP Template</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(r_n\) = 长度 \(n\) 钢条最大收益；\(p_0,\dots,p_n\) = 矩阵链维度数组（\(A_i\) 为 \(p_{i-1}\times p_i\)）；\(m[i,j]\) = 计算 \(A_i\cdots A_j\) 的最少标量乘法数，\(s[i,j]\) = 最优切分点 \(k\)；\(c[i,j]\) = 前缀 \(X_i\) 与 \(Y_j\) 的 LCS 长度。</div>
+</div>
+
+<h4>1. 动态规划两大核心要素与实现方式</h4>
+<ul>
+  <li><b>最优子结构（Optimal Substructure）</b>：原问题的最优解包含其子问题的最优解，且<b>子问题之间必须相互独立</b>（不能共享同一受限资源！典型对比：无权图<b>最短简单路径</b>满足最优子结构，但无权图<b>最长简单路径</b>不满足，因为两段子路径不能共用顶点！）。</li>
+  <li><b>重叠子问题（Overlapping Subproblems）</b>：递归空间中不同子问题总数很少（多项式级），同一子问题会被反复求解；DP 每个子问题<b>只算一次并存表</b>。</li>
+  <li><b>两种实现</b>：<b>自顶向下带备忘录（Top-down Memoization）</b>（只算可达子问题）vs <b>自底向上填表（Bottom-up Tabulation）</b>（按依赖拓扑序循环填表，无递归栈开销）。</li>
+</ul>
+
+<h4>2. CLRS 四大经典 DP 速查表</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>经典问题</th><th>状态定义与转移方程</th><th>时间 / 空间</th><th>关键考点</th></tr></thead>
+  <tbody>
+    <tr><td><b>钢条切割<br>Rod Cutting</b></td><td>\(r_0 = 0,\quad r_n = \max_{1\le i\le n}(p_i + r_{n-i})\)</td><td>\(\Theta(n^2)\) / \(\Theta(n)\)</td><td>第一刀切在 \(i\)，剩余 \(n-i\) 查表，记录 <code>s[j]</code> 回溯方案。</td></tr>
+    <tr><td><b>矩阵链乘法<br>Matrix-Chain</b></td><td>\(m[i,i]=0;\quad m[i,j] = \min_{i\le k\lt j}\bigl(m[i,k]+m[k+1,j]+p_{i-1}p_k p_j\bigr)\)</td><td>\(\Theta(n^3)\) / \(\Theta(n^2)\)</td><td><b>按链长 \(l = 2 \to n\)</b> 逐斜对角线填表；记录 \(s[i,j]=k\) 递归打印括号。</td></tr>
+    <tr><td><b>最长公共子序列<br>LCS</b></td><td>\(c[i,j] = \begin{cases} 0 & i=0 \text{ or } j=0 \\ c[i-1,j-1]+1 & x_i=y_j \\ \max(c[i-1,j], c[i,j-1]) & x_i\ne y_j \end{cases}\)</td><td>\(\Theta(mn)\) / \(\Theta(mn)\)</td><td>子序列不要求连续；只求长度时滚动两行空间降至 <b>\(O(\min(m,n))\)</b>；回溯沿 \(\nwarrow\) 输出字符。</td></tr>
+    <tr><td><b>最优二叉搜索树<br>Optimal BST</b></td><td>\(e[i,j] = \min_{i\le r\le j}\bigl(e[i,r-1] + e[r+1,j] + w(i,j)\bigr)\)</td><td>\(\Theta(n^3)\) / \(\Theta(n^2)\)</td><td>区间 DP（结构同 Matrix-Chain），把子问题深度整体加 1 等价于加上子区间概率总和 \(w(i,j)\)。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. 考场设计新 DP 的万能 4 步模板</h4>
+<div class="api">
+  <div class="sig">Exam DP Design Template (4 Steps for Full Credit)</div>
+  <div class="bd">
+    <div class="pl"><code>1. Subproblems</code> — 用一句话精确定义状态表 <code>dp[...]</code> 的物理含义及下标范围。</div>
+    <div class="pl"><code>2. Recurrence &amp; Base Cases</code> — 写出全部边界条件与状态转移方程，简述最优子结构。</div>
+    <div class="pl"><code>3. Evaluation Order &amp; Complexity</code> — 指出循环填表顺序（保证查表项已算好），标出子问题数 \(\times\) 单项转移代价 \(=\) 总时间与空间。</div>
+    <div class="pl"><code>4. Solution Reconstruction</code> — 说明如何从表或辅助指针回溯构造出具体最优解。</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 最优子结构反例与钢条切割计算 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 给出一个 4 顶点无权有向图反例，说明为何“最长简单路径（Longest Simple Path）”问题<b>不具备</b>最优子结构；(2) 已知钢条长度 \(1..5\) 的价格表为 \(p = [1, 5, 8, 9, 10]\)，自底向上计算 \(r_1, \dots, r_5\) 并给出长度 \(n = 5\) 的最优切割方案与最大收益。</div>
+<div class="idea"><span class="il">思路</span>(1) 构造 \(q \leftrightarrow r, q \leftrightarrow t, r \leftrightarrow s, s \leftrightarrow t\) 环状 4 点图：\(q\to r\to t\) 是最长的，但合并 \(q\to r\) 与 \(r\to t\) 的各自最长简单路会重复经过顶点违背“简单路径”！(2) 逐个算 \(r_1..r_5\)，注意 \(r_5 = p_2 + r_3 = 5 + 8 = 13\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Counterexample showing Longest Simple Path lacks optimal substructure (CLRS Fig. 14.4):</b> Consider the 4-vertex unweighted bidirectional cycle \(q \leftrightarrow r \leftrightarrow t \leftrightarrow s \leftrightarrow q\).</p>
+<ul>
+  <li>The longest simple path from \(q\) to \(t\) has length 2: e.g., \(q \to r \to t\) (passing through \(r\)).</li>
+  <li>If optimal substructure held, its prefix \(q \to r\) would have to be a longest simple path from \(q\) to \(r\), and its suffix \(r \to t\) a longest simple path from \(r\) to \(t\).</li>
+  <li>However, the longest simple path from \(q\) to \(r\) is \(q \to s \to t \to r\) (length 3), and the longest simple path from \(r\) to \(t\) is \(r \to q \to s \to t\) (length 3).</li>
+  <li>Combining these optimal subproblem solutions yields \(q \to s \to t \to r \to q \to s \to t\), which repeats vertices and is <b>not a simple path</b>!</li>
+</ul>
+<p>Because the subproblems share the global resource of available vertices, they are <b>not independent</b>; optimal substructure fails.</p>
+<p><b>(2) Bottom-up Rod Cutting for \(p = [1, 5, 8, 9, 10]\):</b> (\(r_0 = 0\))</p>
+<ul>
+  <li>\(r_1 = p_1 + r_0 = \mathbf{1}\) (cut 1).</li>
+  <li>\(r_2 = \max(p_1+r_1, p_2+r_0) = \max(2, 5) = \mathbf{5}\) (cut 2).</li>
+  <li>\(r_3 = \max(1+5, 5+1, 8+0) = \mathbf{8}\) (cut 3).</li>
+  <li>\(r_4 = \max(1+8, 5+5, 8+1, 9+0) = \mathbf{10}\) (cut \(2+2\)).</li>
+  <li>\(r_5 = \max(1+10, 5+8, 8+5, 9+1, 10+0) = \max(11, 13, 13, 10, 10) = \mathbf{13}\) (cut <b>\(2 + 3\)</b>).</li>
+</ul>
+<p>Optimal revenue for \(n = 5\) is <b>13</b>, achieved by cutting into pieces of lengths <b>2 and 3</b>.</p>
+</div>
+</div>
+
+<h4>(b) 矩阵链乘法完整 DP 表与最优括号化 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>给定 5 个矩阵 \(A_1, A_2, A_3, A_4, A_5\)，维度数组 \(p = \langle 5, 10, 3, 12, 5, 50\rangle\)（即 \(A_1:5\times 10,\; A_2:10\times 3,\; A_3:3\times 12,\; A_4:12\times 5,\; A_5:5\times 50\)）。
+(1) 按链长 \(l = 2, 3, 4, 5\) 逐项计算并填写完整的 \(m[i,j]\) 与 \(s[i,j]\) 表；
+(2) 由 \(s[i,j]\) 回溯写出最优完全括号化方案与最小标量乘法总次数，并给出时间与空间复杂度。</div>
+<div class="idea"><span class="il">思路</span>牢记公式 \(m[i,k] + m[k+1,j] + p_{i-1}p_k p_j\)，尤其检查 \(p_{i-1}\) 的下标别写错成 \(p_i\)！每个长度算出所有候选 \(k\) 取最小值即可。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Base cases (\(l = 1\)):</b> \(m[i,i] = 0\) for \(i = 1,2,3,4,5\).</p>
+<p><b>Step-by-step computation by chain length \(l\):</b></p>
+<ul>
+  <li><b>\(l = 2\):</b>
+    <ul>
+      <li>\(m[1,2] = p_0 p_1 p_2 = 5\cdot 10\cdot 3 = \mathbf{150}\) (\(s=1\))</li>
+      <li>\(m[2,3] = p_1 p_2 p_3 = 10\cdot 3\cdot 12 = \mathbf{360}\) (\(s=2\))</li>
+      <li>\(m[3,4] = p_2 p_3 p_4 = 3\cdot 12\cdot 5 = \mathbf{180}\) (\(s=3\))</li>
+      <li>\(m[4,5] = p_3 p_4 p_5 = 12\cdot 5\cdot 50 = \mathbf{3000}\) (\(s=4\))</li>
+    </ul>
+  </li>
+  <li><b>\(l = 3\):</b>
+    <ul>
+      <li>\(m[1,3] = \min(k=1:\; 0+360+5\cdot 10\cdot 12 = 960;\; k=2:\; 150+0+5\cdot 3\cdot 12 = 330) = \mathbf{330}\) (\(s=2\))</li>
+      <li>\(m[2,4] = \min(k=2:\; 0+180+10\cdot 3\cdot 5 = 330;\; k=3:\; 360+0+10\cdot 12\cdot 5 = 960) = \mathbf{330}\) (\(s=2\))</li>
+      <li>\(m[3,5] = \min(k=3:\; 0+3000+3\cdot 12\cdot 50 = 4800;\; k=4:\; 180+0+3\cdot 5\cdot 50 = 930) = \mathbf{930}\) (\(s=4\))</li>
+    </ul>
+  </li>
+  <li><b>\(l = 4\):</b>
+    <ul>
+      <li>\(m[1,4] = \min(k=1:\; 0+330+5\cdot 10\cdot 5 = 580;\; k=2:\; 150+180+5\cdot 3\cdot 5 = 405;\; k=3:\; 330+0+5\cdot 12\cdot 5 = 630) = \mathbf{405}\) (\(s=2\))</li>
+      <li>\(m[2,5] = \min(k=2:\; 0+930+10\cdot 3\cdot 50 = 2430;\; k=3:\; 360+3000+10\cdot 12\cdot 50 = 9360;\; k=4:\; 330+0+10\cdot 5\cdot 50 = 2830) = \mathbf{2430}\) (\(s=2\))</li>
+    </ul>
+  </li>
+  <li><b>\(l = 5\):</b>
+    <ul>
+      <li>\(m[1,5] = \min(k=1:\; 0+2430+5\cdot 10\cdot 50 = 4930;\; k=2:\; 150+930+5\cdot 3\cdot 50 = 1830;\; k=3:\; 330+3000+5\cdot 12\cdot 50 = 6330;\; k=4:\; 405+0+5\cdot 5\cdot 50 = 1655) = \mathbf{1655}\) (\(s=4\))</li>
+    </ul>
+  </li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>\(m[i,j]\) / \((s[i,j])\)</th><th class="num">\(j=1\)</th><th class="num">\(j=2\)</th><th class="num">\(j=3\)</th><th class="num">\(j=4\)</th><th class="num">\(j=5\)</th></tr></thead>
+  <tbody>
+    <tr><th>\(i=1\)</th><td class="num">0</td><td class="num">150 (1)</td><td class="num">330 (2)</td><td class="num">405 (2)</td><td class="num"><b>1655 (4)</b></td></tr>
+    <tr><th>\(i=2\)</th><td>—</td><td class="num">0</td><td class="num">360 (2)</td><td class="num">330 (2)</td><td class="num">2430 (2)</td></tr>
+    <tr><th>\(i=3\)</th><td>—</td><td>—</td><td class="num">0</td><td class="num">180 (3)</td><td class="num">930 (4)</td></tr>
+    <tr><th>\(i=4\)</th><td>—</td><td>—</td><td>—</td><td class="num">0</td><td class="num">3000 (4)</td></tr>
+    <tr><th>\(i=5\)</th><td>—</td><td>—</td><td>—</td><td>—</td><td class="num">0</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Optimal Parenthesization:</b> From \(s[1,5]=4 \implies (A_1\cdots A_4)A_5\); from \(s[1,4]=2 \implies ((A_1 A_2)(A_3 A_4))A_5\). Minimum scalar multiplications = <b>1655</b>. Time = <b>\(\Theta(n^3)\)</b>, Space = <b>\(\Theta(n^2)\)</b>.</p>
+</div>
+</div>
+
+<h4>(c) 最长公共子序列（LCS）填表与回溯 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>对序列 \(X = \langle A, B, C, B, D, A\rangle\) 与 \(Y = \langle B, D, C, A, B, A\rangle\)：
+(1) 完整填写 LCS 的 \(c[i,j]\) 与方向箭头表（约定平局优先取 \(\uparrow\)）；
+(2) 从 \(c[6,6]\) 回溯出一条最长公共子序列及长度；
+(3) 若只求 LCS 长度而不重构序列，如何将辅助空间从 \(\Theta(mn)\) 降为 \(O(\min(m,n))\)？</div>
+<div class="idea"><span class="il">思路</span>字符相等取左上角 \(+1\) 并标 \(\nwarrow\)；不等取上方或左方较大者（相等时按约定取 \(\uparrow\)）；回溯时只有遇到 \(\nwarrow\) 才输出对应字符。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Complete LCS DP table \(c[i,j]\) (with tie-breaking \(\uparrow\) over \(\leftarrow\)):</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>\(X_i \backslash Y_j\)</th><th class="num">0 (—)</th><th class="num">1 (B)</th><th class="num">2 (D)</th><th class="num">3 (C)</th><th class="num">4 (A)</th><th class="num">5 (B)</th><th class="num">6 (A)</th></tr></thead>
+  <tbody>
+    <tr><th>0 (—)</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><th>1 (A)</th><td class="num">0</td><td class="num">\(\uparrow 0\)</td><td class="num">\(\uparrow 0\)</td><td class="num">\(\uparrow 0\)</td><td class="num">\(\nwarrow 1\)</td><td class="num">\(\leftarrow 1\)</td><td class="num">\(\nwarrow 1\)</td></tr>
+    <tr><th>2 (B)</th><td class="num">0</td><td class="num">\(\nwarrow 1\)</td><td class="num">\(\leftarrow 1\)</td><td class="num">\(\leftarrow 1\)</td><td class="num">\(\uparrow 1\)</td><td class="num">\(\nwarrow 2\)</td><td class="num">\(\leftarrow 2\)</td></tr>
+    <tr><th>3 (C)</th><td class="num">0</td><td class="num">\(\uparrow 1\)</td><td class="num">\(\uparrow 1\)</td><td class="num">\(\nwarrow 2\)</td><td class="num">\(\leftarrow 2\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\uparrow 2\)</td></tr>
+    <tr><th>4 (B)</th><td class="num">0</td><td class="num">\(\nwarrow 1\)</td><td class="num">\(\uparrow 1\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\nwarrow 3\)</td><td class="num">\(\leftarrow 3\)</td></tr>
+    <tr><th>5 (D)</th><td class="num">0</td><td class="num">\(\uparrow 1\)</td><td class="num">\(\nwarrow 2\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\uparrow 3\)</td><td class="num">\(\uparrow 3\)</td></tr>
+    <tr><th>6 (A)</th><td class="num">0</td><td class="num">\(\uparrow 1\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\uparrow 2\)</td><td class="num">\(\nwarrow 3\)</td><td class="num">\(\uparrow 3\)</td><td class="num"><b>\(\nwarrow 4\)</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(2) Backtracking from \((6,6)\):</b>
+\((6,6)\xrightarrow{\nwarrow \mathbf{A}} (5,5)\xrightarrow{\uparrow} (4,5)\xrightarrow{\nwarrow \mathbf{B}} (3,4)\xrightarrow{\leftarrow} (3,3)\xrightarrow{\nwarrow \mathbf{C}} (2,2)\xrightarrow{\leftarrow} (2,1)\xrightarrow{\nwarrow \mathbf{B}} (1,0)\).
+Reversing the emitted characters yields LCS = <b><code>BCBA</code></b> of length <b>4</b>. (Time \(\Theta(mn)\), space \(\Theta(mn)\); backtracking takes \(O(m+n)\)).</p>
+<p><b>(3) Space reduction to \(O(\min(m,n))\):</b> Computing row \(i\) only accesses row \(i-1\) and the current row \(i\). Ensure the shorter string indexes the columns (length \(\min(m,n)\)) and store only two rows (or one rolling 1D array plus one scalar for the previous diagonal \(c[i-1,j-1]\)), reducing space to <b>\(O(\min(m,n))\)</b>.</p>
+</div>
+</div>
+
+<h4>(d) 考场新题 DP 设计（0-1 背包）与 Optimal BST 结构对比 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>按考场 DP 四步法为 <b>0-1 背包问题</b>（\(n\) 件物品，整数重量 \(w_i \in \mathbb{Z}^+\)、价值 \(v_i\)，背包容量 \(W \in \mathbb{Z}^+\)）写出完整 DP 解法，说明其时间复杂度为何是<b>伪多项式时间</b>；并简述 Optimal BST 与 Matrix-Chain DP 的共同点。</div>
+<div class="idea"><span class="il">思路</span>状态 \(dp[i,w]\) = 前 \(i\) 件物品在容量 \(w\) 内的最大价值，选/不选第 \(i\) 件；复杂度 \(O(nW)\) 对输入比特长度 \(\lg W\) 是指数级，故称伪多项式！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>0-1 Knapsack DP (4-Step Exam Format):</b></p>
+<ol>
+  <li><b>Subproblem:</b> Let \(dp[i, w]\) (\(0\le i\le n,\; 0\le w\le W\)) be the maximum total value achievable using a subset of the first \(i\) items with total weight at most \(w\).</li>
+  <li><b>Base cases &amp; Recurrence:</b> \(dp[0, w] = 0\) and \(dp[i, 0] = 0\). For \(i \ge 1\) and \(w \ge 1\):
+  \[dp[i, w] = \begin{cases} dp[i-1, w] & \text{if } w_i \gt w, \\ \max\!\bigl(dp[i-1, w],\; dp[i-1, w - w_i] + v_i\bigr) & \text{if } w_i \le w. \end{cases}\]</li>
+  <li><b>Order &amp; Complexity:</b> Fill row-by-row for \(i = 1 \dots n\) and \(w = 1 \dots W\). There are \((n+1)(W+1)\) entries, each computed in \(O(1)\), so total time is <b>\(O(nW)\)</b> (space \(O(nW)\), or \(O(W)\) for value only). Because \(W\) is encoded in \(b = \Theta(\lg W)\) bits, \(O(nW) = O(n\cdot 2^b)\) is exponential in the binary input size—hence <b>pseudo-polynomial time</b> (consistent with 0-1 Knapsack being NP-hard).</li>
+  <li><b>Reconstruction:</b> Starting at \((n, W)\), if \(dp[i, w] \ne dp[i-1, w]\), include item \(i\) and move to \((i-1, w - w_i)\); otherwise skip item \(i\) and move to \((i-1, w)\).</li>
+</ol>
+<p><b>Optimal BST vs. Matrix-Chain similarity:</b> Both are <b>interval DP</b> problems over contiguous subranges \([i..j]\) filled in increasing interval length \(l = 1 \dots n\); each entry tests all \(O(n)\) split/root choices \(r \in [i..j]\), giving \(\Theta(n^2)\) subproblems and <b>\(\Theta(n^3)\)</b> total time.</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 贪心算法、霍夫曼编码与摊还分析三大方法 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 06 (Greedy) &amp; Topic 07 · CLRS Ch. 15–16</span>
+  <span class="tag">Activity Selection</span>
+  <span class="tag">Fractional vs 0-1 Knapsack</span>
+  <span class="tag">Huffman Coding</span>
+  <span class="tag">Aggregate / Accounting / Potential</span>
+  <span class="tag">Dynamic Tables</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\([s_i, f_i)\) = 活动 \(i\) 的起止时间；\(c.\mathrm{freq}\) = 字符 \(c\) 的频次，\(d_T(c)\) = 码字长度（树深），\(B(T) = \sum c.\mathrm{freq}\cdot d_T(c)\) = 总编码位数。</div>
+  <div>\(c_i\) = 第 \(i\) 次操作的<b>实际代价（actual cost）</b>，\(\hat{c}_i\) = <b>摊还代价（amortized cost）</b>，\(\Phi(D_i)\) = 执行第 \(i\) 次操作后的数据结构<b>势能（potential）</b>；动态表项数 \(T.\mathrm{num}\)、容量 \(T.\mathrm{size}\)、负载因子 \(\alpha = T.\mathrm{num}/T.\mathrm{size}\)。</div>
+</div>
+
+<h4>1. 贪心算法核心要素与三大经典模型</h4>
+<ul>
+  <li><b>贪心两大条件</b>：① <b>贪心选择性质（Greedy-Choice Property）</b>——局部最优选择必能导向某个全局最优解（考场标准证法：<b>剪切-粘贴交换论证 Exchange Argument</b>）；② <b>最优子结构</b>。与 DP 的区别：贪心<b>自顶向下一次选定、不回溯不枚举所有子问题</b>。</li>
+  <li><b>活动选择（Activity Selection）</b>：按<b>最早结束时间 \(f_i\) 升序</b>排序（<b>陷阱</b>：按最早开始 \(s_i\)、最短时长 \(f_i-s_i\) 或最少冲突数贪心均错！），扫描选出与上一个选中活动相容（\(s_m \ge f_k\)）的活动，排序 \(O(n\lg n)\) + 扫描 \(O(n)\)。</li>
+  <li><b>分数背包 vs 0-1 背包</b>：按性价比 \(v_i/w_i\) 降序贪心对<b>分数背包</b>（可切分物品）最优，时间 \(O(n\lg n)\)；但对<b>0-1 背包</b>失效（因为装满剩余空间时可能留下浪费空隙）。</li>
+  <li><b>霍夫曼编码（Huffman Coding）</b>：构造最优<b>前缀码（Prefix-Free Code）</b>（无任何码字是另一码字的前缀 \(\iff\) 所有字符仅位于满二叉树<b>叶节点</b>）。
+    <div class="f">
+      <div class="fm">\(B(T) = \sum_{c\in C} c.\mathrm{freq}\cdot d_T(c) = \sum_{u \in \text{内部节点}} u.\mathrm{freq}\)</div>
+      <div class="lg">
+        <div>算法每次用最小堆 <code>EXTRACT-MIN</code> 取出频率最小的两个节点合并再放回，共 \(n-1\) 次合并，时间 <b>\(O(n\lg n)\)</b>。<b>绝妙考场验算口诀：总编码位数 \(B(T)\) 必然严格等于所有内部节点合并权值之和！</b></div>
+      </div>
+    </div>
+  </li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 780 375" width="760" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">
+  <!-- Summary card bottom-left -->
+  <rect x="16" y="212" width="198" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="28" y="234" font-size="12.5" font-weight="700" fill="#1d4ed8">Huffman 编码速算核对</text>
+  <text x="28" y="256" font-size="11.5" fill="#1c2430">内部节点和 = 18+25+33+58+100</text>
+  <text x="28" y="274" font-size="11.5" font-weight="700" fill="#0f7a4a">总位数 B(T) = 234 bits</text>
+  <text x="28" y="296" font-size="11.5" fill="#475569">定长编码 (3-bit) = 300 bits</text>
+  <text x="28" y="316" font-size="11.5" font-weight="700" fill="#b42318">节省 = 66 bits (22.00%)</text>
+  <text x="28" y="340" font-size="10.8" fill="#64748b">左分支 = 0（蓝），右分支 = 1（橙）</text>
+
+  <!-- Edges -->
+  <g stroke="#64748b" stroke-width="2">
+    <line x1="350" y1="38" x2="145" y2="110"/>
+    <line x1="350" y1="38" x2="490" y2="110"/>
+    <line x1="490" y1="110" x2="340" y2="182"/>
+    <line x1="490" y1="110" x2="605" y2="182"/>
+    <line x1="340" y1="182" x2="265" y2="254"/>
+    <line x1="340" y1="182" x2="415" y2="254"/>
+    <line x1="605" y1="182" x2="525" y2="254"/>
+    <line x1="605" y1="182" x2="670" y2="254"/>
+    <line x1="670" y1="254" x2="605" y2="322"/>
+    <line x1="670" y1="254" x2="735" y2="322"/>
+  </g>
+  <!-- Edge bit labels -->
+  <g font-size="12" font-weight="700">
+    <text x="232" y="68" fill="#1d4ed8">0</text>
+    <text x="428" y="68" fill="#b45309">1</text>
+    <text x="404" y="142" fill="#1d4ed8">0</text>
+    <text x="556" y="142" fill="#b45309">1</text>
+    <text x="292" y="216" fill="#1d4ed8">0</text>
+    <text x="382" y="216" fill="#b45309">1</text>
+    <text x="554" y="216" fill="#1d4ed8">0</text>
+    <text x="644" y="216" fill="#b45309">1</text>
+    <text x="626" y="286" fill="#1d4ed8">0</text>
+    <text x="710" y="286" fill="#b45309">1</text>
+  </g>
+  <!-- Internal nodes -->
+  <g text-anchor="middle" font-size="12.5" font-weight="700">
+    <circle cx="350" cy="38" r="20" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="350" y="43" fill="#1d4ed8">100</text>
+    <circle cx="490" cy="110" r="19" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="490" y="115" fill="#1d4ed8">58</text>
+    <circle cx="340" cy="182" r="18" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="340" y="187" fill="#1d4ed8">25</text>
+    <circle cx="605" cy="182" r="18" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="605" y="187" fill="#1d4ed8">33</text>
+    <circle cx="670" cy="254" r="18" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="670" y="259" fill="#1d4ed8">18</text>
+  </g>
+  <!-- Leaf nodes -->
+  <g text-anchor="middle" font-size="12" font-weight="700">
+    <rect x="115" y="94" width="60" height="32" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="145" y="114" fill="#0f7a4a">a : 42</text>
+    <text x="145" y="143" font-size="11.5" fill="#17305e" font-family="monospace">0</text>
+
+    <rect x="235" y="238" width="60" height="32" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="265" y="258" fill="#0f7a4a">c : 11</text>
+    <text x="265" y="287" font-size="11.5" fill="#17305e" font-family="monospace">100</text>
+
+    <rect x="385" y="238" width="60" height="32" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="415" y="258" fill="#0f7a4a">d : 14</text>
+    <text x="415" y="287" font-size="11.5" fill="#17305e" font-family="monospace">101</text>
+
+    <rect x="495" y="238" width="60" height="32" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="525" y="258" fill="#0f7a4a">b : 15</text>
+    <text x="525" y="287" font-size="11.5" fill="#17305e" font-family="monospace">110</text>
+
+    <rect x="575" y="306" width="60" height="32" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="605" y="326" fill="#0f7a4a">f : 8</text>
+    <text x="605" y="355" font-size="11.5" fill="#17305e" font-family="monospace">1110</text>
+
+    <rect x="705" y="306" width="60" height="32" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="735" y="326" fill="#0f7a4a">e : 10</text>
+    <text x="735" y="355" font-size="11.5" fill="#17305e" font-family="monospace">1111</text>
+  </g>
+</svg>
+<figcaption>图 7-1：Problem 7(b) 的最优霍夫曼树（合并顺序：f+e→18、c+d→25、b+18→33、25+33→58、a+58→100）。</figcaption>
+</figure>
+
+<h4>2. 摊还分析（Amortized Analysis）三大方法对比</h4>
+<div class="note"><span class="nt">概念辨析</span><b>摊还分析不涉及任何概率！</b>它保证的是<b>任意最坏操作序列</b>（长度 \(n\)）的<b>平均每次操作上界</b>（即总代价 \(\sum_{i=1}^n c_i \le \sum_{i=1}^n \hat{c}_i\)），即使个别操作本身很贵（如数组倍增复制）。</div>
+<div class="tw">
+<table>
+  <thead><tr><th>方法</th><th>核心公式与条件</th><th>Multipop Stack</th><th>Binary Counter</th><th>Dynamic Table（倍增/减半）</th></tr></thead>
+  <tbody>
+    <tr><td><b>聚合分析<br>Aggregate</b></td><td>直接算总代价 \(T(n)\)，摊还代价 \(= T(n)/n\)</td><td>每元素至多入栈 1 次、出栈 1 次 \(\Rightarrow T(n)\le 2n \Rightarrow O(1)\)</td><td>第 \(j\) 位每 \(2^j\) 步翻转一次，总翻转 \(\sum_{j=0}^{k-1}\lfloor n/2^j\rfloor \lt 2n \Rightarrow O(1)\)</td><td>仅扩容：\(n + \sum_{j=0}^{\lfloor\lg(n-1)\rfloor} 2^j \lt 3n \Rightarrow \hat{c}=3\)</td></tr>
+    <tr><td><b>记账法<br>Accounting</b></td><td>给操作收 \(\hat{c}_i\) 信用；需证任意时刻<b>总信用 \(\sum\hat{c}_i-\sum c_i \ge 0\)</b></td><td>PUSH 收 2（1 付入栈 + 1 存元素上），POP/MULTIPOP 收 0</td><td>0→1 翻收 2（1 付翻转 + 1 存该 1-bit 上），1→0 用所存 1 支付</td><td>插入收 3（1 付自身 + 1 存自身 + 1 存前半旧元素）</td></tr>
+    <tr><td><b>势能法<br>Potential</b></td><td>\(\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})\)；需证 <b>\(\Phi(D_i) \ge \Phi(D_0)\)</b></td><td>\(\Phi(S) = |S|\)；PUSH \(\hat{c}=2\)，POP/MULTIPOP \(\hat{c}=0\)</td><td>\(\Phi(D_i) = b_i\)（当前 1 的个数）；\(\hat{c}_i = (t_i+1) + (1-t_i) = 2\)</td><td>见下方分段势能公式，<b>满倍增、跌破 \(1/4\) 减半</b>，每操作 \(\hat{c}\le 3\)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="f">
+  <div class="fm">\(\Phi(T) = \begin{cases} 2\,T.\mathrm{num} - T.\mathrm{size} & \text{if } \alpha(T) \ge 1/2, \\ T.\mathrm{size}/2 - T.\mathrm{num} & \text{if } \alpha(T) \lt 1/2. \end{cases}\)</div>
+  <div class="lg">
+    <div>在 \(\alpha = 1/2\) 处势能为 0；扩容前（\(\alpha=1\)）积满 \(\Phi = T.\mathrm{num}\) 刚好付清倍增拷贝；缩容前（\(\alpha=1/4\)）积满 \(\Phi = T.\mathrm{size}/4 = T.\mathrm{num}\) 刚好付清减半拷贝！</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 活动选择贪心选择性质证明 &amp; 0-1 背包反例 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 设非空活动集 \(S\) 按结束时间升序排列，\(a_1\) 为最早结束的活动。用交换论证严格证明：必存在一个包含 \(a_1\) 的最大兼容活动子集；(2) 构造一个容量 \(W = 50\) 的 3 物品反例，说明按单位重量价值 \(v_i/w_i\) 贪心对 0-1 背包不成立（给出贪心解与最优解的总价值对比）。</div>
+<div class="idea"><span class="il">思路</span>(1) 任取最优解 \(A^*\)，找其中最早结束的活动 \(a_k\)；因为 \(f_1 \le f_k\)，把 \(a_k\) 换成 \(a_1\) 不会与 \(A^*\) 中其余任何活动冲突且大小不变！(2) 经典 CLRS 三件套 \((10,60), (20,100), (30,120)\)。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Exchange-argument proof of Greedy-Choice Property for Activity Selection:</b> Let \(A^* \subseteq S\) be any maximum-size subset of mutually compatible activities, and let \(a_k \in A^*\) be the activity in \(A^*\) with the earliest finish time. If \(a_k = a_1\), we are done. Otherwise, since \(a_1\) has the earliest finish time in all of \(S\), we have \(f_1 \le f_k\). Because every other activity \(a_j \in A^* \setminus \{a_k\}\) starts at or after \(f_k\), we have \(s_j \ge f_k \ge f_1\), so \(a_1\) is compatible with all activities in \(A^* \setminus \{a_k\}\). Define \(A' = (A^* \setminus \{a_k\}) \cup \{a_1\}\). Then \(A'\) is mutually compatible and \(|A'| = |A^*|\), so \(A'\) is an optimal solution containing \(a_1\).</p>
+<p><b>(2) Counterexample for 0-1 Knapsack (capacity \(W = 50\)):</b> Consider 3 items:</p>
+<ul>
+  <li>Item 1: \(w_1 = 10,\; v_1 = 60\) (\(v/w = 6\));</li>
+  <li>Item 2: \(w_2 = 20,\; v_2 = 100\) (\(v/w = 5\));</li>
+  <li>Item 3: \(w_3 = 30,\; v_3 = 120\) (\(v/w = 4\)).</li>
+</ul>
+<p><b>Greedy by \(v/w\):</b> Picks Item 1 (rem 40), then Item 2 (rem 20), cannot fit Item 3 \(\implies\) total value \(= 60 + 100 = \mathbf{160}\).</p>
+<p><b>Optimal 0-1 solution:</b> Picks Item 2 + Item 3 (weight \(20+30=50\)) \(\implies\) total value \(= 100 + 120 = \mathbf{220} \gt 160\). (By contrast, Fractional Knapsack takes Item 1 + Item 2 + \(\frac{2}{3}\) of Item 3 = 240, where greedy IS optimal.)</p>
+</div>
+</div>
+
+<h4>(b) 霍夫曼编码完整构造与压缩率计算 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>某 100 字符文本的字符频次为 <code>a:42, b:15, c:11, d:14, e:10, f:8</code>。
+(1) 列出霍夫曼算法的全部 5 步最小堆合并过程（每次合并把更小者置左分支 <code>0</code>，较大者置右分支 <code>1</code>）；
+(2) 写出每个字符的霍夫曼前缀码、总编码比特数 \(B(T)\)，并对比定长编码（每字符 3 bit）计算节省的比特数和压缩百分比。</div>
+<div class="idea"><span class="il">思路</span>每次弹出最小两堆合并：`8+10=18` → `11+14=25` → `15+18=33` → `25+33=58` → `42+58=100`；用内部节点和 `18+25+33+58+100=234` 一秒验算总比特数！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Step-by-step Huffman merges (min-heap, smaller child on left = 0, larger on right = 1):</b></p>
+<ol>
+  <li>Merge <code>f(8)</code> + <code>e(10)</code> \(\to\) internal node <code>18</code>. Queue: <code>{c:11, d:14, b:15, 18, a:42}</code>.</li>
+  <li>Merge <code>c(11)</code> + <code>d(14)</code> \(\to\) internal node <code>25</code>. Queue: <code>{b:15, 18, 25, a:42}</code>.</li>
+  <li>Merge <code>b(15)</code> + <code>18</code> \(\to\) internal node <code>33</code>. Queue: <code>{25, 33, a:42}</code>.</li>
+  <li>Merge <code>25</code> + <code>33</code> \(\to\) internal node <code>58</code>. Queue: <code>{a:42, 58}</code>.</li>
+  <li>Merge <code>a(42)</code> + <code>58</code> \(\to\) root <code>100</code>. (Tree shown in Fig. 7-1.)</li>
+</ol>
+<p><b>(2) Codewords and total bits:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Char</th><th class="num">Freq</th><th>Codeword</th><th class="num">Length \(d_T(c)\)</th><th class="num">Bits (\(\text{freq}\times d_T\))</th></tr></thead>
+  <tbody>
+    <tr><td><code>a</code></td><td class="num">42</td><td><code>0</code></td><td class="num">1</td><td class="num">42</td></tr>
+    <tr><td><code>b</code></td><td class="num">15</td><td><code>110</code></td><td class="num">3</td><td class="num">45</td></tr>
+    <tr><td><code>c</code></td><td class="num">11</td><td><code>100</code></td><td class="num">3</td><td class="num">33</td></tr>
+    <tr><td><code>d</code></td><td class="num">14</td><td><code>101</code></td><td class="num">3</td><td class="num">42</td></tr>
+    <tr><td><code>e</code></td><td class="num">10</td><td><code>1111</code></td><td class="num">4</td><td class="num">40</td></tr>
+    <tr><td><code>f</code></td><td class="num">8</td><td><code>1110</code></td><td class="num">4</td><td class="num">32</td></tr>
+    <tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>—</td><td>—</td><td class="num"><b>234 bits</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p><i>Cross-check via sum of internal nodes:</i> \(18 + 25 + 33 + 58 + 100 = \mathbf{234}\) bits.
+With 6 characters, a fixed-length code uses \(\lceil\lg 6\rceil = 3\) bits/char \(\implies 100 \times 3 = 300\) bits.
+Huffman coding saves \(300 - 234 = \mathbf{66\text{ bits}}\), a <b>22.00%</b> reduction.</p>
+</div>
+</div>
+
+<h4>(c) 摊还分析三法贯通：二进制计数器与 Multipop 栈 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 对初值为 0 的 \(k\) 位二进制计数器连续执行 \(n\) 次 <code>INCREMENT</code>（每次翻转 1 位耗费代价 1），分别用<b>聚合分析</b>、<b>记账法</b>和<b>势能法</b>证明每次 <code>INCREMENT</code> 的摊还代价为 \(O(1)\)（精确界 2）；(2) 用势能法证明支持 <code>PUSH</code>、<code>POP</code> 与 <code>MULTIPOP(S, k)</code> 的栈从空栈起执行任意 \(n\) 次操作总代价为 \(O(n)\)。</div>
+<div class="idea"><span class="il">思路</span>二进制计数器：聚合算 \(\sum \lfloor n/2^j\rfloor \lt 2n\)；记账法给每次 0→1 收 2；势能法取 \(\Phi = b_i\)（1 的个数），翻掉 \(t_i\) 个尾部 1 且把 1 个 0 变 1，\(\Delta\Phi = 1 - t_i\) 正好抵消 \(c_i = t_i + 1\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Binary Counter — All 3 Amortized Methods:</b></p>
+<ul>
+  <li><b>Aggregate Analysis:</b> Bit \(j\) (\(j = 0, 1, \dots, k-1\)) flips once every \(2^j\) increments, so over \(n\) increments it flips \(\lfloor n / 2^j\rfloor\) times. Total bit flips are
+  \[\sum_{j=0}^{k-1} \left\lfloor \frac{n}{2^j}\right\rfloor \;\lt\; n\sum_{j=0}^{\infty} \frac{1}{2^j} = 2n \;\implies\; \text{amortized cost} = \frac{2n}{n} = \mathbf{2} = O(1).\]</li>
+  <li><b>Accounting Method:</b> Charge amortized cost <b>2 credits</b> to flip a bit from <code>0</code> to <code>1</code> (1 credit pays for the flip; 1 credit is stored on that bit). When a bit flips from <code>1</code> to <code>0</code>, charge <b>0 credits</b> and pay using the 1 credit stored on it. Since every <code>1</code>-bit holds 1 credit, total credit equals the number of <code>1</code>-bits \(\ge 0\). Every <code>INCREMENT</code> sets at most one <code>0</code> to <code>1</code>, so its amortized cost is at most <b>2</b>.</li>
+  <li><b>Potential Method:</b> Define \(\Phi(D_i) = b_i\), the number of <code>1</code>-bits after operation \(i\). Clearly \(\Phi(D_0) = 0\) and \(\Phi(D_i) \ge 0\). Suppose the \(i\)-th <code>INCREMENT</code> resets \(t_i\) trailing <code>1</code>-bits to <code>0</code> and sets at most one <code>0</code>-bit to <code>1</code>. Actual cost \(c_i \le t_i + 1\), and \(\Delta\Phi_i = b_i - b_{i-1} \le 1 - t_i\). Thus
+  \[\hat{c}_i = c_i + \Delta\Phi_i \le (t_i + 1) + (1 - t_i) = \mathbf{2} = O(1).\]</li>
+</ul>
+<p><b>(2) Multipop Stack via Potential Method:</b> Define \(\Phi(S) = |S|\) (number of items currently on stack \(S\)), so \(\Phi(D_0) = 0\) and \(\Phi(D_i) \ge 0\).</p>
+<ul>
+  <li><code>PUSH</code>: \(c_i = 1,\; \Delta\Phi = +1 \implies \hat{c}_i = \mathbf{2}\).</li>
+  <li><code>POP</code>: \(c_i = 1,\; \Delta\Phi = -1 \implies \hat{c}_i = \mathbf{0}\).</li>
+  <li><code>MULTIPOP(S, k)</code>: pops \(k' = \min(k, |S|)\) items, so \(c_i = k',\; \Delta\Phi = -k' \implies \hat{c}_i = \mathbf{0}\).</li>
+</ul>
+<p>Every operation has \(\hat{c}_i \le 2\), so any sequence of \(n\) operations takes total time \(\sum c_i \le \sum \hat{c}_i \le 2n = \mathbf{O(n)}\).</p>
+</div>
+</div>
+
+<h4>(d) 动态表扩容与缩容：抖动反例与势能法精确计算 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 解释为何动态表若采用“满时加倍、跌破 \(1/2\) 时立刻减半”策略会导致交替操作出现 \(\Theta(n)\) 单步均摊退化（thrashing）；(2) 采用 CLRS 的“满时加倍、删除后跌破 \(1/4\) 时减半”策略及分段势能 \(\Phi(T)\)，具体计算：① 表从 \((\mathrm{num}=8, \mathrm{size}=8)\) 执行 1 次触发倍增的 <code>TABLE-INSERT</code>；② 表从 \((\mathrm{num}=4, \mathrm{size}=16)\) 执行 1 次触发减半的 <code>TABLE-DELETE</code>——两者的实际代价 \(c_i\)、前后势能与摊还代价 \(\hat{c}_i\)。</div>
+<div class="idea"><span class="il">思路</span>(1) 满 8 扩到 16 后 \(\alpha=9/16\)，只需删 2 次就跌破 \(1/2\) 缩回 8，再插 2 次又扩回 16，反复拷贝 \(\Theta(n)\)！(2) 直接套两支势能函数：扩容前 \(\alpha=1\) 走上支，缩容前后 \(\alpha \lt 1/2\) 走下支，算得扩容 \(\hat{c}=3\)、缩容 \(\hat{c}=1\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Why halving at \(\alpha \lt 1/2\) fails (thrashing):</b> Suppose a full table of size \(m\) expands to \(2m\) on one <code>INSERT</code> (now \(m+1\) items, \(\alpha \approx 1/2\)). Performing just two <code>DELETE</code>s drops \(\mathrm{num}\) to \(m-1 \lt m\), triggering contraction back to size \(m\) (costing \(\Theta(m)\) copies). Then two <code>INSERT</code>s fill it and trigger expansion to \(2m\) again. Repeating <code>I, D, D, I, I, D, D, ...</code> causes a \(\Theta(m)\) resize every 2 operations, yielding \(\Theta(n^2)\) total cost for \(n\) operations—i.e., <b>\(\Theta(n)\) amortized cost per operation</b>.</p>
+<p><b>(2) CLRS 1/4-Rule with two-branch potential</b> \(\Phi(T) = 2\cdot\mathrm{num} - \mathrm{size}\) if \(\alpha \ge 1/2\), else \(\mathrm{size}/2 - \mathrm{num}\):</p>
+<ul>
+  <li><b>Expanding <code>TABLE-INSERT</code> from \((\mathrm{num}=8,\; \mathrm{size}=8)\):</b>
+    Table is full, so it allocates size \(16\), copies all 8 items, and inserts the 9th item \(\implies\) actual cost \(c_i = 8 + 1 = \mathbf{9}\).
+    <ul>
+      <li>Before: \(\alpha = 8/8 = 1 \ge 1/2 \implies \Phi_{i-1} = 2(8) - 8 = \mathbf{8}\).</li>
+      <li>After: \((\mathrm{num}=9,\; \mathrm{size}=16)\), \(\alpha = 9/16 \ge 1/2 \implies \Phi_i = 2(9) - 16 = \mathbf{2}\).</li>
+      <li>Amortized cost: \(\hat{c}_i = c_i + \Phi_i - \Phi_{i-1} = 9 + (2 - 8) = \mathbf{3}\).</li>
+    </ul>
+  </li>
+  <li><b>Contracting <code>TABLE-DELETE</code> from \((\mathrm{num}=4,\; \mathrm{size}=16)\):</b>
+    Removing 1 item leaves \(\mathrm{num} = 3 \lt 16/4 = 4\), triggering contraction to size \(8\) and copying the remaining 3 items \(\implies\) actual cost \(c_i = 1 + 3 = \mathbf{4}\).
+    <ul>
+      <li>Before: \(\alpha = 4/16 = 1/4 \lt 1/2 \implies \Phi_{i-1} = 16/2 - 4 = \mathbf{4}\).</li>
+      <li>After: \((\mathrm{num}=3,\; \mathrm{size}=8)\), \(\alpha = 3/8 \lt 1/2 \implies \Phi_i = 8/2 - 3 = \mathbf{1}\).</li>
+      <li>Amortized cost: \(\hat{c}_i = c_i + \Phi_i - \Phi_{i-1} = 4 + (1 - 4) = \mathbf{1}\).</li>
+    </ul>
+  </li>
+</ul>
+<p>In general, every <code>TABLE-INSERT</code> and <code>TABLE-DELETE</code> has \(\hat{c}_i \le 3 = \mathbf{O(1)}\), while keeping \(\alpha \ge 1/4\).</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> 图遍历（BFS/DFS）、拓扑排序、强连通分量与最小生成树 <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 08 Part I · CLRS Ch. 20–21</span>
+  <span class="tag">BFS &amp; DFS Timestamps</span>
+  <span class="tag">4 Edge Types &amp; Topo Sort</span>
+  <span class="tag">Kosaraju SCC</span>
+  <span class="tag">Cut Property · Kruskal &amp; Prim</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(G = (V, E)\)；邻接表空间 \(\Theta(V+E)\)，邻接矩阵空间 \(\Theta(V^2)\)；BFS 中 \(d[v]\) = 从源 \(s\) 到 \(v\) 的最少边数（最短跳距）；DFS 中 \(d[u]/f[u]\) = 发现/完成时间戳，颜色 白（未访问）→ 灰（在递归栈中）→ 黑（已完成）；\(G^T\) = 全部边反向的转置图。</div>
+</div>
+
+<h4>1. BFS、DFS、四类边、拓扑排序与强连通分量（CLRS Ch. 20）</h4>
+<ul>
+  <li><b>BFS（广度优先搜索）</b>：用 FIFO 队列按层推进，时间 <b>\(O(V + E)\)</b>；对<b>无权图</b>保证首次发现 \(v\) 时即求得精确最短路径边数 \(\delta(s, v)\)。</li>
+  <li><b>DFS（深度优先搜索）</b>：时间 <b>\(\Theta(V + E)\)</b>；满足<b>括号定理（Parenthesis Theorem）</b>——任意两节点区间 \([d[u], f[u]]\) 与 \([d[v], f[v]]\) 要么完全不相交，要么一个完全嵌套于另一个（嵌套 \(\iff\) 祖先-后代关系）。</li>
+  <li><b>有向图 DFS 四类边速查（探查边 \((u, v)\) 时看 \(v\) 的颜色）</b>：
+    <div class="tw">
+    <table>
+      <thead><tr><th>边类型</th><th>发现边 \((u, v)\) 时 \(v\) 的颜色</th><th>时间戳关系</th><th>核心用途</th></tr></thead>
+      <tbody>
+        <tr><td><b>Tree Edge（树边）</b></td><td>白色（WHITE）</td><td>\(d[u] \lt d[v] \lt f[v] \lt f[u]\)</td><td>构成 DFS 森林。</td></tr>
+        <tr><td><b>Back Edge（后向边）</b></td><td><b>灰色（GRAY）</b></td><td>\(d[v] \le d[u] \lt f[u] \le f[v]\)</td><td><b>有向图含环 \(\iff\) DFS 存在至少一条 Back Edge！</b>（含自环）</td></tr>
+        <tr><td><b>Forward Edge（前向边）</b></td><td>黑色（BLACK）</td><td>\(d[u] \lt d[v] \lt f[v] \lt f[u]\)</td><td>指向非树边后代。</td></tr>
+        <tr><td><b>Cross Edge（交叉边）</b></td><td>黑色（BLACK）</td><td>\(f[v] \lt d[u]\)</td><td>指向已完成的其他分支或树。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note"><span class="nt">无向图特例</span>无向图 DFS 中<b>只有 Tree Edge 与 Back Edge</b>，绝不存在 Forward Edge 或 Cross Edge！</div>
+  </li>
+  <li><b>拓扑排序（Topological Sort）</b>：仅对 <b>DAG（有向无环图）</b>存在；跑一次 DFS，将顶点按<b>完成时间 \(f[u]\) 降序</b>排列（即每完成一个节点插到链表头部），时间 \(\Theta(V+E)\)；任意边 \((u, v)\) 满足 \(f[u] \gt f[v]\)。</li>
+  <li><b>强连通分量（SCC, Kosaraju 两遍 DFS 算法，\(\Theta(V+E)\)）</b>：① 对原图 \(G\) 跑 DFS 记录所有 \(f[u]\)；② 构造转置图 \(G^T\)；③ 在 \(G^T\) 上按 <b>\(f[u]\) 降序</b>做第二遍 DFS，每棵生成的 DFS 树即为一个 SCC！（直觉：原图缩点 DAG 中位于“源端”的 SCC 拥有最大 \(f[u]\)；取转置 \(G^T\) 后它变成了“汇端”，从它出发绝不会泄漏到别的 SCC！）</li>
+</ul>
+
+<h4>2. 最小生成树（MST, CLRS Ch. 21）：割定理、Kruskal 与 Prim</h4>
+<div class="f">
+  <div class="fm"><b>割定理（Cut Property）</b>：设 \(A \subseteq T^*\) 是某 MST 的子集，割 \((S, V\setminus S)\) 尊重 \(A\)（无 \(A\) 中边跨割），则跨割的任意<b>轻边（light edge）</b>对 \(A\) 是<b>安全的（safe）</b>！</div>
+  <div class="lg">
+    <div>推论：若所有边权互异，则图的 MST <b>唯一</b>；所有贪心 MST 算法都是在不断找某个割的轻边加入 \(A\)。</div>
+  </div>
+</div>
+<div class="tw">
+<table>
+  <thead><tr><th>算法</th><th>贪心策略与数据结构</th><th>时间复杂度</th><th>适用场景</th></tr></thead>
+  <tbody>
+    <tr><td><b>Kruskal</b></td><td>全图边按权升序排序 + <b>并查集（Union-Find：按秩合并 + 路径压缩）</b>检查 <code>FIND-SET(u) != FIND-SET(v)</code> 防成环</td><td><b>\(O(E\lg V)\)</b>（排序主导；并查集仅 \(O(E\,\alpha(V))\)）</td><td><b>稀疏图</b>或边已预排序时极快。</td></tr>
+    <tr><td><b>Prim</b></td><td>从单源 \(r\) 生长一棵树，优先队列维护各未入树点到当前树的最小边权 <code>key[v]</code></td><td>二叉堆 <b>\(O(E\lg V)\)</b>；斐波那契堆 <b>\(O(E + V\lg V)\)</b>；邻接矩阵数组 \(O(V^2)\)</td><td><b>稠密图</b>（\(E = \Theta(V^2)\)）用数组/斐波那契堆更优！</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+<svg viewBox="0 0 840 318" width="820" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f7a4a"/></marker>
+  </defs>
+
+  <!-- Left Panel: Directed Graph G -->
+  <rect x="8" y="8" width="406" height="302" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="20" y="28" font-size="13" font-weight="700" fill="#1c2430">(a) 有向图 G：DFS 时间戳、4 类边与 SCC</text>
+
+  <!-- Edges in G (node radius 16) -->
+  <!-- Tree: A(75,112)->B(195,72) -->
+  <line x1="90" y1="107" x2="178" y2="78" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <!-- Tree: B(195,72)->C(195,192) -->
+  <line x1="195" y1="88" x2="195" y2="174" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <!-- Forward: A(75,112)->C(195,192) upper curve -->
+  <path d="M 89 120 Q 148 135 182 180" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#arrP)"/>
+  <!-- Back: C(195,192)->A(75,112) lower curve -->
+  <path d="M 181 190 Q 120 175 86 126" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrR)"/>
+  <!-- Tree: B(195,72)->D(330,82) -->
+  <line x1="211" y1="73" x2="312" y2="81" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <!-- Tree: D(330,82)->E(345,196) left curve -->
+  <path d="M 326 98 Q 315 142 337 180" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <!-- Back: E(345,196)->D(330,82) right curve -->
+  <path d="M 350 180 Q 368 138 338 98" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrR)"/>
+  <!-- Cross: F(88,242)->C(195,192) -->
+  <line x1="103" y1="235" x2="179" y2="200" stroke="#0f7a4a" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrG)"/>
+  <!-- Cross: F(88,242)->E(345,196) bottom curve -->
+  <path d="M 104 246 Q 225 268 330 206" fill="none" stroke="#0f7a4a" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrG)"/>
+
+  <!-- Vertices in G -->
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <circle cx="75" cy="112" r="16" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="75" y="117" fill="#17305e">A</text>
+    <circle cx="195" cy="72" r="16" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="195" y="77" fill="#17305e">B</text>
+    <circle cx="195" cy="192" r="16" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/><text x="195" y="197" fill="#17305e">C</text>
+    <circle cx="330" cy="82" r="16" fill="#fff6e0" stroke="#b45309" stroke-width="2"/><text x="330" y="87" fill="#8a5a00">D</text>
+    <circle cx="345" cy="196" r="16" fill="#fff6e0" stroke="#b45309" stroke-width="2"/><text x="345" y="201" fill="#8a5a00">E</text>
+    <circle cx="88" cy="242" r="16" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/><text x="88" y="247" fill="#0f7a4a">F</text>
+  </g>
+  <!-- DFS d/f labels -->
+  <g font-size="10.5" font-weight="600" fill="#475569">
+    <text x="52" y="89">1/10</text>
+    <text x="184" y="50">2/9</text>
+    <text x="215" y="196">3/4</text>
+    <text x="320" y="59">5/8</text>
+    <text x="366" y="200">6/7</text>
+    <text x="42" y="247">11/12</text>
+  </g>
+  <!-- Legend left -->
+  <g font-size="10.8" font-weight="600">
+    <line x1="20" y1="292" x2="42" y2="292" stroke="#1d4ed8" stroke-width="2.2"/><text x="46" y="296" fill="#1d4ed8">Tree</text>
+    <line x1="90" y1="292" x2="112" y2="292" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/><text x="116" y="296" fill="#dc2626">Back</text>
+    <line x1="162" y1="292" x2="184" y2="292" stroke="#7c3aed" stroke-width="2" stroke-dasharray="2,2"/><text x="188" y="296" fill="#7c3aed">Forward</text>
+    <line x1="252" y1="292" x2="274" y2="292" stroke="#0f7a4a" stroke-width="2" stroke-dasharray="5,2"/><text x="278" y="296" fill="#0f7a4a">Cross</text>
+    <text x="328" y="296" fill="#64748b">同色=同SCC</text>
+  </g>
+
+  <!-- Right Panel: Undirected Weighted Graph & MST -->
+  <rect x="426" y="8" width="406" height="302" rx="8" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="438" y="28" font-size="13" font-weight="700" fill="#1c2430">(b) 无向加权图与唯一 MST（总权 = 17）</text>
+
+  <!-- Non-MST edges (dashed gray) -->
+  <g stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4">
+    <line x1="478" y1="150" x2="582" y2="78"/>  <!-- A-B w=4 -->
+    <line x1="582" y1="222" x2="696" y2="78"/>  <!-- C-D w=8 -->
+    <line x1="582" y1="222" x2="696" y2="222"/> <!-- C-E w=10 -->
+    <line x1="696" y1="222" x2="792" y2="150"/> <!-- E-F w=7 -->
+  </g>
+  <!-- MST edges (bold green) -->
+  <g stroke="#0f7a4a" stroke-width="3.6">
+    <line x1="478" y1="150" x2="582" y2="222"/> <!-- A-C w=2 -->
+    <line x1="582" y1="78"  x2="582" y2="222"/> <!-- B-C w=1 -->
+    <line x1="582" y1="78"  x2="696" y2="78"/>  <!-- B-D w=5 -->
+    <line x1="696" y1="78"  x2="696" y2="222"/> <!-- D-E w=3 -->
+    <line x1="696" y1="78"  x2="792" y2="150"/> <!-- D-F w=6 -->
+  </g>
+
+  <!-- Edge weight badges -->
+  <g text-anchor="middle" font-size="11.5" font-weight="700">
+    <!-- A-B 4 -->
+    <rect x="518" y="102" width="22" height="17" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="529" y="115" fill="#64748b">4</text>
+    <!-- A-C 2 -->
+    <rect x="518" y="178" width="22" height="17" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="529" y="191" fill="#0f7a4a">2</text>
+    <!-- B-C 1 -->
+    <rect x="571" y="142" width="22" height="17" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="582" y="155" fill="#0f7a4a">1</text>
+    <!-- B-D 5 -->
+    <rect x="628" y="69" width="22" height="17" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="639" y="82" fill="#0f7a4a">5</text>
+    <!-- C-D 8 -->
+    <rect x="628" y="142" width="22" height="17" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="639" y="155" fill="#64748b">8</text>
+    <!-- C-E 10 -->
+    <rect x="626" y="213" width="26" height="17" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="639" y="226" fill="#64748b">10</text>
+    <!-- D-E 3 -->
+    <rect x="685" y="142" width="22" height="17" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="696" y="155" fill="#0f7a4a">3</text>
+    <!-- D-F 6 -->
+    <rect x="734" y="102" width="22" height="17" rx="4" fill="#edf8f2" stroke="#0f7a4a"/><text x="745" y="115" fill="#0f7a4a">6</text>
+    <!-- E-F 7 -->
+    <rect x="734" y="178" width="22" height="17" rx="4" fill="#fff" stroke="#cbd5e1"/><text x="745" y="191" fill="#64748b">7</text>
+  </g>
+
+  <!-- Vertices right -->
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <circle cx="478" cy="150" r="16" fill="#fff" stroke="#0f7a4a" stroke-width="2.2"/><text x="478" y="155" fill="#1c2430">A</text>
+    <circle cx="582" cy="78"  r="16" fill="#fff" stroke="#0f7a4a" stroke-width="2.2"/><text x="582" y="83"  fill="#1c2430">B</text>
+    <circle cx="582" cy="222" r="16" fill="#fff" stroke="#0f7a4a" stroke-width="2.2"/><text x="582" y="227" fill="#1c2430">C</text>
+    <circle cx="696" cy="78"  r="16" fill="#fff" stroke="#0f7a4a" stroke-width="2.2"/><text x="696" y="83"  fill="#1c2430">D</text>
+    <circle cx="696" cy="222" r="16" fill="#fff" stroke="#0f7a4a" stroke-width="2.2"/><text x="696" y="227" fill="#1c2430">E</text>
+    <circle cx="792" cy="150" r="16" fill="#fff" stroke="#0f7a4a" stroke-width="2.2"/><text x="792" y="155" fill="#1c2430">F</text>
+  </g>
+  <text x="629" y="294" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f7a4a">绿粗线 = 唯一 MST：{B-C(1), A-C(2), D-E(3), B-D(5), D-F(6)}，总权 = 17</text>
+</svg>
+<figcaption>图 8-1：左图为 Problem 8(a)–(b) 的有向图 \(G\)（已标注 DFS 时间戳 \(d/f\) 与 4 类边）；右图为 Problem 8(d) 的无向加权图与唯一最小生成树。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) BFS 最短跳距、DFS 完整时间戳与四类边分类 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>给定 6 节点有向图 \(G\)（见图 8-1(a)），邻接表按字母序排列：<code>A:[B,C]</code>、<code>B:[C,D]</code>、<code>C:[A]</code>、<code>D:[E]</code>、<code>E:[D]</code>、<code>F:[C,E]</code>。
+(1) 从源点 <code>A</code> 出发运行 BFS，写出各顶点的最短跳距 \(d[v]\) 与前驱 \(\pi[v]\)；
+(2) 按字母序主循环（从 <code>A</code> 开始）对 \(G\) 运行完整 DFS，列出每个顶点的 \((d[u], f[u])\)，并将全部 9 条有向边分类为 Tree / Back / Forward / Cross，据此判断 \(G\) 是否存在拓扑排序。</div>
+<div class="idea"><span class="il">思路</span>BFS 按层走得 <code>A:0, B:1, C:1, D:2, E:3, F:∞</code>（注意 <code>C</code> 经 <code>A→C</code> 距离 1，而非 DFS 里的深度 2！）；DFS 严格按字母序递归，遇到灰点必为 Back Edge，黑点看 \(d[u] \lt d[v]\) 判 Forward 否则 Cross。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) BFS from source <code>A</code>:</b> Queue order: <code>A</code> \(\to\) <code>B, C</code> \(\to\) <code>D</code> \(\to\) <code>E</code> (<code>F</code> is unreachable).</p>
+<ul>
+  <li>\(d[A]=0\;(\pi=\text{NIL})\),\; \(d[B]=1\;(\pi=A)\),\; \(d[C]=1\;(\pi=A)\),\; \(d[D]=2\;(\pi=B)\),\; \(d[E]=3\;(\pi=D)\),\; \(d[F]=\infty\;(\pi=\text{NIL})\).</li>
+</ul>
+<p><b>(2) Full alphabetical DFS timestamps \((d[u], f[u])\) and edge classification:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Vertex</th><th class="num">\(d[u]\)</th><th class="num">\(f[u]\)</th><th>\(\pi[u]\)</th><th>Outgoing Edges Classified</th></tr></thead>
+  <tbody>
+    <tr><td><b>A</b></td><td class="num">1</td><td class="num">10</td><td>NIL</td><td>\(A\to B\): <b>Tree</b>; \(A\to C\): <b>Forward</b> (C is BLACK, \(d[A]=1 \lt d[C]=3\))</td></tr>
+    <tr><td><b>B</b></td><td class="num">2</td><td class="num">9</td><td>A</td><td>\(B\to C\): <b>Tree</b>; \(B\to D\): <b>Tree</b></td></tr>
+    <tr><td><b>C</b></td><td class="num">3</td><td class="num">4</td><td>B</td><td>\(C\to A\): <b>Back</b> (A is GRAY)</td></tr>
+    <tr><td><b>D</b></td><td class="num">5</td><td class="num">8</td><td>B</td><td>\(D\to E\): <b>Tree</b></td></tr>
+    <tr><td><b>E</b></td><td class="num">6</td><td class="num">7</td><td>D</td><td>\(E\to D\): <b>Back</b> (D is GRAY)</td></tr>
+    <tr><td><b>F</b></td><td class="num">11</td><td class="num">12</td><td>NIL</td><td>\(F\to C\): <b>Cross</b> (\(f[C]=4 \lt d[F]\)); \(F\to E\): <b>Cross</b> (\(f[E]=7 \lt d[F]\))</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>Topological sort existence:</b> <b>No.</b> Because DFS found <b>Back edges</b> (\(C\to A\) and \(E\to D\)), \(G\) contains directed cycles (\(A\to B\to C\to A\) and \(D\to E\to D\)) and is therefore not a DAG.</p>
+</div>
+</div>
+
+<h4>(b) Kosaraju 两遍 DFS 强连通分量（SCC）追踪 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>利用 (a) 中求得的完成时间 \(f[u]\)，对 \(G\) 运行 Kosaraju 算法求全部强连通分量：写出转置图 \(G^T\) 的邻接表、第二遍 DFS 的顶点主循环顺序（按 \(f[u]\) 降序）、每棵 DFS 树产生的 SCC，以及缩点后的分量图（Component Graph）及其合法拓扑序。</div>
+<div class="idea"><span class="il">思路</span>按 \(f[u]\) 降序排得 `F(12), A(10), B(9), D(8), E(7), C(4)`；在转置图 \(G^T\) 上从 `F` 出发无出边自成一组，从 `A` 出发沿 `A→C→B` 吞下 `{A,B,C}`，从 `D` 出发沿 `D→E` 吞下 `{D,E}`！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Step 1 — Transpose graph \(G^T\) (all edges reversed):</b>
+<code>A:[C]</code>,\; <code>B:[A]</code>,\; <code>C:[A,B,F]</code>,\; <code>D:[B,E]</code>,\; <code>E:[D,F]</code>,\; <code>F:[]</code>.</p>
+<p><b>Step 2 — Decreasing \(f[u]\) order from first DFS:</b>
+<code>F(12), A(10), B(9), D(8), E(7), C(4)</code>.</p>
+<p><b>Step 3 — Second DFS on \(G^T\) in this order:</b></p>
+<ol>
+  <li>Start at <code>F</code>: no outgoing edges in \(G^T \implies\) <b>SCC 1 = \(\{F\}\)</b>.</li>
+  <li>Start at <code>A</code>: \(A \to C \to B\) (<code>F</code> already visited) \(\implies\) <b>SCC 2 = \(\{A, B, C\}\)</b>.</li>
+  <li><code>B</code> already visited; start at <code>D</code>: \(D \to E\) (<code>B, F</code> already visited) \(\implies\) <b>SCC 3 = \(\{D, E\}\)</b>.</li>
+  <li><code>E</code> and <code>C</code> already visited. Done!</li>
+</ol>
+<p><b>Component Graph \(G^{\mathrm{SCC}}\) (always a DAG):</b> Three super-nodes \(C_1=\{F\}\), \(C_2=\{A,B,C\}\), \(C_3=\{D,E\}\) with directed edges \(C_1 \to C_2\) (via \(F\to C\)), \(C_1 \to C_3\) (via \(F\to E\)), and \(C_2 \to C_3\) (via \(B\to D\)). Its topological order is <b>\(C_1 \to C_2 \to C_3\)</b> (the exact discovery order of Kosaraju's second DFS!).</p>
+</div>
+</div>
+
+<h4>(c) MST 割定理（Cut Property）证明 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>陈述无向连通加权图最小生成树的<b>割定理（Cut Property）</b>，并用交换论证证明：对尊重安全边集 \(A\) 的任意割 \((S, V\setminus S)\)，横跨该割的轻边 \((u, v)\) 对 \(A\) 必是安全的。</div>
+<div class="idea"><span class="il">思路</span>取包含 \(A\) 的任意 MST \(T\)：若 \((u,v)\in T\) 直接成立；否则把 \((u,v)\) 加入 \(T\) 必产生唯一环，该环至少还有另一条边 \((x,y)\) 跨过同一个割，用轻边 \((u,v)\) 替换 \((x,y)\) 得新生成树 \(T'\)，权值 \(\le w(T)\) 且仍含 \(A\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Cut Property Theorem:</b> Let \(A\) be a subset of edges contained in some minimum spanning tree \(T\) of \(G = (V, E)\). Let \((S, V\setminus S)\) be any cut that <b>respects</b> \(A\) (no edge of \(A\) crosses the cut), and let \((u, v)\) be a <b>light edge</b> (minimum-weight edge) crossing \((S, V\setminus S)\). Then \((u, v)\) is <b>safe</b> for \(A\)—i.e., \(A \cup \{(u, v)\}\) is also a subset of some MST.</p>
+<p><b>Proof (Cut-and-Paste / Exchange Argument):</b> Let \(T\) be an MST containing \(A\). If \((u, v) \in T\), the claim holds immediately. Otherwise, adding \((u, v)\) to \(T\) creates a unique simple cycle \(C\) containing \((u, v)\) and the unique tree path \(p\) between \(u\) and \(v\) in \(T\). Because \(u \in S\) and \(v \in V\setminus S\), the path \(p\) must cross the cut \((S, V\setminus S)\) via at least one other edge \((x, y) \in T\). Since the cut respects \(A\), we know \((x, y) \notin A\). Form a new graph \(T' = (T \setminus \{(x, y)\}) \cup \{(u, v)\}\):</p>
+<ul>
+  <li>Breaking cycle \(C\) by removing \((x, y)\) leaves \(T'\) connected with \(|V|-1\) edges, so \(T'\) is a spanning tree containing \(A \cup \{(u, v)\}\).</li>
+  <li>Because \((u, v)\) is a light edge across the cut, \(w(u, v) \le w(x, y)\), so \(w(T') = w(T) - w(x, y) + w(u, v) \le w(T)\).</li>
+  <li>Since \(T\) is an MST, \(w(T') = w(T)\), so \(T'\) is also an MST containing \(A \cup \{(u, v)\}\). Thus \((u, v)\) is safe for \(A\).</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) Kruskal 与 Prim 最小生成树完整追踪 [3.5 分]</h4>
+<div class="q"><span class="ql">题目</span>对图 8-1(b) 中的 6 顶点 9 边无向加权图（边权：<code>(B,C):1, (A,C):2, (D,E):3, (A,B):4, (B,D):5, (D,F):6, (E,F):7, (C,D):8, (C,E):10</code>）：
+(1) 逐步追踪 <b>Kruskal</b> 算法，列出每条边的“加入/舍弃（成环）”判定及连通分量合并变化；
+(2) 从顶点 <b><code>A</code></b> 出发逐步追踪 <b>Prim</b> 算法，给出每步弹出顶点、加入的树边及剩余顶点的 <code>key</code> 更新；
+(3) 给出唯一 MST 总权值，并简述稀疏图与稠密图下两者的复杂度选型建议。</div>
+<div class="idea"><span class="il">思路</span>9 条边权互异故 MST 唯一；Kruskal 按权 1,2,3,4(环!),5,6 凑齐 5 条边总权 17；Prim 从 A 出发依次吸纳 A → C(2) → B(1) → D(5) → E(3) → F(6)，总权同样 17！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Kruskal's Algorithm Trace (edges sorted by weight):</b> Initially 6 singleton sets \(\{A\},\{B\},\{C\},\{D\},\{E\},\{F\}\).</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Edge</th><th class="num">Weight</th><th>Decision</th><th>Disjoint Sets after step</th></tr></thead>
+  <tbody>
+    <tr><td>\((B, C)\)</td><td class="num">1</td><td><b>Accept</b></td><td>\(\{B,C\}, \{A\}, \{D\}, \{E\}, \{F\}\)</td></tr>
+    <tr><td>\((A, C)\)</td><td class="num">2</td><td><b>Accept</b></td><td>\(\{A,B,C\}, \{D\}, \{E\}, \{F\}\)</td></tr>
+    <tr><td>\((D, E)\)</td><td class="num">3</td><td><b>Accept</b></td><td>\(\{A,B,C\}, \{D,E\}, \{F\}\)</td></tr>
+    <tr><td>\((A, B)\)</td><td class="num">4</td><td>Reject (cycle in \(\{A,B,C\}\))</td><td>unchanged</td></tr>
+    <tr><td>\((B, D)\)</td><td class="num">5</td><td><b>Accept</b></td><td>\(\{A,B,C,D,E\}, \{F\}\)</td></tr>
+    <tr><td>\((D, F)\)</td><td class="num">6</td><td><b>Accept</b> (5 edges = \(|V|-1\), stop!)</td><td>\(\{A,B,C,D,E,F\}\)</td></tr>
+    <tr><td>\((E,F), (C,D), (C,E)\)</td><td class="num">7, 8, 10</td><td>Reject (all endpoints already connected)</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(2) Prim's Algorithm Trace from <code>A</code>:</b> Initially <code>key[A]=0</code>, all others \(\infty\).</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>Extract-Min</th><th>Edge Added (w)</th><th>Remaining Queue <code>key[v]</code> (\(\pi\)) after relaxation</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td><b>A</b></td><td>— (root)</td><td><code>B:4(A), C:2(A), D:∞, E:∞, F:∞</code></td></tr>
+    <tr><td class="num">2</td><td><b>C</b></td><td>\((A, C)\; w=2\)</td><td><code>B:1(C), D:8(C), E:10(C), F:∞</code></td></tr>
+    <tr><td class="num">3</td><td><b>B</b></td><td>\((C, B)\; w=1\)</td><td><code>D:5(B), E:10(C), F:∞</code></td></tr>
+    <tr><td class="num">4</td><td><b>D</b></td><td>\((B, D)\; w=5\)</td><td><code>E:3(D), F:6(D)</code></td></tr>
+    <tr><td class="num">5</td><td><b>E</b></td><td>\((D, E)\; w=3\)</td><td><code>F:6(D)</code></td></tr>
+    <tr><td class="num">6</td><td><b>F</b></td><td>\((D, F)\; w=6\)</td><td>\(\emptyset\)</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(3) Total Weight &amp; Comparison:</b> Both algorithms produce the exact same unique MST with total weight \(1 + 2 + 3 + 5 + 6 = \mathbf{17}\).
+For <b>sparse graphs</b> (\(E = O(V)\)), both Kruskal and binary-heap Prim run in \(O(E\lg V) = O(V\lg V)\) (Kruskal is especially fast if edges are nearly sorted). For <b>dense graphs</b> (\(E = \Theta(V^2)\)), Prim with an array or Fibonacci heap runs in <b>\(O(V^2)\)</b> (or \(O(E + V\lg V)\)), outperforming Kruskal's \(O(V^2\lg V)\).</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p9">
+<h2 class="ph"><span class="pn">Problem 9</span> 最短路径（Bellman-Ford / DAG / Dijkstra / Floyd-Warshall）与最大流最小割 <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 08 Part II · CLRS Ch. 22–24</span>
+  <span class="tag">Relaxation &amp; Dijkstra</span>
+  <span class="tag">Bellman-Ford &amp; Diff Constraints</span>
+  <span class="tag">DAG-SP &amp; Floyd-Warshall</span>
+  <span class="tag">Edmonds-Karp &amp; Max-Flow Min-Cut</span>
+  <span class="tag">Bipartite Matching</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(w(u,v)\) = 边权，\(\delta(s,v)\) = 真实最短路权，\(d[v]\) = 当前最短路估计，\(\pi[v]\) = 前驱；\(D^{(k)} = (d_{ij}^{(k)})\) = 仅允许用 \(\{1,\dots,k\}\) 作中间节点的最短路矩阵。</div>
+  <div>流网络 \(G=(V,E)\)，容量 \(c(u,v) \ge 0\)，流 \(f(u,v)\)，流值 \(|f| = \sum_v f(s,v) - \sum_v f(v,s)\)；<b>残存网络（Residual Network）</b> \(G_f\) 与残余容量 \(c_f(u,v)\)；\(s\text{-}t\) 割 \((S, T)\)（\(s\in S, t\in T\)）容量 \(c(S, T) = \sum_{u\in S, v\in T} c(u,v)\)。</div>
+</div>
+
+<h4>1. 最短路径松弛性质与五大算法对比（CLRS Ch. 22–23）</h4>
+<ul>
+  <li><b>松弛操作 <code>RELAX(u, v, w)</code></b>：若 \(d[v] \gt d[u] + w(u, v)\)，则更新 \(d[v] \leftarrow d[u] + w(u,v)\) 且 \(\pi[v] \leftarrow u\)。</li>
+  <li><b>三大核心引理</b>：① <b>三角不等式</b> \(\delta(s,v) \le \delta(s,u)+w(u,v)\)；② <b>上界性质</b> 始终有 \(d[v] \ge \delta(s,v)\)，一旦达 \(\delta(s,v)\) 永不再变；③ <b>路径松弛性质</b> 若沿最短路径 \(p = \langle v_0, v_1, \dots, v_k\rangle\) 的边按序被松弛过（中间夹杂其他松弛无妨），则必有 \(d[v_k] = \delta(s, v_k)\)。</li>
+</ul>
+<div class="tw">
+<table>
+  <thead><tr><th>算法</th><th>问题类型</th><th>负权边?</th><th>核心机制</th><th>时间复杂度</th></tr></thead>
+  <tbody>
+    <tr><td><b>Bellman-Ford</b></td><td>单源 SSSP</td><td><b>允许</b>（且能检测可达负环）</td><td>对全部边做 \(|V|-1\) 轮松弛；第 \(|V|\) 轮若仍有边可松弛 \(\iff\) 存在从 \(s\) 可达的<b>负权环</b>。</td><td>\(O(VE)\)</td></tr>
+    <tr><td><b>DAG-Shortest-Paths</b></td><td>DAG 单源</td><td><b>允许</b>（无环故无负环）</td><td>先<b>拓扑排序</b>，再按拓扑序依次松弛每个顶点的出边（每个点只处理 1 次）。</td><td>\(\Theta(V + E)\)</td></tr>
+    <tr><td><b>Dijkstra</b></td><td>单源 SSSP</td><td><b>严禁负权边！</b>（需 \(w \ge 0\)）</td><td>贪心每次 <code>EXTRACT-MIN</code> 选最小 \(d[u]\) 加入已定集合 \(S\) 并松弛出边。</td><td>二叉堆 \(O(E\lg V)\)；斐堆 \(O(E+V\lg V)\)</td></tr>
+    <tr><td><b>Floyd-Warshall</b></td><td>全源 APSP</td><td><b>允许</b>（无负环；查对角线 \(d_{ii}^{(n)} \lt 0\) 判负环）</td><td>DP：\(d_{ij}^{(k)} = \min\bigl(d_{ij}^{(k-1)},\; d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\bigr)\)。</td><td>\(\Theta(V^3)\)</td></tr>
+    <tr><td><b>Johnson</b></td><td>稀疏图 APSP</td><td>允许（无负环）</td><td>先跑 1 次 Bellman-Ford 算势能 \(h(v)\) 重赋非负边权 \(\hat{w}(u,v)=w(u,v)+h(u)-h(v)\)，再对每点跑 Dijkstra。</td><td>\(O(V^2\lg V + VE)\)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">差分约束系统（Difference Constraints）</span>每条不等式 \(x_j - x_i \le b_k\) 对应一条有向边 <b>\(v_i \xrightarrow{b_k} v_j\)</b>（注意方向：被减数 \(x_j\) 是终点！），再加超级源 \(v_0\) 向所有 \(v_i\) 连权为 0 的边。跑 Bellman-Ford：无负环则 \(x_i = \delta(v_0, v_i)\) 是可行解；有负环则系统无解！</div>
+
+<h4>2. 最大流与最小割（CLRS Ch. 24）</h4>
+<div class="f">
+  <div class="fm"><b>残余容量</b>：\(c_f(u, v) = \begin{cases} c(u, v) - f(u, v) & (u,v)\in E\;\text{（正向剩余容量）}, \\ f(v, u) & (v,u)\in E\;\text{（反向退流边，允许反悔！）}, \\ 0 & \text{否则}. \end{cases}\)</div>
+  <div class="lg">
+    <div><b>最大流最小割定理（Max-Flow Min-Cut Theorem）三等价命题</b>：① \(f\) 是 \(G\) 的最大流 \(\iff\) ② 残存网络 \(G_f\) 中不存在从 \(s\) 到 \(t\) 的增广路径 \(\iff\) ③ 存在某个割 \((S, T)\) 使得 <b>\(|f| = c(S, T)\)</b>（构造法：取 \(S = \{v \in V : G_f \text{ 中存在 } s\leadsto v\}\)）。</div>
+    <div><b>Ford-Fulkerson</b>（任意增广路）：整数容量下 \(O(E |f^*|)\)（伪多项式，无理容量甚至可能不终止！）；<b>Edmonds-Karp</b>（用 <b>BFS 找边数最少的增广路</b>）：至多 \(O(VE)\) 次增广，强多项式时间 <b>\(O(VE^2)\)</b>！</div>
+    <div><b>最大二分图匹配归约</b>：建源 \(s\to L\)、边 \(L\to R\)、汇 \(R\to t\)，所有边容量设为 1；由<b>整性定理（Integrality Theorem）</b>整数容量必存在整数最大流，故最大流值 \(|f^*|\) 严格等于最大匹配边数，耗时 \(O(VE)\)。</div>
+  </div>
+</div>
+
+<figure>
+<svg viewBox="0 0 780 295" width="760" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">
+  <defs>
+    <marker id="arrF" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+    <marker id="arrCut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+  </defs>
+
+  <!-- Soft set backgrounds -->
+  <rect x="10" y="10" width="760" height="275" rx="9" fill="#fbfcfe" stroke="#d7deeb"/>
+  <text x="24" y="31" font-size="12.5" font-weight="700" fill="#1d4ed8">集合 S = { s, A, B, C }（G_f 中从 s 可达）</text>
+  <text x="530" y="31" font-size="12.5" font-weight="700" fill="#b42318">集合 T = { D, t }</text>
+
+  <!-- Edges (node radius 20) -->
+  <!-- s(80,145) -> A(255,70) -->
+  <line x1="98" y1="137" x2="236" y2="78" stroke="#334155" stroke-width="2.2" marker-end="url(#arrF)"/>
+  <!-- s(80,145) -> C(255,220) -->
+  <line x1="98" y1="153" x2="236" y2="212" stroke="#334155" stroke-width="2.2" marker-end="url(#arrF)"/>
+  <!-- A(255,70) -> D(495,70) [CUT EDGE] -->
+  <line x1="275" y1="70" x2="473" y2="70" stroke="#dc2626" stroke-width="3" marker-end="url(#arrCut)"/>
+  <!-- A(255,70) -> B(495,220) -->
+  <line x1="272" y1="81" x2="477" y2="209" stroke="#334155" stroke-width="2.2" marker-end="url(#arrF)"/>
+  <!-- C(255,220) -> B(495,220) -->
+  <line x1="275" y1="220" x2="473" y2="220" stroke="#334155" stroke-width="2.2" marker-end="url(#arrF)"/>
+  <!-- D(495,70) -> t(685,145) -->
+  <line x1="514" y1="77" x2="666" y2="137" stroke="#334155" stroke-width="2.2" marker-end="url(#arrF)"/>
+  <!-- B(495,220) -> t(685,145) [CUT EDGE] -->
+  <line x1="514" y1="213" x2="666" y2="153" stroke="#dc2626" stroke-width="3" marker-end="url(#arrCut)"/>
+
+  <!-- Min-cut dashed curve cleanly separating {s,A,C,B} from {D,t} -->
+  <path d="M 390 18 Q 395 108 465 135 Q 580 168 608 248" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="7,5"/>
+  <rect x="424" y="114" width="114" height="22" rx="5" fill="#fef3f2" stroke="#dc2626"/>
+  <text x="481" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">Min-Cut c(S,T)=14</text>
+
+  <!-- Edge flow/cap badges -->
+  <g text-anchor="middle" font-size="11.5" font-weight="700">
+    <rect x="142" y="92" width="46" height="19" rx="4" fill="#eef3fe" stroke="#93c5fd"/><text x="165" y="106" fill="#17305e">10/10</text>
+    <rect x="145" y="176" width="40" height="19" rx="4" fill="#eef3fe" stroke="#93c5fd"/><text x="165" y="190" fill="#17305e">4/8</text>
+    <rect x="358" y="45" width="42" height="19" rx="4" fill="#fef3f2" stroke="#dc2626"/><text x="379" y="59" fill="#b42318">8/8</text>
+    <rect x="332" y="140" width="40" height="19" rx="4" fill="#eef3fe" stroke="#93c5fd"/><text x="352" y="154" fill="#17305e">2/6</text>
+    <rect x="355" y="210" width="40" height="19" rx="4" fill="#eef3fe" stroke="#93c5fd"/><text x="375" y="224" fill="#17305e">4/7</text>
+    <rect x="572" y="92" width="44" height="19" rx="4" fill="#eef3fe" stroke="#93c5fd"/><text x="594" y="106" fill="#17305e">8/10</text>
+    <rect x="576" y="182" width="42" height="19" rx="4" fill="#fef3f2" stroke="#dc2626"/><text x="597" y="196" fill="#b42318">6/6</text>
+  </g>
+
+  <!-- Vertices -->
+  <g text-anchor="middle" font-size="14" font-weight="700">
+    <circle cx="80"  cy="145" r="20" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.4"/><text x="80"  y="150" fill="#1d4ed8">s</text>
+    <circle cx="255" cy="70"  r="20" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.2"/><text x="255" y="75"  fill="#17305e">A</text>
+    <circle cx="255" cy="220" r="20" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.2"/><text x="255" y="225" fill="#17305e">C</text>
+    <circle cx="495" cy="220" r="20" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.2"/><text x="495" y="225" fill="#17305e">B</text>
+    <circle cx="495" cy="70"  r="20" fill="#fef3f2" stroke="#dc2626" stroke-width="2.2"/><text x="495" y="75"  fill="#b42318">D</text>
+    <circle cx="685" cy="145" r="20" fill="#fef3f2" stroke="#dc2626" stroke-width="2.4"/><text x="685" y="150" fill="#b42318">t</text>
+  </g>
+  <text x="24" y="272" font-size="11.5" font-weight="700" fill="#0f7a4a">最大流 |f*| = 14（经第 3 轮反向退流边 B→A 增广 4）；红边 A→D (8/8) 与 B→t (6/6) 满载构成最小割 c(S,T) = 8 + 6 = 14。</text>
+</svg>
+<figcaption>图 9-1：Problem 9(d) 流网络的最终最大流（标 <code>flow/cap</code>）与最小割 \((S, T)\) 示意图。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) Dijkstra 完整追踪与负权反例 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 给定 5 节点非负权有向图（源点 <code>s</code>），边权为：<code>s→t(10), s→y(5), t→x(1), t→y(2), x→z(4), y→t(3), y→x(9), y→z(2), z→s(7), z→x(6)</code>。逐步追踪 <b>Dijkstra</b> 算法，每步列出弹出的顶点、集合 \(S\) 以及各顶点的 \((d[v], \pi[v])\)；
+(2) 构造一个 <b>3 节点、无负环但含一条负权边</b>的有向图反例，说明 Dijkstra 为何会给出错误的最短路径。</div>
+<div class="idea"><span class="il">思路</span>(1) 每次从队列挑最小 \(d[u]\)：`s(0) → y(5) → z(7) → t(8) → x(9)`，注意 `x` 的距离先后经 `y(14) → z(13) → t(9)` 松弛了三次！(2) 经典 3 点图：`s→A(2), s→B(5), B→A(-4)`。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Dijkstra Trace from source <code>s</code>:</b> Initially \(d[s]=0\), all other \(d[v]=\infty\).</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Step</th><th>Pop \(u\)</th><th>Settled \(S\)</th><th class="num">\(d[s]\)</th><th class="num">\(d[t]\;(\pi)\)</th><th class="num">\(d[x]\;(\pi)\)</th><th class="num">\(d[y]\;(\pi)\)</th><th class="num">\(d[z]\;(\pi)\)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td>Init</td><td>\(\emptyset\)</td><td class="num">0</td><td class="num">\(\infty\)</td><td class="num">\(\infty\)</td><td class="num">\(\infty\)</td><td class="num">\(\infty\)</td></tr>
+    <tr><td class="num">1</td><td><b>s</b></td><td>\(\{s\}\)</td><td class="num"><b>0</b></td><td class="num">10 (s)</td><td class="num">\(\infty\)</td><td class="num">5 (s)</td><td class="num">\(\infty\)</td></tr>
+    <tr><td class="num">2</td><td><b>y</b></td><td>\(\{s,y\}\)</td><td class="num">0</td><td class="num">8 (y)</td><td class="num">14 (y)</td><td class="num"><b>5 (s)</b></td><td class="num">7 (y)</td></tr>
+    <tr><td class="num">3</td><td><b>z</b></td><td>\(\{s,y,z\}\)</td><td class="num">0</td><td class="num">8 (y)</td><td class="num">13 (z)</td><td class="num">5 (s)</td><td class="num"><b>7 (y)</b></td></tr>
+    <tr><td class="num">4</td><td><b>t</b></td><td>\(\{s,y,z,t\}\)</td><td class="num">0</td><td class="num"><b>8 (y)</b></td><td class="num">9 (t)</td><td class="num">5 (s)</td><td class="num">7 (y)</td></tr>
+    <tr><td class="num">5</td><td><b>x</b></td><td>\(\{s,y,z,t,x\}\)</td><td class="num">0</td><td class="num">8 (y)</td><td class="num"><b>9 (t)</b></td><td class="num">5 (s)</td><td class="num">7 (y)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Final shortest distances: <b>\(d[s]=0,\; d[y]=5,\; d[z]=7,\; d[t]=8,\; d[x]=9\)</b> (shortest path to \(x\): \(s \to y \to t \to x\)).</p>
+<p><b>(2) Why negative edge weights break Dijkstra (3-node counterexample):</b> Let \(V=\{s, A, B\}\) with edges \(s\to A\) (weight 2), \(s\to B\) (weight 5), and \(B\to A\) (weight \(-4\)). There is no negative cycle. Dijkstra pops \(s\) (\(d[A]=2, d[B]=5\)), then pops \(A\) first because \(2 \lt 5\) and <b>permanently freezes</b> \(d[A]=2\) into \(S\). Later when \(B\) is popped, the path \(s\to B\to A\) has true weight \(5 + (-4) = \mathbf{1} \lt 2\), violating Dijkstra's greedy invariant that every popped vertex already holds its final shortest distance.</p>
+</div>
+</div>
+
+<h4>(b) Bellman-Ford 解差分约束系统 &amp; DAG 最短路 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 给定 4 变量差分约束系统：
+\[x_1 - x_2 \le 0,\quad x_1 - x_4 \le -1,\quad x_2 - x_4 \le 2,\quad x_3 - x_1 \le 5,\quad x_4 - x_3 \le -3.\]
+写出对应约束图（含超级源 \(v_0\)）的所有有向边，并用 Bellman-Ford 求出一组可行解 \((x_1, x_2, x_3, x_4)\)；说明若约束图存在负权环意味着什么；
+(2) 若图是 DAG（即使含负权边），为何单源最短路可在 \(\Theta(V + E)\) 完成？</div>
+<div class="idea"><span class="il">思路</span>(1) 按 \(x_j - x_i \le b \implies v_i \xrightarrow{b} v_j\) 建图，超级源 \(v_0\) 到各点权 0，跑 Bellman-Ford 得 \(x = (-4, -1, 0, -3)\)，逐条代入验算全满足！(2) 拓扑序保证任意最短路上的边必然按路径先后顺序被松弛，由路径松弛性质一遍扫描即精确！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Constraint Graph &amp; Bellman-Ford Solution:</b> Each constraint \(x_j - x_i \le b\) becomes directed edge \((v_i, v_j)\) of weight \(b\):</p>
+<ul>
+  <li>Constraint edges: \(v_2 \xrightarrow{0} v_1,\; v_4 \xrightarrow{-1} v_1,\; v_4 \xrightarrow{2} v_2,\; v_1 \xrightarrow{5} v_3,\; v_3 \xrightarrow{-3} v_4\).</li>
+  <li>Super-source edges: \(v_0 \xrightarrow{0} v_i\) for \(i = 1, 2, 3, 4\).</li>
+</ul>
+<p>Running Bellman-Ford from \(v_0\) (5 vertices \(\implies\) 4 passes; after pass 0 from \(v_0\), all \(d[v_i]=0\)):</p>
+<ul>
+  <li>Pass 1: \(d = (0, -1, 0, 0, -3)\) (via \(v_4\to v_1\) and \(v_3\to v_4\)).</li>
+  <li>Pass 2: \(d = (0, -4, -1, 0, -3)\) (via \(v_4(-3)\to v_1(-4)\) and \(v_4(-3)\to v_2(-1)\)).</li>
+  <li>Pass 3 &amp; 4: No further changes; check pass detects <b>no negative-weight cycle</b>.</li>
+</ul>
+<p>Thus a valid feasible solution is <b>\((x_1, x_2, x_3, x_4) = (-4, -1, 0, -3)\)</b>.
+(Verification: \(-4-(-1)=-3\le 0\), \(-4-(-3)=-1\le -1\), \(-1-(-3)=2\le 2\), \(0-(-4)=4\le 5\), \(-3-0=-3\le -3\).)
+If a negative-weight cycle exists in the constraint graph, summing the inequalities around that cycle yields \(0 \le \text{negative number}\) (contradiction), proving the system has <b>no feasible solution</b>.</p>
+<p><b>(2) Why DAG-Shortest-Paths runs in \(\Theta(V+E)\):</b> A DAG has no cycles (hence no negative cycles), and every directed path visits vertices in strictly increasing topological order. Relaxing all outgoing edges of vertices in topological order guarantees that the edges of every shortest path are relaxed in exact path order; by the <b>path-relaxation property</b>, one single pass suffices in \(\Theta(V + E)\) time even with negative edge weights.</p>
+</div>
+</div>
+
+<h4>(c) Floyd-Warshall 状态转移、矩阵计算与负环检测 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>给定 4 节点加权有向图的初始距离矩阵 \(D^{(0)} = W\)（含负权边 \(4\to 2\) 权为 \(-2\)）：
+\[D^{(0)} = \begin{bmatrix} 0 &amp; 3 &amp; \infty &amp; 7 \\ 8 &amp; 0 &amp; 2 &amp; \infty \\ 5 &amp; \infty &amp; 0 &amp; 1 \\ 2 &amp; -2 &amp; \infty &amp; 0 \end{bmatrix}.\]
+写出 Floyd-Warshall 状态转移方程，计算 \(D^{(1)}\) 与最终全源最短距离矩阵 \(D^{(4)}\)，并说明如何从 \(D^{(n)}\) 判断图是否存在负权环。</div>
+<div class="idea"><span class="il">思路</span>递推 \(d_{ij}^{(k)} = \min(d_{ij}^{(k-1)}, d_{ik}^{(k-1)} + d_{kj}^{(k-1)})\)；\(k=1\) 只尝试借道顶点 1；最终 \(D^{(4)}\) 对角线全为 0，故无负环！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Recurrence:</b> \(d_{ij}^{(k)} = \min\!\bigl(d_{ij}^{(k-1)},\; d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\bigr)\) for \(k = 1, \dots, n\) (time \(\Theta(n^3)\)).</p>
+<ul>
+  <li><b>\(D^{(1)}\) (allowing intermediate vertex 1):</b> Row 1 is \([0,3,\infty,7]\), col 1 is \([0,8,5,2]^T\). Updates: \(d_{24}^{(1)} = 8+7 = 15\),\; \(d_{32}^{(1)} = 5+3 = 8\).</li>
+  <li><i>Intermediate matrices:</i> \(k=2\) updates \(d_{13}=5,\; d_{43}=0\); \(k=3\) updates \(d_{14}=6,\; d_{21}=7,\; d_{24}=3\); \(k=4\) updates \(d_{21}=5,\; d_{31}=3,\; d_{32}=-1\).</li>
+</ul>
+<p>\[D^{(1)} = \begin{bmatrix} 0 &amp; 3 &amp; \infty &amp; 7 \\ 8 &amp; 0 &amp; 2 &amp; 15 \\ 5 &amp; 8 &amp; 0 &amp; 1 \\ 2 &amp; -2 &amp; \infty &amp; 0 \end{bmatrix},\qquad D^{(4)} = \begin{bmatrix} 0 &amp; 3 &amp; 5 &amp; 6 \\ 5 &amp; 0 &amp; 2 &amp; 3 \\ 3 &amp; -1 &amp; 0 &amp; 1 \\ 2 &amp; -2 &amp; 0 &amp; 0 \end{bmatrix}.\]</p>
+<p><b>Negative-cycle detection:</b> After \(k = n\), a negative-weight cycle exists if and only if some diagonal entry satisfies <b>\(d_{ii}^{(n)} \lt 0\)</b> (a path from \(i\) back to \(i\) with negative total weight). Here all diagonal entries are \(0\), confirming no negative cycle exists.</p>
+</div>
+</div>
+
+<h4>(d) Edmonds-Karp 最大流追踪（含反向边退流）、最小割验证与二分图匹配 [3.5 分]</h4>
+<div class="q"><span class="ql">题目</span>对图 9-1 的 6 节点流网络（顶点 <code>s, A, B, C, D, t</code>，有向边容量：<code>s→A:10, s→C:8, A→B:6, A→D:8, C→B:7, B→t:6, D→t:10</code>）：
+(1) 按字母序 BFS 完整追踪 <b>Edmonds-Karp</b> 算法的每一轮增广路径、瓶颈容量 \(c_f(p)\) 与累计流量（标出反向边退流步骤）；
+(2) 列出终止时残存网络 \(G_f\) 中从 \(s\) 可达的顶点集 \(S\) 与 \(T = V \setminus S\)，计算割容量 \(c(S, T)\) 并验证 Max-Flow Min-Cut 定理；
+(3) 简述如何将最大二分图匹配归约为最大流，并解释为何求出的最大流一定对应整数匹配。</div>
+<div class="idea"><span class="il">思路</span>第 1 轮 BFS 走 `s→A→B→t` (+6)；第 2 轮走 `s→A→D→t` (+4)；第 3 轮 BFS 巧妙利用<b>反向残余边 `B→A`</b> 走 `s→C→B→A→D→t` (+4)，总流达 14！终局 \(S=\{s,A,B,C\}\)，割边 `A→D(8)` 与 `B→t(6)` 之和恰为 14！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Edmonds-Karp Trace (shortest augmenting path by alphabetical BFS):</b> Initially \(f = 0\), \(|f| = 0\).</p>
+<ol>
+  <li><b>Augmentation 1 (3 edges):</b> \(p_1 = s \to A \to B \to t\). Bottleneck \(c_f(p_1) = \min(10, 6, 6) = \mathbf{6}\).
+    Updated flows: \(f(s,A)=6,\; f(A,B)=6,\; f(B,t)=6\). Total \(|f| = \mathbf{6}\). (Edges \(A\to B, B\to t\) saturate; backward residual edge \(B\to A\) appears with capacity 6.)</li>
+  <li><b>Augmentation 2 (3 edges):</b> \(p_2 = s \to A \to D \to t\). Bottleneck \(c_f(p_2) = \min(4, 8, 10) = \mathbf{4}\).
+    Updated flows: \(f(s,A)=10,\; f(A,D)=4,\; f(D,t)=4\). Total \(|f| = \mathbf{10}\). (Edge \(s\to A\) saturates.)</li>
+  <li><b>Augmentation 3 (5 edges, uses backward edge \(B\to A\)!):</b> \(p_3 = s \to C \to B \xrightarrow{\text{back}} A \to D \to t\).
+    Residual capacities along \(p_3\): \(c_f(s,C)=8,\; c_f(C,B)=7,\; c_f(B,A)=6,\; c_f(A,D)=4,\; c_f(D,t)=6 \implies\) bottleneck \(c_f(p_3) = \mathbf{4}\).
+    Push +4 on forward edges and <b>cancel 4</b> on \(A\to B\) (\(6-4=2\)).
+    Final flows: \(f(s,A)=10,\; f(s,C)=4,\; f(A,B)=2,\; f(A,D)=8,\; f(C,B)=4,\; f(B,t)=6,\; f(D,t)=8\). Total \(|f^*| = \mathbf{14}\).</li>
+  <li><b>Termination:</b> In final \(G_f\), from \(s\) we can reach \(C\) (res 4), then \(B\) (res 3), then \(A\) via backward edge \(B\to A\) (res 2). Both \(A\to D\) (8/8) and \(B\to t\) (6/6) are saturated, so <b>no \(s\to t\) path exists in \(G_f\)</b>. Algorithm halts!</li>
+</ol>
+<p><b>(2) Min-Cut Verification:</b> Reachable set in \(G_f\) is <b>\(S = \{s, A, B, C\}\)</b> and <b>\(T = \{D, t\}\)</b>. The forward edges from \(S\) to \(T\) in \(G\) are \(A\to D\) (cap 8) and \(B\to t\) (cap 6). Hence</p>
+<p>\[c(S, T) = c(A, D) + c(B, t) = 8 + 6 = \mathbf{14} = |f^*|,\]</p>
+<p>certifying optimality by the Max-Flow Min-Cut Theorem (Fig. 9-1).</p>
+<p><b>(3) Maximum Bipartite Matching Reduction:</b> Given bipartite graph \(G = (L \cup R, E)\), build flow network \(G'\) by adding a source \(s\) with directed edges \(s\to u\) (\(u\in L\)), orienting all edges \(u\to v\) (\(u\in L, v\in R\)), adding a sink \(t\) with \(v\to t\) (\(v\in R\)), and setting every edge capacity to <b>1</b>. By the <b>Integrality Theorem</b>, since all capacities are integers, Ford-Fulkerson / Edmonds-Karp computes an integer-valued maximum flow where every edge carries flow 0 or 1; the edges \((u, v)\in L\times R\) with \(f(u,v)=1\) form a valid maximum matching of size \(|f^*|\) in \(O(VE)\) time.</p>
+</div>
+</div>
+</section>
+
+
+<section class="prob" id="p10">
+<h2 class="ph"><span class="pn">Problem 10</span> 数论算法（欧几里得 / CRT / RSA）与 NP 完全性归约链 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 09 &amp; Topic 10 · CLRS Ch. 31.1–31.7, Ch. 34</span>
+  <span class="tag">Extended Euclid &amp; Modular Inverse</span>
+  <span class="tag">CRT &amp; Repeated Squaring</span>
+  <span class="tag">RSA Cryptosystem</span>
+  <span class="tag">P / NP / co-NP / NPC</span>
+  <span class="tag">CLIQUE ≤p VERTEX-COVER</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">本题核心符号</span>\(\gcd(a, b)\) = 最大公约数；\(a^{-1}\bmod n\) = 模 \(n\) 乘法逆元（存在 \(\iff \gcd(a,n)=1\)）；\(\phi(n) = |\mathbb{Z}_n^*|\) = 欧拉函数（两不同素数乘积 \(\phi(pq)=(p-1)(q-1)\)）；\(A \le_p B\) = 语言 \(A\) 可在<b>多项式时间</b>内归约到语言 \(B\)。</div>
+</div>
+
+<h4>1. 数论四大核心算法与公式（CLRS 31.1–31.7）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>算法 / 定理</th><th>核心公式与条件</th><th>复杂度与考场要点</th></tr></thead>
+  <tbody>
+    <tr><td><b>Extended Euclid</b></td><td>返回 \((d, x, y)\) 满足 <b>\(d = \gcd(a,b) = ax + by\)</b>；递归回溯：\(x = y',\; y = x' - \lfloor a/b\rfloor y'\)</td><td>\(O(\lg b)\)（Lamé 定理：相邻斐波那契数是最坏输入）；若 \(d=1\) 则 \(x \bmod b\) 即 \(a^{-1}\bmod b\)。</td></tr>
+    <tr><td><b>模线性方程</b><br>\(ax \equiv b \pmod n\)</td><td>有解 \(\iff d = \gcd(a,n) \mid b\)；若整除则在 \(\mathbb{Z}_n\) 中恰有 <b>\(d\) 个解</b>：\(x_0 = x'(b/d)\bmod n,\; x_i = (x_0 + i\cdot\frac{n}{d})\bmod n\)</td><td>先跑 <code>EXTENDED-EUCLID(a, n)</code> 得 \((d, x', y')\)，别忘最后加 \(n/d\) 列出全部 \(d\) 个解！</td></tr>
+    <tr><td><b>中国剩余定理 CRT</b></td><td>\(n_1,\dots,n_k\) 两两互质，\(N=\prod n_i,\; m_i=N/n_i,\; c_i = m_i(m_i^{-1}\bmod n_i)\) \(\implies\) <b>\(x \equiv \sum_{i=1}^k a_i c_i \pmod N\)</b></td><td>模 \(N\) 下解唯一；每项 \(c_i\) 满足 \(c_i \equiv 1 \pmod{n_i}\) 且 \(c_i \equiv 0 \pmod{n_j}\) (\(j\ne i\))。</td></tr>
+    <tr><td><b>反复平方 &amp; RSA</b></td><td>欧拉定理 \(a^{\phi(n)}\equiv 1\pmod n\)；RSA：\(n=pq,\; \phi(n)=(p-1)(q-1),\; ed \equiv 1 \pmod{\phi(n)}\)；加密 \(C = M^e\bmod n\)，解密 \(M = C^d\bmod n\)</td><td>反复平方法扫描指数二进制位（遇 0 只平方，遇 1 先平方再乘底数），仅需 <b>\(O(\lg b)\)</b> 次模乘！</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>2. 复杂性类（P / NP / co-NP / NP-Hard / NP-Complete）与归约链（CLRS Ch. 34）</h4>
+<ul>
+  <li><b>P</b>：存在<b>确定性多项式时间算法</b>能够<b>判定</b>的判定问题集合。</li>
+  <li><b>NP</b>：给定任意“YES”实例的<b>多项式长度证书（Certificate）</b> \(y\)，存在确定性多项式时间<b>验证器（Verifier）</b> \(V(x, y)\) 能够验证的判定问题集合。（显然 \(\mathrm{P} \subseteq \mathrm{NP}\)，\(\mathrm{P}\stackrel{?}{=}\mathrm{NP}\) 未解。）</li>
+  <li><b>co-NP</b>：补语言 \(\bar{L} \in \mathrm{NP}\) 的问题集合（即“NO”实例存在短证明，例如 TAUTOLOGY、UNSAT）。</li>
+  <li><b>多项式时间归约 \(A \le_p B\)</b>：存在多项式时间可计算函数 \(f\)，使 <b>\(\forall x,\; x \in A \iff f(x) \in B\)</b>（直觉：\(A\) 不比 \(B\) 更难）。</li>
+  <li><b>NP-Hard</b>：所有 \(L' \in \mathrm{NP}\) 均满足 \(L' \le_p L\)（不要求 \(L \in \mathrm{NP}\)！如停机问题 HALT 是 NP-Hard 但不在 NP）。</li>
+  <li><b>NP-Complete（NPC）</b>：同时满足 <b>(1) \(L \in \mathrm{NP}\)</b> 且 <b>(2) \(L \in \text{NP-Hard}\)</b>（只需找一个<b>已知 NPC 问题 \(L'\)</b> 证明 \(L' \le_p L\)！）。</li>
+</ul>
+
+<div class="trap"><span class="nt">考场头号致命错误（归约方向写反！）</span>要证明新问题 \(X\) 是 NP-Complete，<b>必须从已知 NPC 问题归约到 \(X\)（\(\text{Known-NPC} \le_p X\)）</b>！如果你把 \(X\) 归约到了 <code>3-CNF-SAT</code>（\(X \le_p \text{3-CNF-SAT}\)），你只证明了 \(X \in \mathrm{NP}\)，<b>完全没有证明 \(X\) 的困难性（NP-Hard）</b>！</div>
+
+<figure>
+<svg viewBox="0 0 800 225" width="780" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">
+  <defs>
+    <marker id="arrNP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/></marker>
+    <marker id="arrNPG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f7a4a"/></marker>
+  </defs>
+  <rect x="6" y="6" width="788" height="213" rx="9" fill="#fbfcfe" stroke="#d7deeb"/>
+
+  <!-- Main horizontal chain Row 1 (y=24..60) -->
+  <line x1="128" y1="42" x2="155" y2="42" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrNP)"/>
+  <line x1="222" y1="42" x2="249" y2="42" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrNP)"/>
+  <line x1="360" y1="42" x2="389" y2="42" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrNP)"/>
+  <line x1="478" y1="42" x2="507" y2="42" stroke="#0f7a4a" stroke-width="2.8" marker-end="url(#arrNPG)"/>
+  <line x1="640" y1="42" x2="669" y2="42" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrNP)"/>
+
+  <!-- Downward branches to Row 2 (y=106..142) -->
+  <line x1="306" y1="60" x2="306" y2="102" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrNP)"/>
+  <line x1="435" y1="60" x2="435" y2="102" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrNP)"/>
+  <line x1="728" y1="60" x2="728" y2="102" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrNP)"/>
+
+  <!-- Labels ≤p -->
+  <g font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">
+    <text x="142" y="34">≤p</text>
+    <text x="236" y="34">≤p</text>
+    <text x="375" y="34">≤p</text>
+    <text x="493" y="34" fill="#0f7a4a">≤p</text>
+    <text x="655" y="34">≤p</text>
+    <text x="292" y="86">≤p</text>
+    <text x="454" y="86" fill="#475569">补图</text>
+    <text x="742" y="86">≤p</text>
+  </g>
+
+  <!-- Boxes Row 1 -->
+  <g text-anchor="middle" font-size="11.5" font-weight="700">
+    <rect x="16"  y="24" width="112" height="36" rx="7" fill="#fff6e0" stroke="#d97706" stroke-width="2"/>
+    <text x="72"  y="46" fill="#8a5a00">CIRCUIT-SAT</text>
+
+    <rect x="158" y="24" width="64"  height="36" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="190" y="46" fill="#17305e">SAT</text>
+
+    <rect x="252" y="24" width="108" height="36" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="306" y="46" fill="#1d4ed8">3-CNF-SAT</text>
+
+    <rect x="392" y="24" width="86"  height="36" rx="7" fill="#edf8f2" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="435" y="46" fill="#0f7a4a">CLIQUE</text>
+
+    <rect x="510" y="24" width="130" height="36" rx="7" fill="#0f7a4a" stroke="#0f7a4a" stroke-width="2"/>
+    <text x="575" y="46" fill="#fff">VERTEX-COVER</text>
+
+    <rect x="672" y="24" width="112" height="36" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="728" y="46" fill="#17305e">HAM-CYCLE</text>
+  </g>
+
+  <!-- Boxes Row 2 -->
+  <g text-anchor="middle" font-size="11.5" font-weight="700">
+    <rect x="242" y="106" width="128" height="36" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="306" y="128" fill="#17305e">SUBSET-SUM</text>
+
+    <rect x="386" y="106" width="138" height="36" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+    <text x="455" y="128" fill="#334155">INDEPENDENT-SET</text>
+
+    <rect x="680" y="106" width="96"  height="36" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="728" y="128" fill="#17305e">TSP (决策版)</text>
+  </g>
+  <text x="16" y="118" font-size="11" font-weight="700" fill="#8a5a00">Cook-Levin 起点</text>
+  <text x="16" y="136" font-size="10.8" fill="#475569">首个 NPC 问题</text>
+
+  <!-- Bottom rule banner -->
+  <rect x="16" y="162" width="768" height="44" rx="7" fill="#fef3f2" stroke="#fca5a5"/>
+  <text x="400" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">考场 NPC 两步证明铁律：① 证明 L ∈ NP（给出证书 + 多项式验证器） ② 从已知 NPC 出发证明 Known-NPC ≤p L</text>
+  <text x="400" y="198" text-anchor="middle" font-size="11.2" fill="#475569">（上图中绿框 CLIQUE ≤p VERTEX-COVER 为 Problem 10(d) 的标准示范证明；3-CNF-SAT 是所有图/数论归约的万能母题）</text>
+</svg>
+<figcaption>图 10-1：CLRS 第 34 章标准 NP-Completeness 归约树（背熟每一条箭头方向）。</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 扩展欧几里得追踪与模线性方程全部解 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 完整追踪 <code>EXTENDED-EUCLID(99, 78)</code> 的递归调用与回溯过程，求 \((d, x, y)\) 满足 \(d = \gcd(99, 78) = 99x + 78y\)；
+(2) 利用 (1) 的结果求解模线性方程 \(99x \equiv 15 \pmod{78}\)，写出 \(\mathbb{Z}_{78}\) 中的<b>全部</b>解并验证。</div>
+<div class="idea"><span class="il">思路</span>一路辗转相除到 \((3, 0)\)，再由 \(x = y',\; y = x' - q y'\) 回溯到 \((3, -11, 14)\)；因为 \(d = 3 \mid 15\)，方程有 3 个解，步长为 \(78/3 = 26\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Trace of <code>EXTENDED-EUCLID(99, 78)</code>:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Call \((a, b)\)</th><th class="num">\(q = \lfloor a/b\rfloor\)</th><th class="num">\(r = a\bmod b\)</th><th class="num">\(d\)</th><th class="num">\(x = y'\)</th><th class="num">\(y = x' - qy'\)</th><th>Check \(ax + by = d\)</th></tr></thead>
+  <tbody>
+    <tr><td>\((99, 78)\)</td><td class="num">1</td><td class="num">21</td><td class="num"><b>3</b></td><td class="num"><b>-11</b></td><td class="num">\(3 - 1(-11) = \mathbf{14}\)</td><td>\(99(-11)+78(14)=3\)</td></tr>
+    <tr><td>\((78, 21)\)</td><td class="num">3</td><td class="num">15</td><td class="num">3</td><td class="num">3</td><td class="num">\(-2 - 3(3) = -11\)</td><td>\(78(3)+21(-11)=3\)</td></tr>
+    <tr><td>\((21, 15)\)</td><td class="num">1</td><td class="num">6</td><td class="num">3</td><td class="num">-2</td><td class="num">\(1 - 1(-2) = 3\)</td><td>\(21(-2)+15(3)=3\)</td></tr>
+    <tr><td>\((15, 6)\)</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">1</td><td class="num">\(0 - 2(1) = -2\)</td><td>\(15(1)+6(-2)=3\)</td></tr>
+    <tr><td>\((6, 3)\)</td><td class="num">2</td><td class="num">0</td><td class="num">3</td><td class="num">0</td><td class="num">\(1 - 2(0) = 1\)</td><td>\(6(0)+3(1)=3\)</td></tr>
+    <tr><td>\((3, 0)\)</td><td class="num">—</td><td class="num">—</td><td class="num">3</td><td class="num">1</td><td class="num">0</td><td>base case</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Result: <b>\((d, x', y') = (3, -11, 14)\)</b>.</p>
+<p><b>(2) Solving \(99x \equiv 15 \pmod{78}\):</b> Since \(d = 3\) divides \(b = 15\), there are exactly <b>\(d = 3\) solutions</b> in \(\mathbb{Z}_{78}\).</p>
+<ul>
+  <li>Base solution: \(x_0 = \bigl(x'\cdot (b/d)\bigr)\bmod n = \bigl((-11)\cdot 5\bigr)\bmod 78 = (-55)\bmod 78 = \mathbf{23}\).</li>
+  <li>Step size: \(n/d = 78/3 = 26\). All 3 solutions are \(x_0 + i\cdot 26 \pmod{78}\) for \(i=0,1,2\): <b>\(x \in \{23, 49, 75\}\)</b>.</li>
+  <li><i>Check:</i> \(99\cdot 23 = 2277 = 29\cdot 78 + 15 \equiv 15\pmod{78}\) (and \(99\cdot 26 = 33\cdot 78 \equiv 0\pmod{78}\), so 49 and 75 also hold).</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 中国剩余定理（CRT）与小数值 RSA 加解密 [2.5 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 用中国剩余定理（CRT）求满足同余方程组 \(x \equiv 3 \pmod 5,\; x \equiv 4 \pmod 7,\; x \equiv 5 \pmod 9\) 的最小非负整数解 \(x\)（模 \(N\) 唯一解）；
+(2) 给定 RSA 素数 \(p = 11, q = 13\) 及公钥指数 \(e = 7\)：计算 \(n, \phi(n)\) 与私钥 \(d\)；用<b>反复平方法</b>计算明文 \(M = 9\) 的密文 \(C = M^e \bmod n\)，并验证解密 \(C^d \bmod n = M\)。</div>
+<div class="idea"><span class="il">思路</span>(1) \(N = 5\times 7\times 9 = 315\)，逐项求 \(m_i = N/n_i\) 及其模 \(n_i\) 逆元，组合取模得 158；(2) \(n=143, \phi(n)=120\)，由 \(120 = 17\cdot 7 + 1\) 一眼看出 \(7^{-1} \equiv -17 \equiv 103 \pmod{120}\)！再用二进制扫描做反复平方。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Chinese Remainder Theorem (CRT):</b> Moduli \(n_1=5, n_2=7, n_3=9\) are pairwise coprime; \(N = 5\cdot 7\cdot 9 = 315\).</p>
+<ul>
+  <li>\(m_1 = 315/5 = 63 \equiv 3 \pmod 5 \implies m_1^{-1}\bmod 5 = 2\) (since \(3\cdot 2 = 6 \equiv 1\)), so \(c_1 = 63\cdot 2 = 126\).</li>
+  <li>\(m_2 = 315/7 = 45 \equiv 3 \pmod 7 \implies m_2^{-1}\bmod 7 = 5\) (since \(3\cdot 5 = 15 \equiv 1\)), so \(c_2 = 45\cdot 5 = 225\).</li>
+  <li>\(m_3 = 315/9 = 35 \equiv 8 \equiv -1 \pmod 9 \implies m_3^{-1}\bmod 9 = 8\), so \(c_3 = 35\cdot 8 = 280\).</li>
+</ul>
+<p>Combine: \(x \equiv 3(126) + 4(225) + 5(280) = 378 + 900 + 1400 = 2678 \equiv \mathbf{158} \pmod{315}\) (since \(2678 = 8\cdot 315 + 158\)).
+<i>Check:</i> \(158\bmod 5 = 3,\; 158\bmod 7 = 4,\; 158\bmod 9 = 5\).</p>
+<p><b>(2) RSA Key Generation &amp; Repeated Squaring (\(p=11, q=13, e=7, M=9\)):</b></p>
+<ul>
+  <li>\(n = 11\cdot 13 = \mathbf{143}\),\; \(\phi(n) = (11-1)(13-1) = \mathbf{120}\).</li>
+  <li>Find \(d = 7^{-1}\bmod 120\): Since \(120 = 17\cdot 7 + 1 \implies 7(-17) + 120(1) = 1\), we get \(d = (-17)\bmod 120 = \mathbf{103}\). (Check: \(7\cdot 103 = 721 = 6\cdot 120 + 1 \equiv 1\pmod{120}\).)</li>
+  <li><b>Encryption \(C = 9^7 \bmod 143\)</b> (\(7 = 111_2\)):
+    <ul>
+      <li>bit 1: \(1^2\cdot 9 \equiv 9\);</li>
+      <li>bit 1: \(9^2 = 81,\; 81\cdot 9 = 729 \equiv 14 \pmod{143}\);</li>
+      <li>bit 1: \(14^2 = 196 \equiv 53,\; 53\cdot 9 = 477 \equiv \mathbf{48} \pmod{143}\). Hence <b>\(C = 48\)</b>.</li>
+    </ul>
+  </li>
+  <li><b>Decryption \(M = 48^{103} \bmod 143\)</b> (\(103 = 1100111_2\)):
+    <ul>
+      <li>bit 1: \(1^2\cdot 48 = 48\);\; bit 1: \(48^2 \equiv 16,\; 16\cdot 48 \equiv 53\);</li>
+      <li>bit 0: \(53^2 \equiv 92\);\; bit 0: \(92^2 \equiv 27\);</li>
+      <li>bit 1: \(27^2 \equiv 14,\; 14\cdot 48 \equiv 100\);\; bit 1: \(100^2 \equiv 133,\; 133\cdot 48 \equiv 92\);</li>
+      <li>bit 1: \(92^2 \equiv 27,\; 27\cdot 48 = 1296 = 9\cdot 143 + 9 \equiv \mathbf{9} \pmod{143}\). Plaintext \(M = 9\) recovered!</li>
+    </ul>
+  </li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 复杂性类辨析与归约方向诊断 [2 分]</h4>
+<div class="q"><span class="ql">题目</span>(1) 简明准确地定义 \(\mathrm{P}\)、\(\mathrm{NP}\)、\(\mathrm{co\text{-}NP}\)、\(\text{NP-Hard}\) 与 \(\text{NP-Complete}\)；
+(2) 某学生为了证明判定问题 \(X\) 是 NP-Complete，构造了一个多项式时间归约 \(X \le_p \text{3-CNF-SAT}\)。请问该证明是否正确？如果不正确，它实际只证明了什么结论？应如何修正？</div>
+<div class="idea"><span class="il">思路</span>抓住归约不等式方向：\(X \le_p \text{3-CNF-SAT}\) 说明“\(X\) 至多和 3-SAT 一样难”，即只证明了 \(X \in \mathrm{NP}\)；要证 NP-Hard 必须反过来证明 \(\text{3-CNF-SAT} \le_p X\)！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Complexity Class Definitions:</b></p>
+<ul>
+  <li><b>\(\mathrm{P}\):</b> Decision problems solvable in deterministic polynomial time.</li>
+  <li><b>\(\mathrm{NP}\):</b> Decision problems whose YES-instances have polynomial-size certificates verifiable in deterministic polynomial time.</li>
+  <li><b>\(\mathrm{co\text{-}NP}\):</b> Decision problems whose complement \(\bar{L}\) is in \(\mathrm{NP}\) (i.e., NO-instances have polynomial-time verifiable certificates).</li>
+  <li><b>\(\text{NP-Hard}\):</b> Problems \(L\) such that every \(L' \in \mathrm{NP}\) reduces to \(L\) in polynomial time (\(L' \le_p L\)); \(L\) need not be in \(\mathrm{NP}\).</li>
+  <li><b>\(\text{NP-Complete}\):</b> Problems that belong to <b>both</b> \(\mathrm{NP}\) and \(\text{NP-Hard}\).</li>
+</ul>
+<p><b>(2) Diagnosis of the student's reduction \(X \le_p \text{3-CNF-SAT}\):</b> The proof is <b>incorrect</b> because the reduction direction is <b>backwards</b>! Showing \(X \le_p \text{3-CNF-SAT}\) only proves that \(X\) is <i>at most as hard as</i> <code>3-CNF-SAT</code>—which merely proves <b>\(X \in \mathrm{NP}\)</b> (since <code>3-CNF-SAT</code> \(\in \mathrm{NP}\) and \(\mathrm{NP}\) is closed under \(\le_p\)). Even trivial problems in \(\mathrm{P}\) reduce to <code>3-CNF-SAT</code>. To prove \(X\) is NP-Complete, the student must: (i) prove \(X \in \mathrm{NP}\), and (ii) construct a polynomial-time reduction <b>from</b> a known NP-Complete problem <b>to</b> \(X\), e.g., <b>\(\text{3-CNF-SAT} \le_p X\)</b>.</p>
+</div>
+</div>
+
+<h4>(d) 完整 NP-Complete 归约证明：<code>CLIQUE</code> \(\le_p\) <code>VERTEX-COVER</code>（附 <code>3-SAT</code> \(\le_p\) <code>CLIQUE</code> 思路） [3 分]</h4>
+<div class="q"><span class="ql">题目</span>已知 <code>CLIQUE</code> \(= \{\langle G, k\rangle : \text{无向图 } G \text{ 含有大小为 } k \text{ 的完全子图（团）}\}\) 是 NP-Complete。
+(1) 按考场标准两步法，完整证明 <code>VERTEX-COVER</code> \(= \{\langle G, k'\rangle : \text{无向图 } G \text{ 存在大小至多为 } k' \text{ 的顶点覆盖}\}\) 是 NP-Complete；
+(2) 用 3 句话概括 <code>3-CNF-SAT</code> \(\le_p\) <code>CLIQUE</code> 的构造思路，以便考试遇到从 3-SAT 出发的归约题能迅速迁移。</div>
+<div class="idea"><span class="il">思路</span>(1) 证书是顶点子集 \(V'\)，\(O(V+E)\) 校验大小与每条边是否被覆盖 → 证完在 NP；归约构造补图 \(\bar{G}\) 与 \(k' = |V| - k\)，利用“\(V\setminus V'\) 是 \(G\) 的团 \(\iff\) 任何非团边至少一端在 \(V'\) 中 \(\iff\) \(V'\) 覆盖 \(\bar{G}\) 的全部边”双向证明！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(1) Proof that <code>VERTEX-COVER</code> is NP-Complete:</b></p>
+<p><b>Step 1 — Show \(\text{VERTEX-COVER} \in \mathrm{NP}\):</b> Given an instance \(\langle G = (V, E), k'\rangle\), let the certificate be a subset of vertices \(V' \subseteq V\). A deterministic verifier checks: (a) \(|V'| \le k'\), and (b) for every edge \((u, v) \in E\), at least one of \(u \in V'\) or \(v \in V'\) holds. This takes \(O(|V| + |E|)\) polynomial time, so <b>\(\text{VERTEX-COVER} \in \mathrm{NP}\)</b>.</p>
+<p><b>Step 2 — Polynomial-time reduction \(\text{CLIQUE} \le_p \text{VERTEX-COVER}\):</b></p>
+<ul>
+  <li><b>Transformation \(f\):</b> Given a <code>CLIQUE</code> instance \(\langle G = (V, E), k\rangle\) (assume \(0 \le k \le |V|\)), construct the <b>complement graph</b> \(\bar{G} = (V, \bar{E})\) where \(\bar{E} = \{(u, v) : u \ne v \text{ and } (u, v) \notin E\}\), and set \(k' = |V| - k\). Output \(\langle \bar{G}, k'\rangle\).</li>
+  <li><b>Polynomial time:</b> Building \(\bar{G}\) examines all \(\binom{|V|}{2}\) vertex pairs, taking \(O(|V|^2)\) time, which is polynomial in the input size.</li>
+  <li><b>Correctness (\(\Rightarrow\)):</b> Suppose \(G\) has a clique \(C \subseteq V\) of size \(k\). Let \(V' = V \setminus C\), which has size \(|V| - k = k'\). Take any edge \((u, v) \in \bar{E}\): by definition \((u, v) \notin E\), so \(u\) and \(v\) cannot <i>both</i> belong to clique \(C\). Therefore at least one of \(u, v\) lies in \(V \setminus C = V'\). Hence \(V'\) is a vertex cover of \(\bar{G}\) of size \(k'\).</li>
+  <li><b>Correctness (\(\Leftarrow\)):</b> Conversely, suppose \(\bar{G}\) has a vertex cover \(V'\) of size \(\le |V| - k\). Let \(C = V \setminus V'\) (so \(|C| \ge k\)). For any two distinct vertices \(u, v \in C\), neither is in \(V'\). Since \(V'\) covers every edge in \(\bar{E}\), we must have \((u, v) \notin \bar{E}\), which means \((u, v) \in E\). Thus \(C\) is a clique in \(G\) of size \(\ge k\) (and any \(k\)-subset of \(C\) is a clique of size \(k\)).</li>
+</ul>
+<p>Combining Steps 1 and 2 proves <b><code>VERTEX-COVER</code> is NP-Complete</b>.</p>
+<p><b>(2) Key idea of \(\text{3-CNF-SAT} \le_p \text{CLIQUE}\) (3-sentence exam summary):</b> Given a 3-CNF formula \(\phi = C_1 \land \dots \land C_k\), create a vertex \(v_{r,i}\) for each of the 3 literals in each clause \(C_r\) (\(3k\) vertices total). Connect two vertices \(v_{r,i}\) and \(v_{s,j}\) by an edge if and only if they belong to <b>different clauses</b> (\(r \ne s\)) and are <b>not complementary literals</b> (not \(x\) and \(\neg x\)). Then \(\phi\) is satisfiable if and only if we can pick one consistent true literal from each of the \(k\) clauses—which corresponds exactly to a <b>\(k\)-clique</b> in \(G\).</p>
+</div>
+</div>
+</section>
+
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

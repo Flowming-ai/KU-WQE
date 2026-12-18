@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering WQE 串讲精讲 · Khalifa University</title>
+<link rel="stylesheet" href="notes/assets/katex/katex.min.css">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --fg:#1c2430; --muted:#5d6878; --line:#e2e6ee;
+  --accent:#1d4ed8; --accent-bg:#eef3fe;
+  --green:#0f7a4a; --green-bg:#edf8f2;
+  --amber:#8a5a00; --amber-bg:#fff6e0;
+  --red:#b42318; --red-bg:#fef3f2;
+  --code-bg:#11161f; --code-fg:#e7eefb;
+  --mono:"JetBrains Mono","Fira Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px; line-height:1.75;
+}
+.wrap{display:flex; max-width:1260px; margin:0 auto; gap:26px; padding:0 18px}
+
+/* ---------- 侧边目录 ---------- */
+nav.toc{
+  position:sticky; top:0; align-self:flex-start; width:232px; flex:0 0 232px;
+  max-height:100vh; overflow-y:auto; padding:22px 0 40px; font-size:13.3px;
+}
+nav.toc .t{font-weight:700; font-size:12.5px; letter-spacing:.06em; color:var(--muted); margin:0 0 10px; text-transform:uppercase}
+nav.toc a{display:block; padding:5px 10px; color:var(--fg); text-decoration:none; border-left:2px solid transparent; border-radius:0 5px 5px 0; line-height:1.45}
+nav.toc a:hover{background:var(--accent-bg); border-left-color:var(--accent); color:var(--accent)}
+nav.toc a .n{display:inline-block; width:24px; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600}
+nav.toc .nav-tools{margin:14px 0 10px; padding-top:12px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:7px}
+nav.toc .nav-btn{
+  display:block; width:100%; padding:6px 10px; border-radius:6px; border:1px solid #cbd5e1;
+  background:#fff; color:var(--fg); font-size:12.8px; font-weight:600; text-align:center;
+  cursor:pointer; text-decoration:none; font-family:inherit;
+}
+nav.toc .nav-btn:hover{background:var(--accent-bg); border-color:var(--accent); color:var(--accent)}
+nav.toc .nav-btn.primary{background:var(--accent-bg); border-color:#bfd3fb; color:var(--accent)}
+main{flex:1 1 auto; min-width:0; padding:22px 0 80px}
+
+/* ---------- 顶部 Hero ---------- */
+header.hero{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:22px}
+header.hero h1{margin:0 0 6px; font-size:25px; line-height:1.35; letter-spacing:-.01em}
+header.hero p{margin:0; color:var(--muted); font-size:14.5px}
+header.hero .how{margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+header.hero .how b{font-weight:700}
+
+/* ---------- 考纲全覆盖串讲地图 ---------- */
+section.cov{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 24px 20px; margin-bottom:22px}
+section.cov h2{margin:0 0 10px; font-size:17.5px; display:flex; align-items:center; gap:8px}
+section.cov .badge{background:var(--green); color:#fff; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:4px}
+section.cov p.sub{margin:0 0 12px; font-size:13.8px; color:var(--muted)}
+section.cov td a{color:var(--accent); text-decoration:none; font-weight:600}
+section.cov td a:hover{text-decoration:underline}
+
+/* ---------- 问题块 ---------- */
+section.prob{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 24px 22px; margin-bottom:22px}
+h2.ph{
+  margin:20px -24px 18px; padding:14px 24px; font-size:19.5px; line-height:1.4;
+  border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+h2.ph .pn{
+  background:var(--accent); color:#fff; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  padding:3px 9px; border-radius:5px; white-space:nowrap;
+}
+h2.ph .pm{margin-left:auto; font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin:-8px 0 14px}
+.tag{display:inline-block; background:#f1f5f9; border:1px solid #dbe2ee; color:#334155; font-size:12px; padding:1px 8px; border-radius:999px}
+
+h3.sh{
+  margin:26px 0 12px; font-size:16px; letter-spacing:.01em;
+  padding-left:11px; border-left:4px solid var(--accent);
+}
+h3.sh.g{border-left-color:var(--green)}
+h4{margin:17px 0 7px; font-size:15px; color:#111823}
+p{margin:8px 0}
+ul,ol{margin:8px 0; padding-left:21px}
+li{margin:4px 0}
+b{font-weight:700; background:#fff3b8; border-radius:3px; padding:0 3px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+em{font-style:normal; color:var(--accent); font-weight:600}
+code{font-family:var(--mono); font-size:.9em; background:#eef1f6; padding:1px 5px; border-radius:4px; color:#17305e}
+
+/* ---------- 卡片 ---------- */
+.f{background:var(--accent-bg); border:1px solid #d6e2fb; border-radius:9px; padding:11px 15px; margin:12px 0}
+.f .fm{text-align:center; margin:4px 0 8px; font-size:1.02em; overflow-x:auto}
+.f .lg{font-size:13.5px; color:#334; line-height:1.65}
+.f .lg div{margin:2px 0}
+.sym{background:#fcfcfe; border:1px dashed #c9d3e6; border-radius:9px; padding:9px 14px; margin:12px 0; font-size:13.8px; line-height:1.75}
+.sym .st{font-weight:700; color:var(--accent); margin-right:5px}
+.sym div{margin:2px 0}
+.note{background:var(--amber-bg); border-left:4px solid #e3a008; border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.note .nt{font-weight:700; color:var(--amber); margin-right:4px}
+.trap{background:var(--red-bg); border-left:4px solid var(--red); border-radius:0 8px 8px 0; padding:9px 14px; margin:12px 0; font-size:14.3px}
+.trap .nt{font-weight:700; color:var(--red); margin-right:4px}
+
+/* ---------- 模板 / 算法 / 协议卡片 ---------- */
+.api{border:1px solid #d7deeb; border-radius:9px; margin:12px 0; background:#fbfcfe; overflow:hidden}
+.api .sig{
+  background:#eaf0fd; border-bottom:1px solid #d7deeb; padding:8px 13px;
+  font-family:var(--mono); font-size:13.1px; color:#17305e; line-height:1.6; overflow-wrap:anywhere;
+}
+.api .sig b{background:#ffe9a8; padding:0 2px; border-radius:2px}
+.api .bd{padding:8px 13px 10px}
+.api .use{font-size:14px; margin:0 0 6px}
+.api .pl{font-size:13.6px; line-height:1.72; margin:3px 0; padding-left:15px; text-indent:-15px}
+.api .pl > code:first-child{color:#8a3b00; background:#fdf0e3}
+
+/* ---------- 题目 / 答案 ---------- */
+.q{border-left:4px solid #9aa6b8; background:#f3f5f8; border-radius:0 8px 8px 0; padding:10px 14px; margin:16px 0 10px; font-size:14.4px}
+.q .ql{font-weight:700; color:#48536a; margin-right:6px}
+.ans{background:var(--green-bg); border:1px solid #cbe8da; border-radius:9px; padding:12px 16px; margin:10px 0 6px}
+.ans .al{
+  display:inline-block; background:var(--green); color:#fff; font-size:11.5px; font-weight:700;
+  letter-spacing:.06em; padding:2px 8px; border-radius:4px; margin-bottom:7px;
+}
+.ans p{margin:6px 0}
+.ans ol,.ans ul{margin:6px 0}
+.ans .en{font-size:14.6px}
+.ln{margin:4px 0 4px 2px; line-height:1.8}
+.ln .lb{font-weight:700; color:#15466b; margin-right:6px}
+.idea{font-size:14.3px; color:#3b4557; margin:8px 0}
+.idea .il{font-weight:700; color:var(--accent); margin-right:5px}
+
+/* 自测隐藏答案模式 */
+body.hide-ans .ans .en, body.hide-ans .idea{display:none}
+body.hide-ans .ans::after{content:"（已隐藏答案，点击上方「显示全部答案」或点击此框查看）"; display:block; font-size:13px; color:var(--green); cursor:pointer}
+body.hide-ans .ans.peek .en{display:block}
+body.hide-ans .ans.peek::after{display:none}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; font-size:13.8px}
+th,td{border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:#f1f4f9; font-weight:700; font-size:13.3px; white-space:nowrap}
+table.kv td:first-child{width:28%; font-weight:600}
+td.num,th.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+
+/* ---------- 代码 ---------- */
+pre{background:var(--code-bg); color:var(--code-fg); border-radius:9px; padding:13px 15px; overflow-x:auto; margin:11px 0; font-size:13.2px; line-height:1.6}
+pre code{background:none; color:inherit; padding:0; font-size:inherit}
+pre .c{color:#8fa3bf}
+pre b{background:none; padding:0; color:#ffd479}
+.ans pre{margin:10px 0}
+.q code,.ans code,table code{font-size:.88em}
+
+/* ---------- 图 / SVG ---------- */
+figure{margin:14px 0; text-align:center}
+figure svg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fff; display:inline-block}
+figcaption{font-size:13px; color:var(--muted); margin-top:5px}
+
+@media (max-width:920px){
+  nav.toc{display:none}
+  .wrap{padding:0 12px}
+  section.prob, section.cov, header.hero{padding-left:15px; padding-right:15px}
+  h2.ph{margin:16px -15px 16px; padding:12px 15px}
+}
+@media print{
+  nav.toc{display:none}
+  .wrap{display:block; max-width:none; padding:0}
+  section.prob{break-inside:avoid-page; border:none; padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <div class="t">SE WQE · 9 道串讲大题</div>
+  <a href="#cov"><span class="n">0</span>考纲全覆盖地图</a>
+    <a href="#p1"><span class="n">1</span>过程模型 · Agile/Scrum · INVEST</a>
+  <a href="#p2"><span class="n">2</span>需求工程 · EARS · 冲突与 RTM</a>
+  <a href="#p3"><span class="n">3</span>用例图 · Context · Level-1 DFD</a>
+  <a href="#p4"><span class="n">4</span>建模四连画：Act/Seq/State/ER</a>
+  <a href="#p5"><span class="n">5</span>体系结构 · 4+1 视图与五大模式</a>
+  <a href="#p6"><span class="n">6</span>UML 类图 · 设计模式 · 开源协议</a>
+  <a href="#p7"><span class="n">7</span>软件测试 · EP/BVA · 圈复杂度</a>
+  <a href="#p8"><span class="n">8</span>软件演化 · 维护 · Ops 与 Drift</a>
+  <a href="#p9"><span class="n">9</span>复用 · CBSE · 分布式与 SOA/REST</a>
+  <div class="nav-tools">
+    <button class="nav-btn" id="toggleAns" type="button">隐藏答案（自测）</button>
+    <a class="nav-btn primary" href="SE_WQE_notes.html">← 返回分章复习笔记</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Software Engineering（COSC 795 WQE）全考纲九题串讲精讲</h1>
+  <p>Khalifa University · PhD Written Qualifying Exam · Jan 2026 Syllabus (12 Topics) + Nov 2026 真题回忆全覆盖 · 9 题 / 100 分 / 180 分钟</p>
+  <div class="how">
+    每道题的结构都一样：<b>知识精讲</b>（把考纲里相关的概念、公式、易错点压缩成考前一眼看懂的干货）→ <b>题目</b>（按 KU WQE 真题风格串起多个考点）→ <b>解答</b>（思路一两句中文，<b>ANSWER</b> 用考场可直接复用的清晰英语）。
+    <b>黄色高亮的加粗字是必须背下来的核心结论</b>。左侧可一键切换「隐藏答案」刷题自测。
+  </div>
+</header>
+
+<section class="cov" id="cov">
+  <h2><span class="badge">100% 考纲覆盖</span> 考纲知识点 → 串讲大题映射表</h2>
+  <p class="sub">下面每一行对应 Khalifa University 官方 WQE 大纲中的一个主题，确保无遗漏。</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>大纲主题</th><th>核心考点与题型</th><th>对应串讲题</th></tr></thead>
+    <tbody>
+            <tr><td><b>01 Software Processes</b> (Ch. 2)</td><td>四大过程活动、Plan-driven vs Agile、Waterfall / Incremental / Spiral 填表与高风险选型</td><td><a href="#p1">Problem 1 (a)</a></td></tr>
+      <tr><td><b>02 Agile Software Development</b> (Ch. 3)</td><td>Scrum 角色（PO/SM/Dev）、三工件、四仪式（Review vs Retro）、User Story + AC 与 INVEST 诊断</td><td><a href="#p1">Problem 1 (b)(c)</a></td></tr>
+      <tr><td><b>03 Requirements Engineering</b> (Ch. 4)</td><td>FR/NFR 三类、EARS 五句式、获取技术、好需求 8 特征、模糊→可验证改写、Who/What/How 冲突与 RTM</td><td><a href="#p2">Problem 2 (a)–(d)</a></td></tr>
+      <tr><td><b>05 System Modeling — Part I</b> (Ch. 5)</td><td>主/副参与者、有效用例判别、<code>&laquo;include&raquo;</code> vs <code>&laquo;extend&raquo;</code> 箭头方向、Context 图与 Level-1 DFD 平衡及纠错</td><td><a href="#p3">Problem 3 (a)–(c)</a></td></tr>
+      <tr><td><b>05 System Modeling — Part II</b> (Ch. 5)</td><td>2026.11 最高权重四连画：Activity（泳道 + guard + fork/join）、Sequence（alt）、State（guard）、ER（PK + M:N 拆解）</td><td><a href="#p4">Problem 4 (a)–(d)</a></td></tr>
+      <tr><td><b>04 Architectural Design</b> (Ch. 6)</td><td>设计四大质量准则、五大系统质量权衡、Kruchten 4+1 视图、五大架构模式（Layered/MVC/Repo/C-S/Pipe-Filter）与控制风格</td><td><a href="#p5">Problem 5 (a)–(c)</a></td></tr>
+      <tr><td><b>06 Design &amp; Implementation</b> (Ch. 7)</td><td>UML 类图（继承/聚合/组合/关联与多重度）、六大 GoF 设计模式、SCM 配置管理、Host–Target 与 GPL/LGPL/MIT 协议</td><td><a href="#p6">Problem 6 (a)–(c)</a></td></tr>
+      <tr><td><b>07 Software Testing</b> (Ch. 8)</td><td>V&amp;V 辨析、测试层级（Alpha/Beta/Acceptance）、黑盒 EP + BVA 测试用例表、白盒 CFG 与圈复杂度 \(V(G)\) 、TDD</td><td><a href="#p7">Problem 7 (a)–(c)</a></td></tr>
+      <tr><td><b>08 Software Evolution</b> (Ch. 9 + Recall)</td><td>Lehman 演化定律、四种维护类型分类、遗留系统 2×2 评估矩阵、Reengineering vs Refactoring、现代 Ops 与 Data/Concept Drift</td><td><a href="#p8">Problem 8 (a)–(c)</a></td></tr>
+      <tr><td><b>09 Software Reuse</b> (Ch. 15)</td><td>Application Frameworks（控制反转）、Software Product Lines (SPL)、COTS/ERP 优缺点与选型</td><td><a href="#p9">Problem 9 (a)</a></td></tr>
+      <tr><td><b>10 Component-Based SE (CBSE)</b> (Ch. 16)</td><td>构件五大特征、<code>Provides</code> vs <code>Requires</code> 接口、顺序/层次/叠加组合与 Adapter 胶水适配</td><td><a href="#p9">Problem 9 (a)</a></td></tr>
+      <tr><td><b>11 Distributed SE</b> (Ch. 17)</td><td>2-tier（Thin/Fat）vs 3-tier Client–Server、Master–Slave、Peer-to-Peer (P2P) 与 SaaS 云服务权衡</td><td><a href="#p9">Problem 9 (b)</a></td></tr>
+      <tr><td><b>12 Service-Oriented SE</b> (Ch. 18)</td><td>SOA 三要素、SOAP/WSDL vs RESTful（无状态 + HTTP 四动词设计）、Orchestration vs Choreography 与微服务</td><td><a href="#p9">Problem 9 (c)</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="prob" id="p1">
+<h2 class="ph"><span class="pn">Problem 1</span> 软件过程模型与 Agile / Scrum / User Story / INVEST <span class="pm">11 分 · 19 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 01: Software Processes</span>
+  <span class="tag">Topic 02: Agile Development</span>
+  <span class="tag">Nov 2026 Recall Q1 &amp; Midterm Core</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">高频概念速记</span><b>四大基本过程活动</b>（无论 Waterfall 还是 Agile 都必须做，只是组织方式不同）：<em>Specification</em>（需求规约）→ <em>Development</em>（设计与实现）→ <em>Validation</em>（测试验证）→ <em>Evolution</em>（演化维护）。</div>
+  <div><b>Plan-driven（计划驱动）</b>：先做完详细计划和文档再写代码（如 Waterfall）；<b>Agile（敏捷）</b>：迭代增量交付可用软件，把需求变更当常态（如 Scrum、XP）。</div>
+  <div><b>Spiral（螺旋模型）</b>：风险驱动（risk-driven），每一圈循环执行 <em>Planning → Risk Analysis → Engineering → Evaluation</em>。</div>
+</div>
+
+<h4>1. 三大核心过程模型对比（考场 Low / Medium / High 填表必背）</h4>
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>比较维度 Criterion</th><th>Waterfall 瀑布模型</th><th>Agile 敏捷（如 Scrum）</th><th>Spiral 螺旋模型</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>核心驱动力</b></td><td>阶段文档驱动（Plan-driven）</td><td>客户价值 &amp; 短周期反馈驱动</td><td><b>风险驱动（Risk-driven）</b></td></tr>
+    <tr><td><b>Flexibility / 拥抱变化</b></td><td><b>Low</b>（阶段冻结，后期改代价极高）</td><td><b>High</b>（每个 Sprint 可重排优先级）</td><td><b>High</b>（每圈迭代重新评估范围）</td></tr>
+    <tr><td><b>Customer Involvement 客户参与</b></td><td><b>Low</b>（仅开头提需求、结尾验收）</td><td><b>High</b>（PO/客户每轮评审持续参与）</td><td><b>High</b>（每圈结尾客户评审决定是否继续）</td></tr>
+    <tr><td><b>Emphasis on Risk Analysis 风险分析</b></td><td><b>Low</b>（缺乏显式风险评审阶段）</td><td><b>Medium</b>（靠短迭代早暴露，无专门风险建模）</td><td><b>High</b>（每圈都有专门的 Risk Analysis 象限）</td></tr>
+    <tr><td><b>Upfront Planning 前期规划量</b></td><td><b>High</b>（开始前需完整 SRS 与设计）</td><td><b>Low / Medium</b>（轻量规划，按 Sprint 细化）</td><td><b>High</b>（每圈目标、约束与备选方案需严密规划）</td></tr>
+    <tr><td><b>适用场景</b></td><td>需求极其稳定、安全法规严格（如航空固件）</td><td>需求变化快、需快速上线的中小型交互系统</td><td><b>大型、高风险、新技术未知或关键安全系统</b></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">填表提醒</span>若考题问到 <b>Time</b> 或 <b>Cost</b>，先看清指代：Agile 的 <em>Time to First Delivery（首次交付时间）</em> 为 Low（快），而大型复杂项目下 Spiral 因反复做风险评估与原型，<em>Management Overhead / Cost</em> 为 High。另外 Sommerville Ch.2 还提到 <b>Incremental Development</b>（增量开发，边做边交）与 <b>Integration &amp; Configuration</b>（基于 COTS/复用组装）。</div>
+
+<h4>2. Scrum 框架完整清单（2026 年 11 月 WQE 第一大题原题核心）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>类别</th><th>Scrum 术语</th><th>一句话精准定义（考场直接用）</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><b>3 个角色<br>Roles</b></td><td><b>Product Owner (PO)</b></td><td>代表客户与业务利益，<b>决定做什么（What）及优先级</b>，负责维护 Product Backlog。</td></tr>
+    <tr><td><b>Scrum Master</b></td><td>流程守护者与障碍清除者（servant-leader），<b>不是传统项目经理</b>，不直接分配技术任务。</td></tr>
+    <tr><td><b>Development Team</b></td><td>自组织、跨职能（cross-functional）小团队（通常 5–9 人），<b>决定怎么做（How）</b>并交付 Increment。</td></tr>
+    <tr><td rowspan="3"><b>3 个工件<br>Artifacts</b></td><td><b>Product Backlog</b></td><td>按业务价值排序的全产品需求清单（含 User Stories、Bug、技术债），由 PO 动态维护。</td></tr>
+    <tr><td><b>Sprint Backlog</b></td><td>本轮 Sprint 承诺完成的 Story 子集及其拆分后的具体开发任务。</td></tr>
+    <tr><td><b>Increment</b></td><td>每个 <b>Sprint（固定 1–4 周）</b>结束时产出的、满足 Definition of Done 的<b>可工作软件增量</b>。</td></tr>
+    <tr><td rowspan="4"><b>4 个仪式<br>Ceremonies</b></td><td><b>Sprint Planning</b></td><td>Sprint 开始时召开：从 Product Backlog 选本轮目标与 Story，形成 Sprint Backlog。</td></tr>
+    <tr><td><b>Daily Scrum</b></td><td>每天固定 <b>15 分钟站会</b>：同步昨天做了什么、今天做什么、遇到什么障碍（impediments）。</td></tr>
+    <tr><td><b>Sprint Review</b></td><td>Sprint 结束时<b>面向客户/干系人演示可用增量</b>（关注<em>产品 Product</em>），收集反馈更新 Backlog。</td></tr>
+    <tr><td><b>Sprint Retrospective</b></td><td>团队内部复盘会议（关注<em>过程 Process</em>）：总结本轮哪些做得好、下轮如何改进协作。</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="trap"><span class="nt">必考区分</span><b>Sprint Review vs Sprint Retrospective</b>：Review 看的是<b>做出来的软件对不对（Product）</b>，有客户参加；Retrospective 看的是<b>团队干活的方式好不好（Process）</b>，仅团队内部反思改进。</div>
+
+<h4>3. User Story 标准写法与 INVEST 质检口诀</h4>
+<div class="api">
+  <div class="sig">As a <b>&lt;role&gt;</b>, I want <b>&lt;goal / capability&gt;</b>, so that <b>&lt;business benefit&gt;</b>.</div>
+  <div class="bd">
+    <div class="use">敏捷需求卡片模板：必须写清<b>谁用（Role）</b>、<b>要什么功能（Goal）</b>、<b>为什么有价值（Benefit）</b>，再附 2–3 条可测试的 <b>Acceptance Criteria（验收标准，推荐 Given–When–Then 格式）</b>。</div>
+    <div class="pl"><code>I — Independent</code> 独立性：故事之间尽量解耦，不强依赖别的 Story 先上线才能开发/重排优先级。</div>
+    <div class="pl"><code>N — Negotiable</code> 可协商：写的是对话契约而非死板合同，留出实现细节的讨论空间（<b>不能把具体数据库/UI 按钮写死</b>）。</div>
+    <div class="pl"><code>V — Valuable</code> 有价值：必须对最终用户或客户交付可感知的业务价值（纯技术重构如“建索引”通常不是好的用户故事）。</div>
+    <div class="pl"><code>E — Estimable</code> 可估算：需求清晰到团队能估算工作量（Story Points）；太含糊或技术完全未知则违反 E。</div>
+    <div class="pl"><code>S — Small</code> 足够小：<b>必须能在一个 Sprint（1–4 周）内完成</b>；太大叫 Epic，必须拆分。</div>
+    <div class="pl"><code>T — Testable</code> 可测试：必须有客观验收标准；含“fast / user-friendly / intuitive”等模糊词就违反 T。</div>
+  </div>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">背景场景</span>The Mid-Region Health Authority is developing <b>Mentcare</b>, a mental-health patient management system. Phase 1 involves novel offline tablet synchronization for home-visit nurses and strict Mental Health Act legal compliance, carrying high technical, privacy, and regulatory risks. Once core architecture stabilizes, clinics expect frequent feature updates to dashboards and reporting screens.</div>
+
+<h4>(a) 高风险阶段模型选型与三大过程模型填表 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Which process model should be selected for Mentcare's high-risk Phase 1? Explain <b>what</b> it does and <b>why</b> it fits. (ii) Complete the comparison table for <b>Waterfall</b>, <b>Agile</b>, and <b>Spiral</b> using <code>Low</code> / <code>Medium</code> / <code>High</code> across: <em>Flexibility to Change</em>, <em>Customer Involvement</em>, <em>Emphasis on Risk Analysis</em>, and <em>Upfront Planning</em>.</div>
+<div class="idea"><span class="il">思路</span>高风险项目（技术未知 + 法律合规 + 隐私风险）必答 <b>Spiral Model</b>，按「选什么 → 干什么（四象限迭代）→ 为什么（早期识别并缓解风险）」三句拿满分；填表按上面精讲表直接填。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Process Model Choice: Spiral Model.</b></p>
+<p><b>What it does:</b> The Spiral Model is a <b>risk-driven iterative process</b> in which each loop (cycle) explicitly performs four phases: (1) setting objectives and constraints, (2) <b>risk assessment and reduction</b> (often via prototypes), (3) development and validation, and (4) stakeholder review and planning for the next loop.</p>
+<p><b>Why it is suitable:</b> Phase 1 of Mentcare faces high privacy, regulatory, and offline-sync risks. The Spiral Model identifies and mitigates critical risks early in every iteration before committing full budget, preventing costly late-stage failures.</p>
+<p><b>(ii) Process Model Comparison:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Criterion</th><th>Waterfall</th><th>Agile</th><th>Spiral</th></tr></thead>
+  <tbody>
+    <tr><td>Flexibility to Change</td><td>Low</td><td>High</td><td>High</td></tr>
+    <tr><td>Customer Involvement</td><td>Low</td><td>High</td><td>High</td></tr>
+    <tr><td>Emphasis on Risk Analysis</td><td>Low</td><td>Medium</td><td>High</td></tr>
+    <tr><td>Upfront Planning</td><td>High</td><td>Low / Medium</td><td>High</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(b) Scrum 角色、工件与仪式辨析 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>After Phase 1 stabilizes, the team adopts <b>Scrum</b> with 2-week Sprints for ongoing Mentcare feature releases. (i) Assign each responsibility to the correct Scrum role: prioritizing clinical features, removing organizational blockers, and estimating &amp; coding Sprint tasks. (ii) Explain the difference between <b>Product Backlog</b> and <b>Sprint Backlog</b>. (iii) Contrast <b>Sprint Review</b> and <b>Sprint Retrospective</b>.</div>
+<div class="idea"><span class="il">思路</span>严格对号入座：排优先级 = PO，清障碍 = Scrum Master，估算实现 = Dev Team；区分全产品列表 vs 当轮承诺列表；Review 看软件增量（对客户），Retrospective 看流程改进（对团队）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Scrum Roles:</b></p>
+<ul>
+  <li><b>Prioritizing clinical features:</b> <b>Product Owner</b> (owns business value and backlog ordering).</li>
+  <li><b>Removing organizational blockers:</b> <b>Scrum Master</b> (facilitates Scrum practices and removes impediments; not a traditional boss/project manager).</li>
+  <li><b>Estimating and coding Sprint tasks:</b> <b>Development Team</b> (self-organizing, cross-functional engineers who decide <em>how</em> to build the increment).</li>
+</ul>
+<p><b>(ii) Product Backlog vs. Sprint Backlog:</b> The <b>Product Backlog</b> is a single, dynamic, prioritized list of all desired features, enhancements, and fixes for the entire Mentcare product (owned by the Product Owner). The <b>Sprint Backlog</b> is the subset of high-priority items the Development Team commits to completing within the <em>current</em> 2-week Sprint, broken down into actionable engineering tasks.</p>
+<p><b>(iii) Sprint Review vs. Sprint Retrospective:</b> The <b>Sprint Review</b> inspects the <em>product</em>—the team demonstrates the working <b>Increment</b> to stakeholders (clinicians and managers) to gather feedback and update the Product Backlog. The <b>Sprint Retrospective</b> inspects the <em>process</em>—the Scrum team privately reflects on collaboration, tools, and workflow to identify process improvements for the next Sprint.</p>
+</div>
+</div>
+
+<h4>(c) 编写标准 User Story + 验收标准，并诊断 INVEST 违规项 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Write one well-formed <b>User Story</b> (with two <b>Acceptance Criteria</b>) for a clinic receptionist who wants to flag a missed patient appointment quickly so the consultant is alerted the same day. (ii) Identify which <b>INVEST</b> property is primarily violated by each flawed story below:
+<br>1. <em>"Build the entire Mentcare reporting, billing, and mobile sync platform."</em>
+<br>2. <em>"As a clinician, I want the consultation screen to be super user-friendly."</em>
+<br>3. <em>"As a developer, I want to add a B-tree index on the MySQL table using InnoDB."</em>
+<br>4. <em>"As a nurse, I want to upload offline notes, which requires the unfinished audit-log story to be coded first."</em></div>
+<div class="idea"><span class="il">思路</span>套用 <code>As a &lt;role&gt;, I want &lt;goal&gt;, so that &lt;benefit&gt;</code> + 两条可量化验收标准；四条违规逐一对应 <b>Small</b>、<b>Testable</b>、<b>Valuable / Negotiable</b>、<b>Independent</b>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) User Story &amp; Acceptance Criteria:</b></p>
+<p><em>"As a <b>clinic receptionist</b>, I want to <b>mark a patient's appointment as missed with one click</b>, so that <b>the responsible consultant is notified on the same day to follow up on patient safety</b>."</em></p>
+<ul>
+  <li><b>AC 1:</b> Given a scheduled appointment for today, when the receptionist clicks "Mark Missed", the appointment status updates to <code>Missed</code> within 2 seconds.</li>
+  <li><b>AC 2:</b> When an appointment is marked <code>Missed</code>, Mentcare automatically sends an alert notification to the assigned consultant within 5 minutes and logs the timestamp.</li>
+</ul>
+<p><b>(ii) INVEST Violations:</b></p>
+<ol>
+  <li><b>Small (S):</b> Too large (an Epic); cannot be completed in a single Sprint and must be split.</li>
+  <li><b>Testable (T):</b> "Super user-friendly" is subjective and lacks objective pass/fail verification criteria.</li>
+  <li><b>Valuable (V) &amp; Negotiable (N):</b> It describes an internal implementation detail rather than direct user/business value, and rigidly prescribes a specific database mechanism instead of staying negotiable.</li>
+  <li><b>Independent (I):</b> Tightly coupled to another incomplete story, preventing independent scheduling and delivery.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p2">
+<h2 class="ph"><span class="pn">Problem 2</span> 需求工程全景：FR/NFR、EARS、冲突澄清、模糊改写与 RTM 追踪 <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 03: Requirements Engineering</span>
+  <span class="tag">EARS · Vague→Verifiable · Conflicts · RTM</span>
+  <span class="tag">KU Midterm &amp; WQE Core</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">需求分类与写法</span><b>FR（功能需求）</b> = 系统必须做什么（行为/服务）；<b>NFR（非功能需求）</b> = 质量属性与系统约束（性能、安全、可用性、平台、法规）。考试一律用 <b>"The system shall …"</b> 句式，且 <b>NFR 必须可测量（measurable）</b>。</div>
+  <div><b>Sommerville NFR 三大分类</b>：<em>Product</em>（产品自身属性：速度/可靠性/易用性/安全）· <em>Organisational</em>（组织政策：指定 Linux/Firefox/开发流程/交付标准）· <em>External</em>（外部约束：法律如 HIPAA/Mental Health Act、伦理、互操作标准）。</div>
+</div>
+
+<h4>1. EARS 五大规范句式（Easy Approach to Requirements Syntax — 必背模板）</h4>
+<div class="api">
+  <div class="sig">Ubiquitous · Event-driven (<b>When</b>) · State-driven (<b>While</b>) · Optional (<b>Where</b>) · Unwanted (<b>If … then</b>)</div>
+  <div class="bd">
+    <div class="pl"><code>Ubiquitous（通用恒常）</code> <b>The system shall</b> &lt;system response&gt;. （始终成立，无前置条件）</div>
+    <div class="pl"><code>Event-driven（事件触发）</code> <b>When</b> &lt;trigger&gt;, <b>the system shall</b> &lt;system response&gt;. （瞬时事件触发）</div>
+    <div class="pl"><code>State-driven（状态持续）</code> <b>While</b> &lt;in a specific state&gt;, <b>the system shall</b> &lt;system response&gt;. （处于某持续状态期间）</div>
+    <div class="pl"><code>Optional feature（可选特性）</code> <b>Where</b> &lt;feature is included&gt;, <b>the system shall</b> &lt;system response&gt;. （仅当配置含某功能模块时）</div>
+    <div class="pl"><code>Unwanted behaviour（异常/不期望）</code> <b>If</b> &lt;unwanted condition&gt;, <b>then the system shall</b> &lt;system response&gt;. （错误、故障、违规处理）</div>
+  </div>
+</div>
+
+<h4>2. 需求获取（Elicitation）方法速选表</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>获取技术 Technique</th><th>核心优势 Why Useful（考场一句话模板）</th></tr></thead>
+  <tbody>
+    <tr><td><b>Interviews 访谈</b></td><td>深入获取个别关键干系人的详细需求与业务背景（结构化/半结构化）。</td></tr>
+    <tr><td><b>Questionnaires / Surveys 问卷</b></td><td>低成本、高效地从<b>大量分散用户</b>中收集统计反馈。</td></tr>
+    <tr><td><b>Observation / Ethnography 现场观察</b></td><td>发现真实工作流与用户说不出口的<b>隐性需求（implicit / tacit requirements）</b>。</td></tr>
+    <tr><td><b>Workshops 研讨会</b></td><td>召集多方干系人面对面<b>解决需求冲突、达成共识</b>。</td></tr>
+    <tr><td><b>Prototyping 原型法</b></td><td>通过可视化界面帮助干系人澄清<b>不明确或易变的需求</b>。</td></tr>
+    <tr><td><b>Document Analysis 文档分析</b></td><td>从现有法规、表单、旧系统手册中提取<b>既有业务规则与合规约束</b>。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. 好需求的 8 大特征（四选一高频） &amp; 模糊改写公式</h4>
+<ul>
+  <li><b>Unambiguous（无歧义）</b>：只有唯一清晰解释（<em>"Only one interpretation"</em>）；<b>Verifiable / Testable（可验证）</b>：可用客观测试指标检验；<b>Consistent（一致）</b>：不与其他需求矛盾；<b>Complete（完整）</b>：涵盖所有必要信息；<b>Correct（正确）</b>：真实反映干系人需要；<b>Feasible（可行）</b>：在预算与技术下可实现；<b>Traceable（可追踪）</b>：有唯一 ID，能前后追溯；<b>Necessary（必要）</b>：有明确业务理由。</li>
+  <li><b>Vague → Verifiable 改写黄金公式</b>：<code>Condition（条件/负载） + System Behavior（系统行为） + Measurable Acceptance Criterion（量化阈值）</code>。</li>
+</ul>
+
+<h4>4. 干系人冲突（Who / What / How）与需求追踪矩阵（RTM）</h4>
+<ul>
+  <li><b>干系人冲突两列答法</b>：左列概括矛盾双方观点（<em>Statements that clash</em>）；右列必须写<b>具体的澄清问题</b>（不能直接替客户拍板定方案！）：<code>Who</code>（谁有决策权/受影响）· <code>What</code>（具体规则/例外/数据范围是什么）· <code>How</code>（如何在技术或流程上平衡两边）。</li>
+  <li><b>Requirements Traceability Matrix (RTM)</b>：
+    <ul>
+      <li><b>Forward Traceability（正向追踪）</b>：<code>Requirement → Design → Code → Test Cases</code>（确保每条需求都被实现且被测试，并在新增/变更需求时做 <b>Change Impact Analysis 变更影响分析</b>）。</li>
+      <li><b>Backward Traceability（反向追踪）</b>：<code>Code / Test / Design → Requirement → Stakeholder Source</code>（解释某段代码为何存在，防止范围蔓延）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">干系人原话（节选自 Mentcare 场景）</span>
+<br><b>S1 (Dr. Karim, Psychiatrist):</b> "When I open a record I need key problems, current medication, and risk status on one screen. If it takes more than a couple of seconds I'll go back to paper."
+<br><b>S2 (Nurse Aisha, Home-visit Nurse):</b> "I visit patients at home with no secure network; I must store records on my laptop and sync when I return."
+<br><b>S3 (Ms. Chen, Medical Records Manager):</b> "Patient records must never leave the central server. Every access and change must be logged."
+<br><b>S7 (Mr. Daniel, Pharmacist):</b> "If a doctor prescribes an allergic drug, warn them; overrides must record who overrode it. Restricted drugs are limited to 14 days."
+<br><b>S9 (Mr. Lucas, IT Lead):</b> "The system must run on our Linux data-centre servers, support Firefox only, and be reliable."
+<br><b>S14 (Mr. Yusuf, Security Officer):</b> "Logins must use the authority's SSO with MFA, and the system should be secure."</div>
+
+<h4>(a) 提取 FR / NFR（标明 Sommerville 分类）并用 EARS 五句式改写 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Extract <b>2 Functional Requirements (FR)</b> and <b>2 Non-Functional Requirements (NFR)</b> from the statements above (state each NFR's Sommerville category: Product / Organisational / External). (ii) Write one requirement for each of the <b>5 EARS patterns</b> based on Mentcare.</div>
+<div class="idea"><span class="il">思路</span>FR 写具体功能（记录审计日志、超 14 天限制/过敏警告）；NFR 写性能或运行平台约束并归类（S1 响应时间 = Product，S9 指定 Linux/Firefox = Organisational）；EARS 严格用 <code>The system shall / When / While / Where / If…then</code> 开头。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Extracted FRs and NFRs:</b></p>
+<ul>
+  <li><b>FR-1 (from S3):</b> The system shall log the user ID, timestamp, and action for every access to and modification of a patient record.</li>
+  <li><b>FR-2 (from S7):</b> The system shall limit any prescription for a restricted drug to a maximum supply of 14 days.</li>
+  <li><b>NFR-1 (from S1 — Product / Performance):</b> The system shall display a patient's summary screen within 2 seconds for 95% of consultation queries under peak load of 200 concurrent clinicians.</li>
+  <li><b>NFR-2 (from S9 — Organisational / Implementation):</b> The system shall operate on the Health Authority's on-premise Linux servers and support the Firefox web browser.</li>
+</ul>
+<p><b>(ii) Five EARS Requirements:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>EARS Pattern</th><th>Mentcare Requirement</th></tr></thead>
+  <tbody>
+    <tr><td><b>Ubiquitous</b></td><td><b>The system shall</b> authenticate every user via the Health Authority's Single Sign-On (SSO) with MFA.</td></tr>
+    <tr><td><b>Event-driven</b></td><td><b>When</b> a clinician opens a patient record, <b>the system shall</b> display key problems, current medication, and risk status on one screen.</td></tr>
+    <tr><td><b>State-driven</b></td><td><b>While</b> a nurse's laptop is in offline mode, <b>the system shall</b> encrypt cached patient records locally and queue updates for synchronization.</td></tr>
+    <tr><td><b>Optional feature</b></td><td><b>Where</b> the predictive risk-analytics module is enabled, <b>the system shall</b> flag patients with elevated self-harm risk scores.</td></tr>
+    <tr><td><b>Unwanted behaviour</b></td><td><b>If</b> a clinician prescribes a drug matching a recorded patient allergy, <b>then the system shall</b> display an allergy warning and require an audited override reason before saving.</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(b) 将模糊需求改写为可验证需求 &amp; 识别好需求特征 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Rewrite these two vague requirements into <b>verifiable</b> requirements:
+<br>• <em>"The system should be reliable."</em> (S9)
+<br>• <em>"The system should be secure."</em> (S14)
+<br>(ii) Which characteristic of a good requirement matches: (1) <em>"Every reader interprets the requirement in exactly one way"</em>; (2) <em>"No two requirements contradict each other"</em>?</div>
+<div class="idea"><span class="il">思路</span>把 vague 词替换为具体数字、时间窗口和可测行为（如月可用性 \(99.9\%\)、连续 5 次失败锁定 15 分钟 + TLS 1.3 加密）；特征直接答 <b>Unambiguous</b> 与 <b>Consistent</b>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Vague → Verifiable Rewrites:</b></p>
+<ul>
+  <li><b>Reliable → Verifiable:</b> The system shall achieve at least <b>99.9% uptime</b> per calendar month during clinical hours (07:00–21:00), excluding scheduled weekday evening maintenance (21:00–24:00).</li>
+  <li><b>Secure → Verifiable:</b> The system shall encrypt all patient data in transit using TLS 1.3 and at rest using AES-256, and shall lock a user account for 15 minutes after 5 consecutive failed login attempts.</li>
+</ul>
+<p><b>(ii) Characteristics of Good Requirements:</b> (1) <b>Unambiguous</b>; (2) <b>Consistent</b>.</p>
+</div>
+</div>
+
+<h4>(c) 干系人冲突分析（Who / What / How）与获取技术选型 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Identify the major stakeholder conflict between <b>S2 (Nurse Aisha)</b> and <b>S3 (Ms. Chen)</b> using the 2-column format: <code>Statements that clash</code> | <code>Questions to ask (Who, What, How)</code>. (ii) Which elicitation technique is best suited to resolve this conflict, and which technique best uncovers nurses' implicit home-visit workflows?</div>
+<div class="idea"><span class="il">思路</span>冲突是「离线笔记本缓存病历 vs 病历严禁离开中心服务器」；右列严格写出 <b>Who / What / How</b> 三个澄清问句；解决冲突用 <b>Workshop</b>，发现隐性现场流程用 <b>Observation (Ethnography)</b>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Stakeholder Conflict Analysis:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Statements that clash</th><th>Questions to ask (Who, What, How)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>S2 vs. S3:</b> Nurse Aisha requires downloading patient records onto a laptop for offline home visits and uploading updates later, whereas Ms. Chen insists that patient records must strictly remain on the central server and never be copied onto laptops.</td>
+      <td><b>Who:</b> Which clinical governance lead or information-security officer has authority to approve an offline-access policy?<br><b>What:</b> What minimal subset of patient data (e.g., today's visit list only) is strictly needed offline, and what legal retention rules apply?<br><b>How:</b> How could encrypted, time-limited, remote-wipeable local caches—or secure mobile cellular links—satisfy both offline usability and privacy audits?</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Elicitation Techniques:</b></p>
+<ul>
+  <li><b>Resolve conflict:</b> <b>Requirements Workshop</b> — brings Nurse Aisha, Ms. Chen, and the Security Officer together to negotiate trade-offs and reach consensus.</li>
+  <li><b>Uncover implicit home-visit workflows:</b> <b>Observation (Ethnography)</b> — shadowing community nurses during actual visits reveals unspoken workarounds and environmental constraints that interviews often miss.</li>
+</ul>
+</div>
+</div>
+
+<h4>(d) 需求追踪矩阵（RTM）：正反向追踪与新增需求影响分析 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Suppose the Health Authority adds a <b>new requirement</b> (<code>REQ-42</code>): <em>"Remind the clinician 30 days before a detained patient's statutory review is due, and escalate to the clinical director after 7 days."</em> Explain how a <b>Requirements Traceability Matrix (RTM)</b> supports handling this new requirement, clearly distinguishing <b>Forward</b> and <b>Backward Traceability</b>.</div>
+<div class="idea"><span class="il">思路</span>答出 <b>Change Impact Analysis</b>（定位受影响的 Design / Code / Test Cases）+ 确保新需求完整落地测试 + 明确写出 Forward（需求→下游工件）与 Backward（工件→需求/干系人来源）的区别。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Role of RTM for Adding <code>REQ-42</code>:</b> A <b>Requirements Traceability Matrix (RTM)</b> links each uniquely identified requirement to its stakeholder origin, design components, code modules, and test cases. When <code>REQ-42</code> is added, traceability supports <b>Change Impact Analysis</b>—identifying which existing components (e.g., Patient Detention Schedule DB, Notification Service, Clinician Dashboard), dependent requirements, and regression test suites are affected—and guarantees that <code>REQ-42</code> is fully designed, implemented, and verified with dedicated test cases before release.</p>
+<ul>
+  <li><b>Forward Traceability (<code>Requirement → Design → Code → Test</code>):</b> Tracks <code>REQ-42</code> downstream to verify that every part of the 30-day reminder and 7-day escalation is actually built and tested (prevents missing functionality).</li>
+  <li><b>Backward Traceability (<code>Test / Code / Design → Requirement → Source</code>):</b> Traces each new notification module and test case back to <code>REQ-42</code> and its legal sponsor (Mental Health Act Administrator, S8), proving why the code exists and preventing unapproved scope creep.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p3">
+<h2 class="ph"><span class="pn">Problem 3</span> 用例建模（主/副参与者、«include» vs «extend»）、Context 图与 Level-1 DFD <span class="pm">12 分 · 22 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 05: System Modeling (Part I)</span>
+  <span class="tag">Use Case · Context Diagram · Level-1 DFD</span>
+  <span class="tag">Nov 2026 Recall Core</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">模型视角（Sommerville Ch.5）</span>系统建模四大视角：<em>External / Context</em>（系统边界与周边系统）· <em>Interaction</em>（用例图、时序图）· <em>Structural</em>（类图、ER 图）· <em>Behavioral</em>（活动图、状态图、DFD 数据流）。</div>
+</div>
+
+<h4>1. 用例图（Use Case Diagram）四大丢分陷阱</h4>
+<ul>
+  <li><b>Actor（参与者）在系统边界外部</b>：可以是人、外部系统或硬件设备。
+    <ul>
+      <li><b>Primary Actor（主参与者，放左侧）</b>：主动发起交互以达成业务目标的角色（如 Clinician、Receptionist）。</li>
+      <li><b>Secondary / Supporting Actor（副参与者，放右侧）</b>：被系统调用、为用例提供支持服务的外部系统或角色（如 National Drug Info System、Payment Gateway）。</li>
+    </ul>
+  </li>
+  <li><b>Use Case 判别标准</b>：必须是<b>动宾短语</b>且描述<b>Actor 通过与系统交互达成的业务目标</b>。数据库选型（"Uses MySQL"）是实现细节，响应时间（"Responds in 2s"）是 NFR，<b>都不是 Use Case</b>！</li>
+</ul>
+<div class="trap"><span class="nt">全卷最高频箭头陷阱</span><b><code>&laquo;include&raquo;</code> vs <code>&laquo;extend&raquo;</code> 的虚线箭头方向完全相反！</b>
+  <ul>
+    <li><b><code>&laquo;include&raquo;</code>（必选复用）</b>：箭头从 <b>Base 用例 <code>---&gt;</code> Included 被包含用例</b>（例：<code>Prescribe Medication ---&gt; Authenticate User</code>，每次开药都<em>必须</em>执行认证）。</li>
+    <li><b><code>&laquo;extend&raquo;</code>（条件扩展，注意拼写不是 exclude！）</b>：箭头从 <b>Extending 扩展用例 <code>---&gt;</code> Base 基础用例</b>（例：<code>Override Allergy Warning ---&gt; Prescribe Medication</code>，仅在触发过敏警告的<em>特定条件</em>下才插入扩展行为）。</li>
+  </ul>
+</div>
+
+<h4>2. Context Diagram（上下文图）与 Level-1 DFD 铁律</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>规则维度</th><th>Context Diagram（Level-0 顶层）</th><th>Level-1 DFD（功能分解层）</th></tr></thead>
+  <tbody>
+    <tr><td><b>进程 Process</b></td><td><b>全图只有 1 个编号为 <code>0</code> 的中心进程</b>（代表整个系统）</td><td>拆分为 <b>3–7 个（\(7 \pm 2\) 法则）编号动宾短语进程</b>（<code>1.0</code>, <code>2.0</code>, …）</td></tr>
+    <tr><td><b>数据存储 Data Store</b></td><td><b>严禁画任何 Data Store！</b>（数据库藏在系统内部）</td><td>用双横线开口框画数据存储（<code>D1</code>, <code>D2</code>），写名词短语</td></tr>
+    <tr><td><b>外部实体 External Entity</b></td><td>画在四周的方框（人/外部系统，<b>不能把内部模块画成外部实体</b>）</td><td><b>Balancing（父子平衡）</b>：外部实体与进出系统的外部数据流必须与 Context 图<b>完全一致</b>！</td></tr>
+    <tr><td><b>四大非法流禁忌</b></td><td colspan="2">每条箭头必须<b>命名（名词数据流）</b>，且两端<b>至少有一端是 Process</b>！严禁：① <b>Entity ↔ Entity</b>；② <b>Entity ↔ Data Store</b>；③ <b>Data Store ↔ Data Store</b>；④ <b>Black Hole</b>（进程只进不出）或 <b>Miracle</b>（进程只出不进）。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 参与者识别、用例判别与 Mentcare 用例图 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>In Mentcare: Clinicians authenticate before prescribing medication (which queries the external <em>National Drug Info System</em> for allergies; if an allergy is detected, the clinician may conditionally override the allergy warning). Receptionists authenticate to record a missed visit via the external <em>APPOINTMENTS</em> system.
+<br>(i) Classify each actor as <b>Primary</b> or <b>Secondary</b>.
+<br>(ii) Decide whether each statement is a valid <b>Use Case</b> (Yes/No + brief reason): (1) <em>"Record Missed Visit"</em>; (2) <em>"System stores records in PostgreSQL"</em>; (3) <em>"System maintains 99.9% uptime"</em>.
+<br>(iii) Draw the complete <b>UML Use Case Diagram</b> using proper <code>&laquo;include&raquo;</code> and <code>&laquo;extend&raquo;</code> arrows.</div>
+<div class="idea"><span class="il">思路</span>人（Clinician、Receptionist）主动用系统达成目标 → Primary（画左边）；外部被调用系统（Drug Info、APPOINTMENTS）→ Secondary（画右边）；<code>Authenticate User</code> 被两个用例 <code>&laquo;include&raquo;</code>（Base 指向它）；<code>Override Allergy Warning</code> 条件扩展 <code>Prescribe Medication</code>（扩展指向 Base！）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Actor Classification:</b></p>
+<ul>
+  <li><b>Primary Actors (left):</b> <b>Clinician</b> and <b>Receptionist</b> — they initiate interactions with Mentcare to accomplish clinical/administrative goals.</li>
+  <li><b>Secondary / Supporting Actors (right):</b> <b>National Drug Info System</b> and <b>APPOINTMENTS System</b> — external systems invoked by Mentcare to provide allergy-checking and scheduling services.</li>
+</ul>
+<p><b>(ii) Use Case Identification:</b></p>
+<ol>
+  <li><em>"Record Missed Visit"</em> — <b>Yes.</b> Describes a goal-oriented interaction initiated by the Receptionist that delivers observable value.</li>
+  <li><em>"System stores records in PostgreSQL"</em> — <b>No.</b> Internal implementation detail, not an actor–system goal.</li>
+  <li><em>"System maintains 99.9% uptime"</em> — <b>No.</b> Non-functional quality requirement (NFR), not a use case.</li>
+</ol>
+<p><b>(iii) UML Use Case Diagram:</b></p>
+<figure>
+<svg viewBox="0 0 780 355" width="780" height="355" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m3a-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+    </marker>
+    <marker id="m3a-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#b42318" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- System Boundary -->
+  <rect x="175" y="16" width="420" height="284" rx="10" fill="#fbfcfe" stroke="#334155" stroke-width="1.8"/>
+  <text x="385" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c2430">Mentcare Patient Management System</text>
+
+  <!-- Left Primary Actor 1: Clinician -->
+  <g stroke="#1c2430" stroke-width="1.8" fill="none">
+    <circle cx="62" cy="86" r="12" fill="#eef3fe"/>
+    <line x1="62" y1="98" x2="62" y2="132"/>
+    <line x1="42" y1="110" x2="82" y2="110"/>
+    <line x1="62" y1="132" x2="46" y2="154"/>
+    <line x1="62" y1="132" x2="78" y2="154"/>
+  </g>
+  <text x="62" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Clinician</text>
+  <text x="62" y="186" text-anchor="middle" font-size="11" fill="#1d4ed8">(Primary Actor)</text>
+
+  <!-- Left Primary Actor 2: Receptionist -->
+  <g stroke="#1c2430" stroke-width="1.8" fill="none">
+    <circle cx="62" cy="218" r="12" fill="#eef3fe"/>
+    <line x1="62" y1="230" x2="62" y2="262"/>
+    <line x1="42" y1="242" x2="82" y2="242"/>
+    <line x1="62" y1="262" x2="46" y2="282"/>
+    <line x1="62" y1="262" x2="78" y2="282"/>
+  </g>
+  <text x="62" y="298" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Receptionist</text>
+  <text x="62" y="313" text-anchor="middle" font-size="11" fill="#1d4ed8">(Primary Actor)</text>
+
+  <!-- Right Secondary Actor 1: Drug Info System -->
+  <rect x="635" y="64" width="132" height="54" rx="6" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="701" y="84" text-anchor="middle" font-size="11" fill="#8a5a00">&laquo;secondary actor&raquo;</text>
+  <text x="701" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Drug Info System</text>
+
+  <!-- Right Secondary Actor 2: APPOINTMENTS -->
+  <rect x="635" y="220" width="132" height="54" rx="6" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="701" y="240" text-anchor="middle" font-size="11" fill="#8a5a00">&laquo;secondary actor&raquo;</text>
+  <text x="701" y="257" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">APPOINTMENTS</text>
+
+  <!-- Use Cases (Ovals) -->
+  <!-- UC1: Prescribe Medication -->
+  <ellipse cx="305" cy="92" rx="92" ry="25" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="305" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1c2430">Prescribe Medication</text>
+
+  <!-- UC2: Authenticate User -->
+  <ellipse cx="508" cy="148" rx="74" ry="23" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="508" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#0f7a4a">Authenticate User</text>
+
+  <!-- UC3: Override Allergy Warning -->
+  <ellipse cx="305" cy="186" rx="98" ry="24" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <text x="305" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#b42318">Override Allergy Warning</text>
+
+  <!-- UC4: Record Missed Visit -->
+  <ellipse cx="322" cy="258" rx="92" ry="23" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="322" y="262" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1c2430">Record Missed Visit</text>
+
+  <!-- Associations (solid lines, no arrows) -->
+  <line x1="88" y1="112" x2="213" y2="92" stroke="#334155" stroke-width="1.5"/>
+  <line x1="88" y1="248" x2="230" y2="258" stroke="#334155" stroke-width="1.5"/>
+  <line x1="397" y1="91" x2="635" y2="91" stroke="#8a5a00" stroke-width="1.5"/>
+  <line x1="414" y1="255" x2="635" y2="247" stroke="#8a5a00" stroke-width="1.5"/>
+
+  <!-- <<include>> arrows: Base -> Included -->
+  <line x1="378" y1="108" x2="444" y2="134" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m3a-open)"/>
+  <rect x="404" y="102" width="66" height="17" rx="3" fill="#fbfcfe"/>
+  <text x="437" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">&laquo;include&raquo;</text>
+
+  <line x1="382" y1="240" x2="466" y2="171" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m3a-open)"/>
+  <rect x="405" y="198" width="66" height="17" rx="3" fill="#fbfcfe"/>
+  <text x="438" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">&laquo;include&raquo;</text>
+
+  <!-- <<extend>> arrow: Extending -> Base (POINTS UP to Base!) -->
+  <line x1="305" y1="162" x2="305" y2="120" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#m3a-ext)"/>
+  <rect x="268" y="131" width="74" height="17" rx="3" fill="#fbfcfe"/>
+  <text x="305" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b42318">&laquo;extend&raquo;</text>
+
+  <!-- Footer legend bar -->
+  <rect x="115" y="314" width="550" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="390" y="333" text-anchor="middle" font-size="11.5" fill="#1c2430">
+    <tspan font-weight="700" fill="#1d4ed8">&laquo;include&raquo;</tspan>: Base &#8594; Included (mandatory) &#160;&#160;|&#160;&#160;
+    <tspan font-weight="700" fill="#b42318">&laquo;extend&raquo;</tspan>: Extending &#8594; Base (conditional)
+  </text>
+</svg>
+<figcaption>图 3.1：Mentcare 用例图标准画法——主参与者放左、副参与者放右；注意 <code>&laquo;include&raquo;</code> 与 <code>&laquo;extend&raquo;</code> 相反的虚线箭头方向</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(b) 绘制 Mentcare Context Diagram 与平衡后的 Level-1 DFD [4 分]</h4>
+<div class="q"><span class="ql">题目</span>For the Mentcare clinical &amp; reporting workflow: <em>Clinicians</em> submit consultation notes and prescription requests, receiving patient summaries and allergy warnings. Mentcare queries the external <em>Drug Info System</em> for allergy alerts and stores data in <code>D1 Patient Records</code> and <code>D2 Rx &amp; Audit Log</code>. Each month, Mentcare aggregates anonymized counts and drug costs into a monthly report sent to the <em>Health Authority Manager</em>. Draw (i) the <b>Context Diagram</b> and (ii) a balanced <b>Level-1 DFD</b> with 3 numbered processes.</div>
+<div class="idea"><span class="il">思路</span>Context 图里只画 1 个中心圆角框 <code>0 Mentcare System</code> 和 3 个外部实体，<b>绝不画 D1/D2</b>；Level-1 拆成 <code>1.0 Record Consultation</code>、<code>2.0 Issue Prescription</code>、<code>3.0 Generate Monthly Report</code>，确保进出 3 个外部实体的数据流和 Context 图一一平衡！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Context Diagram (top) and Balanced Level-1 DFD (bottom):</b> Every external entity (<em>Clinician</em>, <em>Drug Info System</em>, <em>Health Authority Manager</em>) and every boundary data flow in the Level-1 DFD matches the Context Diagram (preserving parent–child balancing). All internal processes use numbered verb phrases, have both inputs and outputs, and mediate all access to <code>D1</code> and <code>D2</code>.</p>
+<figure>
+<svg viewBox="0 0 780 515" width="780" height="515" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m3b-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#334155"/>
+    </marker>
+    <marker id="m3b-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <!-- TOP PANEL: CONTEXT DIAGRAM -->
+  <rect x="12" y="10" width="756" height="170" rx="10" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="24" y="18" width="248" height="22" rx="4" fill="#eef3fe"/>
+  <text x="148" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">(1) Context Diagram (Level-0, NO Data Stores)</text>
+
+  <!-- External Entities (Top) -->
+  <rect x="28" y="72" width="112" height="44" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="84" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Clinician</text>
+
+  <rect x="624" y="42" width="128" height="40" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="688" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Drug Info System</text>
+
+  <rect x="624" y="114" width="128" height="44" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="688" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Health Authority</text>
+  <text x="688" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Manager</text>
+
+  <!-- Single Central Process 0 -->
+  <rect x="308" y="58" width="154" height="74" rx="14" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="308" y1="81" x2="462" y2="81" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="385" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="385" y="103" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Mentcare System</text>
+
+  <!-- Context Flows -->
+  <line x1="140" y1="84" x2="306" y2="84" stroke="#334155" stroke-width="1.5" marker-end="url(#m3b-arr)"/>
+  <text x="223" y="78" text-anchor="middle" font-size="11.5" fill="#1c2430">consultation / rx request</text>
+  <line x1="308" y1="106" x2="142" y2="106" stroke="#334155" stroke-width="1.5" marker-end="url(#m3b-arr)"/>
+  <text x="223" y="121" text-anchor="middle" font-size="11.5" fill="#1c2430">patient summary / warning</text>
+
+  <line x1="462" y1="68" x2="622" y2="55" stroke="#334155" stroke-width="1.5" marker-end="url(#m3b-arr)"/>
+  <text x="542" y="54" text-anchor="middle" font-size="11" fill="#1c2430">drug allergy query</text>
+  <line x1="624" y1="73" x2="464" y2="86" stroke="#334155" stroke-width="1.5" marker-end="url(#m3b-arr)"/>
+  <text x="546" y="95" text-anchor="middle" font-size="11" fill="#1c2430">allergy alert</text>
+
+  <line x1="462" y1="118" x2="622" y2="134" stroke="#334155" stroke-width="1.5" marker-end="url(#m3b-arr)"/>
+  <text x="542" y="146" text-anchor="middle" font-size="11" fill="#1c2430">monthly anonymized report</text>
+
+  <!-- BOTTOM PANEL: LEVEL-1 DFD -->
+  <rect x="12" y="196" width="756" height="308" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="24" y="205" width="320" height="22" rx="4" fill="#edf8f2"/>
+  <text x="184" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">(2) Level-1 DFD (Balanced with Context Diagram)</text>
+
+  <!-- External Entities (Bottom) -->
+  <rect x="26" y="280" width="98" height="46" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="75" y="307" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Clinician</text>
+
+  <rect x="634" y="232" width="122" height="42" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="695" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Drug Info System</text>
+
+  <rect x="634" y="424" width="122" height="44" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="695" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Health Authority</text>
+  <text x="695" y="459" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Manager</text>
+
+  <!-- Process 1.0 -->
+  <rect x="220" y="246" width="136" height="58" rx="10" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <line x1="220" y1="265" x2="356" y2="265" stroke="#1d4ed8" stroke-width="1.1"/>
+  <text x="288" y="260" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">1.0</text>
+  <text x="288" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Record</text>
+  <text x="288" y="297" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Consultation</text>
+
+  <!-- Process 2.0 -->
+  <rect x="444" y="246" width="132" height="58" rx="10" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <line x1="444" y1="265" x2="576" y2="265" stroke="#1d4ed8" stroke-width="1.1"/>
+  <text x="510" y="260" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">2.0</text>
+  <text x="510" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Issue</text>
+  <text x="510" y="297" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Prescription</text>
+
+  <!-- Process 3.0 -->
+  <rect x="444" y="416" width="132" height="58" rx="10" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <line x1="444" y1="435" x2="576" y2="435" stroke="#1d4ed8" stroke-width="1.1"/>
+  <text x="510" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">3.0</text>
+  <text x="510" y="453" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Generate</text>
+  <text x="510" y="467" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Monthly Report</text>
+
+  <!-- Data Store D1 (Open-ended right side) -->
+  <path d="M215,352 L365,352 M215,382 L365,382 M215,352 L215,382 M244,352 L244,382" fill="none" stroke="#0f7a4a" stroke-width="1.7"/>
+  <rect x="216" y="353" width="27" height="28" fill="#edf8f2"/>
+  <text x="230" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">D1</text>
+  <text x="304" y="372" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2430">Patient Records</text>
+
+  <!-- Data Store D2 -->
+  <path d="M430,352 L592,352 M430,382 L592,382 M430,352 L430,382 M459,352 L459,382" fill="none" stroke="#0f7a4a" stroke-width="1.7"/>
+  <rect x="431" y="353" width="27" height="28" fill="#edf8f2"/>
+  <text x="445" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f7a4a">D2</text>
+  <text x="524" y="372" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Rx &amp; Audit Log</text>
+
+  <!-- Level-1 Flows -->
+  <!-- Clinician <-> 1.0 -->
+  <path d="M124,289 L218,266" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="166" y="264" text-anchor="middle" font-size="10.8" fill="#1c2430">visit notes</text>
+  <path d="M220,285 L126,304" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="174" y="310" text-anchor="middle" font-size="10.8" fill="#1c2430">summary</text>
+
+  <!-- Clinician <-> 2.0 (routed cleanly below 1.0 or along top) -->
+  <path d="M75,280 L75,232 L510,232 L510,244" fill="none" stroke="#1d4ed8" stroke-width="1.3" marker-end="url(#m3b-blue)"/>
+  <text x="435" y="226" text-anchor="middle" font-size="10.8" fill="#1d4ed8">rx request</text>
+  <path d="M444,296 L392,296 L392,326 L126,326" fill="none" stroke="#1d4ed8" stroke-width="1.3" marker-end="url(#m3b-blue)"/>
+  <text x="200" y="339" text-anchor="middle" font-size="10.8" fill="#1d4ed8">allergy warning / rx status</text>
+
+  <!-- 1.0 <-> D1 -->
+  <line x1="274" y1="304" x2="274" y2="350" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <line x1="302" y1="352" x2="302" y2="306" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="346" y="340" text-anchor="middle" font-size="10.5" fill="#0f7a4a">patient record</text>
+
+  <!-- D1 -> 2.0 (allergy list) & D1 -> 3.0 -->
+  <path d="M365,360 L414,360 L414,276 L442,276" fill="none" stroke="#0f7a4a" stroke-width="1.3" marker-end="url(#m3b-arr)"/>
+  <text x="396" y="271" text-anchor="middle" font-size="10.5" fill="#0f7a4a">allergies</text>
+
+  <path d="M288,382 L288,445 L442,445" fill="none" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="362" y="439" text-anchor="middle" font-size="10.8" fill="#0f7a4a">anonymized counts</text>
+
+  <!-- 2.0 -> D2 -> 3.0 -->
+  <line x1="510" y1="304" x2="510" y2="350" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="550" y="331" text-anchor="middle" font-size="10.5" fill="#0f7a4a">rx + audit entry</text>
+  <line x1="510" y1="382" x2="510" y2="414" stroke="#0f7a4a" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="548" y="402" text-anchor="middle" font-size="10.5" fill="#0f7a4a">drug cost data</text>
+
+  <!-- 2.0 <-> Drug Info System -->
+  <line x1="576" y1="252" x2="632" y2="246" stroke="#334155" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="605" y="241" text-anchor="middle" font-size="10.2" fill="#1c2430">query</text>
+  <line x1="634" y1="263" x2="578" y2="269" stroke="#334155" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="606" y="280" text-anchor="middle" font-size="10.2" fill="#1c2430">alert</text>
+
+  <!-- 3.0 -> Health Authority Manager -->
+  <line x1="576" y1="446" x2="632" y2="446" stroke="#334155" stroke-width="1.4" marker-end="url(#m3b-arr)"/>
+  <text x="604" y="438" text-anchor="middle" font-size="10.2" fill="#1c2430">report</text>
+</svg>
+<figcaption>图 3.2：Mentcare 上下文图（Context Diagram，无数据存储）与平衡后的 Level-1 DFD（外部实体与外部流完全守恒）</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(c) DFD 常见违规纠错（考场找错高频题） [4 分]</h4>
+<div class="q"><span class="ql">题目</span>A student drew a Level-1 DFD containing the four defects below. Name each DFD rule violated and state how to fix it:
+<br>1. A data flow goes directly from external entity <code>Clinician</code> into data store <code>D1 Patient Records</code>.
+<br>2. Process <code>2.0 Validate Prescription</code> receives 3 input flows but produces 0 output flows.
+<br>3. Process <code>3.0 Generate Monthly Report</code> outputs a report to the Manager with 0 incoming data flows.
+<br>4. The Level-1 DFD adds a new external entity <code>Insurance Agency</code> that did not appear in the Context Diagram.</div>
+<div class="idea"><span class="il">思路</span>依次精准命名四大高频错误：<b>Direct Entity-to-Data-Store Flow</b>、<b>Black Hole（黑洞）</b>、<b>Miracle（奇迹）</b>、<b>Unbalanced DFD（父子不平衡）</b>，并给出一步修复办法。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Illegal Direct Entity-to-Store Flow:</b> An external entity cannot read from or write directly to a data store; all data flows must pass through a process. <em>Fix:</em> Route the flow from <code>Clinician</code> through a numbered process (e.g., <code>1.0 Record Consultation</code>) into <code>D1</code>.</li>
+  <li><b>Black Hole Process:</b> Process <code>2.0</code> consumes inputs but produces no output. <em>Fix:</em> Add an output data flow (e.g., <code>validated prescription</code> to <code>D2</code> or <code>validation status</code> back to <code>Clinician</code>).</li>
+  <li><b>Miracle Process:</b> Process <code>3.0</code> generates output without any input data. <em>Fix:</em> Connect incoming data flows from <code>D1 Patient Records</code> and <code>D2 Rx &amp; Audit Log</code> into process <code>3.0</code>.</li>
+  <li><b>Balancing Violation:</b> External entities and boundary flows must match between the Context Diagram and Level-1 DFD. <em>Fix:</em> Either add <code>Insurance Agency</code> (and its boundary flow) to the Context Diagram if in scope, or remove it from Level-1.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p4">
+<h2 class="ph"><span class="pn">Problem 4</span> 行为与数据建模四连画：Activity、Sequence、State 与 ER 图 <span class="pm">14 分 · 26 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 05: System Modeling (Part II)</span>
+  <span class="tag">Activity (fork/join) · Sequence (alt) · State (guard) · ER</span>
+  <span class="tag">Nov 2026 Highest-Weight Section</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">一秒分清四张图</span><b>有粗黑横条（fork/join）和泳道</b> = <em>Activity Diagram</em>；<b>有竖虚线（lifeline）和细长激活条</b> = <em>Sequence Diagram</em>；<b>每个框是“状态”且箭线上写 <code>event [guard] / action</code></b> = <em>State Diagram</em>；<b>方框实体 + 下划线主键 + 菱形关系 + <code>1:M</code> 基数</b> = <em>ER Diagram</em>。</div>
+</div>
+
+<h4>1. 四大图必画符号与高频失分红线（2026 年 11 月真题原版核对清单）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>图种 Diagram</th><th>考场必画符号（缺一扣分！）</th><th>最容易丢分的坑</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>Activity Diagram<br>活动图</b></td>
+      <td>实心黑点起点、靶心终点；圆角矩形活动；菱形判断 + <b>出口 <code>[guard]</code></b>；<b>成对粗黑横条 <code>fork</code>（一进多出并行）与 <code>join</code>（多进一出汇合）</b>；泳道（Swimlanes）</td>
+      <td>只画 <code>fork</code> 忘画 <code>join</code> 汇合；菱形判断出口没写 <code>[guard]</code> 条件；和时序图混用竖虚线</td>
+    </tr>
+    <tr>
+      <td><b>Sequence Diagram<br>时序图</b></td>
+      <td>顶部对象框 <code>:ClassName</code> + 竖虚线 <b>lifeline</b>；细长 <b>activation bar</b>；实心实线箭头同步调用、虚线箭头返回；<b><code>alt</code> 组合片段双格框 + 虚线分隔 + 每格写 <code>[guard]</code> / <code>[else]</code></b></td>
+      <td><code>alt</code> 只画一格或漏写 <code>[else]</code>；时间顺序没有严格<b>从上到下</b>；同步返回误画成实线</td>
+    </tr>
+    <tr>
+      <td><b>State Machine<br>状态图</b></td>
+      <td>实心黑点初态、靶心终态；圆角状态框（<b>名词/形容词状态</b>，内部可选 <code>entry/</code>、<code>do/</code>）；转换箭线标 <b><code>event [guard] / action</code></b></td>
+      <td><b>把动作（动词）当成状态画进框里</b>；只写事件忘写 <code>[guard]</code>；漏画初始黑点</td>
+    </tr>
+    <tr>
+      <td><b>ER Diagram<br>实体关系图</b></td>
+      <td>矩形实体（Entity）；<b>主键（PK）加下划线</b>、外键标 <code>(FK)</code>；菱形关系（动词）；<b>每条关系两端写明基数 <code>1:1</code> / <code>1:M</code> / <code>M:N</code></b>；<b>用关联实体拆解 <code>M:N</code></b></td>
+      <td>漏写基数；把普通属性画成实体；直接保留 <code>M:N</code> 导致关系上的属性（如剂量、天数）无处安放</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="trap"><span class="nt">状态图 vs 活动图 终极区分</span><b>Activity Diagram 建模“业务流程/控制流”</b>（圆角框里是动词动作，如 <em>Check Drug Allergies</em>，执行完自动流向下一步，支持 <code>fork/join</code> 并行）；<b>State Diagram 建模“单个对象在事件驱动下的生命周期”</b>（圆角框里是稳定状态，如 <em>Draft → PendingCheck → Approved → Dispensed</em>，必须等待外部 <code>event</code> 且满足 <code>[guard]</code> 才跳转）。</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<div class="q"><span class="ql">统一实战场景（Mentcare 处方开具与审核全流程）</span>In Mentcare, a <b>Clinician</b> enters a prescription for a <b>Patient</b> during a <b>Consultation</b> (a consultation may prescribe multiple <b>Drugs</b>, and each drug may appear in many consultations, recording <code>dosage</code>, <code>supply_days</code>, and <code>override</code>). Mentcare queries the external <b>Drug Info System</b> for allergy conflicts:
+<br>• If no allergy conflict occurs (or if the clinician overrides with a logged reason), Mentcare saves the prescription &amp; audit log <b>in parallel with</b> sending the job to the prescription printer, then confirms issuance.
+<br>• If an allergy conflict occurs and the clinician cancels, the prescription is aborted/cancelled.
+<br>• A single <code>Prescription</code> object moves through states <code>Draft</code>, <code>PendingCheck</code>, <code>Approved</code>, <code>Dispensed</code>, and <code>Cancelled</code>, enforcing the guard <code>[days &le; 14]</code> on submission.</div>
+
+<h4>(a) Activity Diagram：含泳道、菱形 Guard 与成对 Fork / Join [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw a UML <b>Activity Diagram</b> with <b>swimlanes</b> (<em>Clinician</em>, <em>Mentcare System</em>, <em>Drug Info System</em>) for the prescription workflow. You <b>must</b> include initial/final nodes, a decision diamond with explicit <code>[guard]</code> labels, and a paired <b><code>fork</code> / <code>join</code></b> synchronization bar for the two parallel actions.</div>
+<div class="idea"><span class="il">思路</span>三列泳道各司其职；从 Drug Info System 返回到 Mentcare 泳道的菱形判断写清 <code>[allergy &amp; cancel]</code> 与 <code>[safe OR override]</code>；通过分支用粗黑 <code>fork</code> 拆出“写数据库与审计日志”和“发打印任务”，再用粗黑 <code>join</code> 汇合后确认并结束。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Activity Diagram (with Swimlanes, Guards, and Paired <code>fork</code> / <code>join</code>):</b></p>
+<figure>
+<svg viewBox="0 0 780 460" width="780" height="460" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m4a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+  </defs>
+
+  <!-- 3 Swimlanes -->
+  <rect x="14" y="12" width="230" height="436" fill="#fcfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="244" y="12" width="326" height="436" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="570" y="12" width="196" height="436" fill="#fcfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Swimlane Headers -->
+  <rect x="14" y="12" width="230" height="32" fill="#eef3fe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="244" y="12" width="326" height="32" fill="#edf8f2" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="570" y="12" width="196" height="32" fill="#fff6e0" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="129" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Clinician</text>
+  <text x="407" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">Mentcare System</text>
+  <text x="668" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a00">Drug Info System</text>
+
+  <!-- Initial Node -->
+  <circle cx="129" cy="68" r="9" fill="#1c2430"/>
+  <line x1="129" y1="77" x2="129" y2="100" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Action 1: Enter Prescription -->
+  <rect x="44" y="102" width="170" height="38" rx="12" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="129" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2430">Enter Prescription</text>
+  <line x1="214" y1="121" x2="314" y2="121" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Action 2: Validate <= 14-day rule -->
+  <rect x="316" y="102" width="182" height="38" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="407" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2430">Submit Drug &amp; Allergy Data</text>
+  <line x1="498" y1="121" x2="588" y2="121" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Action 3: Check Drug Allergies (Drug Info System) -->
+  <rect x="590" y="102" width="156" height="38" rx="12" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="668" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2430">Check Drug Allergies</text>
+  <path d="M668,140 L668,186 L432,186" fill="none" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Decision Diamond -->
+  <polygon points="407,164 431,186 407,208 383,186" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.8"/>
+
+  <!-- Left branch: [allergy conflict & cancel] -->
+  <line x1="383" y1="186" x2="212" y2="186" stroke="#b42318" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <text x="298" y="179" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">[allergy &amp; cancel]</text>
+
+  <rect x="44" y="167" width="166" height="38" rx="12" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <text x="127" y="190" text-anchor="middle" font-size="12" font-weight="600" fill="#b42318">Abort Prescription</text>
+  <line x1="127" y1="205" x2="127" y2="238" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <!-- Final Node 1 (bullseye) -->
+  <circle cx="127" cy="252" r="11" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="127" cy="252" r="6.5" fill="#1c2430"/>
+
+  <!-- Down branch: [safe OR override] -->
+  <line x1="407" y1="208" x2="407" y2="244" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <text x="488" y="230" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">[safe OR override]</text>
+
+  <!-- FORK BAR (thick black bar) -->
+  <rect x="292" y="246" width="230" height="7" rx="2" fill="#1c2430"/>
+  <text x="544" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">fork</text>
+
+  <!-- Parallel Branch 1 -->
+  <line x1="335" y1="253" x2="335" y2="280" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <rect x="258" y="282" width="144" height="44" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="330" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Save Record &amp;</text>
+  <text x="330" y="317" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Write Audit Log</text>
+  <line x1="335" y1="326" x2="335" y2="352" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- Parallel Branch 2 -->
+  <line x1="482" y1="253" x2="482" y2="280" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <rect x="414" y="282" width="144" height="44" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="486" y="301" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Send Job to</text>
+  <text x="486" y="317" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Prescription Printer</text>
+  <line x1="482" y1="326" x2="482" y2="352" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+
+  <!-- JOIN BAR (thick black bar) -->
+  <rect x="292" y="354" width="230" height="7" rx="2" fill="#1c2430"/>
+  <text x="544" y="361" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">join</text>
+
+  <!-- Final Action & Bullseye -->
+  <line x1="407" y1="361" x2="407" y2="384" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <rect x="315" y="386" width="184" height="36" rx="12" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="407" y="408" text-anchor="middle" font-size="12" font-weight="600" fill="#1c2430">Confirm Prescription Issued</text>
+  <line x1="315" y1="404" x2="142" y2="404" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4a-arr)"/>
+  <!-- Final Node 2 (bullseye) -->
+  <circle cx="127" cy="404" r="11" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="127" cy="404" r="6.5" fill="#1c2430"/>
+</svg>
+<figcaption>图 4.1：Activity Diagram 标准答案——含泳道（Swimlanes）、菱形判断 + <code>[guard]</code>、成对粗黑条 <code>fork</code> / <code>join</code> 与起止节点</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(b) Sequence Diagram：含 Lifeline、激活条与双分支 <code>alt</code> 片段 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw a UML <b>Sequence Diagram</b> across <code>:Clinician</code>, <code>:MentcareUI</code>, <code>:PrescriptionCtrl</code>, and <code>:DrugInfoAPI</code> showing prescription submission, allergy lookup, and an <b><code>alt</code> combined fragment</b> handling <code>[allergyResult == SAFE]</code> vs. <code>[else]</code> (allergy warning and override decision).</div>
+<div class="idea"><span class="il">思路</span>四个对象从左到右排开 + 竖虚线 + 激活条；前 4 步顺序同步调用并虚线返回 <code>allergyResult</code>；下方画大框贴左上角五边形标签 <code>alt</code>，中间水平虚线分成 <code>[allergyResult == SAFE]</code> 和 <code>[else]</code> 两格，严格保证时间从上到下递增。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Sequence Diagram (with Synchronous Calls, Dashed Returns, and <code>alt</code> Combined Fragment):</b></p>
+<figure>
+<svg viewBox="0 0 780 415" width="780" height="415" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m4b-sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m4b-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- Lifeline Headers -->
+  <rect x="28"  y="16" width="124" height="36" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="90"  y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">:Clinician</text>
+
+  <rect x="218" y="16" width="132" height="36" rx="5" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="284" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">:MentcareUI</text>
+
+  <rect x="416" y="16" width="144" height="36" rx="5" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="488" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">:PrescriptionCtrl</text>
+
+  <rect x="618" y="16" width="136" height="36" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="686" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">:DrugInfoAPI</text>
+
+  <!-- Vertical Dashed Lifelines -->
+  <line x1="90"  y1="52" x2="90"  y2="400" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="284" y1="52" x2="284" y2="400" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="488" y1="52" x2="488" y2="400" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+  <line x1="686" y1="52" x2="686" y2="400" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6,5"/>
+
+  <!-- Activation Bars -->
+  <rect x="84"  y="74"  width="12" height="306" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="278" y="84"  width="12" height="290" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="482" y="112" width="12" height="252" fill="#d1fae5" stroke="#0f7a4a" stroke-width="1.2"/>
+  <rect x="680" y="140" width="12" height="44"  fill="#fef3c7" stroke="#8a5a00" stroke-width="1.2"/>
+
+  <!-- Synchronous Calls before alt -->
+  <line x1="96" y1="88" x2="276" y2="88" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="186" y="81" text-anchor="middle" font-size="11.5" fill="#1c2430">1: submitRx(patientId, drug)</text>
+
+  <line x1="290" y1="116" x2="480" y2="116" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="385" y="109" text-anchor="middle" font-size="11.5" fill="#1c2430">2: checkAllergy(patientId, drug)</text>
+
+  <line x1="494" y1="144" x2="678" y2="144" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <text x="586" y="137" text-anchor="middle" font-size="11.5" fill="#1c2430">3: queryAllergy(drug, history)</text>
+
+  <line x1="680" y1="176" x2="496" y2="176" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="588" y="169" text-anchor="middle" font-size="11.5" fill="#475569">4: allergyResult</text>
+
+  <!-- ALT COMBINED FRAGMENT -->
+  <rect x="40" y="198" width="560" height="190" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <!-- alt pentagon tab -->
+  <polygon points="40,198 92,198 92,213 82,222 40,222" fill="#1d4ed8"/>
+  <text x="64" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">alt</text>
+
+  <!-- Compartment 1: [noAllergy] -->
+  <text x="108" y="216" font-size="11.5" font-weight="700" fill="#0f7a4a">[allergyResult == SAFE]</text>
+
+  <!-- Self call savePrescription on PrescriptionCtrl -->
+  <path d="M494,226 L532,226 L532,248 L496,248" fill="none" stroke="#1c2430" stroke-width="1.4" marker-end="url(#m4b-sync)"/>
+  <text x="537" y="241" font-size="11" fill="#1c2430">saveRx()</text>
+
+  <line x1="482" y1="262" x2="292" y2="262" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="386" y="255" text-anchor="middle" font-size="11.5" fill="#0f7a4a">5a: rxConfirmed</text>
+
+  <line x1="278" y1="278" x2="98" y2="278" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="188" y="271" text-anchor="middle" font-size="11.5" fill="#0f7a4a">6a: displayConfirmation()</text>
+
+  <!-- Dashed Divider between alt branches -->
+  <line x1="40" y1="292" x2="600" y2="292" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6,4"/>
+
+  <!-- Compartment 2: [else] -->
+  <text x="108" y="310" font-size="11.5" font-weight="700" fill="#b42318">[else] (allergy conflict)</text>
+
+  <line x1="482" y1="326" x2="292" y2="326" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="386" y="319" text-anchor="middle" font-size="11.5" fill="#b42318">5b: allergyWarning(details)</text>
+
+  <line x1="278" y1="342" x2="98" y2="342" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m4b-ret)"/>
+  <text x="188" y="335" text-anchor="middle" font-size="11.5" fill="#b42318">6b: promptOverrideOrCancel()</text>
+
+  <line x1="96" y1="368" x2="480" y2="368" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m4b-sync)"/>
+  <rect x="148" y="349" width="280" height="16" rx="2" fill="#ffffff"/>
+  <text x="288" y="361" text-anchor="middle" font-size="11.5" fill="#1c2430">7b: recordOverrideDecision(clinicianId, reason)</text>
+</svg>
+<figcaption>图 4.2：Sequence Diagram 标准答案——对象框、虚线 Lifeline、激活条、实线同步调用、虚线返回与双分支 <code>alt</code> 组合片段</figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(c) State Machine Diagram：完整标注 <code>event [guard] / action</code> [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw a UML <b>State Machine Diagram</b> for a <code>Prescription</code> object covering states <code>Draft</code>, <code>PendingCheck</code>, <code>Approved</code>, <code>Dispensed</code>, and <code>Cancelled</code>. Label transitions in <code>event [guard] / action</code> format, including guards for the 14-day limit, safe check, override with reason, and cancellation.</div>
+<div class="idea"><span class="il">思路</span>起点黑点进 <code>Draft</code>；提交转换标 <code>submit [days &le; 14] / runAllergyCheck()</code>；<code>PendingCheck</code> 分三条带 guard 的出边分别走向 <code>Approved</code>（无过敏 / 带理由覆盖）和 <code>Cancelled</code>；终态 <code>Dispensed</code> 与 <code>Cancelled</code> 都接入靶心终态节点。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>State Machine Diagram (for <code>Prescription</code> Lifecycle):</b></p>
+<figure>
+<svg viewBox="0 0 780 300" width="780" height="300" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m4c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m4c-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b42318"/>
+    </marker>
+  </defs>
+
+  <!-- Initial Node -->
+  <circle cx="34" cy="128" r="9" fill="#1c2430"/>
+  <line x1="43" y1="128" x2="78" y2="128" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+
+  <!-- State 1: Draft -->
+  <rect x="80" y="102" width="102" height="52" rx="12" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <line x1="80" y1="126" x2="182" y2="126" stroke="#bfd3fb" stroke-width="1"/>
+  <text x="131" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">Draft</text>
+  <text x="131" y="143" text-anchor="middle" font-size="10.5" fill="#5d6878">do / edit fields</text>
+
+  <!-- Transition Draft -> PendingCheck -->
+  <line x1="182" y1="128" x2="304" y2="128" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="243" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">submit [days &le; 14]</text>
+  <text x="243" y="120" text-anchor="middle" font-size="10.8" fill="#334155">/ runAllergyCheck()</text>
+
+  <!-- State 2: PendingCheck -->
+  <rect x="306" y="102" width="128" height="52" rx="12" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.8"/>
+  <line x1="306" y1="126" x2="434" y2="126" stroke="#f3d68e" stroke-width="1"/>
+  <text x="370" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">PendingCheck</text>
+  <text x="370" y="143" text-anchor="middle" font-size="10.5" fill="#5d6878">do / query DrugAPI</text>
+
+  <!-- Transition PendingCheck -> Approved (top curved path: safe) -->
+  <path d="M394,102 Q508,34 606,100" fill="none" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="506" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">checkDone [noAllergy]</text>
+  <text x="506" y="57" text-anchor="middle" font-size="10.8" fill="#334155">/ logAudit()</text>
+
+  <!-- Transition PendingCheck -> Approved (direct path: override) -->
+  <line x1="434" y1="128" x2="580" y2="128" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="507" y="116" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">override [reasonGiven]</text>
+  <text x="507" y="145" text-anchor="middle" font-size="10.5" fill="#334155">/ logOverride()</text>
+
+  <!-- State 3: Approved -->
+  <rect x="582" y="102" width="108" height="52" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <line x1="582" y1="126" x2="690" y2="126" stroke="#a7e3c5" stroke-width="1"/>
+  <text x="636" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Approved</text>
+  <text x="636" y="143" text-anchor="middle" font-size="10.5" fill="#5d6878">entry / queuePrint</text>
+
+  <!-- Transition Approved -> Dispensed -->
+  <line x1="636" y1="154" x2="636" y2="210" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <text x="704" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">dispense [signed]</text>
+  <text x="704" y="196" text-anchor="middle" font-size="10.5" fill="#334155">/ printLabel()</text>
+
+  <!-- State 4: Dispensed -->
+  <rect x="582" y="212" width="108" height="46" rx="12" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="636" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f7a4a">Dispensed</text>
+
+  <!-- Dispensed -> Final Bullseye -->
+  <line x1="690" y1="235" x2="728" y2="235" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <circle cx="744" cy="235" r="11" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="744" cy="235" r="6.5" fill="#1c2430"/>
+
+  <!-- Transition PendingCheck -> Cancelled -->
+  <line x1="370" y1="154" x2="370" y2="210" stroke="#b42318" stroke-width="1.6" marker-end="url(#m4c-red)"/>
+  <text x="276" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">allergyAlert [clinicianCancels]</text>
+  <text x="276" y="198" text-anchor="middle" font-size="10.5" fill="#334155">/ discardDraft()</text>
+
+  <!-- State 5: Cancelled -->
+  <rect x="314" y="212" width="112" height="46" rx="12" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="370" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b42318">Cancelled</text>
+
+  <!-- Cancelled -> Final Bullseye -->
+  <line x1="314" y1="235" x2="264" y2="235" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m4c-arr)"/>
+  <circle cx="248" cy="235" r="11" fill="#fff" stroke="#1c2430" stroke-width="2"/>
+  <circle cx="248" cy="235" r="6.5" fill="#1c2430"/>
+
+  <!-- Format tip at bottom -->
+  <text x="390" y="286" text-anchor="middle" font-size="11.5" fill="#5d6878">转换标签语法：<tspan font-weight="700" fill="#1d4ed8">event [guard] / action</tspan>（方框内必须是名词/形容词状态，不能把动作当状态）</text>
+</svg>
+<figcaption>图 4.3：State Machine Diagram 标准答案（<code>Prescription</code> 对象生命周期）——每条转换完整标出 <code>event [guard] / action</code></figcaption>
+</figure>
+</div>
+</div>
+
+<h4>(d) ER Diagram：实体、主键、基数与 M:N 关联实体拆解 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Draw an <b>Entity–Relationship (ER) Diagram</b> for <code>CLINICIAN</code>, <code>PATIENT</code>, <code>CONSULTATION</code>, and <code>DRUG</code>. Underline all Primary Keys (PK), label Foreign Keys (FK) and cardinalities (<code>1:M</code>), and resolve the <code>M:N</code> relationship between <code>CONSULTATION</code> and <code>DRUG</code> using an associative entity <code>PRESCRIPTION</code> that stores <code>dosage</code>, <code>supply_days</code>, and <code>override</code>.</div>
+<div class="idea"><span class="il">思路</span><code>CLINICIAN 1:M CONSULTATION</code>、<code>PATIENT 1:M CONSULTATION</code>；将 <code>CONSULTATION M:N DRUG</code> 拆成 <code>CONSULTATION 1:M PRESCRIPTION M:1 DRUG</code>，把 <code>dosage / supply_days / override</code> 和两个外键放进 <code>PRESCRIPTION</code>，所有主键全部加下划线！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>Entity–Relationship Diagram (with PKs, FKs, Cardinalities, and Resolved <code>M:N</code> Associative Entity):</b></p>
+<figure>
+<svg viewBox="0 0 780 335" width="780" height="335" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <!-- Entity 1: CLINICIAN -->
+  <rect x="22" y="26" width="154" height="92" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="22" y="26" width="154" height="27" rx="6" fill="#1d4ed8"/>
+  <text x="99" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">CLINICIAN</text>
+  <text x="34" y="72" font-size="11.5" font-weight="700" text-decoration="underline" fill="#1c2430">clinician_id (PK)</text>
+  <text x="34" y="90" font-size="11.5" fill="#334155">full_name</text>
+  <text x="34" y="108" font-size="11.5" fill="#334155">role_specialty</text>
+
+  <!-- Entity 2: CONSULTATION -->
+  <rect x="308" y="22" width="166" height="106" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <rect x="308" y="22" width="166" height="27" rx="6" fill="#0f7a4a"/>
+  <text x="391" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">CONSULTATION</text>
+  <text x="320" y="68" font-size="11.5" font-weight="700" text-decoration="underline" fill="#1c2430">consult_id (PK)</text>
+  <text x="320" y="85" font-size="11.5" fill="#334155">visit_date, notes</text>
+  <text x="320" y="102" font-size="11.5" fill="#1d4ed8">clinician_id (FK)</text>
+  <text x="320" y="119" font-size="11.5" fill="#1d4ed8">patient_id (FK)</text>
+
+  <!-- Entity 3: PATIENT -->
+  <rect x="604" y="26" width="154" height="92" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="604" y="26" width="154" height="27" rx="6" fill="#1d4ed8"/>
+  <text x="681" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">PATIENT</text>
+  <text x="616" y="72" font-size="11.5" font-weight="700" text-decoration="underline" fill="#1c2430">patient_id (PK)</text>
+  <text x="616" y="90" font-size="11.5" fill="#334155">name, dob</text>
+  <text x="616" y="108" font-size="11.5" fill="#334155">risk_status</text>
+
+  <!-- Diamond 1: conducts (1:M) -->
+  <line x1="176" y1="72" x2="214" y2="72" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="242,50 270,72 242,94 214,72" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="242" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">conducts</text>
+  <line x1="270" y1="72" x2="308" y2="72" stroke="#334155" stroke-width="1.6"/>
+  <text x="192" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">1</text>
+  <text x="292" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">M</text>
+
+  <!-- Diamond 2: attends (1:M) -->
+  <line x1="474" y1="72" x2="512" y2="72" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="540,50 568,72 540,94 512,72" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="540" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">attends</text>
+  <line x1="568" y1="72" x2="604" y2="72" stroke="#334155" stroke-width="1.6"/>
+  <text x="492" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">M</text>
+  <text x="588" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">1</text>
+
+  <!-- Associative Entity: PRESCRIPTION (resolving M:N between CONSULTATION & DRUG) -->
+  <rect x="284" y="198" width="212" height="106" rx="6" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <rect x="288" y="202" width="204" height="98" rx="4" fill="none" stroke="#b42318" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="284" y="198" width="212" height="27" rx="6" fill="#b42318"/>
+  <text x="390" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">PRESCRIPTION (Associative)</text>
+  <text x="298" y="243" font-size="11.2" font-weight="700" text-decoration="underline" fill="#1c2430">rx_id (PK)</text>
+  <text x="298" y="260" font-size="11" fill="#334155">dosage, supply_days, override</text>
+  <text x="298" y="277" font-size="11" fill="#1d4ed8">consult_id (FK), drug_code (FK)</text>
+
+  <!-- Entity 4: DRUG -->
+  <rect x="608" y="204" width="150" height="94" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="608" y="204" width="150" height="27" rx="6" fill="#1d4ed8"/>
+  <text x="683" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">DRUG</text>
+  <text x="620" y="250" font-size="11.5" font-weight="700" text-decoration="underline" fill="#1c2430">drug_code (PK)</text>
+  <text x="620" y="268" font-size="11.5" fill="#334155">generic_name</text>
+  <text x="620" y="286" font-size="11.5" fill="#334155">is_restricted (bool)</text>
+
+  <!-- Diamond 3: issues (CONSULTATION 1 : M PRESCRIPTION) -->
+  <line x1="391" y1="128" x2="391" y2="146" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="391,146 424,163 391,180 358,163" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="391" y="167" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00">issues</text>
+  <line x1="391" y1="180" x2="391" y2="198" stroke="#334155" stroke-width="1.6"/>
+  <text x="405" y="142" font-size="12" font-weight="700" fill="#b42318">1</text>
+  <text x="405" y="194" font-size="12" font-weight="700" fill="#b42318">M</text>
+
+  <!-- Diamond 4: prescribes (PRESCRIPTION M : 1 DRUG) -->
+  <line x1="496" y1="251" x2="522" y2="251" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="552,229 582,251 552,273 522,251" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="552" y="255" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8a5a00">specifies</text>
+  <line x1="582" y1="251" x2="608" y2="251" stroke="#334155" stroke-width="1.6"/>
+  <text x="509" y="243" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">M</text>
+  <text x="595" y="243" text-anchor="middle" font-size="12" font-weight="700" fill="#b42318">1</text>
+
+  <!-- Callout Box Left Bottom -->
+  <rect x="22" y="198" width="236" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="34" y="220" font-size="12" font-weight="700" fill="#1d4ed8">考场加分要点（M:N 拆解）</text>
+  <text x="34" y="241" font-size="11.2" fill="#334155">一次问诊可开多种药，一种药也可</text>
+  <text x="34" y="258" font-size="11.2" fill="#334155">出现在多次问诊中（原为 M:N）。</text>
+  <text x="34" y="276" font-size="11.2" fill="#334155">引入关联实体 <tspan font-weight="700" fill="#b42318">PRESCRIPTION</tspan> 拆成</text>
+  <text x="34" y="293" font-size="11.2" fill="#334155">两个 1:M，并承载 dosage/days 属性。</text>
+</svg>
+<figcaption>图 4.4：ER Diagram 标准答案——主键下划线标出、关系写明 <code>1:M</code> 基数，并用关联实体 <code>PRESCRIPTION</code> 拆解 <code>M:N</code></figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p5">
+<h2 class="ph"><span class="pn">Problem 5</span> 体系结构设计：四大准则、架构权衡、4+1 视图与五大模式选型 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 04: Architectural Design</span>
+  <span class="tag">4 Quality Guidelines · 4+1 Views · 5 Patterns</span>
+  <span class="tag">Nov 2026 Architecture Core</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">架构设计决策（6 问）</span>做架构设计（"How to design architecture"）时按 Sommerville Ch.6 回答六个核心决策：有无可复用通用架构？如何分布式部署？采用哪种 <em>Architectural Pattern/Style</em>？结构如何组织？如何分解为模块？采用何种控制策略（<em>Centralized</em> vs <em>Event-driven</em>）？</div>
+</div>
+
+<h4>1. 设计的四大质量准则（2026 年 11 月回忆“最重要的四点”精准对照）</h4>
+<div class="api">
+  <div class="sig">Four Quality Guidelines for Architectural &amp; Software Design</div>
+  <div class="bd">
+    <div class="pl"><code>1. Recognizable Styles</code> 架构应呈现<b>可识别的架构风格/模式（styles / patterns）</b>，由设计良好、职责清晰的组件构成，支持渐进演化。</div>
+    <div class="pl"><code>2. Modular Partitioning</code> 设计必须是<b>模块化的（modular）</b>——将软件逻辑上切分为高内聚、低耦合的子系统或元素。</div>
+    <div class="pl"><code>3. Distinct Representations</code> 应对<b>数据（data）、架构（architecture）、接口（interfaces）与组件（components）</b>分别给出清晰独立的表示。</div>
+    <div class="pl"><code>4. Appropriate Data Structures</code> 导出与所实现类高度契合的<b>合适数据结构（appropriate data structures）</b>，兼顾性能与可维护性。</div>
+  </div>
+</div>
+
+<h4>2. 五大系统质量属性（Non-Functional Characteristics）的架构策略与冲突权衡</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>质量属性</th><th>核心架构策略（怎么设计才能达到）</th><th>典型冲突 / Trade-off</th></tr></thead>
+  <tbody>
+    <tr><td><b>Performance 性能</b></td><td>把关键操作<b>本地化（localize）</b>、采用少量<b>大粒度组件（coarse-grained）</b>减少组件间通信开销</td><td>与 <b>Maintainability</b> 冲突（大粒度组件难单独替换）</td></tr>
+    <tr><td><b>Security 安全性</b></td><td><b>分层架构（Layered）</b>，将最核心敏感资产放在最内层并施加多层验证保护</td><td>与 <b>Performance / Availability</b> 冲突（多层校验增延迟；副本越多攻击面越大）</td></tr>
+    <tr><td><b>Safety 安全性（人身/关键安全）</b></td><td>将安全关键功能<b>隔离并集中在极少数子系统</b>中，便于形式化验证与审计</td><td>集中式可能成为单点瓶颈，与分布式吞吐量权衡</td></tr>
+    <tr><td><b>Availability 可用性</b></td><td>引入<b>冗余组件（redundancy）与容错切换（failover）</b>，单机故障不中断服务</td><td>与 <b>Security / Consistency</b> 冲突（多副本增加数据泄露面与同步成本）</td></tr>
+    <tr><td><b>Maintainability 可维护性</b></td><td>采用大量<b>细粒度（fine-grained）、自包含、可替换组件</b>，解耦数据生产与消费</td><td>与 <b>Performance</b> 冲突（跨组件调用变多，延迟上升）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. Kruchten 4+1 架构视图（必背对应关系）</h4>
+<ul>
+  <li><b>Logical View（逻辑视图）</b>：面向最终用户/需求分析，展示核心对象、类与业务抽象（如 UML 类图、状态图）。</li>
+  <li><b>Process View（进程视图）</b>：面向系统集成/性能工程师，展示运行时并发进程、线程与同步通信（如活动图、时序图）。</li>
+  <li><b>Development View（开发视图）</b>：面向程序员/项目管理，展示代码模块、包与子系统的组织结构（如包图、组件图）。</li>
+  <li><b>Physical View（物理视图）</b>：面向运维/部署工程师，展示软件组件如何映射到服务器硬件与网络拓扑（如部署图）。</li>
+  <li><b>+1 Scenarios（用例场景）</b>：核心 Use Cases 贯穿串联上述四个视图，验证架构能否支撑关键业务与质量属性。</li>
+</ul>
+
+<h4>4. 五大经典架构模式（Sommerville Ch.6）与控制方式对比</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>架构模式 Pattern</th><th>核心机制</th><th>核心优点</th><th>核心缺点 / 适用场景</th></tr></thead>
+  <tbody>
+    <tr><td><b>MVC</b></td><td>分离 <code>Model</code>（数据逻辑）、<code>View</code>（展示）、<code>Controller</code>（输入处理）</td><td>数据与表现解耦，支持同一数据多视图同步展示</td><td>简单系统下增加额外代码与交互复杂度；适合<b>交互式 Web / 桌面应用</b></td></tr>
+    <tr><td><b>Layered 分层</b></td><td>组织为栈式层级，每层仅调用紧邻下层服务</td><td><b>隔离变化、支持整层替换、核心资产放内层保障安全</b></td><td>很难严格不跨层；层数过多会带来性能开销；适合<b>企业信息系统（如 Mentcare）</b></td></tr>
+    <tr><td><b>Repository 仓库</b></td><td>所有子系统共享一个中央数据库（Repository）交换数据</td><td><b>高效共享海量数据</b>，备份/安全/恢复集中统一管理</td><td><b>中央库是单点故障与瓶颈</b>；所有子系统被迫遵循统一数据模式；适合 <b>IDE、医疗中心库</b></td></tr>
+    <tr><td><b>Client–Server</b></td><td>一组独立 Server 提供服务，多 Client 通过网络调用</td><td><b>易于分布式扩展</b>，新增服务或升级服务器方便</td><td>性能受网络带宽制约；每个 Server 都是单点故障；适合<b>网络化分布式应用</b></td></tr>
+    <tr><td><b>Pipe-and-Filter</b></td><td>数据流经一系列无状态处理变换节点（Filters）由管道（Pipes）连接</td><td>变换节点高度可复用、易串联并行与扩展</td><td>需要统一数据交换格式；<b>不适合高度交互式系统</b>；适合<b>批处理、编译器、ETL 报表流水线</b></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">控制方式补充</span>架构层面的控制流分两类：<b>Centralized Control（集中控制）</b>——包含 <em>Call-Return</em>（自顶向下子程序调用）与 <em>Manager</em>（中央调度器管并发进程）；<b>Event-driven Control（事件驱动）</b>——包含 <em>Broadcast</em>（事件广播，组件自订阅）与 <em>Interrupt-driven</em>（实时嵌入式硬中断响应）。</div>
+
+<figure>
+<svg viewBox="0 0 780 285" width="780" height="285" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m5-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="m5-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Panel 1: Layered Architecture -->
+  <rect x="12" y="12" width="242" height="260" rx="10" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="133" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1. Layered (分层架构)</text>
+
+  <rect x="34" y="48"  width="198" height="36" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="133" y="70" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Web UI / Browser Layer</text>
+
+  <line x1="133" y1="84" x2="133" y2="96" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m5-arr)"/>
+  <rect x="34" y="98"  width="198" height="36" rx="6" fill="#e0e7ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="133" y="120" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">SSO Auth &amp; Security Layer</text>
+
+  <line x1="133" y1="134" x2="133" y2="146" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m5-arr)"/>
+  <rect x="34" y="148" width="198" height="36" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.5"/>
+  <text x="133" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Clinical &amp; Reporting Services</text>
+
+  <line x1="133" y1="184" x2="133" y2="196" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m5-arr)"/>
+  <rect x="34" y="198" width="198" height="36" rx="6" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.5"/>
+  <text x="133" y="220" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">Patient DB &amp; Audit Storage</text>
+  <text x="133" y="256" text-anchor="middle" font-size="11" fill="#5d6878">安全隔离好、整层可替换</text>
+
+  <!-- Panel 2: MVC Architecture -->
+  <rect x="268" y="12" width="244" height="260" rx="10" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="390" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">2. MVC (交互式多视图)</text>
+
+  <!-- Controller -->
+  <rect x="330" y="54" width="120" height="42" rx="7" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="390" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Controller</text>
+
+  <!-- Model -->
+  <rect x="282" y="176" width="100" height="44" rx="7" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="332" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">Model</text>
+
+  <!-- View -->
+  <rect x="402" y="176" width="96" height="44" rx="7" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="450" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">View</text>
+
+  <!-- MVC Arrows -->
+  <line x1="364" y1="96" x2="334" y2="174" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#m5-arr)"/>
+  <text x="315" y="138" text-anchor="middle" font-size="10.5" fill="#1d4ed8">updates state</text>
+
+  <line x1="382" y1="198" x2="400" y2="198" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m5-grn)"/>
+  <text x="391" y="234" text-anchor="middle" font-size="10.5" fill="#0f7a4a">notifies / data</text>
+
+  <line x1="448" y1="176" x2="416" y2="98" stroke="#8a5a00" stroke-width="1.5" marker-end="url(#m5-arr)"/>
+  <text x="466" y="138" text-anchor="middle" font-size="10.5" fill="#8a5a00">user events</text>
+
+  <text x="390" y="256" text-anchor="middle" font-size="11" fill="#5d6878">表现与数据解耦，支持多视图</text>
+
+  <!-- Panel 3: Pipe and Filter -->
+  <rect x="526" y="12" width="242" height="260" rx="10" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="647" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5a00">3. Pipe-and-Filter (批处理流水线)</text>
+
+  <rect x="556" y="52"  width="182" height="32" rx="16" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+  <text x="647" y="72" text-anchor="middle" font-size="11.5" fill="#334155">Raw Clinical Records</text>
+
+  <line x1="647" y1="84" x2="647" y2="100" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m5-grn)"/>
+  <rect x="562" y="102" width="170" height="34" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="647" y="123" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Filter 1: Strip PII / Anonymize</text>
+
+  <line x1="647" y1="136" x2="647" y2="152" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m5-grn)"/>
+  <rect x="562" y="154" width="170" height="34" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="647" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">Filter 2: Aggregate Clinic KPIs</text>
+
+  <line x1="647" y1="188" x2="647" y2="204" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m5-grn)"/>
+  <rect x="556" y="206" width="182" height="32" rx="16" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.4"/>
+  <text x="647" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f7a4a">Monthly Authority Report</text>
+
+  <text x="647" y="256" text-anchor="middle" font-size="11" fill="#5d6878">适合无交互的数据流变换</text>
+</svg>
+<figcaption>图 5.1：三大高频架构模式对比——Layered（安全/可替换）、MVC（交互多视图）与 Pipe-and-Filter（批处理数据流）</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 架构设计的四大质量准则与非功能属性权衡 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) State the <b>four key quality guidelines</b> for architectural/software design. (ii) Mentcare requires both <b>high availability</b> (clinics cannot lose access) and <b>strict patient privacy/security</b>, as well as <b>fast consultation screen response</b> (&lt; 2s) and <b>high maintainability</b>. Explain the two architectural trade-offs (conflicts) between these pairs.</div>
+<div class="idea"><span class="il">思路</span>直接列出四大质量准则（Styles/Patterns、Modular、Distinct 4 representations、Appropriate data structures）；再一针见血点出 <em>Availability vs Security</em>（冗余副本扩大攻击面）与 <em>Performance vs Maintainability</em>（粗粒度本地化 vs 细粒度可替换组件）的矛盾。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Four Quality Guidelines for Design:</b></p>
+<ol>
+  <li><b>Recognizable architectural styles/patterns:</b> The architecture should use well-known styles/patterns and consist of cleanly structured components that support evolutionary implementation.</li>
+  <li><b>Modularity:</b> The system should be logically partitioned into cohesive, loosely coupled subsystems or modules.</li>
+  <li><b>Distinct representations:</b> The design must provide clear, separate representations of <b>data, architecture, interfaces, and components</b>.</li>
+  <li><b>Appropriate data structures:</b> The design should derive data structures that fit the classes and operations to be implemented.</li>
+</ol>
+<p><b>(ii) Two Key Architectural Trade-offs:</b></p>
+<ul>
+  <li><b>Availability vs. Security:</b> High <em>availability</em> is achieved by replicating patient databases and servers across nodes (redundancy + failover). However, creating multiple copies and replication links expands the attack surface and complicates access auditing, making strict <em>security</em> harder to enforce.</li>
+  <li><b>Performance vs. Maintainability:</b> High <em>performance</em> favors coarse-grained, localized components to minimize inter-module communication overhead. Conversely, high <em>maintainability</em> favors fine-grained, replaceable components with strict interface boundaries, which increases call overhead and latency.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) Kruchten 4+1 视图在 Mentcare 中的应用 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Explain Kruchten's <b>4+1 View Model</b> by identifying which specific view each stakeholder below primarily needs for Mentcare, and state the role of the <b>"+1"</b> element: (1) IT Operations deploying Mentcare onto Linux data-centre servers; (2) Software engineers organizing source-code packages and build modules; (3) Performance engineers analyzing concurrent allergy API calls and database locks; (4) Clinical analysts reviewing domain entities like <code>Patient</code> and <code>Prescription</code>.</div>
+<div class="idea"><span class="il">思路</span>四个干系人精准一一映射到 Physical、Development、Process、Logical 四个视图，并补上 <code>+1 = Scenarios (Use Cases)</code> 用来串联和校验四个视图。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ul>
+  <li><b>(1) IT Operations → Physical View:</b> Maps Mentcare software components onto Linux servers, database hosts, and clinic network links.</li>
+  <li><b>(2) Software Engineers → Development View:</b> Shows static organization of source-code packages, libraries, and subsystem layers for build and team management.</li>
+  <li><b>(3) Performance Engineers → Process View:</b> Models runtime concurrency, threads, asynchronous API calls, and synchronization bottlenecks.</li>
+  <li><b>(4) Clinical Analysts → Logical View:</b> Shows key domain abstractions, classes, and functional relationships (e.g., <code>Patient</code>, <code>Consultation</code>, <code>Prescription</code>).</li>
+  <li><b>Role of "+1" (Scenarios / Use Cases):</b> A small set of critical scenarios (e.g., <em>Prescribe Medication with Allergy Check</em>) ties all four views together and validates that the architecture satisfies both functional and non-functional requirements.</li>
+</ul>
+</div>
+</div>
+
+<h4>(c) 五大架构模式实战选型与论证 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Recommend the most suitable <b>architectural pattern</b> (from <em>Layered</em>, <em>MVC</em>, <em>Repository</em>, <em>Client–Server</em>, <em>Pipe-and-Filter</em>) for each scenario below and justify your choice with one advantage and one limitation:
+<br>1. Mentcare's core security-sensitive clinical server separating Web UI, SSO authentication, clinical business logic, and encrypted DB storage.
+<br>2. Mentcare's monthly batch reporting pipeline that reads raw visit logs, strips patient names (anonymizes), computes clinic KPIs, and exports PDF summaries.
+<br>3. An interactive clinician dashboard displaying the same patient risk data simultaneously as a timeline chart and a structured medication table.
+<br>4. A shared clinical data hub where independent analytics, prescription, and audit tools all operate on a single massive patient database.</div>
+<div class="idea"><span class="il">思路</span>1 → <b>Layered</b>（安全分级隔离、整层可替换）；2 → <b>Pipe-and-Filter</b>（无交互批处理数据流变换）；3 → <b>MVC</b>（同一模型多视图交互）；4 → <b>Repository</b>（多工具共享大规模中央数据）。每条补 1 个优点 + 1 个局限拿满分。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Layered Architecture:</b> Fits Mentcare's core server because sensitive patient data is protected inside the innermost layer behind authentication and business-logic layers, and individual layers (e.g., UI) can be replaced independently. <em>Limitation:</em> Strict layer-by-layer calls can add performance overhead and clean separation is sometimes hard to preserve.</li>
+  <li><b>Pipe-and-Filter Architecture:</b> Fits the non-interactive batch reporting pipeline because each processing step (extract → anonymize → aggregate → format) is an independent, reusable filter transforming a data stream. <em>Limitation:</em> Requires a common data format between filters and is unsuitable for interactive user workflows.</li>
+  <li><b>Model–View–Controller (MVC):</b> Fits the multi-view clinician dashboard because the underlying patient <code>Model</code> is decoupled from multiple synchronized <code>Views</code> (timeline chart + medication table) while the <code>Controller</code> handles user input. <em>Limitation:</em> Adds structural complexity and indirection for very simple screens.</li>
+  <li><b>Repository Architecture:</b> Fits multiple tools operating on large shared clinical data because all subsystems read/write one central database, simplifying backup, consistency, and centralized security. <em>Limitation:</em> The central repository is a single point of failure/bottleneck, and schema changes impact every connected tool.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p6">
+<h2 class="ph"><span class="pn">Problem 6</span> 面向对象设计、UML 类图、设计模式与实现/开源协议 <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 06: Design &amp; Implementation</span>
+  <span class="tag">Class Diagram · GoF Patterns · SCM · GPL/LGPL/MIT</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">面向对象设计五步</span>① 定义上下文与外部交互 → ② 设计系统架构 → ③ 识别核心对象类（名词分析）→ ④ 构建静态/动态设计模型（类图、时序图、状态图）→ ⑤ 规约精确对象接口。</div>
+</div>
+
+<h4>1. UML 类图四大关系与多重度（必考符号与生命周期区别）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>关系类型</th><th>UML 符号</th><th>生命周期与语义区别（考场高频问答题）</th></tr></thead>
+  <tbody>
+    <tr><td><b>Association 关联</b></td><td>普通实线 <code>———</code></td><td>两个独立类之间存在业务联系（如 <code>Clinician 1 — 0..* PatientRecord</code>）。</td></tr>
+    <tr><td><b>Aggregation 聚合</b></td><td><b>空心菱形 <code>◇———</code></b>（菱形在“整体”端）</td><td><b>弱拥有（has-a）</b>：整体销毁时，<b>部分仍可独立存在</b>（例：<code>Clinic ◇— Clinician</code>，诊所关闭，医生依然存在）。</td></tr>
+    <tr><td><b>Composition 组合</b></td><td><b>实心菱形 <code>◆———</code></b>（菱形在“整体”端）</td><td><b>强拥有（owns / part-of）</b>：整体控制部分的生命周期，<b>整体销毁时部分随之销毁</b>（例：<code>Clinic ◆— ConsultRoom</code>）。</td></tr>
+    <tr><td><b>Generalization 继承 / Realization 实现</b></td><td>实线空三角 <code>—▷</code>（继承父类）<br>虚线空三角 <code>--▷</code>（实现接口）</td><td><b>is-a 关系</b>：子类继承父类属性与方法（如 <code>Clinician —▷ Staff</code>）；实现类兑现接口契约（如 <code>EmailAlert --▷ AlertStrategy</code>）。</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">多重度 Multiplicity</span><code>1</code>（恰好 1 个）、<code>0..1</code>（0 或 1 个）、<code>1..*</code>（至少 1 个）、<code>0..*</code> 或 <code>*</code>（0 到多个）。可见性前缀：<code>+</code> public、<code>-</code> private、<code>#</code> protected。</div>
+
+<h4>2. 六大高频 GoF 设计模式速选表</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>设计模式 Pattern</th><th>分类</th><th>解决什么问题（看题干关键词秒选）</th></tr></thead>
+  <tbody>
+    <tr><td><b>Observer 观察者</b></td><td>行为型</td><td>一个主题（Subject）状态变化时，<b>自动通知多个依赖它的观察者/视图</b>（一对多发布-订阅，如 MVC、多图表同步刷新）。</td></tr>
+    <tr><td><b>Strategy 策略</b></td><td>行为型</td><td>封装<b>一组可互换的算法/渠道</b>（如邮件/短信/弹窗告警，或不同折扣/排序算法），运行时动态切换而不改客户端代码。</td></tr>
+    <tr><td><b>Factory Method 工厂方法</b></td><td>创建型</td><td>将<b>对象实例化逻辑延迟到子类或工厂</b>，避免客户端用 <code>new</code> 硬编码具体类，方便新增产品类型。</td></tr>
+    <tr><td><b>Facade 外观</b></td><td>结构型</td><td>为复杂的遗留子系统提供<b>单一简化的高层统一接口</b>，降低客户端与子系统内部类的耦合。</td></tr>
+    <tr><td><b>Adapter 适配器</b></td><td>结构型</td><td>把一个现有类/外部库的<b>不兼容接口转换成客户端期望的接口</b>（如包装旧版国家药品 API）。</td></tr>
+    <tr><td><b>Singleton 单例</b></td><td>创建型</td><td>确保一个类在全系统<b>只有一个全局唯一实例</b>并提供统一访问点（如全局配置管理器、日志器）。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>3. 实现阶段三大考点：配置管理（SCM）、Host–Target 与开源协议</h4>
+<ul>
+  <li><b>Software Configuration Management (SCM) 四大核心活动</b>：① <em>Version Management</em>（版本管理，如 Git 分支与合并）；② <em>System Building</em>（自动化编译、链接与 CI 构建）；③ <em>Change Management</em>（变更请求评估与追踪）；④ <em>Release Management</em>（面向外部客户打包、文档化与长期归档发布版本）。</li>
+  <li><b>Host–Target Development（宿主机–目标机开发）</b>：在性能强大的开发机（Host）上编写与交叉编译，再部署到目标硬件（Target，如嵌入式医疗设备、移动端或生产 Linux 集群），常借助仿真器（Simulator/Emulator）提前调试。</li>
+  <li><b>三大开源许可证（Open-Source Licensing — 必考对比！）</b>：
+    <ul>
+      <li><b>GPL（强传染 / Strong Copyleft）</b>：只要使用或修改了 GPL 代码，你的<b>整个衍生商业软件也必须按 GPL 开源</b>。</li>
+      <li><b>LGPL（弱传染 / Lesser GPL）</b>：允许闭源商业软件<b>动态链接（dynamically link）</b>LGPL 库而无需公开自己的业务源码；仅当你修改了 LGPL 库本身时才需开源对该库的修改。</li>
+      <li><b>BSD / MIT（宽松型 / Permissive）</b>：允许在闭源商业软件中自由使用、修改和再分发，<b>只需保留原作者版权声明（attribution）</b>，无开源自身代码的义务。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 绘制 Mentcare UML 类图并辨析 Aggregation vs Composition [4 分]</h4>
+<div class="q"><span class="ql">题目</span>In Mentcare: <code>Clinician</code> and <code>Receptionist</code> inherit from abstract class <code>Staff</code>. A <code>Clinic</code> owns one or more <code>ConsultRoom</code>s (which cease to exist if the clinic is closed) and has one or more <code>Clinician</code>s (who may work across 0 or more clinics and exist independently). Each <code>Clinician</code> manages 0 or more <code>PatientRecord</code>s. Alerts are sent via an <code>AlertStrategy</code> interface implemented by <code>EmailAlert</code> and <code>SmsAlert</code>.
+<br>(i) Draw the complete <b>UML Class Diagram</b> with correct arrowheads, diamonds, and multiplicities.
+<br>(ii) Clearly explain the semantic difference between <b>Aggregation</b> and <b>Composition</b> using this diagram.</div>
+<div class="idea"><span class="il">思路</span>画类图时死守四个符号：<code>Staff</code> 用实线空三角继承，<code>AlertStrategy</code> 用虚线空三角实现，<code>Clinic — ConsultRoom</code> 用<b>实心菱形</b>（同生共死），<code>Clinic — Clinician</code> 用<b>空心菱形</b>（医生可独立存在）！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) UML Class Diagram:</b></p>
+<figure>
+<svg viewBox="0 0 780 355" width="780" height="355" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <!-- Hollow triangle for Generalization / Realization -->
+    <marker id="m6-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <polygon points="1,1 11,6 1,11" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    </marker>
+    <!-- Filled diamond for Composition -->
+    <marker id="m6-comp" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#1c2430" stroke="#1c2430" stroke-width="1.2"/>
+    </marker>
+    <!-- Hollow diamond for Aggregation -->
+    <marker id="m6-agg" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <polygon points="1,5 8,1 15,5 8,9" fill="#ffffff" stroke="#1c2430" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <!-- Abstract Superclass: Staff -->
+  <rect x="280" y="14" width="190" height="82" rx="4" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="375" y="31" text-anchor="middle" font-size="10.5" fill="#1d4ed8">&laquo;abstract&raquo;</text>
+  <text x="375" y="46" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#1c2430">Staff</text>
+  <line x1="280" y1="53" x2="470" y2="53" stroke="#1d4ed8" stroke-width="1.1"/>
+  <text x="292" y="69" font-size="11" fill="#334155">- staffId, name: String</text>
+  <line x1="280" y1="75" x2="470" y2="75" stroke="#1d4ed8" stroke-width="1.1"/>
+  <text x="292" y="90" font-size="11" fill="#334155">+ authenticate(): bool</text>
+
+  <!-- Subclass 1: Clinician -->
+  <rect x="242" y="142" width="152" height="72" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="318" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Clinician</text>
+  <line x1="242" y1="167" x2="394" y2="167" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="252" y="183" font-size="11" fill="#334155">- licenseNo: String</text>
+  <line x1="242" y1="190" x2="394" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="252" y="206" font-size="11" fill="#334155">+ issueRx(): void</text>
+
+  <!-- Subclass 2: Receptionist -->
+  <rect x="412" y="142" width="142" height="72" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="483" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">Receptionist</text>
+  <line x1="412" y1="167" x2="554" y2="167" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="422" y="183" font-size="11" fill="#334155">- deskId: String</text>
+  <line x1="412" y1="190" x2="554" y2="190" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="422" y="206" font-size="11" fill="#334155">+ bookSlot(): void</text>
+
+  <!-- Inheritance Arrows (Generalization) -->
+  <path d="M318,142 L318,118 L375,118 L375,98" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m6-tri)"/>
+  <path d="M483,142 L483,118 L375,118" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+
+  <!-- Clinic (Left) -->
+  <rect x="18" y="142" width="136" height="72" rx="4" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.7"/>
+  <text x="86" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a4a">Clinic</text>
+  <line x1="18" y1="167" x2="154" y2="167" stroke="#a7e3c5" stroke-width="1"/>
+  <text x="28" y="183" font-size="11" fill="#334155">- clinicId: String</text>
+  <line x1="18" y1="190" x2="154" y2="190" stroke="#a7e3c5" stroke-width="1"/>
+  <text x="28" y="206" font-size="11" fill="#334155">+ getStats(): Report</text>
+
+  <!-- Aggregation: Clinic to Clinician -->
+  <line x1="156" y1="178" x2="242" y2="178" stroke="#1c2430" stroke-width="1.6" marker-start="url(#m6-agg)"/>
+  <text x="199" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5d6878">Aggregation</text>
+  <text x="174" y="194" font-size="10.8" font-weight="700" fill="#b42318">0..*</text>
+  <text x="220" y="194" font-size="10.8" font-weight="700" fill="#b42318">1..*</text>
+
+  <!-- ConsultationRoom (Bottom Left) -->
+  <rect x="18" y="266" width="136" height="62" rx="4" fill="#fff" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="86" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">ConsultRoom</text>
+  <line x1="18" y1="292" x2="154" y2="292" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="28" y="310" font-size="11" fill="#334155">- roomNo: int</text>
+
+  <!-- Composition: Clinic to ConsultRoom -->
+  <line x1="86" y1="216" x2="86" y2="266" stroke="#1c2430" stroke-width="1.6" marker-start="url(#m6-comp)"/>
+  <text x="134" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c2430">Composition</text>
+  <text x="72" y="232" font-size="10.8" font-weight="700" fill="#b42318">1</text>
+  <text x="64" y="260" font-size="10.8" font-weight="700" fill="#b42318">1..*</text>
+
+  <!-- PatientRecord (Bottom Center) -->
+  <rect x="242" y="266" width="152" height="62" rx="4" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="318" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">PatientRecord</text>
+  <line x1="242" y1="292" x2="394" y2="292" stroke="#f3d68e" stroke-width="1"/>
+  <text x="252" y="310" font-size="11" fill="#334155">- recordId, riskLevel</text>
+
+  <!-- Association: Clinician to PatientRecord -->
+  <line x1="318" y1="214" x2="318" y2="266" stroke="#1c2430" stroke-width="1.6"/>
+  <text x="352" y="244" text-anchor="middle" font-size="10.5" fill="#5d6878">manages</text>
+  <text x="303" y="230" font-size="10.8" font-weight="700" fill="#b42318">1</text>
+  <text x="295" y="260" font-size="10.8" font-weight="700" fill="#b42318">0..*</text>
+
+  <!-- Strategy Pattern Right Panel: AlertStrategy Interface + Implementations -->
+  <rect x="598" y="14" width="166" height="68" rx="4" fill="#fef3f2" stroke="#b42318" stroke-width="1.6"/>
+  <text x="681" y="31" text-anchor="middle" font-size="10.5" fill="#b42318">&laquo;interface&raquo;</text>
+  <text x="681" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">AlertStrategy</text>
+  <line x1="598" y1="54" x2="764" y2="54" stroke="#f5c2c0" stroke-width="1"/>
+  <text x="608" y="72" font-size="11" fill="#334155">+ send(msg: String)</text>
+
+  <rect x="582" y="142" width="88" height="48" rx="4" fill="#fff" stroke="#b42318" stroke-width="1.5"/>
+  <text x="626" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">EmailAlert</text>
+
+  <rect x="684" y="142" width="84" height="48" rx="4" fill="#fff" stroke="#b42318" stroke-width="1.5"/>
+  <text x="726" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1c2430">SmsAlert</text>
+
+  <!-- Realization dashed arrows -->
+  <path d="M626,142 L626,112 L681,112 L681,84" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#m6-tri)"/>
+  <path d="M726,142 L726,112 L681,112" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Legend Box Bottom Right -->
+  <rect x="414" y="244" width="354" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="428" y="264" font-size="11.5" font-weight="700" fill="#1d4ed8">UML 类图四种核心关系速记</text>
+  <text x="428" y="283" font-size="10.6" fill="#334155">&#9651; 实线空三角 = 继承 (Generalization); 虚线空三角 = 实现接口</text>
+  <text x="428" y="301" font-size="10.6" fill="#334155">&#9671; 空心菱形 = 聚合 Aggregation（部分可独立，如医生）</text>
+  <text x="428" y="319" font-size="10.6" fill="#334155">&#9670; 实心菱形 = 组合 Composition（同生共死，诊室随诊所销毁）</text>
+</svg>
+<figcaption>图 6.1：Mentcare UML 类图标准答案——综合展示继承、聚合（空心菱形）、组合（实心菱形）、关联多重度与 Strategy 接口实现</figcaption>
+</figure>
+<p><b>(ii) Aggregation vs. Composition:</b> Both represent whole–part relationships, but they differ in <b>lifecycle ownership</b>:</p>
+<ul>
+  <li><b>Aggregation (hollow diamond ◇, <code>Clinic ◇— Clinician</code>):</b> Represents a weak "has-a" relationship. A <code>Clinician</code> has an independent lifecycle and can belong to multiple clinics or continue existing if a clinic closes.</li>
+  <li><b>Composition (filled diamond ◆, <code>Clinic ◆— ConsultRoom</code>):</b> Represents strong lifecycle ownership ("owns / part-of"). A <code>ConsultRoom</code> belongs exclusively to one <code>Clinic</code> (multiplicity <code>1</code> at the diamond end) and is destroyed if that <code>Clinic</code> ceases to exist.</li>
+</ul>
+</div>
+</div>
+
+<h4>(b) 设计模式场景选型与理由 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Choose the single best <b>Design Pattern</b> (from <em>Observer</em>, <em>Strategy</em>, <em>Facade</em>, <em>Adapter</em>, <em>Singleton</em>, <em>Factory Method</em>) for each Mentcare requirement and justify briefly:
+<br>1. When a patient's risk status changes, the clinician summary screen, nursing mobile dashboard, and audit-alert widget must all refresh automatically without tightly coupling the patient record class to UI classes.
+<br>2. Mentcare must call an external National Drug Info API whose XML schema and method signatures do not match Mentcare's internal <code>AllergyChecker</code> interface.
+<br>3. Mentcare must support switching detention-review reminder delivery at runtime among Email, SMS, and Pager notifications without modifying the scheduler's core code.</div>
+<div class="idea"><span class="il">思路</span>1 = 一变多自动通知、解耦主题与视图 → <b>Observer</b>；2 = 外部接口不兼容需包装转换 → <b>Adapter</b>；3 = 运行时互换算法/发送渠道 → <b>Strategy</b>。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<ol>
+  <li><b>Observer Pattern:</b> Defines a one-to-many dependency so that when the <code>PatientRecord</code> (Subject) updates its risk status, all registered views/widgets (Observers) are notified automatically while remaining loosely coupled.</li>
+  <li><b>Adapter Pattern:</b> Wraps the incompatible external National Drug Info API and translates its XML payloads and method signatures into Mentcare's expected <code>AllergyChecker</code> interface without modifying either system.</li>
+  <li><b>Strategy Pattern:</b> Encapsulates each delivery mechanism (<code>EmailAlert</code>, <code>SmsAlert</code>, <code>PagerAlert</code>) behind a shared <code>AlertStrategy</code> interface so the scheduler can interchange alert channels dynamically at runtime.</li>
+</ol>
+</div>
+</div>
+
+<h4>(c) 开源协议选型（GPL / LGPL / MIT）与配置管理（SCM） [3 分]</h4>
+<div class="q"><span class="ql">题目</span>A healthcare vendor builds a <b>proprietary (closed-source) commercial</b> Mentcare product and considers integrating three open-source libraries licensed under <b>GPL</b>, <b>LGPL</b>, and <b>MIT/BSD</b> respectively.
+<br>(i) Explain the legal obligation for each license if integrated into the closed-source commercial product.
+<br>(ii) Briefly describe two core activities of <b>Software Configuration Management (SCM)</b> that prevent integration chaos across parallel developer teams.</div>
+<div class="idea"><span class="il">思路</span>开源协议紧扣“闭源商业软件能否用”：GPL 强制整包开源（不能直接闭源嵌入）；LGPL 可动态链接保持业务闭源（改库本身才需开源）；MIT/BSD 最宽松只需保留版权声明。SCM 任答两个核心活动（Version Management / System Building / Change Management / Release Management）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Open-Source License Implications for a Closed-Source Commercial Product:</b></p>
+<ul>
+  <li><b>GPL (Strong Copyleft):</b> If the vendor incorporates GPL code into Mentcare and distributes it, the vendor is legally required to release the <b>entire combined Mentcare source code</b> under the GPL—incompatible with keeping the product closed-source.</li>
+  <li><b>LGPL (Weak Copyleft):</b> The vendor may keep its own Mentcare code proprietary as long as the LGPL library is <b>dynamically linked</b> (allowing users to relink with modified versions); only modifications made directly to the LGPL library itself must be released under LGPL.</li>
+  <li><b>MIT / BSD (Permissive):</b> The vendor may freely embed, modify, and distribute the library inside closed-source commercial software with <b>no obligation to open-source Mentcare</b>, provided original copyright and license notices are retained.</li>
+</ul>
+<p><b>(ii) Two Core SCM Activities:</b> (1) <b>Version Management</b> tracks parallel source-code revisions, branches, and merges (e.g., via Git) so engineers do not overwrite each other's work; (2) <b>System Building</b> automates compiling, linking, and running automated tests consistently across target platforms to produce repeatable builds.</p>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p7">
+<h2 class="ph"><span class="pn">Problem 7</span> 软件测试：V&amp;V、等价类与边界值、白盒路径测试（圈复杂度）与 TDD <span class="pm">11 分 · 20 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 07: Software Testing</span>
+  <span class="tag">V&amp;V · EP &amp; BVA · Cyclomatic Complexity · TDD</span>
+  <span class="tag">Nov 2026 Testing Core</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">两组必背概念区分</span>
+    <b>Verification（验证）</b> = <em>"Are we building the product <b>right</b>?"</em>（对照需求规约查是否造对）；
+    <b>Validation（确认）</b> = <em>"Are we building the <b>right</b> product?"</em>（对照客户真实业务需要查是否造对了产品）。
+  </div>
+  <div><b>Testing vs Debugging</b>：Testing 用于<b>发现缺陷存在（detect defects）</b>（但只能证明有错，不能证明无错）；Debugging 用于<b>定位并修复缺陷根因（locate &amp; repair faults）</b>。<b>Static Inspection（静态审查）</b>不跑代码直接读文档/代码；<b>Dynamic Testing（动态测试）</b>运行程序看输出。</div>
+</div>
+
+<h4>1. 测试层级与用户测试三阶段</h4>
+<ul>
+  <li><b>Development Testing（开发测试，开发团队做）</b>：<em>Unit Testing</em>（单个函数/方法）→ <em>Component / Integration Testing</em>（组合模块接口）→ <em>System Testing</em>（整系统交互与涌现属性）。</li>
+  <li><b>Release Testing（发布测试，独立 QA 团队做）</b>：黑盒验证完整候选版本是否满足需求文档与 NFR（含性能/负载测试）。</li>
+  <li><b>User Testing（用户测试三阶段）</b>：
+    <ul>
+      <li><b>Alpha Testing</b>：精选用户在<b>开发者场地（受控环境）</b>配合开发团队试用；</li>
+      <li><b>Beta Testing</b>：向更广泛的外部真实用户发布预览版，在<b>真实环境</b>暴露未预见问题；</li>
+      <li><b>Acceptance Testing（验收测试）</b>：客户在正式环境下验收，决定是否<b>签字接受并部署上线</b>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h4>2. 黑盒测试：等价类划分（EP）与边界值分析（BVA）—— 2026 年 11 月实操必考！</h4>
+<div class="api">
+  <div class="sig">Test Case = <b>Input</b> + <b>Expected Output</b> &#160;（只有输入没有预期输出只能叫 Test Data！）</div>
+  <div class="bd">
+    <div class="pl"><code>Step 1 划分区间</code> 对每个输入列出全部 <b>Valid（有效）</b> 与 <b>Invalid（无效）</b>等价类：例范围 \([1, 14]\) → <code>&le; 0</code>（无效）、<code>1..14</code>（有效）、<code>&ge; 15</code>（无效）、<code>非整数/空值</code>（无效）。</div>
+    <div class="pl"><code>Step 2 取边界值</code> 缺陷最爱藏在边界！对合法区间 \([a, b]\) 必测四个临界点：\(a-1,\; a,\; b,\; b+1\)（可加区间内典型值如中点）。</div>
+    <div class="pl"><code>Step 3 组合与序列</code> 多个输入互相影响时测<b>关键组合</b>（如受限药 vs 普通药 × 天数）；序列/数组类输入必测<b>空序列、单元素、多元素、首/中/尾位置</b>。</div>
+  </div>
+</div>
+
+<h4>3. 白盒路径测试与圈复杂度（Cyclomatic Complexity）</h4>
+<div class="f">
+  <div class="fm">\[ V(G) = E - N + 2 = P + 1 = R \]</div>
+  <div class="lg">
+    <div>\(N\) = 控制流图（CFG）节点数；\(E\) = 有向边数；\(P\) = 判定节点数（二分支 <code>if/while</code> 个数）；\(R\) = 平面区域数（含最外侧无界区）。</div>
+    <div><b>考场含义</b>：\(V(G)\) 给出实现<b>完整分支覆盖（branch coverage）</b>所需的<b>最少线性独立基本路径（basis paths）条数</b>，即至少需要 \(V(G)\) 个白盒测试用例！</div>
+  </div>
+</div>
+
+<h4>4. 测试驱动开发（TDD）与回归测试</h4>
+<ul>
+  <li><b>TDD 三步循环（Red → Green → Refactor）</b>：① <b>Red</b>：先为新功能写一个必然失败的自动化单元测试；② <b>Green</b>：只写刚好让测试通过的最简实现代码；③ <b>Refactor</b>：在测试绿灯保护下重构优化代码结构。优点：天然高测试覆盖率、内置回归保护、活文档、降低调试定位成本。</li>
+  <li><b>Regression Testing（回归测试）</b>：每次修改代码或修复 Bug 后，自动重跑既有测试集，确保<b>新改动没有把原本正常的功能改坏</b>。</li>
+</ul>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) V&amp;V 辨析、用户测试三阶段与 TDD 循环 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Distinguish <b>Verification</b> from <b>Validation</b> with one Mentcare example each. (ii) Explain the difference between <b>Alpha</b>, <b>Beta</b>, and <b>Acceptance</b> testing. (iii) Outline the three steps of <b>Test-Driven Development (TDD)</b> and state two benefits.</div>
+<div class="idea"><span class="il">思路</span>背诵 Boehm 经典双句 <em>"building the product right"</em> vs <em>"building the right product"</em> + 具体 Mentcare 例子；Alpha（开发方场地）/ Beta（真实外部用户）/ Acceptance（客户签字验收）；TDD 写清 Red → Green → Refactor。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Verification vs. Validation:</b></p>
+<ul>
+  <li><b>Verification ("Are we building the product right?"):</b> Checks whether the software conforms to its written specification (e.g., verifying that Mentcare rejects restricted prescriptions exceeding 14 days as specified in FR-2).</li>
+  <li><b>Validation ("Are we building the right product?"):</b> Checks whether the software actually meets real clinical needs in practice (e.g., observing psychiatrists in clinic consultations to confirm the single-screen summary improves workflow).</li>
+</ul>
+<p><b>(ii) User Testing Stages:</b> <b>Alpha testing</b> is conducted by selected users at the developer's controlled site; <b>Beta testing</b> releases a near-final version to a broader group of external real users to uncover unexpected environment faults; <b>Acceptance testing</b> is formal customer testing to decide whether to sign off and deploy the system into production.</p>
+<p><b>(iii) TDD Cycle (Red → Green → Refactor):</b> (1) <b>Red:</b> Write a small automated unit test for an unimplemented feature and confirm it fails; (2) <b>Green:</b> Write the minimal code needed to make the test pass; (3) <b>Refactor:</b> Clean up the code while keeping all tests green. <em>Benefits:</em> Built-in automated <b>regression test suite</b> after every change, and rapid fault localization because only small increments are added at a time.</p>
+</div>
+</div>
+
+<h4>(b) 黑盒测试实战：等价类划分（EP）与边界值分析（BVA）测试用例表 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>In Mentcare (Requirement S7), a restricted-drug prescription requires an integer <code>supply_days</code> strictly in the range \([1, 14]\), while a standard drug allows \([1, 90]\). Design black-box test cases for <code>validateSupply(drugType, supply_days)</code> when <code>drugType = "Restricted"</code> (plus one combination test for <code>"Standard"</code>):
+<br>(i) List all <b>Equivalence Partitions</b> (clearly marking <code>Valid</code> / <code>Invalid</code>) and exact <b>Boundary Values</b> for <code>supply_days</code> on a restricted drug.
+<br>(ii) Write a complete <b>Test Case Table</b> (<code>TC-ID | Input | Partition / Boundary | Expected Output</code>).</div>
+<div class="idea"><span class="il">思路</span>受限药 \([1,14]\) 分出 4 个等价类（\(\le 0\)、\([1,14]\)、\(\ge 15\)、非整数/空值），边界取 <b>0、1、14、15</b>（加中点 7），再补 1 条 <code>Standard</code> + <code>30</code> 天的组合测试；表中必须同时写清 <b>Input + Expected Output</b> 才叫 Test Case！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Equivalence Partitions &amp; Boundary Values (for <code>drugType = "Restricted"</code>):</b></p>
+<ul>
+  <li><b>Partitions:</b> <code>P1</code> (Invalid Low): \(\text{days} \le 0\); <code>P2</code> (Valid): \(1 \le \text{days} \le 14\); <code>P3</code> (Invalid High): \(\text{days} \ge 15\); <code>P4</code> (Invalid Format/Type): non-integer, decimal, or null/empty (e.g., <code>7.5</code>, <code>"abc"</code>).</li>
+  <li><b>Boundary Values around \([1, 14]\):</b> <code>0</code> (min − 1), <code>1</code> (min), <code>14</code> (max), <code>15</code> (max + 1), plus representative interior value <code>7</code>.</li>
+</ul>
+<p><b>(ii) Black-Box Test Case Table:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>TC-ID</th><th>Input (<code>drugType, supply_days</code>)</th><th>Partition / Boundary</th><th>Expected Output</th></tr></thead>
+  <tbody>
+    <tr><td><code>TC-1</code></td><td><code>("Restricted", 0)</code></td><td>Invalid Low / Boundary (\(a-1\))</td><td>Reject: "Supply days must be at least 1"</td></tr>
+    <tr><td><code>TC-2</code></td><td><code>("Restricted", 1)</code></td><td>Valid / Lower Boundary (\(a\))</td><td>Accept (Valid restricted prescription)</td></tr>
+    <tr><td><code>TC-3</code></td><td><code>("Restricted", 7)</code></td><td>Valid / Interior Representative</td><td>Accept (Valid restricted prescription)</td></tr>
+    <tr><td><code>TC-4</code></td><td><code>("Restricted", 14)</code></td><td>Valid / Upper Boundary (\(b\))</td><td>Accept (Valid restricted prescription)</td></tr>
+    <tr><td><code>TC-5</code></td><td><code>("Restricted", 15)</code></td><td>Invalid High / Boundary (\(b+1\))</td><td>Reject: "Restricted drugs max 14 days"</td></tr>
+    <tr><td><code>TC-6</code></td><td><code>("Restricted", 7.5)</code></td><td>Invalid Format (non-integer)</td><td>Reject: "Invalid integer input"</td></tr>
+    <tr><td><code>TC-7</code></td><td><code>("Standard", 30)</code></td><td>Combined Valid (<code>Standard</code> \([1,90]\))</td><td>Accept (Valid standard prescription)</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<h4>(c) 白盒路径测试：控制流图（CFG）、圈复杂度与基本路径集 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Consider the Mentcare prescription check routine below:
+<pre><code>String checkPrescription(int dose, boolean isRestricted, int days) {
+    if (dose &lt;= 0)                  // Node 1
+        return "Invalid";           // Node 2
+    if (isRestricted) {             // Node 3
+        if (days &gt; 14)              // Node 4
+            return "Reject (&gt;14d)"; // Node 5
+        else
+            return "Approve Restr.";// Node 6
+    }
+    return "Approve Std";           // Node 7
+}                                   // Node 8 (Exit)</code></pre>
+Draw the <b>Control Flow Graph (CFG)</b>, compute the <b>Cyclomatic Complexity</b> \(V(G)\) using both \(E-N+2\) and \(P+1\), and list all linearly independent <b>basis paths</b> with one concrete test case each.</div>
+<div class="idea"><span class="il">思路</span>数清 8 个节点、10 条有向边、3 个二分支判定节点（1、3、4），代入 \(V(G) = 10 - 8 + 2 = 4 = 3 + 1\)，再把 4 条从 <code>1</code> 到 <code>8</code> 的独立路径配具体输入和预期输出写全！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<figure>
+<svg viewBox="0 0 760 275" width="760" height="275" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m7-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1c2430"/>
+    </marker>
+    <marker id="m7-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b42318"/>
+    </marker>
+    <marker id="m7-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Node 1 (Predicate) -->
+  <circle cx="62" cy="135" r="22" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="62" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="62" y="172" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1d4ed8">dose &le; 0?</text>
+
+  <!-- Node 2 (Invalid) -->
+  <circle cx="220" cy="48" r="20" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="220" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#b42318">2</text>
+  <text x="220" y="20" text-anchor="middle" font-size="10.8" fill="#b42318">return Invalid</text>
+
+  <!-- Node 3 (Predicate) -->
+  <circle cx="220" cy="135" r="22" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="220" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">3</text>
+  <text x="220" y="172" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1d4ed8">restricted?</text>
+
+  <!-- Node 7 (Approve Standard) -->
+  <circle cx="395" cy="222" r="20" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="395" y="227" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">7</text>
+  <text x="395" y="257" text-anchor="middle" font-size="10.8" fill="#0f7a4a">Approve Std</text>
+
+  <!-- Node 4 (Predicate) -->
+  <circle cx="395" cy="135" r="22" fill="#eef3fe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="395" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">4</text>
+  <text x="395" y="172" text-anchor="middle" font-size="10.8" font-weight="600" fill="#1d4ed8">days &gt; 14?</text>
+
+  <!-- Node 5 (Reject) -->
+  <circle cx="555" cy="86" r="20" fill="#fef3f2" stroke="#b42318" stroke-width="1.8"/>
+  <text x="555" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#b42318">5</text>
+  <text x="555" y="58" text-anchor="middle" font-size="10.8" fill="#b42318">Reject (&gt;14d)</text>
+
+  <!-- Node 6 (Approve Restricted) -->
+  <circle cx="555" cy="168" r="20" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="555" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">6</text>
+  <text x="555" y="202" text-anchor="middle" font-size="10.8" fill="#0f7a4a">Approve Restr.</text>
+
+  <!-- Node 8 (Exit) -->
+  <circle cx="702" cy="135" r="22" fill="#f1f5f9" stroke="#1c2430" stroke-width="2"/>
+  <text x="702" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2430">8</text>
+  <text x="702" y="172" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155">Exit</text>
+
+  <!-- 10 Edges -->
+  <!-- 1->2 (T) -->
+  <line x1="80" y1="122" x2="198" y2="56" stroke="#b42318" stroke-width="1.6" marker-end="url(#m7-red)"/>
+  <text x="132" y="79" font-size="11.5" font-weight="700" fill="#b42318">T</text>
+  <!-- 1->3 (F) -->
+  <line x1="84" y1="135" x2="196" y2="135" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="140" y="128" font-size="11.5" font-weight="700" fill="#0f7a4a">F</text>
+  <!-- 2->8 -->
+  <path d="M238,40 L270,30 L648,30 L690,115" fill="none" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+  <!-- 3->4 (T) -->
+  <line x1="242" y1="135" x2="371" y2="135" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="306" y="128" font-size="11.5" font-weight="700" fill="#0f7a4a">T</text>
+  <!-- 3->7 (F) -->
+  <line x1="238" y1="149" x2="374" y2="215" stroke="#1c2430" stroke-width="1.6" marker-end="url(#m7-arr)"/>
+  <text x="296" y="196" font-size="11.5" font-weight="700" fill="#334155">F</text>
+  <!-- 4->5 (T) -->
+  <line x1="416" y1="128" x2="534" y2="92" stroke="#b42318" stroke-width="1.6" marker-end="url(#m7-red)"/>
+  <text x="472" y="102" font-size="11.5" font-weight="700" fill="#b42318">T</text>
+  <!-- 4->6 (F) -->
+  <line x1="416" y1="142" x2="534" y2="164" stroke="#0f7a4a" stroke-width="1.6" marker-end="url(#m7-grn)"/>
+  <text x="474" y="167" font-size="11.5" font-weight="700" fill="#0f7a4a">F</text>
+  <!-- 5->8 -->
+  <line x1="575" y1="92" x2="681" y2="127" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+  <!-- 6->8 -->
+  <line x1="575" y1="163" x2="681" y2="142" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+  <!-- 7->8 -->
+  <path d="M415,222 L646,222 L690,155" fill="none" stroke="#1c2430" stroke-width="1.5" marker-end="url(#m7-arr)"/>
+
+  <!-- Summary pill -->
+  <rect x="26" y="220" width="276" height="38" rx="6" fill="#eef3fe" stroke="#bfd3fb" stroke-width="1.2"/>
+  <text x="164" y="243" text-anchor="middle" font-size="11.8" font-weight="700" fill="#1d4ed8">N = 8, E = 10, P = 3  &#8658;  V(G) = 10 &#8722; 8 + 2 = 4</text>
+</svg>
+<figcaption>图 7.1：<code>checkPrescription()</code> 控制流图（CFG）——蓝色节点 1、3、4 为判定节点，圈复杂度 4 对应 4 条独立基本路径</figcaption>
+</figure>
+<p><b>Cyclomatic Complexity Calculation:</b></p>
+<div class="ln"><span class="lb">Nodes &amp; Edges:</span>\(N = 8\) nodes, \(E = 10\) directed edges, \(P = 3\) binary predicate nodes (Nodes 1, 3, 4).</div>
+<div class="ln"><span class="lb">Formula Check:</span>\(V(G) = E - N + 2 = 10 - 8 + 2 = \mathbf{4}\), verified by \(V(G) = P + 1 = 3 + 1 = \mathbf{4}\).</div>
+<p><b>4 Linearly Independent Basis Paths &amp; Test Cases:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Path</th><th>Node Sequence</th><th>Test Input <code>(dose, isRestricted, days)</code></th><th>Expected Return</th></tr></thead>
+  <tbody>
+    <tr><td><b>Path 1</b></td><td><code>1 → 2 → 8</code></td><td><code>(0, false, 5)</code></td><td><code>"Invalid"</code></td></tr>
+    <tr><td><b>Path 2</b></td><td><code>1 → 3 → 7 → 8</code></td><td><code>(50, false, 30)</code></td><td><code>"Approve Std"</code></td></tr>
+    <tr><td><b>Path 3</b></td><td><code>1 → 3 → 4 → 5 → 8</code></td><td><code>(50, true, 15)</code></td><td><code>"Reject (&gt;14d)"</code></td></tr>
+    <tr><td><b>Path 4</b></td><td><code>1 → 3 → 4 → 6 → 8</code></td><td><code>(50, true, 14)</code></td><td><code>"Approve Restr."</code></td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p8">
+<h2 class="ph"><span class="pn">Problem 8</span> 软件演化、四种维护类型、遗留系统评估与现代 Ops / Data Drift <span class="pm">10 分 · 17 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 08: Software Evolution</span>
+  <span class="tag">4 Maintenance Types · Legacy 2×2 Matrix</span>
+  <span class="tag">Nov 2026 Ops &amp; Data Drift Recall</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">Lehman 演化定律核心（E-type 真实世界系统）</span>① <b>Continuing Change</b>（必须不断改，否则逐渐无用）；② <b>Increasing Complexity</b>（不主动做重构/减熵，改得越多系统越复杂）；③ <b>Continuing Growth</b>（功能持续膨胀以满足用户期望）；④ <b>Declining Quality</b>（不随环境更新则感知质量下降）。</div>
+</div>
+
+<h4>1. 四种软件维护类型（2026 年 11 月 &amp; 期中双料必考分类题！）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>维护类型</th><th>一词秒杀关键词</th><th>典型触发场景</th></tr></thead>
+  <tbody>
+    <tr><td><b>Corrective 纠错性</b></td><td><b>Fix bugs</b>（修缺陷）</td><td>修复登录崩溃、过敏警告未弹出、报表计算错误等<b>既有故障</b>。</td></tr>
+    <tr><td><b>Adaptive 适应性</b></td><td><b>Adapt to environment</b>（适应环境变化）</td><td>迁移到新版 Linux OS、升级浏览器引擎、适配新颁布的数据隐私法规或第三方 API 改版。</td></tr>
+    <tr><td><b>Perfective 完善性</b></td><td><b>Improve / Add features</b>（增强改进）</td><td>新增周度考勤报表、优化查询响应速度、改进 UI 易用性（占比最高，常超 50%）。</td></tr>
+    <tr><td><b>Preventive 预防性</b></td><td><b>Prevent future problems</b>（防患未然）</td><td>在未出 Bug 前<b>重构脆弱遗留代码（refactoring）</b>、清理技术债、升级即将停止支持的加密库以提升未来可维护性。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>2. 遗留系统（Legacy System）2×2 评估矩阵与再工程 vs 重构</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>业务价值 \ 技术质量</th><th>Low Technical Quality（代码烂/难维护）</th><th>High Technical Quality（代码好/文档全）</th></tr></thead>
+  <tbody>
+    <tr><td><b>High Business Value<br>（业务不可或缺）</b></td><td><b>Reengineer or Replace（再工程或替换）</b><br>（花钱重构/迁移或买 COTS 替换，不能直接扔）</td><td><b>Continue Normal Operation &amp; Maintenance</b><br>（系统健康且有价值，继续常规运维即可）</td></tr>
+    <tr><td><b>Low Business Value<br>（业务贡献极低）</b></td><td><b>Scrap（彻底报废淘汰）</b><br>（既没价值又难修，直接下线）</td><td><b>Leave Alone / Normal Maintenance（维持现状）</b><br>（还能稳定跑，不值得投入大改；坏了再评估淘汰）</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">Reengineering vs Refactoring</span><b>Reengineering（再工程）</b>是系统变老难维护后的<b>大型一次性改造</b>（逆向工程、代码自动翻译、重构数据与架构）；<b>Refactoring（重构）</b>是开发演化过程中的<b>持续小步、不改变外部行为的内部结构优化</b>（防患于未然）。</div>
+
+<h4>3. 现代各类 Ops（多选高频）与 ML 漂移辨析（2026 年 11 月真题原考点）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>术语 Term</th><th>精准核心含义（选择题秒认关键词）</th></tr></thead>
+  <tbody>
+    <tr><td><b>DevOps</b></td><td>打通 <b>Development + Operations</b>，以 CI/CD 自动化实现快速可靠持续交付。</td></tr>
+    <tr><td><b>DevSecOps / SecOps</b></td><td>将<b>安全检测与合规（Security）</b>左移并内嵌到 DevOps 流水线的每个阶段。</td></tr>
+    <tr><td><b>MLOps</b></td><td>针对机器学习系统的<b>训练、部署、监控、漂移检测与自动重训练</b>全生命周期工程。</td></tr>
+    <tr><td><b>DataOps</b></td><td>提升<b>数据管道（data pipelines）</b>的自动化、数据质量与团队协作效率。</td></tr>
+    <tr><td><b>GitOps</b></td><td>以 <b>Git 仓库作为声明式基础设施与部署的唯一可信源（single source of truth）</b>。</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="trap"><span class="nt">Data Drift vs Concept Drift（千万别选反！）</span>
+  <ul>
+    <li><b>Data Drift（数据漂移 / Covariate Shift）</b>：生产环境<b>输入数据的统计分布 \(P(X)\) 随时间发生变化</b>（例：训练模型时门诊患者多为中老年，后来新开的青少年诊所接入，输入特征分布明显偏移）。</li>
+    <li><b>Concept Drift（概念漂移）</b>：<b>输入特征 \(X\) 与目标标签 \(Y\) 之间的映射关系 \(P(Y \mid X)\) 发生变化</b>（例：新疗法或新法规改变了某风险指标对应的真实自残风险定义）。</li>
+    <li><b>Model Degradation（模型退化）</b>：线上预测准确率/AUC 下降的现象（常由 Drift 引发）；<b>Data Leakage（数据泄露）</b>：训练/评估错误混入了线上预测时不可知的信息（如未来标签）。</li>
+  </ul>
+</div>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 四大维护类型判定与 Lehman 演化定律 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Classify each Mentcare change into the exact maintenance type (<b>Corrective</b>, <b>Adaptive</b>, <b>Perfective</b>, or <b>Preventive</b>):
+<br>1. Patching a null-pointer crash that occurs when a clinician saves a note without a diagnosis code.
+<br>2. Updating Mentcare's authentication module because the Health Authority upgraded from Linux 8 to Linux 10 and replaced its SSO protocol.
+<br>3. Adding a new weekly clinic attendance dashboard requested by clinic administrators (S6).
+<br>4. Refactoring deeply nested legacy scheduling classes and adding unit tests before future expansion, although no failure has occurred yet.
+<br>(ii) Briefly explain how Lehman's <b>Law of Increasing Complexity</b> justifies item 4.</div>
+<div class="idea"><span class="il">思路</span>1 修崩溃 = Corrective；2 适应新 OS/SSO 环境 = Adaptive；3 加新报表功能 = Perfective；4 未报错先重构降复杂度 = Preventive，正呼应 Lehman 第二定律（不断修改会增加系统复杂度，除非主动花工作量去降低它）。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Maintenance Type Classification:</b></p>
+<ol>
+  <li><b>Corrective Maintenance</b> — fixes an existing runtime defect (crash).</li>
+  <li><b>Adaptive Maintenance</b> — adapts the software to changes in its operating environment (new Linux OS and SSO protocol).</li>
+  <li><b>Perfective Maintenance</b> — adds a new user-requested feature to enhance business value/usability.</li>
+  <li><b>Preventive Maintenance</b> — proactively restructures fragile code to prevent future faults and preserve maintainability.</li>
+</ol>
+<p><b>(ii) Lehman's Law of Increasing Complexity:</b> As an evolving E-type system is continually modified, its internal structure degrades and complexity grows <em>unless explicit work is invested to reduce complexity</em>. Preventive refactoring (item 4) pays down this structural entropy so future maintenance stays economical and safe.</p>
+</div>
+</div>
+
+<h4>(b) 遗留系统 2×2 评估矩阵决策与 Reengineering vs Refactoring [4 分]</h4>
+<div class="q"><span class="ql">题目</span>The Health Authority audits four legacy hospital systems and rates each on <b>Business Value</b> and <b>Technical Quality</b>:
+<br>• <code>Sys-A</code> (Paper-form fax tracker): Low Business Value, Low Technical Quality.
+<br>• <code>Sys-B</code> (Old ward-room directory): Low Business Value, High Technical Quality.
+<br>• <code>Sys-C</code> (Core mental-health billing &amp; detention registry): High Business Value, Low Technical Quality.
+<br>• <code>Sys-D</code> (Modern FHIR pharmacy service): High Business Value, High Technical Quality.
+<br>(i) Recommend the strategic evolution action for each system using Sommerville's 2×2 assessment matrix. (ii) Contrast <b>Reengineering</b> and <b>Refactoring</b>.</div>
+<div class="idea"><span class="il">思路</span>严格按 2×2 矩阵对号入座：低低 → <b>Scrap</b>，低高 → <b>Leave alone / normal maintenance</b>，高低 → <b>Reengineer or Replace</b>，高高 → <b>Continue normal maintenance</b>；再用“系统级大改造 vs 持续小步保行为优化”精准区分 Reengineering 与 Refactoring。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Legacy System Assessment Decisions:</b></p>
+<div class="tw">
+<table>
+  <thead><tr><th>System</th><th>Business Value</th><th>Technical Quality</th><th>Recommended Strategy</th></tr></thead>
+  <tbody>
+    <tr><td><code>Sys-A</code></td><td>Low</td><td>Low</td><td><b>Scrap (Retire):</b> Costs too much to maintain relative to minimal business contribution.</td></tr>
+    <tr><td><code>Sys-B</code></td><td>Low</td><td>High</td><td><b>Leave Alone / Minimal Maintenance:</b> Works reliably; do not invest in major upgrades—replace only if maintenance cost rises.</td></tr>
+    <tr><td><code>Sys-C</code></td><td>High</td><td>Low</td><td><b>Reengineer or Replace:</b> Business-critical yet expensive/risky to maintain; reengineer the architecture or replace with a modern COTS/custom system.</td></tr>
+    <tr><td><code>Sys-D</code></td><td>High</td><td>High</td><td><b>Continue Normal Operation &amp; Maintenance:</b> Valuable and technically sound; keep evolving incrementally.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>(ii) Reengineering vs. Refactoring:</b> <b>Reengineering</b> is a large-scale, often one-off restructuring or rewriting of an aging legacy system (e.g., reverse engineering, source-code translation, database migration) after maintenance has already become costly. <b>Refactoring</b> is a continuous, incremental practice during active development that improves internal code structure <em>without changing external observable behavior</em>, preventing technical debt from accumulating.</p>
+</div>
+</div>
+
+<h4>(c) 现代 Ops 选型与 Mentcare ML 风险预测模块的数据漂移诊断 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>Mentcare introduces a machine-learning module that flags patients at high risk of self-harm (Statement S13).
+<br>(i) Match each engineering practice to the correct Ops term (<b>DevOps</b>, <b>DevSecOps</b>, <b>MLOps</b>, <b>DataOps</b>, <b>GitOps</b>):
+<br>1. Embedding automated vulnerability scanning and secret checks directly into every CI/CD pull request.
+<br>2. Managing model versioning, automated retraining triggers, and live prediction monitoring for the self-harm classifier.
+<br>3. Automating ETL validation and anonymization quality checks across clinic data ingestion pipelines.
+<br>(ii) Six months after launch, three new youth outpatient clinics join Mentcare, causing the age and symptom-score distributions of incoming patients to shift dramatically from the original adult training set, which degrades predictions. Is this <b>Data Drift</b> or <b>Concept Drift</b>? Clearly explain the difference between both terms.</div>
+<div class="idea"><span class="il">思路</span>安全左移嵌 CI/CD = <b>DevSecOps</b>；ML 模型监控重训 = <b>MLOps</b>；ETL 数据管道质量自动化 = <b>DataOps</b>。新诊所带来患者年龄/特征分布改变，属于输入分布 \(P(X)\) 偏移 → <b>Data Drift</b>，顺手把 Concept Drift 的 \(P(Y \mid X)\) 关系变化写清对比！</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Ops Matching:</b> (1) <b>DevSecOps</b>; (2) <b>MLOps</b>; (3) <b>DataOps</b>.</p>
+<p><b>(ii) Drift Diagnosis — Data Drift:</b></p>
+<ul>
+  <li><b>Why it is Data Drift:</b> The statistical distribution of the model's <em>input features</em> \(P(X)\) (patient age and symptom profiles) has changed in production compared to the original training dataset, causing model degradation.</li>
+  <li><b>Contrast with Concept Drift:</b> <b>Concept Drift</b> occurs when the underlying relationship between inputs and the target outcome \(P(Y \mid X)\) changes over time (for example, if clinical criteria for high self-harm risk change even for patients with identical input profiles).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="prob" id="p9">
+<h2 class="ph"><span class="pn">Problem 9</span> 软件复用、CBSE 构件工程、分布式架构与面向服务（SOA / REST） <span class="pm">10 分 · 18 分钟</span></h2>
+<div class="tags">
+  <span class="tag">Topic 09: Reuse</span>
+  <span class="tag">Topic 10: CBSE</span>
+  <span class="tag">Topic 11: Distributed SE</span>
+  <span class="tag">Topic 12: SOA / REST</span>
+</div>
+
+<h3 class="sh">知识精讲</h3>
+
+<div class="sym">
+  <div><span class="st">四章一图串讲</span><b>Ch.15 Reuse</b>（复用框架/产品线/COTS）→ <b>Ch.16 CBSE</b>（标准化构件的 <code>Provides</code>/<code>Requires</code> 接口组装）→ <b>Ch.17 Distributed SE</b>（跨网络部署：2/3 层 C-S、P2P、SaaS）→ <b>Ch.18 Service-Oriented SE</b>（松耦合跨平台服务：SOAP vs <b>RESTful HTTP</b>、编排 Orchestration vs 协同 Choreography）。</div>
+</div>
+
+<h4>1. 软件复用全景（Topic 09）</h4>
+<ul>
+  <li><b>Application Frameworks（应用框架）</b>：一组协作的具体/抽象类构成可复用骨架，遵循<b>控制反转（Inversion of Control / "Don't call us, we'll call you"）</b>，开发者填入业务钩子。</li>
+  <li><b>Software Product Lines (SPL，软件产品线)</b>：共享同一核心架构和核心构件，通过<b>配置变体（variation points）</b>批量衍生同一领域的系列产品（如面向不同地区法规的多个 Mentcare 定制版）。</li>
+  <li><b>COTS（商用现货软件）与 ERP</b>：分 <b>COTS-solution（单一大系统配置，如 SAP/ERP）</b> 与 <b>COTS-integrated（多现货系统集成）</b>。优点：<b>交付快、前期成本与风险低</b>；缺点：<b>需求被迫妥协适配软件、缺乏源码控制权、厂商锁定（vendor lock-in）</b>。</li>
+</ul>
+
+<h4>2. 构件软件工程 CBSE（Topic 10）</h4>
+<ul>
+  <li><b>构件五大特征</b>：<em>Standardized</em>（遵循标准模型）、<em>Independent</em>（可独立部署替换）、<em>Composable</em>（所有交互仅通过公开接口）、<em>Deployable</em>（二进制自包含运行）、<em>Documented</em>（接口与语义完整文档化）。</li>
+  <li><b>双接口模型</b>：<b><code>Provides</code> Interface（棒棒糖 ○—）</b>定义构件向外<em>提供的服务</em>；<b><code>Requires</code> Interface（插槽 ⊂—）</b>定义构件运行<em>依赖外部的服务</em>。</li>
+  <li><b>三种构件组合方式</b>：<b>Sequential（顺序）</b>A 输出直连 B 输入；<b>Hierarchical（层次）</b>A 直接调用 B 提供的服务；<b>Additive（叠加）</b>合并 A 与 B 的对外接口，两者互不直接调用。</li>
+  <li><b>三类接口不兼容与 Adapter 胶水代码</b>：① <em>Parameter incompatibility</em>（方法名同但参数类型/个数不同）；② <em>Operation incompatibility</em>（方法名不同）；③ <em>Operation incompleteness</em>（提供的接口缺少所需部分操作）——均靠编写 <b>Adapter Component</b> 适配转换。</li>
+</ul>
+
+<h4>3. 分布式软件工程（Topic 11）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>分布式模式</th><th>结构特征</th><th>适用场景与关键权衡</th></tr></thead>
+  <tbody>
+    <tr><td><b>2-tier Client–Server</b></td><td><b>Thin Client</b>（瘦客户端：仅 UI，逻辑+数据都在服务器）vs <b>Fat Client</b>（胖客户端：UI+业务逻辑在本地，仅数据在服务器）</td><td>Thin 易集中升级但服务器负载重；Fat 减服务器压力但客户端部署更新难</td></tr>
+    <tr><td><b>3-tier / Multi-tier</b></td><td>严格拆分为 <b>Presentation（UI）— Application Logic（应用层）— Data Management（DB 层）</b>，可独立部署在不同主机</td><td><b>高可扩展性</b>、应用层可水平集群扩容，现代企业/Web 系统标配</td></tr>
+    <tr><td><b>Master–Slave</b></td><td>Master 拆分调度任务，多个 Slave 并行执行计算并回报结果</td><td>适合确定性<b>实时嵌入式系统</b>或大数据批处理计算</td></tr>
+    <tr><td><b>Peer-to-Peer (P2P)</b></td><td><b>去中心化</b>，每个节点既是 Client 又是 Server，无单一中心瓶颈</td><td>极高横向扩展与抗单点故障能力，但<b>安全管控与数据一致性管理困难</b></td></tr>
+    <tr><td><b>SaaS（软件即服务）</b></td><td>软件托管在云端服务器，用户通过浏览器按订阅访问</td><td>免本地运维安装、弹性伸缩、持续更新；需关注<b>数据主权、网络依赖与隐私法规</b></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>4. 面向服务架构 SOA、RESTful 服务与工作流组合（Topic 12）</h4>
+<div class="tw">
+<table>
+  <thead><tr><th>维度</th><th>SOAP / WSDL（传统 Web Services）</th><th>RESTful Services（现代主流 / 微服务）</th></tr></thead>
+  <tbody>
+    <tr><td><b>协议与数据格式</b></td><td>重量级 <b>XML</b> 封装（SOAP 信封 + WSDL 严格接口契约）</td><td>轻量级 <b>JSON</b>（或 XML），直接复用标准 HTTP</td></tr>
+    <tr><td><b>设计理念与状态</b></td><td>面向操作（RPC 风格），支持 WS-Security / 事务等企业标准</td><td>面向资源（URI 标识资源）+ <b>无状态（Stateless）</b>，每个请求自带完整上下文，极易缓存与水平扩展</td></tr>
+    <tr><td><b>四大 HTTP 动词</b></td><td>通常全部走 HTTP <code>POST</code></td><td><b><code>GET</code>（查/幂等）· <code>POST</code>（新建）· <code>PUT</code>（更新/替换）· <code>DELETE</code>（删除）</b></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note"><span class="nt">服务组合二选一：Orchestration vs Choreography</span><b>Orchestration（编排）</b>：有<b>中央协调器（Orchestrator）</b>统一指挥每一步服务调用顺序（如 BPEL 引擎，流程清晰可控，但中心节点可能成瓶颈）；<b>Choreography（协同/编舞）</b>：<b>去中心化事件驱动</b>，各服务监听事件自主响应协作（松耦合、高扩展，但端到端流程追踪与调试更难）。</div>
+
+<figure>
+<svg viewBox="0 0 780 285" width="780" height="285" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+  <defs>
+    <marker id="m9-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="m9-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#0f7a4a"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT PANEL: CBSE Requires/Provides + Adapter -->
+  <rect x="12" y="12" width="374" height="260" rx="10" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="199" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1. CBSE: Provides / Requires 接口与 Adapter</text>
+
+  <!-- Component A: MentcareRx -->
+  <rect x="78" y="62" width="114" height="72" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.7"/>
+  <text x="135" y="84" text-anchor="middle" font-size="10.5" fill="#1d4ed8">&laquo;component&raquo;</text>
+  <text x="135" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1c2430">MentcareRx</text>
+  <text x="135" y="121" text-anchor="middle" font-size="10.5" fill="#5d6878">Clinical Module</text>
+
+  <!-- Provides Lollipop (Left of A) -->
+  <line x1="78" y1="94" x2="46" y2="94" stroke="#0f7a4a" stroke-width="1.8"/>
+  <circle cx="38" cy="94" r="8" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.8"/>
+  <text x="44" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f7a4a">Provides</text>
+  <text x="44" y="136" text-anchor="middle" font-size="10" fill="#334155">issueRx()</text>
+
+  <!-- Requires Socket (Right of A) -->
+  <line x1="192" y1="94" x2="216" y2="94" stroke="#b42318" stroke-width="1.8"/>
+  <path d="M225,84 A10,10 0 0,0 225,104" fill="none" stroke="#b42318" stroke-width="1.8"/>
+  <text x="228" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b42318">Requires</text>
+  <text x="228" y="152" text-anchor="middle" font-size="10" fill="#334155">checkDrug()</text>
+
+  <!-- Adapter Box -->
+  <rect x="235" y="76" width="58" height="44" rx="5" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="264" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5a00">Adapter</text>
+  <text x="264" y="111" text-anchor="middle" font-size="9.5" fill="#5d6878">Glue</text>
+
+  <!-- Component B: DrugInfo (Right) -->
+  <line x1="293" y1="98" x2="310" y2="98" stroke="#0f7a4a" stroke-width="1.8"/>
+  <rect x="310" y="68" width="66" height="60" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.7"/>
+  <text x="343" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">DrugAPI</text>
+  <text x="343" y="111" text-anchor="middle" font-size="9.8" fill="#334155">Legacy</text>
+
+  <!-- 3 Composition Types Strip -->
+  <rect x="26" y="164" width="346" height="94" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="199" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2430">三种构件组合方式 (Component Composition)</text>
+  <text x="38" y="205" font-size="11" fill="#334155">&#8226; <tspan font-weight="700" fill="#1d4ed8">Sequential</tspan>：A 输出连 B 输入（串行流水）</text>
+  <text x="38" y="224" font-size="11" fill="#334155">&#8226; <tspan font-weight="700" fill="#0f7a4a">Hierarchical</tspan>：A 直接调用 B 提供的服务</text>
+  <text x="38" y="243" font-size="11" fill="#334155">&#8226; <tspan font-weight="700" fill="#8a5a00">Additive</tspan>：合并 A+B 接口，两者互不直接调用</text>
+
+  <!-- RIGHT PANEL: RESTful SOA / Microservices -->
+  <rect x="398" y="12" width="370" height="260" rx="10" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="583" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#0f7a4a">2. RESTful SOA / 无状态微服务架构</text>
+
+  <!-- Client -->
+  <rect x="414" y="96" width="84" height="62" rx="6" fill="#eef3fe" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="456" y="123" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Web /</text>
+  <text x="456" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Mobile UI</text>
+
+  <!-- API Gateway -->
+  <rect x="528" y="88" width="76" height="78" rx="6" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.6"/>
+  <text x="566" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">API</text>
+  <text x="566" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">Gateway</text>
+
+  <line x1="498" y1="127" x2="526" y2="127" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#m9-arr)"/>
+  <text x="512" y="116" text-anchor="middle" font-size="9.5" fill="#1d4ed8">JSON</text>
+
+  <!-- 3 REST Services -->
+  <rect x="640" y="54" width="116" height="44" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="698" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">Patient Service</text>
+  <text x="698" y="89" text-anchor="middle" font-size="9.8" style="font-family:'JetBrains Mono',Consolas,monospace" fill="#334155">GET /patients/{id}</text>
+
+  <rect x="640" y="108" width="116" height="44" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="698" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">Rx Service</text>
+  <text x="698" y="143" text-anchor="middle" font-size="9.8" style="font-family:'JetBrains Mono',Consolas,monospace" fill="#334155">POST /rx</text>
+
+  <rect x="640" y="162" width="116" height="44" rx="6" fill="#edf8f2" stroke="#0f7a4a" stroke-width="1.6"/>
+  <text x="698" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">Report Service</text>
+  <text x="698" y="197" text-anchor="middle" font-size="9.8" style="font-family:'JetBrains Mono',Consolas,monospace" fill="#334155">GET /reports</text>
+
+  <!-- Gateway to Services -->
+  <line x1="604" y1="106" x2="638" y2="78"  stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m9-grn)"/>
+  <line x1="604" y1="127" x2="638" y2="127" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m9-grn)"/>
+  <line x1="604" y1="148" x2="638" y2="180" stroke="#0f7a4a" stroke-width="1.5" marker-end="url(#m9-grn)"/>
+
+  <!-- RESTful Summary Strip -->
+  <rect x="414" y="218" width="342" height="42" rx="6" fill="#edf8f2" stroke="#a7e3c5" stroke-width="1.2"/>
+  <text x="585" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0f7a4a">REST 核心：资源 URI + 无状态 HTTP 动词</text>
+  <text x="585" y="252" text-anchor="middle" font-size="10.5" fill="#334155">GET (读) · POST (建) · PUT (改) · DELETE (删)</text>
+</svg>
+<figcaption>图 9.1：CBSE 构件接口（Provides 棒棒糖 / Requires 插槽 + Adapter 胶水）与 RESTful 面向服务架构对比</figcaption>
+</figure>
+
+<h3 class="sh g">题目与解答</h3>
+
+<h4>(a) 软件复用选型（SPL vs COTS）与 CBSE 构件接口/适配 [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) A vendor sells customized Mentcare deployments to 12 regional health authorities sharing 80% common clinical features but differing in local legal reporting rules. Should the vendor adopt a <b>Software Product Line (SPL)</b> or buy a rigid <b>COTS ERP</b>? Give one advantage and one trade-off of COTS.
+<br>(ii) In CBSE, explain the difference between a component's <b><code>Provides</code></b> and <b><code>Requires</code></b> interfaces, and explain how an <b>Adapter</b> resolves <em>parameter</em> or <em>operation incompatibility</em> during component composition.</div>
+<div class="idea"><span class="il">思路</span>高共性 + 地区法规变体 = 典型 <b>SPL</b> 场景；COTS 优缺点抓“省时省钱 vs 需求妥协/厂商锁定”；CBSE 写清 <code>Provides</code>（向外提供）vs <code>Requires</code>（向外部索取）与 Adapter 胶水转换签名/参数的作用。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Software Product Line (SPL) vs. COTS:</b> The vendor should adopt a <b>Software Product Line (SPL)</b> so all 12 authorities share one common core architecture and clinical components while configuring local legal reporting rules at controlled variation points. A rigid COTS ERP would force clinics to compromise critical clinical workflows. <em>COTS Advantage:</em> Faster time-to-market and lower upfront development cost/risk. <em>COTS Trade-off:</em> Loss of source-code control, vendor lock-in, and requirements must often adapt to the package.</p>
+<p><b>(ii) CBSE Interfaces &amp; Adapter Glue:</b> A component's <b><code>Provides</code> interface</b> specifies the services/operations it offers to other components, whereas its <b><code>Requires</code> interface</b> specifies the external services it depends on to function. When composing two independent components whose method names differ (<em>operation incompatibility</em>) or whose argument types/orders differ (<em>parameter incompatibility</em>), an <b>Adapter component</b> sits between them to translate calls and convert data formats without altering either component's internals.</p>
+</div>
+</div>
+
+<h4>(b) 分布式架构对比：2-Tier Thin/Fat vs 3-Tier、P2P 与 SaaS [3 分]</h4>
+<div class="q"><span class="ql">题目</span>(i) Explain why a <b>3-tier Client–Server architecture</b> is preferred over both <b>2-tier Thin Client</b> and <b>2-tier Fat Client</b> for a regional Mentcare deployment serving 50 outpatient clinics.
+<br>(ii) Why is a decentralized <b>Peer-to-Peer (P2P)</b> architecture unsuitable for storing authoritative mental-health patient records?
+<br>(iii) Give one benefit and one risk of moving Mentcare to a cloud <b>SaaS</b> model.</div>
+<div class="idea"><span class="il">思路</span>3-tier 把 Presentation / Application Logic / Database 解耦，既避免 Thin Client 服务器过载，又避免 Fat Client 在 50 家诊所逐台装更新的维护灾难；P2P 不适合医疗记录是因为难以保证集中安全审计与严格一致性；SaaS 优缺点答“弹性/免运维” vs “数据隐私/网络依赖”。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) Why 3-Tier Beats 2-Tier Thin &amp; Fat Clients:</b> A <b>2-tier thin client</b> concentrates both business logic and database processing on one server, causing bottlenecks across 50 clinics. A <b>2-tier fat client</b> places business logic on every clinic PC, creating severe software distribution and version-update headaches. A <b>3-tier architecture</b> separates <em>Presentation (browser UI)</em>, <em>Application Logic (clustered servers)</em>, and <em>Database</em> onto distinct tiers so each tier can scale and be upgraded independently.</p>
+<p><b>(ii) Why P2P Is Unsuitable:</b> Decentralized P2P scatters data across untrusted/intermittent nodes, making strict centralized privacy access control, audit logging, and transactional consistency (required by medical law) extremely difficult to enforce.</p>
+<p><b>(iii) Cloud SaaS Benefit &amp; Risk:</b> <em>Benefit:</em> Eliminates on-premise server management and enables elastic scaling and automatic security patching. <em>Risk:</em> Data residency/privacy compliance concerns (external hosting of sensitive health records) and complete dependence on continuous network connectivity.</p>
+</div>
+</div>
+
+<h4>(c) 面向服务工程：RESTful vs SOAP、API 设计与编排 vs 协同 [4 分]</h4>
+<div class="q"><span class="ql">题目</span>Mentcare exposes patient and prescription APIs to mobile apps and external hospital portals.
+<br>(i) Give <b>two key technical differences</b> between <b>RESTful</b> services and <b>SOAP/WSDL</b> services, and explain why <em>statelessness</em> improves scalability.
+<br>(ii) Map four Mentcare operations onto proper <b>RESTful HTTP verbs &amp; resource URIs</b>: retrieve patient <code>P104</code>, create a new prescription, update patient <code>P104</code>'s risk status, and delete a draft prescription <code>D88</code>.
+<br>(iii) Contrast <b>Orchestration</b> and <b>Choreography</b> in service composition.</div>
+<div class="idea"><span class="il">思路</span>REST（资源 URI + JSON + 无状态 HTTP）vs SOAP（XML 信封 + WSDL 契约 + RPC）；无状态意味着任意服务器副本都能处理任意请求，水平扩容零粘性会话开销；四动词精准配 <code>GET / POST / PUT / DELETE</code>；编排 = 中央指挥，协同 = 去中心化事件响应。</div>
+<div class="ans">
+<span class="al">ANSWER</span>
+<div class="en">
+<p><b>(i) RESTful vs. SOAP/WSDL &amp; Statelessness:</b></p>
+<ul>
+  <li><b>Differences:</b> (1) <b>REST</b> uses lightweight JSON over standard HTTP methods tied to resource URIs, whereas <b>SOAP</b> relies on verbose XML envelopes and formal WSDL operation contracts; (2) REST is strictly <b>stateless</b> and leverages built-in HTTP caching, whereas SOAP often supports stateful enterprise extensions (WS-Security, WS-AtomicTransaction).</li>
+  <li><b>Why Statelessness Scales:</b> Because every HTTP request contains all authentication and context needed to process it, servers store no client session state—any load-balanced server replica can handle any request, enabling effortless horizontal scaling and failover.</li>
+</ul>
+<p><b>(ii) Mentcare RESTful Endpoint Mapping:</b></p>
+<ul>
+  <li>Retrieve patient <code>P104</code> → <code><b>GET</b> /api/patients/P104</code></li>
+  <li>Create a new prescription → <code><b>POST</b> /api/prescriptions</code></li>
+  <li>Update patient <code>P104</code>'s risk status → <code><b>PUT</b> /api/patients/P104/risk-status</code> (or <code>PATCH</code>)</li>
+  <li>Delete draft prescription <code>D88</code> → <code><b>DELETE</b> /api/prescriptions/drafts/D88</code></li>
+</ul>
+<p><b>(iii) Orchestration vs. Choreography:</b> In <b>Orchestration</b>, a single central coordinator (orchestrator) explicitly invokes and sequences every participating service—easy to monitor and manage error compensation, but introduces a central coordination point. In <b>Choreography</b>, there is no central controller; independent services collaborate by publishing and reacting to asynchronous events—highly decoupled and scalable, but harder to trace end-to-end workflows.</p>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="notes/assets/katex/katex.min.js"></script>
+<script src="notes/assets/katex/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  function render(){
+    if (typeof renderMathInElement !== 'function') return false;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\[', right:'\\]', display:true},
+        {left:'\\(', right:'\\)', display:false}
+      ],
+      ignoredTags: ['script','noscript','style','textarea','pre','code'],
+      throwOnError:false
+    });
+    return true;
+  }
+  function loadPair(js, auto){
+    var s1 = document.createElement('script'); s1.src = js;
+    s1.onload = function(){
+      var s2 = document.createElement('script'); s2.src = auto;
+      s2.onload = render;
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
+  }
+  if (!render()) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    loadPair('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+             'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+  }
+  // 隐藏/显示答案自测开关
+  var btn = document.getElementById('toggleAns');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var hide = document.body.classList.toggle('hide-ans');
+      document.querySelectorAll('.ans.peek').forEach(function(el){ el.classList.remove('peek'); });
+      btn.textContent = hide ? '显示全部答案' : '隐藏答案（自测）';
+    });
+  }
+  document.querySelectorAll('.ans').forEach(function(el){
+    el.addEventListener('click', function(){
+      if (document.body.classList.contains('hide-ans')) el.classList.toggle('peek');
+    });
+  });
+  // 当前阅读位置高亮
+  var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var y = window.scrollY + 120, cur = 0;
+    secs.forEach(function(s,i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a,i){
+      a.style.background = (i===cur) ? 'var(--accent-bg)' : '';
+      a.style.borderLeftColor = (i===cur) ? 'var(--accent)' : 'transparent';
+      a.style.color = (i===cur) ? 'var(--accent)' : '';
+    });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>
