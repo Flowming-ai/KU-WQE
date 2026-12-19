@@ -632,6 +632,41 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
 </tbody>
 </table>
 </div>
+<h4><span class="en">Advanced Cache Optimizations (H&amp;P Ch. 2)</span><span class="zh">高级缓存优化技术（H&amp;P 第 2 章）</span></h4>
+<div class="tw">
+<table>
+<thead>
+<tr>
+<th><span class="en">Optimization</span><span class="zh">优化技术</span></th>
+<th><span class="en">AMAT Target</span><span class="zh">优化目标</span></th>
+<th><span class="en">Hardware / Compiler Mechanism</span><span class="zh">硬件 / 编译器工作机制</span></th>
+<th><span class="en">Trade-Off &amp; Exam Key</span><span class="zh">代价与考场要点</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><div class="bi"><span class="en"><strong>Victim Cache</strong></span><span class="zh"><strong>受害者缓存（Victim Cache）</strong></span></div></td>
+<td><div class="bi"><span class="en">Miss Rate (Conflict)</span><span class="zh">缺失率（冲突缺失）</span></div></td>
+<td><div class="bi"><span class="en">Small (4–16 entry) fully-associative buffer between L1 and L2 holding recently evicted blocks; on an L1 miss that hits the victim cache, the two lines swap immediately.</span><span class="zh">在 L1 与 L2 之间增设小型（4–16 项）全相联缓冲区，暂存刚被 L1 淘汰的块；L1 缺失但命中受害者缓存时立即与 L1 交换。</span></div></td>
+<td><div class="bi"><span class="en">Slashes conflict thrashing in direct-mapped / low-associativity caches without increasing L1 hit latency.</span><span class="zh">无需提高 L1 相联度与命中延迟，即可大幅消除直接映射或低相联缓存的冲突抖动。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Way Prediction</strong></span><span class="zh"><strong>路预测（Way Prediction）</strong></span></div></td>
+<td><div class="bi"><span class="en">Hit Time &amp; Power</span><span class="zh">命中时间与功耗</span></div></td>
+<td><div class="bi"><span class="en">Extra per-set prediction bits guess which way in a set-associative cache holds the block, probing only that way's tag/data first; falls back to remaining ways on misprediction.</span><span class="zh">每组增设预测位，先猜测目标块所在路并仅激活该路比较器与数据阵列；预测失误时再于下一拍查其余各路。</span></div></td>
+<td><div class="bi"><span class="en">Delivers direct-mapped-like hit time and lower dynamic energy in set-associative caches at the cost of a small extra cycle on way misprediction.</span><span class="zh">让组相联缓存兼具接近直接映射的速度与低动态功耗，代价是路预测失败时多耗 1 拍。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Non-Blocking Caches (MSHRs)</strong></span><span class="zh"><strong>非阻塞缓存（MSHR）</strong></span></div></td>
+<td><div class="bi"><span class="en">Miss Penalty (Overlap)</span><span class="zh">缺失惩罚（延迟重叠）</span></div></td>
+<td><div class="bi"><span class="en"><strong>MSHRs (Miss Status Handling Registers)</strong> track in-flight miss addresses and destinations, allowing <strong>Hit-under-Miss</strong> and <strong>Miss-under-Miss</strong> (multiple concurrent outstanding misses) in OOO cores.</span><span class="zh">借助<strong>缺失状态保持寄存器（MSHR）</strong>记录在途缺失请求，在乱序核中支持<strong>缺失下命中（Hit-under-Miss）</strong>与<strong>缺失下缺失（Miss-under-Miss）</strong>，重叠访存延迟。</span></div></td>
+<td><div class="bi"><span class="en">Exploits Memory-Level Parallelism (MLP); core stalls only when MSHRs saturate or a true data consumer waits.</span><span class="zh">发掘存储级并行（MLP）；仅当 MSHR 占满或真数据依赖指令急需结果时核心才停顿。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Critical Word First &amp; Early Restart</strong></span><span class="zh"><strong>关键字优先与提前重启</strong></span></div></td>
+<td><div class="bi"><span class="en">Miss Penalty (Refill)</span><span class="zh">缺失惩罚（行填充）</span></div></td>
+<td><div class="bi"><span class="en">Requests the exact missed word from lower memory first (<em>Critical Word First</em>) and resumes CPU execution the moment it arrives (<em>Early Restart</em>) while remaining words fill in background.</span><span class="zh">先向主存/L2 索取缺失目标字（<strong>关键字优先</strong>），该字一到达即刻恢复 CPU 运行（<strong>提前重启</strong>），其余字在后台回绕补齐。</span></div></td>
+<td><div class="bi"><span class="en">Most effective for wide cache blocks over narrow buses; limited gain if the CPU immediately accesses the next word before fill completes.</span><span class="zh">对大缓存行配合窄内存总线效果最显著；若 CPU 立刻继续访问同行后续字则收益受限。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Compiler Optimizations: Loop Interchange &amp; Blocking (Tiling)</strong></span><span class="zh"><strong>编译器缓存优化：循环交换与循环分块</strong></span></div></td>
+<td><div class="bi"><span class="en">Miss Rate (Zero HW Cost)</span><span class="zh">缺失率（零硬件开销）</span></div></td>
+<td><div class="bi"><span class="en"><strong>Loop Interchange</strong> swaps nested loops so the inner loop traverses contiguous memory (row-major <code>A[i][j]</code>), boosting <strong>spatial locality</strong>; <strong>Loop Blocking (Tiling)</strong> partitions large matrices into \(B \times B\) sub-blocks that stay resident in cache across repeated reuses, boosting <strong>temporal locality</strong>.</span><span class="zh"><strong>循环交换（Loop Interchange）</strong>调整嵌套顺序使内层按连续地址遍历（行优先 <code>A[i][j]</code>），提升<strong>空间局部性</strong>；<strong>循环分块（Loop Blocking / Tiling）</strong>将大矩阵切为可常驻缓存的 \(B \times B\) 子块反复复用，提升<strong>时间局部性</strong>。</span></div></td>
+<td><div class="bi"><span class="en">Pure software gain: Interchange eliminates strided misses, while Blocking/Tiling slashes <strong>capacity misses</strong> in matrix multiplication.</span><span class="zh">纯软件零硬件成本优化：循环交换消除跨步缺失，循环分块大幅削减矩阵乘法中的<strong>容量缺失</strong>。</span></div></td></tr>
+</tbody>
+</table>
+</div>
 <h3><span class="en">1.4 Write Policies, Write Buffers, AMAT &amp; Effective CPI</span><span class="zh">1.4 写策略、写缓冲、AMAT 与有效 CPI</span></h3>
 <div class="bi">
 <span class="en">Write behavior consists of <strong>two independent design choices</strong>: what to do on a <em>Write Hit</em> (Write-Through vs. Write-Back) and what to do on a <em>Write Miss</em> (Write-Allocate vs. No-Write-Allocate). In practice they pair as follows:</span>
@@ -673,6 +708,10 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
 <li><div class="bi">
 <span class="en"><strong>DRAM Organization &amp; Row Buffer:</strong> Each DRAM cell uses 1 transistor + 1 capacitor (1T1C). Reading a cell is <em>destructive</em> (discharges the capacitor), so sense amplifiers latch an entire row into the <strong>Row Buffer</strong> and write it back on precharge. Capacitors leak charge and require periodic <strong>Refresh</strong> (every ~64 ms), consuming memory bandwidth. Under an <em>Open-Page</em> policy, a <strong>Row-Buffer Hit</strong> needs only column access (\(t_{\text{CAS}}\)), whereas a <strong>Row-Buffer Conflict (Miss)</strong> pays precharge + row activation + column access (\(t_{\text{RP}} + t_{\text{RCD}} + t_{\text{CAS}}\)).</span>
 <span class="zh"><strong>DRAM 组织与行缓冲器：</strong>DRAM 存储单元由 1 个晶体管和 1 个电容（1T1C）构成。读取会破坏电容电荷（破坏性读），因此灵敏放大器将整行读入<strong>行缓冲器（Row Buffer）</strong>并在预充电时写回。电容漏电需要周期性<strong>刷新（Refresh，约每 64 ms）</strong>，占用部分主存带宽。在开页策略下，<strong>行缓冲命中</strong>仅需列选通延迟（\(t_{\text{CAS}}\)），而<strong>行缓冲冲突</strong>须付出预充电 + 行激活 + 列选通之和（\(t_{\text{RP}} + t_{\text{RCD}} + t_{\text{CAS}}\)）。</span>
+</div></li>
+<li><div class="bi">
+<span class="en"><strong>DRAM Physical Hierarchy, Page Policies &amp; DDR Clocking:</strong> Modern main memory is structured hierarchically as <strong>Channel \(\to\) DIMM \(\to\) Rank \(\to\) Bank \(\to\) Row Buffer</strong> (separate channels run independent memory controllers; DIMMs hold one or more ranks sharing a channel bus; multiple banks inside each rank operate concurrently for bank-level parallelism). An <strong>Open-Page</strong> policy keeps the active row latched in the row buffer to maximize sequential row hits (paying only <strong>CAS latency</strong> \(t_{\text{CAS}}\); a conflict pays <strong>Precharge</strong> \(t_{\text{RP}}\) + <strong>Activate</strong> \(t_{\text{RCD}}\) + <strong>CAS</strong> \(t_{\text{CAS}}\)), whereas a <strong>Closed-Page</strong> policy precharges immediately after each transfer—ideal for random or multicore workloads with low row locality (paying \(t_{\text{RCD}} + t_{\text{CAS}}\), avoiding \(t_{\text{RP}}\) on the critical path). Periodic <strong>Refresh overhead</strong> temporarily blocks banks and lowers effective DRAM bandwidth. <strong>DDR (Double Data Rate)</strong> SDRAM transfers data on <em>both</em> rising and falling clock edges (dual-edge clocking), doubling I/O transfer bandwidth without doubling bus clock frequency.</span>
+<span class="zh"><strong>DRAM 物理层次、页策略与 DDR 双沿时钟：</strong>现代主存按物理层级组织为 <strong>Channel（通道）\(\to\) DIMM（内存条）\(\to\) Rank（物理列）\(\to\) Bank（存储体）\(\to\) Row Buffer（行缓冲器）</strong>（独立通道拥有独立控制器；DIMM 上多个 Rank 共享通道总线；Rank 内各 Bank 可并发工作实现体级并行）。<strong>开页策略（Open-Page）</strong>保持当前行打开以利用顺序行局部性（命中仅付 <strong>CAS 延迟</strong> \(t_{\text{CAS}}\)，冲突则付<strong>预充电</strong> \(t_{\text{RP}}\) + <strong>行激活</strong> \(t_{\text{RCD}}\) + <strong>CAS</strong> \(t_{\text{CAS}}\)）；<strong>闭页策略（Closed-Page）</strong>在每次访存后立即预充电，更适合行局部性差的多核随机访存（关键路径仅需 \(t_{\text{RCD}} + t_{\text{CAS}}\)）。周期性<strong>刷新开销</strong>会阶段性阻塞 Bank 并扣减可用带宽。<strong>DDR（双倍数据速率）</strong>SDRAM 在时钟上升沿与下降沿<strong>双沿传输数据</strong>，无需倍增总线频率即可使有效数据带宽翻倍。</span>
 </div></li>
 <li><div class="bi">
 <span class="en"><strong>Memory Interleaving:</strong> Placing consecutive memory words across \(N\) independent DRAM banks (<em>low-order interleaving</em>) allows one address broadcast to activate \(N\) banks in parallel, overlapping DRAM access latency during a multi-word cache-line fill. For an \(M\)-word line across \(N\) banks (with 1-cycle address, \(t_{\text{acc}}\) bank access, 1-cycle bus transfer/word): \(T_{\text{fill}} = 1 + \lceil M/N \rceil \cdot t_{\text{acc}} + M\).</span>
@@ -990,6 +1029,10 @@ Global L2 miss rate on data references: \(m_{2,\text{global},D} = 0.06 \times 0.
 <span class="en"><strong>Static vs. Dynamic Branch Prediction &amp; BTB:</strong> Static schemes (<em>Predict-Not-Taken</em>, or <em>BTFNT</em>: backward taken / forward not-taken for loops) never adapt at runtime. A <strong>1-bit dynamic predictor</strong> flips on every single wrong outcome, causing <strong>2 mispredictions per nested loop execution</strong> (once at loop exit, and again upon re-entry!). A <strong>2-bit saturating counter</strong> (<code>00 SNT &lt;-&gt; 01 WNT &lt;-&gt; 10 WT &lt;-&gt; 11 ST</code>) requires <em>two</em> consecutive opposite outcomes to reverse its prediction, cutting nested-loop mispredictions in half (<strong>1 per loop</strong>). Pairing the predictor with a <strong>Branch Target Buffer (BTB)</strong> supplies the target PC in <code>IF</code> so correctly predicted taken branches incur <strong>0 bubbles</strong>!</span>
 <span class="zh"><strong>静态 vs 动态分支预测与 BTB：</strong>静态预测（固定预测不跳转，或 BTFNT 向后跳/向前不跳）无法自适应运行行为。<strong>1-bit 动态预测器</strong>单次失误即翻转，导致嵌套循环每轮遭遇 <strong>2 次误预测</strong>（退出循环错 1 次，下次重进又错 1 次！）。<strong>2-bit 饱和计数器</strong>（<code>00 SNT &lt;-&gt; 01 WNT &lt;-&gt; 10 WT &lt;-&gt; 11 ST</code>）需连续两次反向结果才翻转，将嵌套循环误预测减半至 <strong>每轮 1 次</strong>。配合 <strong>BTB（分支目标缓冲器）</strong>在 <code>IF</code> 级直接给出预测目标 PC，预测正确的跳转分支可实现 <strong>0 气泡</strong>！</span>
 </div></li>
+<li><div class="bi">
+<span class="en"><strong>Advanced Predictors — Correlating \((m, n)\) &amp; Tournament Predictors:</strong> Simple 2-bit tables track only a branch's own past (local history) and miss cross-branch patterns (e.g., <code>if (a == 0)</code> determining a subsequent <code>if (a != b)</code>). A <strong>Correlating \((m, n)\) Predictor</strong> keeps an \(m\)-bit <strong>Global Branch History Register (GHR)</strong> of the last \(m\) executed branches to select among \(2^m\) prediction tables of \(n\)-bit saturating counters (or XORs GHR with PC in <em>gshare</em>), capturing global control-flow correlation using \(2^m \times n \times (\text{entries})\) bits. A <strong>Tournament Predictor</strong> runs a <em>local</em> predictor and a <em>global/correlating</em> predictor in parallel and uses a 2-bit saturating <strong>selector (meta-predictor)</strong> per branch to dynamically pick whichever predictor has been more accurate for that branch.</span>
+<span class="zh"><strong>高级动态预测器——关联 \((m, n)\) 预测器与锦标赛预测器：</strong>基础 2-bit 预测表仅依赖单条分支自身的局部历史，无法利用相邻分支间的逻辑关联（如前一个 <code>if (a == 0)</code> 直接决定后续 <code>if (a != b)</code> 的走向）。<strong>关联 \((m, n)\) 预测器</strong>维护一个记录最近 \(m\) 条分支结果的 \(m\) 位<strong>全局分支历史寄存器（GHR）</strong>，用以在 \(2^m\) 张 \(n\) 位饱和计数器表中选表（或与 PC 异或构成 <em>gshare</em>），总容量为 \(2^m \times n \times (\text{表项数})\) 位。<strong>锦标赛（Tournament）预测器</strong>并行运行<strong>局部预测器</strong>与<strong>全局关联预测器</strong>，并通过每分支 2-bit 饱和<strong>选择器（元预测器）</strong>动态择优采纳更准确的一方。</span>
+</div></li>
 </ul>
 <div class="formula-box">
 <div class="f-title"><span class="en">Pipeline Effective CPI with Data &amp; Control Hazards</span><span class="zh">计入数据与控制冒险的流水线有效 CPI</span></div>
@@ -1050,6 +1093,32 @@ Global L2 miss rate on data references: \(m_{2,\text{global},D} = 0.06 \times 0.
 <span class="zh"><strong>重排序缓冲（ROB）与精确异常：</strong>不带 ROB 的基础 Tomasulo 算法会乱序更新架构寄存器，导致异常或分支误预测发生时无法回滚现场。引入循环 FIFO 结构的 <strong>ROB</strong> 后，所有推测结果仅暂存于 ROB；唯有当指令到达 <strong>ROB 队头</strong>（最老指令）时，才按程序原顺序写回架构寄存器与主存。若队头触发异常或分支误预测，只需清空其后所有 ROB 表项并恢复 RAT，从而完美实现<strong>精确异常</strong>与无损推测回滚！</span>
 </div></li>
 </ul>
+<h4><span class="en">Scoreboarding vs. Tomasulo's Algorithm</span><span class="zh">记分牌（Scoreboarding）与 Tomasulo 算法对比</span></h4>
+<div class="tw">
+<table>
+<thead>
+<tr>
+<th><span class="en">Dimension</span><span class="zh">对比维度</span></th>
+<th><span class="en">Scoreboarding (CDC 6600)</span><span class="zh">记分牌算法（Scoreboarding）</span></th>
+<th><span class="en">Tomasulo's Algorithm (+ ROB)</span><span class="zh">Tomasulo 算法（含 ROB 扩展）</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><div class="bi"><span class="en"><strong>Control &amp; Dataflow</strong></span><span class="zh"><strong>控制结构与数据流</strong></span></div></td>
+<td><div class="bi"><span class="en">Centralized <strong>Scoreboard</strong> tracks FU status, register result status, and operand readiness; all operands read/written through the central Register File.</span><span class="zh">集中式<strong>记分牌</strong>统一追踪功能单元状态、目的寄存器与源操作数就绪情况；所有数据均经集中寄存器堆读写。</span></div></td>
+<td><div class="bi"><span class="en">Distributed across <strong>Reservation Stations (RS)</strong> and <strong>RAT</strong>; finished units broadcast tags + values on the <strong>Common Data Bus (CDB)</strong> directly to waiting RS slots.</span><span class="zh">分布式控制于<strong>保留站（RS）</strong>与 <strong>RAT</strong>；运算结果经<strong>公共数据总线（CDB）</strong>广播标签与数值，直接唤醒等待中的 RS。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>WAR &amp; WAW Hazards</strong></span><span class="zh"><strong>WAR / WAW 伪依赖</strong></span></div></td>
+<td><div class="bi"><span class="en"><strong>Must stall!</strong> No hardware register renaming: stalls <em>Issue</em> on WAW and stalls <em>Write Result</em> on WAR until older instructions finish reading the register.</span><span class="zh"><strong>必须停顿！</strong>因缺乏硬件寄存器重命名：遇 WAW 停顿<strong>发射</strong>，遇 WAR 停顿<strong>写回</strong>直至前序指令读完旧值。</span></div></td>
+<td><div class="bi"><span class="en"><strong>Completely eliminated!</strong> Implicit register renaming via RS slots + RAT redirects newer writers to fresh tags and captures old values in RS before overwrite.</span><span class="zh"><strong>彻底消除！</strong>保留站与 RAT 隐式完成寄存器重命名，新写者分配独立标签，旧值已锁入保留站，彻底消除 WAR/WAW 停顿。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>RAW Hazards &amp; Bypassing</strong></span><span class="zh"><strong>RAW 真依赖与前递</strong></span></div></td>
+<td><div class="bi"><span class="en">Stalls <em>Read Operands</em> until producer writes back to the Register File (no direct FU-to-FU forwarding).</span><span class="zh">在<strong>读操作数</strong>阶段停顿等待生产者写回寄存器堆（无功能单元间直接旁路）。</span></div></td>
+<td><div class="bi"><span class="en">Waiting RS entries snoop the <strong>CDB</strong> and capture results the instant they broadcast (built-in multi-consumer forwarding).</span><span class="zh">等待中的 RS 直接监听 <strong>CDB</strong> 广播并在结果产出的瞬间捕获数据（自带一对多旁路前递）。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Hardware Cost &amp; Speculation</strong></span><span class="zh"><strong>硬件代价与推测执行</strong></span></div></td>
+<td><div class="bi"><span class="en">Lower hardware complexity (no associative CAM tag matching or CDB), but lower ILP and no speculative execution.</span><span class="zh">硬件较简洁（无相联标签比较 CAM 与 CDB），但可发掘 ILP 较低且不支持推测执行。</span></div></td>
+<td><div class="bi"><span class="en">Higher area/power (CDB + associative tag comparators), but maximizes ILP and—with a <strong>ROB</strong>—enables full speculation and precise exceptions.</span><span class="zh">面积与功耗较高（CDB 与相联标签比较器），但 ILP 更高；配合 <strong>ROB</strong> 可实现完整推测执行与精确异常。</span></div></td></tr>
+</tbody>
+</table>
+</div>
 <h3><span class="en">2.5 Hardware Multithreading (Coarse, Fine &amp; SMT)</span><span class="zh">2.5 硬件多线程（粗粒度、细粒度与 SMT）</span></h3>
 <div class="bi">
 <span class="en">Hardware multithreading duplicates per-thread architectural state (<strong>PC, architectural registers/RAT, status flags</strong>) on a single physical core while <em>sharing</em> execution units, L1/L2 caches, TLBs, and branch predictors—turning thread-level parallelism (TLP) into higher core utilization.</span>
@@ -1184,6 +1253,26 @@ Global L2 miss rate on data references: \(m_{2,\text{global},D} = 0.06 \times 0.
 <span class="zh"><strong>真共享 vs 伪共享（False Sharing）：</strong><strong>真共享</strong>指两核读写<strong>同一个</strong>内存字（算法固有的真实通信）；<strong>伪共享</strong>指两核操作<strong>彼此完全独立</strong>、却恰好落在<strong>同一条缓存行</strong>内的不同变量（如 <code>struct { int cnt0; int cnt1; }</code>）且至少一方写入，引发缓存行在核间反复乒乓失效！<strong>修复方法：</strong>对各核私有变量按缓存行大小填充对齐（如 <code>alignas(64)</code>）。</span>
 </div></li>
 </ul>
+<h4><span class="en">Coherence Protocol Trade-Offs: Write-Invalidate vs. Write-Update &amp; Snooping vs. Directory</span><span class="zh">一致性协议权衡：写失效 vs 写更新 · 总线监听 vs 目录式协议</span></h4>
+<div class="tw">
+<table>
+<thead>
+<tr>
+<th><span class="en">Design Axis</span><span class="zh">设计维度</span></th>
+<th><span class="en">Option A (Modern Default / Small-Scale)</span><span class="zh">方案 A</span></th>
+<th><span class="en">Option B (Alternative / Scalable)</span><span class="zh">方案 B</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><div class="bi"><span class="en"><strong>Write Propagation:</strong><br>Write-Invalidate vs. Write-Update</span><span class="zh"><strong>写传播方式：</strong><br>写失效 vs 写更新</span></div></td>
+<td><div class="bi"><span class="en"><strong>Write-Invalidate (MSI / MESI):</strong> Sends a small address-only invalidation (<code>BusUpgr</code>/<code>BusRdX</code>) to drop other copies before writing. Multiple writes to the same block or different words in one line require only <strong>one</strong> invalidation (low bandwidth), making it the universal modern CPU standard; drawback is an invalidation miss when another core later reads the block.</span><span class="zh"><strong>写失效（Write-Invalidate，如 MSI/MESI）：</strong>写前仅广播短小的地址失效消息清除他核副本。对同一块多次写或写入同行不同字只需<strong>一次</strong>失效，总线带宽极省，已成为现代 CPU 绝对主流；代价是他核后续再读时会遭遇一致性失效缺失。</span></div></td>
+<td><div class="bi"><span class="en"><strong>Write-Update (Write-Broadcast):</strong> Broadcasts the new data word on every write to update all cached copies immediately. Cuts subsequent read-miss latency for active sharers, but saturates interconnect bandwidth because <em>every</em> write—even repeated private writes—emits data traffic.</span><span class="zh"><strong>写更新（Write-Update / 写广播）：</strong>每次写都向总线广播最新数据值以立即刷新所有副本。可降低活跃读者的后续读缺失延迟，但<strong>每一次写</strong>都消耗数据总线带宽，在高频写负载下极易打爆互连带宽。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Interconnect Scaling:</strong><br>Snooping Bus vs. Directory-Based</span><span class="zh"><strong>互连扩展架构：</strong><br>总线监听 vs 目录式</span></div></td>
+<td><div class="bi"><span class="en"><strong>Snooping Bus:</strong> All caches watch every broadcast on a shared bus/ring. Simple and low-latency for small core counts, but <strong>bottlenecks beyond ~8–16 cores</strong> because shared bus bandwidth and every core's tag-snoop bandwidth saturate under \(O(P)\) broadcasts.</span><span class="zh"><strong>总线监听（Snooping Bus）：</strong>所有缓存监听共享总线/环形网上的全部广播事务。小核数下结构简单、延迟低，但超过 <strong>8–16 核后迅速遭遇瓶颈</strong>：共享总线带宽与每核 Tag 监听端口带宽在 \(O(P)\) 级广播下全面饱和。</span></div></td>
+<td><div class="bi"><span class="en"><strong>Directory-Based Coherence:</strong> A distributed <strong>Directory</strong> tracks each block's state and sharer bit-vector, sending targeted unicast probes/invalidations only to actual sharers over scalable <strong>point-to-point interconnects</strong> (mesh/crossbar/torus). Scales cleanly to 16–100+ cores at the cost of directory storage overhead and an extra indirection hop.</span><span class="zh"><strong>目录式一致性（Directory-Based）：</strong>分布式<strong>目录</strong>记录每个内存块的状态与共享者位向量，通过可扩展的<strong>点对点互连网络</strong>（Mesh/交叉开关/Torus）仅向真实共享核单播失效或探测消息。可平滑扩展至数十乃至上百核，代价是目录存储开销与额外一跳查目录延迟。</span></div></td></tr>
+</tbody>
+</table>
+</div>
 <div class="formula-box">
 <div class="f-title"><span class="en">Amdahl's Law (Forward, Asymptotic Ceiling &amp; Inverse)</span><span class="zh">阿姆达尔定律（正向、渐近上限与反向求解）</span></div>
 <div class="f-math">\[S_{\text{overall}} = \frac{1}{(1 - f) + \dfrac{f}{S_p}}, \qquad S_{\max} = \lim_{S_p\to\infty} S_{\text{overall}} = \frac{1}{1 - f}, \qquad f = \frac{1 - 1/S_{\text{overall}}}{1 - 1/S_p}\]</div>
@@ -1555,6 +1644,47 @@ void dma_rx_complete_handler(void) {
 <span class="zh"><strong>图 3.1：</strong>ARM Cortex-M 4 GiB 统一内存映射（左）与非一致 DMA 收发强制缓存维护流程（右）。</span>
 </div></figcaption>
 </figure>
+<h3><span class="en">3.6 ARM Cortex-M Core Peripherals (NVIC, SysTick, WDT), Scatter-Gather DMA &amp; Memory Barriers</span><span class="zh">3.6 ARM Cortex-M 核心外设（NVIC、SysTick、看门狗）、分散-聚集 DMA 与内存屏障</span></h3>
+<ul>
+<li><div class="bi">
+<span class="en"><strong>NVIC (Nested Vectored Interrupt Controller):</strong> Tightly coupled to the Cortex-M core in the PPB, supporting deterministic low-latency vectored ISR dispatch (hardware auto-stacks 8 caller-saved registers in ~12 cycles). <strong>Tail-Chaining</strong> jumps directly from a finishing ISR to a pending ISR in ~6 cycles by skipping redundant unstack/restack cycles! Priority bits split into <strong>Preemption Priority</strong> (determines whether a new IRQ can preempt/nest inside a currently executing ISR; <em>lower numeric value = higher urgency</em>) and <strong>Sub-Priority</strong> (breaks ties <em>only</em> when two IRQs with identical preemption priority are pending simultaneously—never triggers preemption!).</span>
+<span class="zh"><strong>NVIC（嵌套向量中断控制器）：</strong>紧耦合于 Cortex-M 内核私有外设总线（PPB），硬件查向量表并自动压栈 8 个寄存器实现约 12 拍确定性中断入口。<strong>尾链优化（Tail-Chaining）</strong>在相邻中断切换时跳过多余的出栈再压栈过程，约 6 拍直接切入下一 ISR！中断优先级拆分为<strong>抢占优先级（Preemption Priority）</strong>（决定高紧急度中断能否打断嵌套正在运行的 ISR；<strong>数值越小优先级越高</strong>）与<strong>子优先级（Sub-Priority）</strong>（仅在同抢占级中断同时挂起时裁决先后，绝不触发抢占！）。</span>
+</div></li>
+<li><div class="bi">
+<span class="en"><strong>SysTick Timer:</strong> A standardized 24-bit down-counting system timer built into every Cortex-M PPB (<code>0xE000_E010</code>), counting down from a reload register to zero to fire a periodic <code>SysTick_Handler</code> interrupt—giving RTOS kernels (e.g., FreeRTOS) a portable, vendor-independent timebase for tick scheduling and delays.</span>
+<span class="zh"><strong>SysTick 滴答定时器：</strong>集成于所有 Cortex-M 内核 PPB（<code>0xE000_E010</code>）的标准化 24 位递减计数器，从重装载值减至 0 即触发周期性 <code>SysTick_Handler</code> 中断，为 FreeRTOS 等实时内核提供跨芯片厂商统一的节拍时基。</span>
+</div></li>
+<li><div class="bi">
+<span class="en"><strong>Watchdog Timer (WDT):</strong> An autonomous hardware countdown timer (typically driven by an independent low-power oscillator) that forces a hardware <strong>system reset</strong> if software fails to periodically "kick/feed" it before expiry—providing automatic fail-safe recovery from firmware hangs, infinite loops, EMI corruption, or RTOS deadlocks (a <em>Window WDT</em> additionally resets on too-early kicks to catch runaway refresh loops).</span>
+<span class="zh"><strong>看门狗定时器（WDT）：</strong>由独立时钟驱动的硬件倒计时器；若固件未能在超时前定期“喂狗（Kick/Feed）”，硬件将强制触发<strong>系统复位</strong>，从而使无人值守嵌入式设备自动从死循环、程序跑飞、电磁干扰或 RTOS 死锁中恢复（<strong>窗口看门狗</strong>还会拦截过早喂狗以防失控循环误喂）。</span>
+</div></li>
+<li><div class="bi">
+<span class="en"><strong>Scatter-Gather DMA:</strong> Instead of programming a single contiguous buffer per IRQ, software prepares a <strong>linked chain of DMA descriptors</strong> in SRAM (each specifying source address, destination address, byte length, control flags, and next-descriptor pointer). The DMA controller autonomously walks the descriptor chain to gather scattered buffers (e.g., network header + payload) or scatter incoming streams into ring buffers with only <em>one</em> CPU setup and completion interrupt!</span>
+<span class="zh"><strong>分散-聚集 DMA（Scatter-Gather DMA）：</strong>软件在 SRAM 中构建<strong>链表式 DMA 描述符</strong>（每项包含源地址、目的地址、传输长度、控制位与下一描述符指针），DMA 引擎自动沿链表连续搬运多段非连续内存（如将分散的协议头与载荷聚集发送，或将接收流分散写入多块缓冲），仅需一次 CPU 配置与完成中断即可完成复杂传输！</span>
+</div></li>
+</ul>
+<div class="tw">
+<table>
+<thead>
+<tr>
+<th><span class="en">ARM Memory Barrier</span><span class="zh">ARM 内存屏障指令</span></th>
+<th><span class="en">Architectural Guarantee</span><span class="zh">架构级排序 / 完成保证</span></th>
+<th><span class="en">Mandatory Embedded Use Case (MMIO &amp; DMA)</span><span class="zh">嵌入式必用场景（MMIO 与 DMA）</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><div class="bi"><span class="en"><strong><code>DMB</code></strong> (Data Memory Barrier)</span><span class="zh"><strong><code>DMB</code></strong>（数据内存屏障）</span></div></td>
+<td><div class="bi"><span class="en">Ensures all explicit memory accesses before <code>DMB</code> are globally observed before any explicit memory access after <code>DMB</code>; does <em>not</em> stall independent non-memory ALU instructions.</span><span class="zh">保证 <code>DMB</code> 之前的所有显式访存指令在 <code>DMB</code> 之后的显式访存之前被外部观测到；不阻挡无关的非访存 ALU 指令继续执行。</span></div></td>
+<td><div class="bi"><span class="en">Ordering shared-memory buffer/descriptor writes before setting a software flag or ringing a DMA doorbell register across cores/masters.</span><span class="zh">在多核或主设备间，保证先写完共享数据/DMA 描述符再置位就绪标志或门铃寄存器。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong><code>DSB</code></strong> (Data Synchronization Barrier)</span><span class="zh"><strong><code>DSB</code></strong>（数据同步屏障）</span></div></td>
+<td><div class="bi"><span class="en">Strictly stronger: halts <em>all</em> subsequent instructions until every prior memory access, write-buffer drain, cache maintenance (<code>Clean</code>/<code>Invalidate</code>), and TLB operation has <strong>fully completed</strong>.</span><span class="zh">更强约束：暂停后续<strong>全部</strong>指令，直至此前所有访存、写缓冲排空、缓存维护（<code>Clean</code>/<code>Invalidate</code>）及 TLB 操作<strong>彻底完成</strong>。</span></div></td>
+<td><div class="bi"><span class="en">Mandatory after D-cache <code>Clean</code>/<code>Invalidate</code> before launching DMA or reading RX data, and after clearing a peripheral W1C IRQ flag before ISR exit / <code>WFI</code> (preventing spurious re-entry!).</span><span class="zh">DMA 启动前 <code>Clean</code> 后、RX 读取前 <code>Invalidate</code> 后必加；在 ISR 中清除外设 W1C 标志后退出或执行 <code>WFI</code> 前必加（防止虚假重复进中断！）。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong><code>ISB</code></strong> (Instruction Synchronization Barrier)</span><span class="zh"><strong><code>ISB</code></strong>（指令同步屏障）</span></div></td>
+<td><div class="bi"><span class="en">Flushes the CPU <strong>pipeline</strong> and prefetch buffers so all subsequent instructions are freshly fetched from cache/memory under the newly active system context.</span><span class="zh">冲刷处理器<strong>流水线</strong>与预取缓冲，确保后续指令全部在最新生效的系统配置上下文中重新取指执行。</span></div></td>
+<td><div class="bi"><span class="en">Required immediately after modifying MPU regions, enabling I/D caches, changing <code>CONTROL</code>/<code>VTOR</code>/<code>PRIMASK</code>, or writing self-modifying code (usually paired as <code>DSB; ISB;</code>).</span><span class="zh">修改 MPU 区域、开启缓存、更新 <code>CONTROL</code>/<code>VTOR</code> 或自修改代码后必须紧跟执行（常组合写为 <code>DSB; ISB;</code>）。</span></div></td></tr>
+</tbody>
+</table>
+</div>
 <!-- Worked Example 3.1 -->
 <div class="example-box">
 <div class="box-head"><span class="en">Worked Example 3.1 · DSP FIR Bandwidth &amp; Guard Bits + GPU Divergence &amp; PCIe Crossover</span><span class="zh">精讲例题 3.1 · DSP FIR 存储带宽与保护位 + GPU Warp 发散与 PCIe 卸载盈亏点</span></div>
@@ -1707,6 +1837,47 @@ Undecoded middle bits: <code>A[13:8]</code> \(= 6\) don't-care bits \(\implies 2
 <li><div class="bi">
 <span class="en"><strong>Super-Loop (Foreground/Background) vs. RTOS:</strong> A bare-metal super-loop runs background tasks sequentially in <code>while(1)</code> with foreground ISRs; worst-case response for a background task equals the sum of all other loop tasks. A preemptive <strong>RTOS</strong> isolates urgent short-period tasks via priority-based preemption and deterministic kernel primitives.</span>
 <span class="zh"><strong>前后台超循环 vs RTOS：</strong>裸机超循环在 <code>while(1)</code> 后台顺序轮询、前台由 ISR 触发，后台任务的响应延迟受整个大循环总耗时拖累；抢占式 <strong>RTOS</strong> 通过严格优先级抢占与确定性内核原语保障紧急短周期任务的及时响应。</span>
+</div></li>
+</ul>
+<h4><span class="en">Embedded Software Architectures &amp; Real-Time Latency / Jitter Metrics</span><span class="zh">嵌入式软件架构对比与实时延迟 / 抖动指标</span></h4>
+<div class="tw">
+<table>
+<thead>
+<tr>
+<th><span class="en">Architecture</span><span class="zh">软件架构</span></th>
+<th><span class="en">Execution &amp; Scheduling Model</span><span class="zh">执行与调度模型</span></th>
+<th><span class="en">Strengths</span><span class="zh">核心优势</span></th>
+<th><span class="en">Key Limitations</span><span class="zh">核心局限</span></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><div class="bi"><span class="en"><strong>Superloop / Foreground–Background</strong></span><span class="zh"><strong>超循环 / 前后台架构</strong></span></div></td>
+<td><div class="bi"><span class="en">Polling <code>while(1)</code> main loop (background) runs tasks sequentially while hardware ISRs (foreground) capture urgent events and set flags.</span><span class="zh">后台 <code>while(1)</code> 主循环顺序轮询各模块，前台由硬件 ISR 响应紧急事件并置标志位。</span></div></td>
+<td><div class="bi"><span class="en">Minimal RAM/Flash footprint, zero OS overhead, trivial debugging for simple MCUs.</span><span class="zh">极低 RAM/Flash 占用、零内核开销、结构简单易于调试。</span></div></td>
+<td><div class="bi"><span class="en">Non-preemptive background: worst-case task response equals the sum of all other loop tasks; poor scalability as features grow.</span><span class="zh">后台不可抢占：任意后台任务最坏响应时间等于其余全部循环任务耗时之和，复杂系统难以保证实时性。</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Cyclic Executive</strong></span><span class="zh"><strong>循环执行器（Cyclic Executive）</strong></span></div></td>
+<td><div class="bi"><span class="en">Static offline table divided into a repeating <strong>major frame</strong> (hyperperiod) of fixed <strong>minor frames</strong> triggered by a periodic timer interrupt; no dynamic scheduler.</span><span class="zh">由离线静态调度表驱动，按定时节拍将重复的<strong>主帧（超周期）</strong>切分为固定<strong>次帧（Minor Frame）</strong>依次执行任务，无动态调度器。</span></div></td>
+<td><div class="bi"><span class="en">Zero RTOS context-switch/mutex overhead, minimal jitter, easy safety certification (avionics/DO-178C).</span><span class="zh">零 RTOS 切换与互斥锁开销、抖动极小、极易通过航空等安全认证。</span></div></td>
+<td><div class="bi"><span class="en"><strong>Brittle on long/aperiodic tasks:</strong> any task with \(C_i \gt T_{\text{minor}}\) must be manually sliced into pieces, and changing one period often forces redesigning the entire frame table!</span><span class="zh"><strong>对长任务与非周期事件极其脆弱：</strong>任何 \(C_i \gt T_{\text{minor}}\) 的长任务须手工切片；改动单个周期往往要推倒重排整张调度表！</span></div></td></tr>
+<tr><td><div class="bi"><span class="en"><strong>Preemptive RTOS</strong></span><span class="zh"><strong>抢占式 RTOS</strong></span></div></td>
+<td><div class="bi"><span class="en">Priority-driven multitasking kernel (e.g., FreeRTOS, VxWorks) with independent task stacks, preemption, IPC queues, and mutexes/semaphores.</span><span class="zh">优先级驱动的多任务内核（如 FreeRTOS、VxWorks），提供独立任务栈、即时抢占、消息队列与互斥/信号量原语。</span></div></td>
+<td><div class="bi"><span class="en">Cleanly mixes short urgent tasks and long background tasks; modular and provable via RM/RTA/DM/PCP.</span><span class="zh">自然融合短周期紧急任务与长周期后台任务；模块化强且可用 RM/RTA/DM/PCP 形式化证明。</span></div></td>
+<td><div class="bi"><span class="en">Consumes RAM for per-task stacks/TCBs, adds context-switch latency, and requires care against priority inversion and race conditions.</span><span class="zh">需为每任务分配独立栈与 TCB 内存，引入上下文切换开销，且须防范优先级反转与同步竞态。</span></div></td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><div class="bi">
+<span class="en"><strong>Interrupt Latency (\(t_{\text{int}}\)):</strong> Elapsed time from hardware IRQ assertion to the execution of the <em>first instruction</em> of its ISR. Bounded by the longest interrupt-disabled critical section plus current instruction completion, vector fetch, and hardware context stacking.</span>
+<span class="zh"><strong>中断延迟（Interrupt Latency，\(t_{\text{int}}\)）：</strong>从外部硬件中断信号拉高到进入对应 ISR 并执行<strong>第一条指令</strong>的时间间隔，其上界取决于最长关中断临界区、当前指令收尾、取向量与硬件自动压栈耗时。</span>
+</div></li>
+<li><div class="bi">
+<span class="en"><strong>Dispatch Latency (\(t_{\text{disp}}\)):</strong> Elapsed time from when a ready task is selected (e.g., unblocked by an ISR or timer tick) until the RTOS scheduler finishes saving the preempted context, restores the new task's context, and executes its first instruction.</span>
+<span class="zh"><strong>调度派发延迟（Dispatch Latency，\(t_{\text{disp}}\)）：</strong>从任务变为就绪态（如被 ISR 或节拍中断唤醒）到 RTOS 完成调度决策、保存旧任务上下文、恢复新任务上下文并开始执行其第一条指令的耗时。</span>
+</div></li>
+<li><div class="bi">
+<span class="en"><strong>Release Jitter (\(J_r\)) &amp; Response (Output) Jitter (\(J_R\)):</strong> <strong>Release Jitter</strong> is the variation between a periodic task's ideal release time and its actual insertion into the ready queue (caused by tick granularity or ISR interference). <strong>Response Jitter</strong> is the spread between worst-case and best-case completion times (\(J_R = R_i^{\max} - R_i^{\min}\)) caused by variable execution paths and preemption—excessive jitter destabilizes sampled-data control loops even when every deadline is met!</span>
+<span class="zh"><strong>释放抖动（\(J_r\)）与响应抖动（\(J_R\)）：</strong><strong>释放抖动</strong>指周期任务理想释放时刻与实际进入就绪队列时刻的偏差（源于节拍粒度或中断干扰）；<strong>响应（输出）抖动</strong>指最坏与最好响应时间之差（\(J_R = R_i^{\max} - R_i^{\min}\)），源于变长执行路径与高优先级抢占——即使每次都满足截止期，过大抖动仍会破坏数字控制环路稳定性！</span>
 </div></li>
 </ul>
 <h3><span class="en">4.2 Real-Time Scheduling (RM, RTA, DM, EDF, LLF) &amp; Classic CPU Schedulers</span><span class="zh">4.2 实时调度算法（RM、RTA、DM、EDF、LLF）与经典 CPU 调度</span></h3>

@@ -400,25 +400,25 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
             <td><a href="#t01"><strong>01</strong></a></td>
             <td><div class="bi"><span class="en"><a href="#t01">1. Intelligent Agents &amp; distinguished environments · 2. Uninformed Search techniques</a></span><span class="zh"><a href="#t01">1. 智能体与环境分类 · 2. 无信息搜索（复杂度与最优性）</a></span></div></td>
             <td>[1] Ch. 2.1, 2.3–2.4, 3.4.1–3.4.4</td>
-            <td><div class="bi"><span class="en">PEAS, 7 environment axes (incl. semi-dynamic), 5 agent architectures, BFS/UCS (pop-time goal test)/DFS/DLS/IDS</span><span class="zh">PEAS、7 大环境维度（含半动态）、5 类智能体架构、BFS/UCS（出队判目标）/DFS/IDS 复杂度表</span></div></td>
+            <td><div class="bi"><span class="en">PEAS, 7 environment axes (incl. semi-dynamic), 5 agent architectures, Table-driven &amp; Atomic/Factored/Structured states, BFS/UCS (pop-time)/DFS/DLS/IDS/Bidirectional</span><span class="zh">PEAS、7 大环境维度（含半动态）、5 类架构、表驱动与原子/因子/结构化状态、BFS/UCS（出队判目标）/DFS/IDS/双向搜索</span></div></td>
           </tr>
           <tr>
             <td><a href="#t02"><strong>02</strong></a></td>
             <td><div class="bi"><span class="en"><a href="#t02">3. Informed Search (Greedy, A* &amp; admissibility) · 4. Hill climbing, Simulated Annealing</a></span><span class="zh"><a href="#t02">3. 启发式搜索（贪婪、A* 与可采纳性） · 4. 爬山法与模拟退火</a></span></div></td>
             <td>[1] Ch. 3.5–3.6, 4.1–4.2</td>
-            <td><div class="bi"><span class="en">Admissibility vs Consistency (Tree vs Graph A*), dominance, relaxed problems, IDA*/RBFS, Local Beam vs restarts, SA \(e^{\Delta E/T}\)</span><span class="zh">可采纳性与一致性（树/图 A*）、支配性、松弛问题、IDA*/RBFS、局部束搜索、模拟退火接受概率</span></div></td>
+            <td><div class="bi"><span class="en">Admissibility vs Consistency, Weighted A*, \(b^*\), Relaxed/PDB/Landmarks, IDA*/RBFS, Beam vs restarts, SA \(e^{\Delta E/T}\), Continuous Local Search (\(\nabla f\), Newton)</span><span class="zh">可采纳与一致、加权 A*、\(b^*\)、松弛/模式库/地标、IDA*/RBFS、束搜索、模拟退火、连续空间梯度/牛顿局部搜索</span></div></td>
           </tr>
           <tr>
             <td><a href="#t03"><strong>03</strong></a></td>
             <td><div class="bi"><span class="en"><a href="#t03">5. Minimax Search · 6. Alpha-Beta Pruning (+ Expectimax)</a></span><span class="zh"><a href="#t03">5. 极小极大搜索 · 6. Alpha–Beta 剪枝（含 Expectimax）</a></span></div></td>
-            <td>[1] Ch. 6.2–6.3 (+ 6.5)</td>
-            <td><div class="bi"><span class="en">Zero-sum Minimax \(O(b^m)\), \(\alpha\ge\beta\) cutoffs &amp; \(O(b^{m/2})\) best ordering, Expectimax positive affine invariance vs \(u^3\) reversal</span><span class="zh">零和极小极大、\(\alpha\ge\beta\) 剪枝与最优排序减半深度、Expectimax 仿射不变性与 \(u^3\) 翻转</span></div></td>
+            <td>[1] Ch. 6.2–6.4 (+ 6.5)</td>
+            <td><div class="bi"><span class="en">Zero-sum Minimax \(O(b^m)\), \(\alpha\ge\beta\) cutoffs &amp; \(O(b^{m/2})\), Heuristic \(\text{EVAL}(s)\)/Cutoff/Quiescence/Horizon effect, Expectimax affine invariance vs \(u^3\)</span><span class="zh">零和极小极大、\(\alpha\ge\beta\) 剪枝与最优排序减半深度、启发式评估/截断/静态搜索/地平线效应、Expectimax 仿射不变性</span></div></td>
           </tr>
           <tr>
             <td><a href="#t04"><strong>04</strong></a></td>
             <td><div class="bi"><span class="en"><a href="#t04">8. Model selection, Precision/Recall, AUC · 10. Linear regression, under/overfitting</a></span><span class="zh"><a href="#t04">8. 模型选择、精确率/召回率与 AUC · 10. 线性回归、欠拟合与过拟合</a></span></div></td>
             <td>[2] Ch. 3.1, 4.5 · [1] Ch. 19.4, 19.6, 22.3.2</td>
-            <td><div class="bi"><span class="en">OLS normal equations, Ridge (\(L_2\)) vs Lasso (\(L_1\)), Bias–Variance–Noise, CV &amp; data leakage, \(F_1\)/Macro/Micro, ROC-AUC vs PR-AUC</span><span class="zh">OLS 正规方程、岭/套索回归（不罚截距）、偏差–方差分解、交叉验证防泄漏、ROC vs PR 曲线</span></div></td>
+            <td><div class="bi"><span class="en">OLS, Polynomial basis, Ridge/Lasso &amp; MLE/MAP, Bias–Variance, Weight Decay &amp; Early Stopping, CV &amp; leakage, \(F_1\)/ROC-AUC vs PR-AUC</span><span class="zh">OLS、多项式基展开、岭/套索与 MLE/MAP、偏差–方差、权重衰减与早停、交叉验证防泄漏、ROC vs PR 曲线</span></div></td>
           </tr>
           <tr>
             <td><a href="#t05"><strong>05</strong></a></td>
@@ -436,13 +436,13 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
             <td><a href="#t07"><strong>07</strong></a></td>
             <td><div class="bi"><span class="en"><a href="#t07">14. Support vector machines · 15. Decision Trees, Random Forests (+ Boosting)</a></span><span class="zh"><a href="#t07">14. 支持向量机 · 15. 决策树、随机森林与集成提升</a></span></div></td>
             <td>[2] Ch. 7.2, 8.3 · [1] Ch. 19.3, 19.8</td>
-            <td><div class="bi"><span class="en">SVM \(2/\lVert w\rVert\), Primal/Dual, 3-way KKT SVs, Hinge loss, RBF \((C,\gamma)\); Entropy/IG/Gain Ratio/Gini; OOB 36.8%, RF vs AdaBoost/GBDT</span><span class="zh">SVM 最大间隔、对偶与三类 KKT 支持向量、RBF 调参；信息增益/增益率/基尼；随机森林去相关 vs AdaBoost/GBDT</span></div></td>
+            <td><div class="bi"><span class="en">SVM \(2/\lVert w\rVert\), Primal/Dual, KKT SVs, Mercer PSD, RBF \((C,\gamma)\), SVR (\(\varepsilon\)-tube); Entropy/Gain Ratio/Gini; OOB 36.8%, RF vs AdaBoost/GBDT</span><span class="zh">SVM 最大间隔、对偶与 KKT、Mercer 半正定核、SVR（\(\varepsilon\)-不敏感管）；信息增益/增益率/基尼；随机森林 vs AdaBoost/GBDT</span></div></td>
           </tr>
           <tr>
             <td><a href="#t08"><strong>08</strong></a></td>
             <td><div class="bi"><span class="en"><a href="#t08">16. Unsupervised Learning (+ \(k\)-NN &amp; Classic AI Safety Net)</a></span><span class="zh"><a href="#t08">16. 无监督学习（含 \(k\)-NN 与经典 AI 兜底速览）</a></span></div></td>
             <td>[2] Ch. 10.2 (+ [1] Ch. 6, 13, 17)</td>
-            <td><div class="bi"><span class="en">K-Means/K-Means++/Silhouette, GMM &amp; EM, Hierarchical linkage, PCA eigenvalues &amp; variance ratio, \(k\)-NN curse of dim, CSP/BN/MDP box</span><span class="zh">K-Means/轮廓系数、GMM 与 EM、层次聚类、PCA 特征值与方差占比、维度灾难、CSP/贝叶斯网/MDP 兜底</span></div></td>
+            <td><div class="bi"><span class="en">K-Means/K-Means++/Elbow (WCSS) &amp; Silhouette, GMM &amp; EM, Hierarchical linkage, PCA eigenvalues &amp; variance ratio, \(k\)-NN curse of dim, CSP/BN/MDP box</span><span class="zh">K-Means/肘部法（WCSS）与轮廓系数、GMM 与 EM、层次聚类、PCA 特征值与方差占比、维度灾难、CSP/贝叶斯网/MDP 兜底</span></div></td>
           </tr>
           <tr>
             <td><a href="#t09"><strong>09</strong></a></td>
@@ -612,6 +612,40 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </table>
     </div>
 
+    <h4><span class="en">Table-Driven Agents &amp; Three State Representations (AIMA Fig. 2.16)</span><span class="zh">表驱动智能体与三种状态表示（AIMA 图 2.16）</span></h4>
+    <div class="bi">
+      <span class="en"><strong>Why Table-Driven Agents Are Infeasible:</strong> A table-driven agent maps every possible percept sequence directly to an action via a static lookup table. Over a lifetime of \(T\) steps with percept set \(\mathcal{P}\), the table requires \(\sum_{t=1}^{T} |\mathcal{P}|^t = O(|\mathcal{P}|^T)\) entries — exponentially intractable in memory, authoring time, and learning experience even for chess (\(\sim 10^{150}\) entries) or autonomous driving. Hence practical AI compresses the agent function into compact <em>agent programs</em> (the five architectures above) operating over one of three state representations:</span>
+      <span class="zh"><strong>表驱动智能体为何不可行：</strong>表驱动智能体试图用静态查表直接把每条可能的感知序列映射到动作。若感知集合大小为 \(|\mathcal{P}|\)、生命周期为 \(T\) 步，查表项数高达 \(\sum_{t=1}^{T} |\mathcal{P}|^t = O(|\mathcal{P}|^T)\)——即使对于象棋（约 \(10^{150}\) 项）或自动驾驶，其存储、编写与学习代价都呈指数爆炸。因此现实 AI 必须用紧凑的<strong>智能体程序</strong>（上述五大架构）配合以下三种状态表示来实现：</span>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Representation</span><span class="zh">状态表示层级</span></th>
+            <th><span class="en">Internal Structure</span><span class="zh">内部结构特征</span></th>
+            <th><span class="en">Algorithms &amp; Expressiveness Trade-off</span><span class="zh">典型算法与表达力权衡</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="bi"><span class="en"><strong>1. Atomic</strong></span><span class="zh"><strong>1. 原子表示（Atomic）</strong></span></div></td>
+            <td><div class="bi"><span class="en">Indivisible "black box" with no internal parts; only state-equality testing is supported</span><span class="zh">不可再分的“黑盒”状态，无内部属性，仅支持状态相等判定</span></div></td>
+            <td><div class="bi"><span class="en">Route-finding, BFS/UCS/A*, game search, tabular MDPs; fastest primitives but zero generalization across shared properties</span><span class="zh">路径规划、BFS/UCS/A*、博弈树、表格型 MDP；原语最简，但无法跨状态共享规律</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="bi"><span class="en"><strong>2. Factored</strong></span><span class="zh"><strong>2. 因子表示（Factored）</strong></span></div></td>
+            <td><div class="bi"><span class="en">Fixed vector of attribute/variable values (Boolean, discrete, or continuous)</span><span class="zh">由固定集合的属性/变量取值构成的向量（布尔、离散或实数）</span></div></td>
+            <td><div class="bi"><span class="en">CSPs, propositional logic, Bayesian networks, classical planning, ML feature vectors; captures variable independence cleanly</span><span class="zh">CSP、命题逻辑、贝叶斯网络、经典规划、机器学习特征向量；可清晰刻画变量间独立性</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="bi"><span class="en"><strong>3. Structured</strong></span><span class="zh"><strong>3. 结构化表示（Structured）</strong></span></div></td>
+            <td><div class="bi"><span class="en">Explicit objects, attributes, and multi-way <em>relations</em> among objects (variable arity &amp; count)</span><span class="zh">显式刻画对象、属性及对象间多元<strong>关系</strong>（对象数量可动态变化）</span></div></td>
+            <td><div class="bi"><span class="en">First-order logic, relational databases, knowledge graphs, GNNs; highest expressiveness &amp; compactness at higher inference cost</span><span class="zh">一阶逻辑、关系数据库、知识图谱、图神经网络；表达力最强最紧凑，但推理复杂度最高</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3><span class="en">1.4 Uninformed Search: Master Complexity &amp; Optimality Table</span><span class="zh">1.4 无信息搜索：复杂度与最优性总表</span></h3>
     <div class="bi">
       <span class="en">A search problem is a 5-tuple \((s_0, \text{Actions}, \text{Result}, \text{IsGoal}, c)\). Let \(b\) be the maximum branching factor, \(d\) the depth of the shallowest goal, \(m\) the maximum path depth (possibly \(\infty\)), \(C^*\) the optimal solution cost, and \(\varepsilon \gt 0\) the minimum positive step cost. <strong>Graph search</strong> maintains a <code>reached</code> / explored table to prevent cycles, whereas <strong>Tree search</strong> does not.</span>
@@ -673,9 +707,9 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
           </tr>
           <tr>
             <td><div class="bi"><span class="en"><strong>Bidirectional</strong></span><span class="zh"><strong>双向搜索</strong></span></div></td>
-            <td><div class="bi"><span class="en">Two frontiers (start &amp; goal)</span><span class="zh">起止双队列相向推进</span></div></td>
-            <td><div class="bi"><span class="en">Yes (BFS/UCS both ends)</span><span class="zh">是（两端 BFS/UCS）</span></div></td>
-            <td><div class="bi"><span class="en">Yes (equal costs; watch weighted stop!)</span><span class="zh">等代价时是（加权需防提前停止）</span></div></td>
+            <td><div class="bi"><span class="en">Two frontiers (start &amp; explicit goal)</span><span class="zh">起止双队列相向推进</span></div></td>
+            <td><div class="bi"><span class="en">Yes (BFS/UCS; needs reversible actions &amp; explicit goal)</span><span class="zh">是（两端 BFS/UCS；须动作可逆且目标显式）</span></div></td>
+            <td><div class="bi"><span class="en">Yes (equal costs; weighted needs \(g_F^{\min}+g_B^{\min}\ge \mu\))</span><span class="zh">等代价时是（加权须满足 \(g_F^{\min}+g_B^{\min}\ge\mu\)）</span></div></td>
             <td>\(O(b^{d/2})\)</td>
             <td>\(O(b^{d/2})\)</td>
           </tr>
@@ -684,17 +718,20 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
     </div>
 
     <div class="formula-box">
-      <div class="f-title"><span class="en">IDS Asymptotic Overhead &amp; UCS Pop-Time Rule</span><span class="zh">迭代加深（IDS）冗余比例与 UCS 出队判目标定理</span></div>
+      <div class="f-title"><span class="en">IDS Asymptotic Overhead, UCS Pop-Time Rule &amp; Bidirectional Search</span><span class="zh">迭代加深（IDS）冗余比例、UCS 出队判目标与双向搜索条件</span></div>
       <div class="f-math">
         \[
           N_{\text{IDS}} = d\,b + (d-1)b^2 + \dots + 1\cdot b^d = O(b^d),
           \qquad \frac{N_{\text{IDS}}}{N_{\text{BFS}}} \approx \frac{b+1}{b-1} \xrightarrow{b=10} 1.22\quad (\text{only } \approx 11\%\text{ extra nodes vs BFS!})
         \]
+        \[
+          \text{Bidirectional Speedup: } 2\,b^{d/2} \ll b^d \quad\big(b=10,\; d=6:\;\; 2{,}000 \text{ vs } 1{,}000{,}000\text{ nodes}\big)
+        \]
       </div>
       <div class="f-note">
         <div class="bi">
-          <span class="en"><strong>Why IDS is the preferred uninformed method for large unit-cost state spaces:</strong> it combines BFS completeness/optimality with DFS linear \(O(bd)\) memory, because exponential growth places almost all nodes at the deepest level \(d\). <strong>UCS rule:</strong> testing goal on <em>generation</em> can prematurely return a high-cost shallow path; testing on <em>pop</em> guarantees \(g(G) \le g(n)\) for every node still in the priority queue.</span>
-          <span class="zh"><strong>为何大规模等代价状态空间首选 IDS：</strong>因为节点数呈指数增长，绝大多数节点位于最底层 \(d\)，反复重算浅层的开销仅约常数倍，却把空间从 \(O(b^d)\) 压到线性 \(O(bd)\)。<strong>UCS 铁律：</strong>若在<strong>生成入队</strong>时就检测目标，会误返浅层高代价路径；必须在<strong>出队扩展</strong>时判目标，才能保证目标代价不高于队列中任何未扩展路径。</span>
+          <span class="en"><strong>Why IDS is the preferred uninformed method for large unit-cost state spaces:</strong> it combines BFS completeness/optimality with DFS linear \(O(bd)\) memory, because exponential growth places almost all nodes at the deepest level \(d\). <strong>UCS rule:</strong> testing goal on <em>generation</em> can prematurely return a high-cost shallow path; testing on <em>pop</em> guarantees \(g(G) \le g(n)\) for every node still in the priority queue. <strong>Bidirectional Search prerequisites &amp; caveat:</strong> achieves exponential \(O(b^{d/2})\) time and space (storing at least one frontier in a hash table for \(O(1)\) intersection tests), but strictly requires (1) <strong>reversible actions / known predecessors</strong> \(\text{Pred}(s)\) and (2) an <strong>explicit goal state</strong> (fails when the goal is only an implicit test like checkmate or \(N\)-Queens). On weighted graphs, do <em>not</em> halt at the first frontier collision — track the best meeting path cost \(\mu\) and stop only when \(g_F^{\min} + g_B^{\min} \ge \mu\).</span>
+          <span class="zh"><strong>为何大规模等代价状态空间首选 IDS：</strong>因为节点数呈指数增长，绝大多数节点位于最底层 \(d\)，反复重算浅层的开销仅约常数倍，却把空间从 \(O(b^d)\) 压到线性 \(O(bd)\)。<strong>UCS 铁律：</strong>若在<strong>生成入队</strong>时就检测目标，会误返浅层高代价路径；必须在<strong>出队扩展</strong>时判目标，才能保证目标代价不高于队列中任何未扩展路径。<strong>双向搜索前提与陷阱：</strong>时空复杂度均呈指数级降至 \(O(b^{d/2})\)（至少一端用哈希表支持 \(O(1)\) 相交检测），但必须满足两大前提：（1）<strong>动作可逆 / 前驱算子 \(\text{Pred}(s)\) 可计算</strong>；（2）<strong>存在显式目标状态</strong>（若目标仅为“将死”或“\(N\) 皇后无冲突”等隐式判别条件则无法反向展开）。带权图上切忌在首次相遇时立刻终止，应维护当前最优相遇路径代价 \(\mu\)，直至两端队首满足 \(g_F^{\min} + g_B^{\min} \ge \mu\) 方可停止。</span>
         </div>
       </div>
     </div>
@@ -765,7 +802,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       <div class="f-title"><span class="en">Evaluation Functions, Admissibility &amp; Consistency (Monotonicity)</span><span class="zh">估价函数、可采纳性与一致性（单调性）定义</span></div>
       <div class="f-math">
         \[
-          f_{\text{Greedy}}(n) = h(n), \qquad f_{A^*}(n) = g(n) + h(n), \qquad f_{\text{Weighted}}(n) = g(n) + w\,h(n)\;(w \gt 1)
+          f_{\text{Greedy}}(n) = h(n), \qquad f_{A^*}(n) = g(n) + h(n), \qquad f_{\text{Weighted}}(n) = g(n) + W\cdot h(n)\;\;(W \gt 1)
         \]
         \[
           \text{Admissible: } 0 \le h(n) \le h^*(n)\;\;\forall n
@@ -814,6 +851,31 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </table>
     </div>
 
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Weighted A*, Effective Branching Factor \(b^*\) &amp; Heuristics Beyond Relaxed Problems (AIMA Ch. 3.5–3.6)</span><span class="zh">加权 A*、有效分支因子 \(b^*\) 与超越松弛问题的启发式构造（AIMA 第 3.5–3.6 节）</span></div>
+      <div class="f-math">
+        \[
+          f_{\text{WA*}}(n) = g(n) + W\cdot h(n) \;\Longrightarrow\; C \le W\cdot C^*\;\;(W \ge 1), \qquad
+          N + 1 = 1 + b^* + (b^*)^2 + \dots + (b^*)^d
+        \]
+        \[
+          \text{Landmark Heuristic (Triangle Inequality): } h_{\text{LM}}(n) = \max_{L \in \mathcal{L}} \big|C^*(n, L) - C^*(G, L)\big|
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en">• <strong>Weighted A* (\(W \gt 1\)):</strong> Unifies UCS (\(W=0\)), optimal A* (\(W=1\)), and Greedy (\(W\to\infty\)). With an admissible \(h\), it sacrifices exact optimality for far fewer node expansions while guaranteeing a <strong>\(W\)-suboptimality bound</strong> \(C \le W\cdot C^*\).<br>
+          • <strong>Effective Branching Factor \(b^*\):</strong> If A* expands \(N\) nodes to reach a goal at depth \(d\), \(b^*\) is the branching factor of a uniform depth-\(d\) tree containing \(N+1\) nodes. It stays nearly constant across instances of a domain and provides the standard benchmark for heuristic quality (an ideal heuristic drives \(b^* \to 1\)).<br>
+          • <strong>Pattern Databases (PDBs):</strong> Precompute exact optimal solution costs for <strong>subproblems</strong> (e.g., solving only tiles \(1\text{–}4\) of the 15-puzzle while treating all other tiles as indistinguishable wildcards) into a fast lookup table. Taking \(\max\) across multiple PDBs stays admissible; <strong>disjoint PDBs</strong> (which count only moves of tiles inside each disjoint subset) can even be <strong>summed</strong> (\(h = h_1 + h_2\)) admissibly!<br>
+          • <strong>Landmarks (ALT / Differential Heuristics):</strong> Precompute exact shortest-path costs \(C^*(s, L)\) from every state to a small set of landmark states \(L \in \mathcal{L}\). By the <strong>triangle inequality</strong>, \(|C^*(n, L) - C^*(G, L)| \le C^*(n, G)\) on undirected graphs (on directed graphs, use \(\max_{L\in\mathcal{L}}\max\{C^*(n,L)-C^*(G,L),\; C^*(L,G)-C^*(L,n)\}\)), giving an \(O(|\mathcal{L}|)\) admissible &amp; consistent heuristic.</span>
+          <span class="zh">• <strong>加权 A*（\(W \gt 1\)）：</strong>将 UCS（\(W=0\)）、最优 A*（\(W=1\)）与贪婪搜索（\(W\to\infty\)）统一于同一框架。在 \(h\) 可采纳时，它以大幅削减节点扩展数换取<strong>有界次优性保证</strong> \(C \le W\cdot C^*\)。<br>
+          • <strong>有效分支因子 \(b^*\)：</strong>若 A* 找到深度 \(d\) 的目标共生成 \(N\) 个节点，则 \(b^*\) 定义为含 \(N+1\) 个节点的深度 \(d\) 均匀树的分支因子。\(b^*\) 在同领域不同实例上近乎恒定，是衡量启发式优劣的核心基准（优秀启发式可将 \(b^*\) 压近 \(1\)）。<br>
+          • <strong>模式数据库（Pattern Databases, PDB）：</strong>对<strong>子问题</strong>（如十五数码中只还原 \(1\text{–}4\) 号方块、其余视为通配符）预先离线算清全部状态的精确最优代价并存表，在线 \(O(1)\) 查表。多个 PDB 取 \(\max\) 保持可采纳；若只计各不相交子集内部方块的移动步数，则<strong>不相交模式数据库</strong>甚至可直接<strong>相加</strong>（\(h = h_1 + h_2\)）且仍保持可采纳！<br>
+          • <strong>地标启发式（Landmarks）：</strong>预计算所有状态到少量地标状态 \(L\in\mathcal{L}\) 的精确最短距离 \(C^*(s, L)\)。由<strong>三角不等式</strong>，无向图上 \(|C^*(n,L)-C^*(G,L)|\le C^*(n,G)\)（有向图改取 \(\max_{L\in\mathcal{L}}\max\{C^*(n,L)-C^*(G,L),\; C^*(L,G)-C^*(L,n)\}\)），即得 \(O(|\mathcal{L}|)\) 可采纳且一致的高质量启发式。</span>
+        </div>
+      </div>
+    </div>
+
     <h3><span class="en">2.2 Local Search: Hill Climbing, Beam Search, Simulated Annealing &amp; GA</span><span class="zh">2.2 局部搜索：爬山法、束搜索、模拟退火与遗传算法</span></h3>
     <ul>
       <li><div class="bi"><span class="en"><strong>Hill Climbing (Steepest-Ascent):</strong> Moves greedily to the single best neighbor; stops when no neighbor improves the objective. <strong>Three classic traps:</strong> (1) <em>Local maxima</em> (peaks lower than global optimum), (2) <em>Ridges</em> (narrow diagonal peaks where axis-aligned steps all go downhill), (3) <em>Plateaux</em> (flat local max vs <em>shoulder</em> — allowing a bounded number of sideways moves escapes shoulders without looping forever).</span><span class="zh"><strong>最陡上升爬山法：</strong>每步贪心走向最优邻居，无更优邻居即停。<strong>三大经典困境：</strong>（1）<strong>局部极大值</strong>；（2）<strong>山脊</strong>（狭长斜坡，沿坐标轴单步移动均下降）；（3）<strong>高原</strong>（平坦极值或<strong>肩部</strong>——允许有限次侧向移动可越过肩部且防死循环）。</span></div></li>
@@ -834,6 +896,38 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
         <div class="bi">
           <span class="en">For <strong>minimization</strong> of energy/cost \(E\) (where a worse move has \(\Delta E = E_{\text{next}} - E_{\text{curr}} \gt 0\)), the exponent carries a minus sign: \(P = \exp(-\Delta E / T)\). As \(T \to \infty\), \(P \to 1\) (pure random walk, escapes local traps); as \(T \to 0^+\), \(P \to 0\) (reduces to greedy hill climbing). With a sufficiently slow cooling schedule, SA converges to the global optimum with probability approaching \(1\).</span>
           <span class="zh">若为<strong>最小化</strong>能量/代价 \(E\)（劣解满足 \(\Delta E = E_{\text{next}} - E_{\text{curr}} \gt 0\)），指数必须带负号：\(P = \exp(-\Delta E / T)\)。当 \(T \to \infty\) 时 \(P \to 1\)（纯随机游走，轻松跳出局部极值）；当 \(T \to 0^+\) 时 \(P \to 0\)（退化为贪心爬山）。只要降温速率足够慢，模拟退火以趋近 \(1\) 的概率收敛至全局最优。</span>
+        </div>
+      </div>
+    </div>
+
+    <h3><span class="en">2.3 Local Search in Continuous Spaces (AIMA Ch. 4.2)</span><span class="zh">2.3 连续空间中的局部搜索（AIMA 第 4.2 节）</span></h3>
+    <div class="bi">
+      <span class="en">When states are real vectors \(\mathbf{x} \in \mathbb{R}^n\) (e.g., placing airports or tuning continuous weights), the branching factor is <strong>infinite</strong>. Discretizing each coordinate with step \(\delta\) yields \(2n\) axis-aligned neighbors (still vulnerable to ridges and step-size sensitivity); when \(f(\mathbf{x})\) is smooth, calculus-based methods follow the analytical gradient \(\nabla f(\mathbf{x})\) (or a finite-difference <em>empirical gradient</em> when no closed form exists).</span>
+      <span class="zh">当状态为实向量 \(\mathbf{x}\in\mathbb{R}^n\)（如机场选址或连续参数优化）时，分支因子为<strong>无穷大</strong>。按步长 \(\delta\) 离散化坐标轴会面临步长敏感与山脊困境；当目标 \(f(\mathbf{x})\) 光滑可微时，连续局部搜索直接沿解析梯度 \(\nabla f(\mathbf{x})\)（无闭式时用有限差分<strong>经验梯度</strong>）迭代寻优。</span>
+    </div>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Gradient Ascent / Descent &amp; Second-Order Newton–Raphson Update</span><span class="zh">梯度上升 / 下降与二阶牛顿–拉夫森更新公式</span></div>
+      <div class="f-math">
+        \[
+          \nabla f(\mathbf{x}) = \left(\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\right)^\top, \qquad
+          \mathbf{x} \leftarrow \mathbf{x} + \alpha \nabla f(\mathbf{x})\;\;(\text{ascent}), \qquad
+          \mathbf{x} \leftarrow \mathbf{x} - \alpha \nabla f(\mathbf{x})\;\;(\text{descent})
+        \]
+        \[
+          \text{Newton–Raphson: } \mathbf{x} \leftarrow \mathbf{x} - \mathbf{H}_f(\mathbf{x})^{-1} \nabla f(\mathbf{x}),
+          \qquad (\mathbf{H}_f)_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en">• <strong>Step Size \(\alpha\) &amp; Line Search:</strong> Too small \(\alpha\) crawls slowly; too large \(\alpha\) overshoots or diverges. <strong>Line search</strong> performs 1D optimization along direction \(\mathbf{d}\) (e.g., doubling \(\alpha\) until \(f\) stops improving, or backtracking / Armijo search) to pick an adaptive step automatically.<br>
+          • <strong>Newton–Raphson Curvature:</strong> Pre-multiplying \(\nabla f\) by the inverse Hessian \(\mathbf{H}_f^{-1}\) rescales elongated ravines and solves exact quadratics in <strong>1 step</strong> (quadratic local convergence), but costs \(O(n^2)\) Hessian storage and \(O(n^3)\) inversion per iteration — impractical for millions of neural parameters.<br>
+          • <strong>Stationary Points &amp; Saddle Points:</strong> \(\nabla f(\mathbf{x}) = \mathbf{0}\) holds at local minima (\(\mathbf{H} \succ 0\), positive definite), local maxima (\(\mathbf{H} \prec 0\), negative definite), and <strong>saddle points</strong> (indefinite \(\mathbf{H}\) with mixed-sign eigenvalues). Saddle points dominate high-dimensional non-convex landscapes: first-order gradient methods stall on flat plateaus near saddles, and unmodified Newton–Raphson can even converge <em>into</em> a saddle point!<br>
+          • <strong>Constrained Optimization:</strong> Optimizing \(f(\mathbf{x})\) subject to \(g_i(\mathbf{x}) \le 0\) or \(h_j(\mathbf{x}) = 0\). Two flagship tractable families: <strong>Linear Programming (LP)</strong> (linear objective &amp; linear constraints \(\implies\) convex polytope, optimum lies at a vertex, solved by Simplex / Interior-Point) and <strong>Convex Optimization</strong> (convex objective over a convex feasible region \(\implies\) <strong>every local minimum is a global minimum!</strong>); smooth constrained problems are characterized by <strong>Lagrange multipliers / KKT conditions</strong> (used in SVM, Module 07).</span>
+          <span class="zh">• <strong>步长 \(\alpha\) 与线搜索（Line Search）：</strong>\(\alpha\) 过小收敛极慢，过大则震荡发散。<strong>线搜索</strong>沿当前搜索方向 \(\mathbf{d}\) 做一维寻优（如不断倍增 \(\alpha\) 直至目标下降，或回溯线搜索）自动确定合适步长。<br>
+          • <strong>牛顿–拉夫森二阶曲率：</strong>利用海森矩阵逆 \(\mathbf{H}_f^{-1}\) 校正狭长峡谷曲率，在局部实现二次快速收敛（对二次函数<strong>一步直达极值</strong>），但每步需 \(O(n^2)\) 存储与 \(O(n^3)\) 矩阵求逆，难以直接用于百万级参数神经网络。<br>
+          • <strong>驻点与鞍点（Saddle Points）：</strong>\(\nabla f(\mathbf{x})=\mathbf{0}\) 对应局部极小（\(\mathbf{H}\succ 0\) 正定）、局部极大（\(\mathbf{H}\prec 0\) 负定）或<strong>鞍点</strong>（\(\mathbf{H}\) 不定，正负特征值兼有）。高维非凸空间中鞍点远多于局部极值：一阶梯度易在鞍点平坦区停滞，而未加阻尼的纯牛顿法甚至会被鞍点吸引！<br>
+          • <strong>约束优化（Constrained Optimization）：</strong>在约束 \(g_i(\mathbf{x})\le 0,\; h_j(\mathbf{x})=0\) 下寻优。两大高效可解范式：<strong>线性规划（LP）</strong>（线性目标与线性不等式构成凸多面体，最优解必在顶点，用单纯形法/内点法求解）与<strong>凸优化</strong>（凸目标 + 凸可行域 \(\implies\) <strong>任意局部最优即全局最优！</strong>）；一般光滑约束问题由<strong>拉格朗日乘子与 KKT 条件</strong>刻画（见模块 07 SVM）。</span>
         </div>
       </div>
     </div>
@@ -878,7 +972,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
       <div class="tmeta">
         <span class="prio p3">★★★</span>
-        <span class="reading"><span class="en">AIMA 4e: Ch. 6.2–6.3 (+ 6.5) · Syllabus 5–6</span><span class="zh">AIMA 第 4 版：第 6.2–6.3 节（含 6.5） · 考纲 5–6</span></span>
+        <span class="reading"><span class="en">AIMA 4e: Ch. 6.2–6.4 (+ 6.5) · Syllabus 5–6</span><span class="zh">AIMA 第 4 版：第 6.2–6.4 节（含 6.5） · 考纲 5–6</span></span>
       </div>
     </div>
 
@@ -1001,7 +1095,35 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </figcaption>
     </figure>
 
-    <h3><span class="en">3.2 Expectimax &amp; Utility Transformation Invariance</span><span class="zh">3.2 Expectimax 随机博弈与效用变换不变性</span></h3>
+    <h3><span class="en">3.2 Heuristic Alpha–Beta (Depth-Limited Search): EVAL, Cutoff, Quiescence &amp; Horizon Effect</span><span class="zh">3.2 启发式 Alpha–Beta（深度受限搜索）：评估函数、截断测试、静态搜索与地平线效应</span></h3>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Weighted Linear Evaluation Function \(\text{EVAL}(s)\) &amp; Depth-Limited H-Minimax (AIMA Ch. 6.4)</span><span class="zh">加权线性评估函数 \(\text{EVAL}(s)\) 与深度受限启发式极小极大（AIMA 第 6.4 节）</span></div>
+      <div class="f-math">
+        \[
+          \text{EVAL}(s) = w_1 f_1(s) + w_2 f_2(s) + \dots + w_n f_n(s) = \sum_{i=1}^{n} w_i f_i(s)
+        \]
+        \[
+          \text{H-MINIMAX}(s, d) = \begin{cases}
+            \text{EVAL}(s), &amp; \text{if IS-CUTOFF}(s, d), \\
+            \max_{a \in \text{Actions}(s)} \text{H-MINIMAX}(\text{Result}(s, a),\, d+1), &amp; \text{if Player}(s)=\text{MAX}, \\
+            \min_{a \in \text{Actions}(s)} \text{H-MINIMAX}(\text{Result}(s, a),\, d+1), &amp; \text{if Player}(s)=\text{MIN}.
+          \end{cases}
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en"><strong>Designing \(\text{EVAL}(s)\):</strong> Real games (chess \(b\approx 35, m\approx 80\)) cannot search to terminal leaves; heuristic Alpha–Beta replaces \(\text{IS-TERMINAL}\) with \(\text{IS-CUTOFF}(s,d)\) and \(\text{UTILITY}\) with \(\text{EVAL}(s)\). A sound \(\text{EVAL}(s)\) must: (1) preserve terminal ordering (\(\text{win} \gt \text{draw} \gt \text{loss}\)), (2) evaluate quickly, and (3) correlate strongly with true winning chances. Weighted linear features (e.g., chess material \(9Q+5R+3B+3N+1P\)) assume additive independence; nonlinear feature interactions (e.g., bishop pair bonus) require composite features or neural value networks.</span>
+          <span class="zh"><strong>评估函数 \(\text{EVAL}(s)\) 设计三原则：</strong>真实复杂博弈无法搜至终局，启发式 Alpha–Beta 用截断测试 \(\text{IS-CUTOFF}(s,d)\) 替换终局判定，并用 \(\text{EVAL}(s)\) 估计非终局胜率。合格的 \(\text{EVAL}(s)\) 须满足：（1）与终局效用序一致（胜 \(\gt\) 和 \(\gt\) 负）；（2）计算极快；（3）与真实胜率高度相关。加权线性特征（如象棋子力 \(9Q+5R+3B+3N+1P\)）隐含特征加性独立假设；交互效应（如双象优势）需构造组合特征或神经网络价值头。</span>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li><div class="bi"><span class="en"><strong>Cutoff Test &amp; Iterative Deepening:</strong> Fixed depth \(d \ge d_{\max}\) (or a real-time clock budget via <em>iterative deepening</em>) halts recursion. Iterative deepening also supplies strong move ordering from depth \(d-1\) to drive Alpha–Beta toward \(O(b^{m/2})\), often paired with <em>transposition tables</em> to cache repeated board positions.</span><span class="zh"><strong>截断测试与迭代加深：</strong>达到预设深度 \(d \ge d_{\max}\) 或时间预算（通过<strong>迭代加深</strong>）时停止递归；迭代加深同时把浅层最优着法用于深层排序以逼近 \(O(b^{m/2})\)，并常配<strong>置换表（Transposition Table）</strong>缓存重复局面。</span></div></li>
+      <li><div class="bi"><span class="en"><strong>Quiescence Search (Never Stop Mid-Exchange!):</strong> Applying \(\text{EVAL}(s)\) at an arbitrary depth cutoff in the middle of a tactical exchange (e.g., MAX just captured a pawn, while MAX's queen is hanging for recapture on the very next ply!) causes massive evaluation error. <strong>Quiescence search</strong> evaluates <em>only</em> <strong>quiescent (quiet)</strong> states whose values are stable, extending non-quiescent nodes along forcing moves (captures, checks) until the exchange settles.</span><span class="zh"><strong>静态搜索（Quiescence Search，切忌在兑子中途截断！）：</strong>若在激烈吃子中途强行截断（例如己方刚吃掉一兵、但下一手王后立刻要被对方白吃），静态子力估价会严重失真！<strong>静态搜索</strong>规定仅对局面平稳的<strong>静态节点</strong>调用 \(\text{EVAL}(s)\)，对存在未完吃子/将军的动荡节点继续沿强制着法延伸搜索直至局势平静。</span></div></li>
+      <li><div class="bi"><span class="en"><strong>The Horizon Effect &amp; Singular Extensions:</strong> When an inevitable disaster (such as an unstoppable enemy pawn promotion or losing a rook) lies within the search tree, a depth-limited agent executes useless stalling moves (pointless checks or piece sacrifices) solely to push the catastrophe <strong>past the search depth horizon \(d_{\max}\)</strong> — making the truncated branch look falsely safe while actually worsening the real outcome! Mitigated partially by quiescence search and <strong>singular extensions</strong> (extending search depth automatically along clearly dominant / forced moves).</span><span class="zh"><strong>地平线效应（Horizon Effect）与奇异延伸：</strong>当不可避免的惨重损失（如对方底兵即将升变或必丢一车）出现在搜索深度内时，深度受限智能体往往会走出毫无意义的拖延招法（如无谓将军、白送小兵），只为把灾难推到<strong>搜索深度地平线 \(d_{\max}\) 之外</strong>，令截断局面看似平安无事却白白葬送子力！可用静态搜索与<strong>奇异延伸（Singular Extensions）</strong>（对明显唯一/强制走法自动加搜深度）加以缓解。</span></div></li>
+    </ul>
+
+    <h3><span class="en">3.3 Expectimax &amp; Utility Transformation Invariance</span><span class="zh">3.3 Expectimax 随机博弈与效用变换不变性</span></h3>
     <div class="formula-box">
       <div class="f-title"><span class="en">Chance Node Expectation &amp; Transformation Rules</span><span class="zh">随机节点期望值与效用变换法则</span></div>
       <div class="f-math">
@@ -1135,6 +1257,49 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </table>
     </div>
 
+    <h4><span class="en">Polynomial Regression &amp; Nonlinear Basis Expansion (Lindholm Ch. 3.1)</span><span class="zh">多项式回归与非线性基函数展开（Lindholm 第 3.1 节）</span></h4>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Basis Feature Map \(\boldsymbol{\phi}(x)\) — Nonlinear in \(x\), Still Linear in \(\boldsymbol{\theta}\)!</span><span class="zh">基函数映射 \(\boldsymbol{\phi}(x)\)——对输入 \(x\) 非线性，但对参数 \(\boldsymbol{\theta}\) 严格线性！</span></div>
+      <div class="f-math">
+        \[
+          \boldsymbol{\phi}(x) = [1,\; x,\; x^2,\; \dots,\; x^d]^\top \in \mathbb{R}^{d+1}, \qquad
+          \hat{y}(x) = \boldsymbol{\theta}^\top \boldsymbol{\phi}(x) = \sum_{j=0}^{d} \theta_j x^j, \qquad
+          \hat{\boldsymbol{\theta}}_{\text{OLS}} = (\boldsymbol{\Phi}^\top \boldsymbol{\Phi})^{-1} \boldsymbol{\Phi}^\top \mathbf{y}
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en"><strong>Core Exam Insight:</strong> A degree-\(d\) polynomial fits curved relationships in \(x\), yet remains a <strong>linear regression model in the parameter vector \(\boldsymbol{\theta}\)</strong>! Therefore squared loss stays strictly convex and the exact same closed-form OLS / Ridge normal equations apply to the expanded design matrix \(\boldsymbol{\Phi}\). <strong>Degree \(d\) controls the bias–variance trade-off:</strong> too small \(d\) (e.g., \(d=1\) on curved data) causes <strong>underfitting</strong> (high bias); too large \(d\) (approaching \(n-1\)) interpolates training noise with wild oscillations and huge alternating weights — classic <strong>overfitting</strong> (high variance), tamed by cross-validating \(d\) or adding Ridge/Lasso. The exact same trick handles splines, RBFs, and interaction terms \(x_1 x_2\).</span>
+          <span class="zh"><strong>核心考点：</strong>\(d\) 次多项式虽对输入 \(x\) 呈非线性曲线，但对未知参数向量 \(\boldsymbol{\theta}\) <strong>依然严格线性</strong>！因此平方损失仍为凸函数，只需把原始矩阵换成展开后的设计矩阵 \(\boldsymbol{\Phi}\)，OLS / 岭回归闭式正规方程完全照用。<strong>次数 \(d\) 直接控制欠拟合与过拟合：</strong>\(d\) 过小无法刻画弯曲趋势（高偏差/<strong>欠拟合</strong>）；\(d\) 过大（逼近 \(n-1\)）会死记训练噪声并引发剧烈震荡与超大交替权重（高方差/<strong>过拟合</strong>），需用交叉验证选 \(d\) 或配合正则化抑制。该基展开思想同样适用于样条、径向基与交叉项 \(x_1 x_2\)。</span>
+        </div>
+      </div>
+    </div>
+
+    <h4><span class="en">Probabilistic View: MLE vs. MAP Estimation (Gaussian \(\Rightarrow L_2\), Laplace \(\Rightarrow L_1\))</span><span class="zh">概率视角：MLE 与 MAP 估计（高斯先验 \(\Rightarrow L_2\)，拉普拉斯先验 \(\Rightarrow L_1\)）</span></h4>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Equivalence of Regularized Regression &amp; Maximum A Posteriori (MAP) Estimation</span><span class="zh">正则化回归与最大后验估计（MAP）的严格等价关系</span></div>
+      <div class="f-math">
+        \[
+          \hat{\boldsymbol{\theta}}_{\text{MLE}} = \arg\max_{\boldsymbol{\theta}} P(\mathcal{D} \mid \boldsymbol{\theta}), \qquad
+          \hat{\boldsymbol{\theta}}_{\text{MAP}} = \arg\max_{\boldsymbol{\theta}} P(\boldsymbol{\theta} \mid \mathcal{D})
+          = \arg\max_{\boldsymbol{\theta}} P(\mathcal{D} \mid \boldsymbol{\theta})\,P(\boldsymbol{\theta})
+          = \arg\min_{\boldsymbol{\theta}} \Big[-\ln P(\mathcal{D} \mid \boldsymbol{\theta}) - \ln P(\boldsymbol{\theta})\Big]
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en">Assuming i.i.d. Gaussian noise \(y_i \mid x_i, \boldsymbol{\theta} \sim \mathcal{N}(\boldsymbol{\theta}^\top x_i, \sigma^2)\), minimizing the negative log-likelihood \(-\ln P(\mathcal{D}\mid\boldsymbol{\theta}) = \frac{1}{2\sigma^2}\sum_{i=1}^n (y_i - \boldsymbol{\theta}^\top x_i)^2 + \text{const}\) yields three landmark identities:<br>
+          • <strong>MLE (No / Uniform Prior) \(\Longleftrightarrow\) Unregularized OLS:</strong> ignores parameter magnitude completely; prone to overfitting on small \(n\).<br>
+          • <strong>MAP + Zero-Mean Gaussian Prior</strong> \(\theta_j \sim \mathcal{N}(0, \tau^2)\) \(\implies -\ln P(\boldsymbol{\theta}) = \frac{1}{2\tau^2}\sum_{j=1}^p \theta_j^2 + c\) \(\Longleftrightarrow\) <strong>\(L_2\) Ridge Regression</strong> with \(\lambda = \sigma^2 / \tau^2\)!<br>
+          • <strong>MAP + Zero-Mean Laplace Prior</strong> \(P(\theta_j) = \frac{1}{2b}\exp(-|\theta_j|/b)\) \(\implies -\ln P(\boldsymbol{\theta}) = \frac{1}{b}\sum_{j=1}^p |\theta_j| + c\) \(\Longleftrightarrow\) <strong>\(L_1\) Lasso Regression</strong> with \(\lambda = 2\sigma^2 / b\)! (The sharp cusp of the Laplace density at \(0\) drives sparse exact zeros.)</span>
+          <span class="zh">在独立同分布高斯噪声假设 \(y_i \mid x_i, \boldsymbol{\theta} \sim \mathcal{N}(\boldsymbol{\theta}^\top x_i, \sigma^2)\) 下，最小化负对数似然 \(-\ln P(\mathcal{D}\mid\boldsymbol{\theta}) = \frac{1}{2\sigma^2}\sum (y_i-\boldsymbol{\theta}^\top x_i)^2 + \text{const}\) 立刻导出三大必背等价结论：<br>
+          • <strong>MLE（无先验 / 均匀先验）\(\Longleftrightarrow\) 无正则 OLS：</strong>只拟合数据似然，样本少时极易过拟合。<br>
+          • <strong>MAP + 零均值高斯先验</strong> \(\theta_j \sim \mathcal{N}(0, \tau^2)\) \(\implies -\ln P(\boldsymbol{\theta}) = \frac{1}{2\tau^2}\sum_{j\ge 1}\theta_j^2 + c\) \(\Longleftrightarrow\) <strong>\(L_2\) 岭回归（Ridge）</strong>，对应 \(\lambda = \sigma^2/\tau^2\)！<br>
+          • <strong>MAP + 零均值拉普拉斯先验</strong> \(P(\theta_j) = \frac{1}{2b}\exp(-|\theta_j|/b)\) \(\implies -\ln P(\boldsymbol{\theta}) = \frac{1}{b}\sum_{j\ge 1}|\theta_j| + c\) \(\Longleftrightarrow\) <strong>\(L_1\) 套索回归（Lasso）</strong>，对应 \(\lambda = 2\sigma^2/b\)！（拉普拉斯分布在原点处的尖峰正是产生精确零权重稀疏解的概率根源。）</span>
+        </div>
+      </div>
+    </div>
+
     <div class="bi">
       <span class="en"><strong>Feature Scaling Sensitivity (Exam Checklist):</strong> <strong>Requires standardization</strong> (\(z = (x-\mu)/\sigma\)): <em>Ridge / Lasso</em> (otherwise large-scale features get unfairly tiny penalties), <em>Gradient Descent / Neural Nets</em> (prevents elongated contours), <em>SVM</em>, <em>\(k\)-NN</em>, <em>K-Means</em>, and <em>PCA</em>. <strong>Scale-invariant</strong>: <em>unregularized OLS predictions</em>, <em>Decision Trees / Random Forests / GBDT</em>, and <em>Naïve Bayes</em>.</span>
       <span class="zh"><strong>特征缩放敏感度清单（必背）：</strong><strong>必须标准化</strong>（\(z=(x-\mu)/\sigma\)）：<strong>Ridge / Lasso</strong>（否则大尺度特征权重天然偏小而逃避惩罚）、<strong>梯度下降 / 神经网络</strong>（防止狭长等高线震荡）、<strong>SVM</strong>、<strong>\(k\)-NN</strong>、<strong>K-Means</strong>、<strong>PCA</strong>。<strong>对缩放不敏感</strong>：无正则 OLS 预测值、<strong>决策树 / 随机森林 / GBDT</strong>、<strong>朴素贝叶斯</strong>。</span>
@@ -1158,6 +1323,12 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
         </div>
       </div>
     </div>
+
+    <h4><span class="en">Explicit vs. Implicit Regularization: Weight Decay &amp; Early Stopping</span><span class="zh">显式与隐式正则化：权重衰减（Weight Decay）与早停（Early Stopping）</span></h4>
+    <ul>
+      <li><div class="bi"><span class="en"><strong>Weight Decay (Explicit Regularizer):</strong> Adding \(\frac{\lambda}{2}\lVert\boldsymbol{\theta}\rVert_2^2\) to the loss modifies each gradient-descent step to \(\boldsymbol{\theta}_{t+1} = (1 - \eta\lambda)\boldsymbol{\theta}_t - \eta\nabla J(\boldsymbol{\theta}_t)\), multiplicatively shrinking weights by \((1-\eta\lambda)\) before taking the gradient step. This directly bounds weight norms and cuts variance (equivalent to Ridge under plain SGD; decoupled as AdamW for adaptive optimizers in Module 06).</span><span class="zh"><strong>权重衰减（显式正则）：</strong>在损失中加入 \(\frac{\lambda}{2}\lVert\boldsymbol{\theta}\rVert_2^2\) 后，每步梯度下降变为 \(\boldsymbol{\theta}_{t+1} = (1-\eta\lambda)\boldsymbol{\theta}_t - \eta\nabla J(\boldsymbol{\theta}_t)\)，在沿梯度更新前先按比例 \((1-\eta\lambda)\) 收缩权重，直接约束参数范数并压低方差（在普通 SGD 下严格等价于 \(L_2\) 岭回归；自适应优化器中需用模块 06 的解耦 AdamW）。</span></div></li>
+      <li><div class="bi"><span class="en"><strong>Early Stopping (Implicit Regularizer):</strong> During iterative optimization (GD / SGD / Boosting), monitor validation error after each epoch and halt training (restoring best weights) as soon as validation loss bottoms out and begins rising while training loss keeps falling. Starting from \(\boldsymbol{\theta}_0 \approx \mathbf{0}\), limiting the step count \(t\) confines \(\boldsymbol{\theta}_t\) to a bounded ball around the origin — acting as an <strong>implicit \(L_2\) regularizer</strong> (for quadratic losses with small learning rate \(\eta\), effective penalty \(\lambda_{\text{eff}} \propto \frac{1}{\eta t}\)) without adding any explicit penalty term!</span><span class="zh"><strong>早停（隐式正则）：</strong>在迭代训练（梯度下降 / 神经网络 / Boosting）过程中持续监控验证误差，一旦验证损失触底回升（而训练损失仍在下降）立即停止并回滚至最佳权重。由于参数从 \(\boldsymbol{\theta}_0\approx\mathbf{0}\) 出发，限制迭代步数 \(t\) 相当于将参数限制在原点附近的有界球内，构成<strong>隐式 \(L_2\) 正则化</strong>（对二次损失与小学习率 \(\eta\)，等效正则强度满足 \(\lambda_{\text{eff}} \propto \frac{1}{\eta t}\)），无需额外修改目标函数即可控容防过拟合！</span></div></li>
+    </ul>
 
     <h3><span class="en">4.3 Cross-Validation, Data Leakage &amp; Classification Metrics</span><span class="zh">4.3 交叉验证、数据泄漏防护与分类评估指标</span></h3>
     <ul>
@@ -1671,8 +1842,8 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
       <div class="f-note">
         <div class="bi">
-          <span class="en"><strong>Kernel Trick (Mercer's Theorem):</strong> Replace \(\phi(x_i)^\top\phi(x_j)\) with a positive semidefinite kernel \(K(x_i,x_j)\) without ever computing \(\phi(x)\) explicitly! Core kernels: Linear \(x^\top x'\), Polynomial \((x^\top x'+c)^d\), and <strong>RBF / Gaussian</strong> \(K(x,x') = \exp(-\gamma\lVert x - x'\rVert_2^2)\) (corresponds to an <strong>infinite-dimensional</strong> feature space!).</span>
-          <span class="zh"><strong>核技巧（Mercer 定理）：</strong>只要核函数 \(K(x_i,x_j)\) 满足半正定性，即可隐式计算高维内积 \(\phi(x_i)^\top\phi(x_j)\) 而无需显式展开映射！常见核：线性核、多项式核 \((x^\top x'+c)^d\) 与 <strong>RBF 高斯核</strong> \(\exp(-\gamma\lVert x-x'\rVert_2^2)\)（对应<strong>无穷维</strong>特征空间！）。</span>
+          <span class="en"><strong>Kernel Trick &amp; Mercer's Condition:</strong> Replace \(\phi(\mathbf{x}_i)^\top\phi(\mathbf{x}_j)\) with a kernel \(k(\mathbf{x}_i,\mathbf{x}_j)\) without computing \(\phi(\mathbf{x})\) explicitly! By <strong>Mercer's Condition</strong>, a symmetric function \(k(\mathbf{x},\mathbf{x}')\) is a valid kernel (corresponds to an inner product in some feature space) <strong>if and only if</strong> its \(n\times n\) <strong>Gram matrix</strong> \(K_{ij} = k(\mathbf{x}_i,\mathbf{x}_j)\) is <strong>symmetric positive semi-definite (PSD)</strong> (\(\mathbf{c}^\top \mathbf{K}\mathbf{c} \ge 0\;\forall\mathbf{c}\in\mathbb{R}^n\), i.e., all eigenvalues \(\ge 0\)) for every finite dataset. Core kernels: Linear \(\mathbf{x}^\top \mathbf{x}'\), Polynomial \((\mathbf{x}^\top \mathbf{x}'+c)^d\), and <strong>RBF / Gaussian</strong> \(k(\mathbf{x},\mathbf{x}') = \exp(-\gamma\lVert \mathbf{x} - \mathbf{x}'\rVert_2^2)\) (corresponds to an <strong>infinite-dimensional</strong> feature space!).</span>
+          <span class="zh"><strong>核技巧与 Mercer 条件：</strong>直接用核函数 \(k(\mathbf{x}_i,\mathbf{x}_j)\) 替代高维内积 \(\phi(\mathbf{x}_i)^\top\phi(\mathbf{x}_j)\) 而无需显式构造 \(\phi(\mathbf{x})\)！由 <strong>Mercer 条件</strong>，对称函数 \(k(\mathbf{x},\mathbf{x}')\) 为合法核函数（等价于某高维特征空间中的内积）<strong>当且仅当</strong>对任意有限样本集，其 \(n\times n\) <strong>Gram 矩阵</strong> \(K_{ij}=k(\mathbf{x}_i,\mathbf{x}_j)\) 均为<strong>对称半正定（PSD）矩阵</strong>（\(\mathbf{c}^\top\mathbf{K}\mathbf{c}\ge 0\;\forall\mathbf{c}\in\mathbb{R}^n\)，即全部特征值非负）。常见核：线性核、多项式核 \((\mathbf{x}^\top \mathbf{x}'+c)^d\) 与 <strong>RBF 高斯核</strong> \(\exp(-\gamma\lVert \mathbf{x}-\mathbf{x}'\rVert_2^2)\)（对应<strong>无穷维</strong>特征空间！）。</span>
         </div>
       </div>
     </div>
@@ -1711,7 +1882,41 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       <span class="zh"><strong>RBF SVM 超参数 \((C, \gamma)\) 权衡：</strong><strong>增大 \(C\)</strong> 严惩松弛违例 \(\implies\) 间隔变窄、<strong>高方差易过拟合</strong>；减小 \(C\) 允许宽容平滑边界（高偏差）。<strong>增大 \(\gamma\)</strong> 使高斯核变尖窄，模型只关注极近邻支持向量（<strong>严重过拟合</strong>）；减小 \(\gamma\) 使边界趋于平滑线性（欠拟合）。</span>
     </div>
 
-    <h3><span class="en">7.2 Decision Trees: Entropy, Gain Ratio, Gini &amp; Pruning</span><span class="zh">7.2 决策树：信息熵、信息增益率、基尼不纯度与剪枝</span></h3>
+    <h3><span class="en">7.2 Support Vector Regression (SVR · Lindholm Ch. 8.3)</span><span class="zh">7.2 支持向量回归（SVR · Lindholm 第 8.3 节）</span></h3>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">\(\varepsilon\)-Insensitive Loss, SVR Primal QP &amp; Sparse Kernel Dual</span><span class="zh">\(\varepsilon\)-不敏感损失、SVR 原始二次规划与稀疏核对偶</span></div>
+      <div class="f-math">
+        \[
+          L_\varepsilon(y, \hat{y}) = \max\!\big(0,\; |y - \hat{y}| - \varepsilon\big)
+          = \begin{cases} 0, &amp; |y - \hat{y}| \le \varepsilon, \\ |y - \hat{y}| - \varepsilon, &amp; |y - \hat{y}| \gt \varepsilon \end{cases}
+        \]
+        \[
+          \min_{\mathbf{w}, b, \boldsymbol{\xi}, \boldsymbol{\xi}^*}\;\frac{1}{2}\lVert\mathbf{w}\rVert_2^2 + C\sum_{i=1}^{n}\big(\xi_i + \xi_i^*\big)
+          \quad\text{s.t.}\;\;
+          \begin{cases}
+            y_i - (\mathbf{w}^\top\mathbf{x}_i + b) \le \varepsilon + \xi_i, \\
+            (\mathbf{w}^\top\mathbf{x}_i + b) - y_i \le \varepsilon + \xi_i^*, \\
+            \xi_i,\; \xi_i^* \ge 0
+          \end{cases}
+        \]
+        \[
+          \text{Dual Prediction: }\;\; \hat{y}(\mathbf{x}) = \sum_{i=1}^{n}(\alpha_i - \alpha_i^*)\,k(\mathbf{x}_i, \mathbf{x}) + b,
+          \qquad 0 \le \alpha_i,\, \alpha_i^* \le C
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en">• <strong>Geometry (\(\varepsilon\)-Tube):</strong> SVR seeks the flattest function (minimum \(\frac{1}{2}\lVert\mathbf{w}\rVert_2^2\)) such that residuals inside the \(\pm\varepsilon\) band incur <strong>zero loss</strong>; upper slack \(\xi_i\) measures excess above \(\hat{y}_i+\varepsilon\) and lower slack \(\xi_i^*\) measures shortfall below \(\hat{y}_i-\varepsilon\) (equivalently minimizing \(\frac{1}{2}\lVert\mathbf{w}\rVert_2^2 + C\sum L_\varepsilon(y_i, \hat{y}_i)\)).<br>
+          • <strong>Why SVR Achieves Sparsity (\(\alpha_i = 0\) Inside the Tube!):</strong> By KKT complementary slackness, every training point <strong>strictly inside the \(\varepsilon\)-tube</strong> (\(|y_i - \hat{y}_i| \lt \varepsilon\)) has \(\alpha_i = \alpha_i^* = 0\) and drops out of the prediction sum completely! Only points on or outside the tube boundary (\(|y_i - \hat{y}_i| \ge \varepsilon\)) act as <strong>support vectors</strong> — making SVR far sparser and faster at test time than dense <em>Kernel Ridge Regression</em> (where squared loss forces nonzero dual weights on all \(n\) points).<br>
+          • <strong>Hyperparameters \((\varepsilon, C)\):</strong> Increasing \(\varepsilon\) widens the zero-loss tube \(\implies\) <strong>fewer support vectors</strong> and stronger regularization (equivalent to an \(\varepsilon\lVert\boldsymbol{\alpha}\rVert_1\) penalty in Lindholm's dual!); increasing \(C\) penalizes outside-tube errors harder \(\implies\) tighter fit / higher variance.</span>
+          <span class="zh">• <strong>几何直觉（\(\varepsilon\)-不敏感管道）：</strong>SVR 寻找最平坦的回归函数（最小化 \(\frac{1}{2}\lVert\mathbf{w}\rVert_2^2\)），凡落入预测曲线上下 \(\pm\varepsilon\) 管道内的点均记<strong>零损失</strong>；上松弛 \(\xi_i\) 惩罚超出上界的残差，下松弛 \(\xi_i^*\) 惩罚低于下界的残差（等价于无约束最小化 \(\frac{1}{2}\lVert\mathbf{w}\rVert_2^2 + C\sum L_\varepsilon(y_i, \hat{y}_i)\)）。<br>
+          • <strong>为何 SVR 具有稀疏性（管内点 \(\alpha_i = 0\)！）：</strong>由 KKT 互补松弛条件，任何<strong>严格位于 \(\varepsilon\)-管道内部</strong>的训练点（\(|y_i-\hat{y}_i|\lt\varepsilon\)）均满足 \(\alpha_i = \alpha_i^* = 0\)，在预测求和项中完全消失！仅有落在管道边界或管外的样本（\(|y_i-\hat{y}_i|\ge\varepsilon\)）成为<strong>支持向量</strong>——这使 SVR 推理速度远超使用平方损失、全部 \(n\) 个对偶权重均非零的稠密<strong>核岭回归（Kernel Ridge Regression）</strong>。<br>
+          • <strong>超参数 \((\varepsilon, C)\) 调节：</strong>增大 \(\varepsilon\) 放宽零损失管道 \(\implies\) <strong>支持向量数减少</strong>、正则化增强（在 Lindholm 对偶形式中等价于 \(\varepsilon\lVert\boldsymbol{\alpha}\rVert_1\) 稀疏惩罚！）；增大 \(C\) 加重管外误差惩罚 \(\implies\) 拟合更紧但方差升高。</span>
+        </div>
+      </div>
+    </div>
+
+    <h3><span class="en">7.3 Decision Trees: Entropy, Gain Ratio, Gini &amp; Pruning</span><span class="zh">7.3 决策树：信息熵、信息增益率、基尼不纯度与剪枝</span></h3>
     <div class="formula-box">
       <div class="f-title"><span class="en">Impurity Measures &amp; Split Criteria (ID3, C4.5, CART)</span><span class="zh">不纯度度量与分裂准则（ID3、C4.5、CART）</span></div>
       <div class="f-math">
@@ -1733,7 +1938,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
     </div>
 
-    <h3><span class="en">7.3 Ensembles: Bagging / Random Forests vs Boosting (AdaBoost &amp; GBDT)</span><span class="zh">7.3 集成学习：Bagging / 随机森林 vs Boosting（AdaBoost 与 GBDT）</span></h3>
+    <h3><span class="en">7.4 Ensembles: Bagging / Random Forests vs Boosting (AdaBoost &amp; GBDT)</span><span class="zh">7.4 集成学习：Bagging / 随机森林 vs Boosting（AdaBoost 与 GBDT）</span></h3>
     <div class="formula-box">
       <div class="f-title"><span class="en">OOB Fraction, Random Forest Variance &amp; AdaBoost Update Equations</span><span class="zh">袋外（OOB）比例、随机森林方差公式与 AdaBoost 权重更新</span></div>
       <div class="f-math">
@@ -1894,6 +2099,31 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
             <td><div class="bi"><span class="en"><strong>Average / Ward's</strong></span><span class="zh"><strong>平均链接 / Ward 法</strong></span></div></td>
             <td><div class="bi"><span class="en">Mean pairwise dist / min SSE increase</span><span class="zh">平均成对距离 / 最小化合并后 SSE 增量</span></div></td>
             <td><div class="bi"><span class="en">Balanced trade-off; dendrogram lets you cut at <em>any</em> height without fixing \(K\) upfront</span><span class="zh">折中稳健；层次树状图允许事后在任意高度截断获得任意 \(K\)</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4><span class="en">Choosing \(K\): Elbow Method (WCSS / SSE Kink) vs. Silhouette Score</span><span class="zh">聚类数 \(K\) 的选择：肘部法（WCSS / SSE 拐点）与轮廓系数</span></h4>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Method</span><span class="zh">选 \(K\) 方法</span></th>
+            <th><span class="en">Criterion &amp; Selection Rule</span><span class="zh">指标定义与选取规则</span></th>
+            <th><span class="en">Strengths &amp; Limitations</span><span class="zh">优势与局限</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="bi"><span class="en"><strong>Elbow Method (WCSS / SSE)</strong></span><span class="zh"><strong>肘部法（WCSS / SSE 拐点）</strong></span></div></td>
+            <td><div class="bi"><span class="en">Plot Within-Cluster Sum of Squares \(\text{WCSS}(K) = \text{SSE}(K) = \sum_{k=1}^K \sum_{x_i \in C_k} \lVert x_i - \mu_k\rVert_2^2\) vs \(K\). Because WCSS <strong>strictly decreases</strong> with \(K\) (reaching \(0\) at \(K=n\)), never pick minimum WCSS — locate the sharp <strong>"elbow" (kink)</strong> where marginal error reduction abruptly flattens (diminishing returns).</span><span class="zh">绘制簇内平方和 \(\text{WCSS}(K)=\text{SSE}(K)=\sum_{k=1}^K\sum_{x_i\in C_k}\lVert x_i-\mu_k\rVert_2^2\) 随 \(K\) 的变化曲线。由于 WCSS 随 \(K\) 增大<strong>单调递减</strong>（\(K=n\) 时必为 \(0\)），绝不能直接取最小值，而是寻找误差降幅骤然趋缓的<strong>“肘部”拐点</strong>（边际收益递减转折处）。</span></div></td>
+            <td><div class="bi"><span class="en">Fast (\(O(nKd)\)) and defined at \(K=1\); however, the bend can be ambiguous/subjective on smooth curves and ignores inter-cluster separation.</span><span class="zh">计算快（\(O(nKd)\)）且兼容 \(K=1\)；但在平滑曲线上拐点主观模糊，且仅衡量簇内紧密度、忽略簇间分离度。</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="bi"><span class="en"><strong>Silhouette Score \(\bar{s}(K)\)</strong></span><span class="zh"><strong>轮廓系数 \(\bar{s}(K)\)</strong></span></div></td>
+            <td><div class="bi"><span class="en">Compute \(s(i) = \frac{b(i) - a(i)}{\max(a(i),\, b(i))} \in [-1, +1]\) (\(a(i)\): mean intra-cluster distance / cohesion; \(b(i)\): smallest mean distance to another cluster / separation) and pick \(K \ge 2\) <strong>maximizing</strong> mean score \(\bar{s}(K)\). (\(\approx +1\): compact &amp; well-separated; \(\approx 0\): boundary overlap; \(\lt 0\): likely misassigned.)</span><span class="zh">对每个样本算 \(s(i)=\frac{b(i)-a(i)}{\max(a(i),b(i))}\in[-1,+1]\)（\(a(i)\) 为同簇内聚度，\(b(i)\) 为最近异簇分离度），选择使全数据集平均轮廓系数 \(\bar{s}(K)\) <strong>最大化</strong>的 \(K\ge 2\)（近 \(+1\) 紧致分离，近 \(0\) 边界重叠，负值疑似错分）。</span></div></td>
+            <td><div class="bi"><span class="en">Provides an objective clear peak balancing both cohesion and separation; undefined for \(K=1\) and slower (\(O(n^2)\) pairwise distances).</span><span class="zh">给出客观明确的最大值并兼顾簇内紧致与簇间分离；但在 \(K=1\) 处无定义，且成对距离计算需 \(O(n^2)\)。</span></div></td>
           </tr>
         </tbody>
       </table>

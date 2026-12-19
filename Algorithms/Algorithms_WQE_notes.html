@@ -558,7 +558,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
     </div>
 
-    <h3><span class="en">1.2 Loop Invariants: The 3-Step Correctness Proof</span><span class="zh">1.2 循环不变式：三步正确性证明框架</span></h3>
+    <h3><span class="en">1.2 Loop Invariants, Insertion Sort &amp; Merge Sort (Ch. 2)</span><span class="zh">1.2 循环不变式、插入排序与归并排序（第 2 章）</span></h3>
     <div class="bi">
       <span class="en">A <strong>loop invariant</strong> is a predicate \(P(i)\) held true at the start of every iteration of a loop. Proving an iterative algorithm correct in CLRS style requires stating \(P(i)\) explicitly and proving three exact parts:</span>
       <span class="zh"><strong>循环不变式</strong>是在每轮循环开始前均成立的逻辑谓词 \(P(i)\)。按 CLRS 规范证明迭代算法正确性，必须明确写出 \(P(i)\) 并严格验证以下三步：</span>
@@ -572,6 +572,20 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       <span class="en"><strong>Canonical example — <code>INSERTION-SORT(A, n)</code>:</strong> At the start of each iteration of the outer loop for index \(i \in \{2,\dots,n\}\), subarray \(A[1\mathinner{\ldotp\ldotp} i-1]\) consists of the original elements of \(A[1\mathinner{\ldotp\ldotp} i-1]\), now in sorted order. <em>Init (\(i=2\)):</em> \(A[1\mathinner{\ldotp\ldotp} 1]\) has one element, trivially sorted. <em>Maint:</em> Shifting elements \(\gt key\) right by one and inserting \(key = A[i]\) into the vacated slot keeps \(A[1\mathinner{\ldotp\ldotp} i]\) sorted with the same multiset. <em>Term (\(i=n+1\)):</em> \(A[1\mathinner{\ldotp\ldotp} n]\) holds all original elements in sorted order.</span>
       <span class="zh"><strong>经典范例 — <code>INSERTION-SORT(A, n)</code>：</strong>外层循环索引 \(i \in \{2,\dots,n\}\) 每次开始前，子数组 \(A[1\mathinner{\ldotp\ldotp} i-1]\) 由原数组前 \(i-1\) 个元素组成且已按非降序排列。<em>初始化（\(i=2\)）：</em>单元素子数组 \(A[1\mathinner{\ldotp\ldotp} 1]\) 天然有序。<em>保持：</em>将大于 \(key=A[i]\) 的元素逐一右移一位并将 \(key\) 插入空位，使 \(A[1\mathinner{\ldotp\ldotp} i]\) 保持有序且元素集合不变。<em>终止（\(i=n+1\)）：</em>\(A[1\mathinner{\ldotp\ldotp} n]\) 包含全部原始元素并完全有序。</span>
     </div>
+    <ul>
+      <li>
+        <div class="bi">
+          <span class="en"><strong>Insertion Sort Runtime &amp; Properties (Ch. 2.1–2.2):</strong> Under the RAM model, <strong>best case is \(\Theta(n)\)</strong> when \(A\) is already sorted (inner <code>while</code> performs 1 comparison and 0 shifts per step); <strong>worst case is \(\Theta(n^2)\)</strong> when reverse-sorted (\(\sum_{i=2}^{n} i = \Theta(n^2)\)); average case is \(\Theta(n^2)\). It sorts <strong>in-place</strong> (\(O(1)\) extra space) and is <strong>stable</strong> (only shifts strictly larger elements \(A[j] \gt key\)).</span>
+          <span class="zh"><strong>插入排序复杂度与性质（2.1–2.2 节）：</strong>RAM 模型下，输入已有序时<strong>最好情况 \(\Theta(n)\)</strong>（内层 <code>while</code> 每轮仅比较 1 次、移动 0 次）；输入完全逆序时<strong>最坏情况 \(\Theta(n^2)\)</strong>（\(\sum_{i=2}^n i = \Theta(n^2)\)），平均亦为 \(\Theta(n^2)\)。算法<strong>原地排序</strong>（\(O(1)\) 辅助空间）且<strong>稳定</strong>（仅右移严格大于 \(key\) 的元素）。</span>
+        </div>
+      </li>
+      <li>
+        <div class="bi">
+          <span class="en"><strong>Merge Sort Recurrence &amp; Invariant (Ch. 2.3):</strong> Splits \(A[p\mathinner{\ldotp\ldotp} r]\) into two halves, recursively sorts both, and combines via <code>MERGE</code> in \(\Theta(n)\) time. <em>Merge loop invariant:</em> before placing element \(A[k]\), subarray \(A[p\mathinner{\ldotp\ldotp} k-1]\) holds the \(k-p\) smallest elements of sorted halves \(L\) and \(R\) in sorted order, with \(L[i]\) and \(R[j]\) as their smallest uncopied elements. Recurrence \(T(n) = 2T(n/2) + \Theta(n) = \Theta(n\lg n)\) holds in <strong>best, average, and worst cases</strong>; requires <strong>\(O(n)\) (\(\Theta(n)\)) extra space</strong> (not in-place) and is <strong>stable</strong> (ties copy from \(L\) via \(L[i] \le R[j]\)).</span>
+          <span class="zh"><strong>归并排序递归式与不变式（2.3 节）：</strong>将数组对半分治，递归排序后用 \(\Theta(n)\) 的 <code>MERGE</code> 合并。<em>归并循环不变式：</em>每次填入 \(A[k]\) 前，\(A[p\mathinner{\ldotp\ldotp} k-1]\) 已按序存放左右有序子数组 \(L, R\) 中最小的 \(k-p\) 个元素，且 \(L[i], R[j]\) 分别为两数组尚未复制的最小元素。递归式 \(T(n)=2T(n/2)+\Theta(n)=\Theta(n\lg n)\) 在<strong>最好、平均、最坏情况均成立</strong>；需 <strong>\(O(n)\)（\(\Theta(n)\)）辅助空间</strong>（非原地）且<strong>稳定</strong>（相等时优先取左半 \(L[i]\le R[j]\)）。</span>
+        </div>
+      </li>
+    </ul>
 
     <h3><span class="en">1.3 Solving Recurrences: Substitution &amp; Recursion Tree</span><span class="zh">1.3 递归式求解：代入法与递归树法</span></h3>
     <ul>
@@ -1031,7 +1045,27 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </li>
     </ul>
 
-    <h3><span class="en">3.5 Order Statistics: Randomized vs Median-of-Medians <code>SELECT</code></span><span class="zh">3.5 顺序统计量：随机选择 vs 五元组中位数选择（BFPRT）</span></h3>
+    <h3><span class="en">3.5 Order Statistics: Min &amp; Max, Randomized &amp; Median-of-Medians <code>SELECT</code></span><span class="zh">3.5 顺序统计量：同时求最值、随机选择与五元组中位数选择（BFPRT）</span></h3>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Simultaneous Minimum &amp; Maximum in At Most \(3\lfloor n/2\rfloor\) Comparisons (CLRS 9.1)</span><span class="zh">至多 \(3\lfloor n/2\rfloor\) 次比较同时求最小值与最大值（CLRS 9.1）</span></div>
+      <div class="f-math">
+        \[
+          \text{Min (or Max) alone: } n - 1 \text{ comparisons (tight).} \qquad
+          \text{Simultaneous Min \&amp; Max: }
+          \begin{cases}
+            3\cdot\dfrac{n-1}{2} = 3\lfloor n/2\rfloor &amp; (n \text{ odd}), \\[6pt]
+            1 + 3\cdot\dfrac{n-2}{2} = \dfrac{3n}{2} - 2 \lt 3\lfloor n/2\rfloor &amp; (n \text{ even}),
+          \end{cases}
+          \;\;\le\; 3\lfloor n/2\rfloor.
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en"><strong>Pairwise Algorithm:</strong> Finding min and max independently takes \(2n-2\) comparisons. Instead, initialize <code>min = max = A[1]</code> if \(n\) is odd (\(0\) cmp), or compare \(A[1]\) vs \(A[2]\) if \(n\) is even (\(1\) cmp). Then process the remaining elements in <strong>pairs</strong> \((a,b)\) using <strong>3 comparisons per pair</strong>: (1) compare \(a\) and \(b\); (2) compare the smaller against current <code>min</code>; (3) compare the larger against current <code>max</code>. (This achieves the exact adversary lower bound \(\lceil 3n/2\rceil - 2\) for even \(n\), and \(\le 3\lfloor n/2\rfloor\) for all \(n\ge 1\).)</span>
+          <span class="zh"><strong>成对比较法：</strong>分别求最小、最大值需 \(2n-2\) 次比较；改用成对处理：若 \(n\) 为奇数，令 <code>min = max = A[1]</code>（0 次比较）；若 \(n\) 为偶数，先比 \(A[1], A[2]\) 赋初值（1 次比较）。此后对剩余元素<strong>两两成对</strong>，每对仅需 <strong>3 次比较</strong>：（1）对内两数互比；（2）较小者与当前 <code>min</code> 比；（3）较大者与当前 <code>max</code> 比。总比较次数恒不超过 \(3\lfloor n/2\rfloor\)（且 \(\lceil 3n/2\rceil - 2\) 是信息论精确下界）。</span>
+        </div>
+      </div>
+    </div>
     <ul>
       <li>
         <div class="bi">
@@ -1321,12 +1355,30 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
     </div>
 
-    <h3><span class="en">5.1 Binary Search Trees &amp; 3-Case Deletion (Ch. 12)</span><span class="zh">5.1 二叉搜索树与删除三情形（第 12 章）</span></h3>
+    <h3><span class="en">5.1 Binary Search Trees: Walks, Successor &amp; 3-Case Deletion (Ch. 12)</span><span class="zh">5.1 二叉搜索树：遍历、后继/前驱与删除三情形（第 12 章）</span></h3>
     <ul>
       <li>
         <div class="bi">
-          <span class="en"><strong>BST Property:</strong> For every node \(x\), all keys in \(x.\text{left}\) are \(\le x.\text{key}\) and all keys in \(x.\text{right}\) are \(\ge x.\text{key}\). An <strong>inorder tree walk</strong> prints all keys in sorted order in \(\Theta(n)\). <code>SEARCH</code>, <code>MINIMUM</code>, <code>MAXIMUM</code>, <code>SUCCESSOR</code>, <code>PREDECESSOR</code>, <code>INSERT</code>, and <code>DELETE</code> all run in \(O(h)\).</span>
-          <span class="zh"><strong>BST 性质：</strong>任意节点 \(x\) 的左子树键值 \(\le x.\text{key}\)，右子树键值 \(\ge x.\text{key}\)。<strong>中序遍历</strong>在 \(\Theta(n)\) 时间内输出有序序列；查找、最值、前驱/后继、插入、删除均为 \(O(h)\)。</span>
+          <span class="en"><strong>BST Property:</strong> For every node \(x\), all keys in \(x.\text{left}\) are \(\le x.\text{key}\) and all keys in \(x.\text{right}\) are \(\ge x.\text{key}\). <code>SEARCH</code>, <code>MINIMUM</code>, <code>MAXIMUM</code>, <code>SUCCESSOR</code>, <code>PREDECESSOR</code>, <code>INSERT</code>, and <code>DELETE</code> all run in \(O(h)\).</span>
+          <span class="zh"><strong>BST 性质：</strong>任意节点 \(x\) 的左子树键值 \(\le x.\text{key}\)，右子树键值 \(\ge x.\text{key}\)。查找、最值、前驱/后继、插入、删除均为 \(O(h)\)。</span>
+        </div>
+      </li>
+      <li>
+        <div class="bi">
+          <span class="en"><strong>BST Tree Walks (all \(\Theta(n)\) time, visiting each node once):</strong>
+            <strong>Inorder</strong> (<code>left</code> \(\to\) <code>root</code> \(\to\) <code>right</code>) prints keys in <strong>sorted (non-decreasing) order</strong>;
+            <strong>Preorder</strong> (<code>root</code> \(\to\) <code>left</code> \(\to\) <code>right</code>) visits the root before its subtrees (useful for cloning/serialization);
+            <strong>Postorder</strong> (<code>left</code> \(\to\) <code>right</code> \(\to\) <code>root</code>) visits subtrees before the root (useful for bottom-up deletion/evaluation).</span>
+          <span class="zh"><strong>三种树遍历（均为 \(\Theta(n)\)，每节点恰访问一次）：</strong><strong>中序遍历</strong>（左 \(\to\) 根 \(\to\) 右）按<strong>非降序输出全部键值</strong>；<strong>先序遍历</strong>（根 \(\to\) 左 \(\to\) 右）先访问根再递归子树（适合序列化/拷贝）；<strong>后序遍历</strong>（左 \(\to\) 右 \(\to\) 根）先处理子树再访问根（适合自底向上释放或求值）。</span>
+        </div>
+      </li>
+      <li>
+        <div class="bi">
+          <span class="en"><strong><code>TREE-SUCCESSOR(x)</code> &amp; <code>TREE-PREDECESSOR(x)</code> — 2 Exact Cases (\(O(h)\) time, zero key comparisons):</strong>
+            (1) <em>Right subtree non-empty</em> (<code>x.right != NIL</code>): return <code>TREE-MINIMUM(x.right)</code> (leftmost node in right subtree).
+            (2) <em>Right subtree empty</em> (<code>x.right == NIL</code>): climb parent pointers (<code>y = x.p</code> while <code>y != NIL &amp;&amp; x == y.right</code>) and return the <strong>lowest ancestor \(y\) of \(x\) whose left child is also an ancestor of \(x\)</strong> (or <code>NIL</code> if \(x\) is the maximum).
+            <code>TREE-PREDECESSOR(x)</code> is exact mirror-symmetric (<code>TREE-MAXIMUM(x.left)</code> if <code>x.left != NIL</code>; else climb to the lowest ancestor whose <strong>right</strong> child contains \(x\)). Calling <code>TREE-MINIMUM</code> plus \(n-1\) calls to <code>TREE-SUCCESSOR</code> visits every edge at most twice, taking \(\Theta(n)\) total time!</span>
+          <span class="zh"><strong><code>TREE-SUCCESSOR(x)</code> 与 <code>TREE-PREDECESSOR(x)</code> 两情形（\(O(h)\) 时间，无需键值比较）：</strong>（1）<strong>右子树非空</strong>（<code>x.right != NIL</code>）：后继为右子树最左节点 <code>TREE-MINIMUM(x.right)</code>；（2）<strong>右子树为空</strong>：沿父指针向上爬升（只要当前点仍是父节点的右孩子就继续上移），返回<strong>以左子树包含 \(x\) 的最低祖先 \(y\)</strong>（若 \(x\) 为全树最大则返 <code>NIL</code>）。<code>TREE-PREDECESSOR(x)</code> 完全镜像对称（左子树非空取 <code>TREE-MAXIMUM(x.left)</code>；否则上爬至以右子树包含 \(x\) 的最低祖先）。从最小值出发连续调用 \(n-1\) 次 <code>TREE-SUCCESSOR</code>，每条边至多走两次，总时间严格为 \(\Theta(n)\)！</span>
         </div>
       </li>
       <li>
@@ -1476,6 +1528,36 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       <span class="zh"><strong>精确旋转上限：</strong><code>RB-INSERT</code> 总时间 \(O(\lg n)\)，<strong>至多 2 次旋转</strong>（情形 2 转情形 3）；<code>RB-DELETE</code> 仅在被实际摘除/移走的节点 \(y\) 原色为<strong>黑</strong>时才触发修复（令替代节点 \(x\) 携带一重“额外黑色”），经 4 种兄弟情形处理，总时间 \(O(\lg n)\)，<strong>至多 3 次旋转</strong>（情形 1 \(\to\) 3 \(\to\) 4）。</span>
     </div>
 
+    <h4><span class="en">Red–Black Tree vs. AVL Tree</span><span class="zh">红黑树 vs. AVL 树核心对比</span></h4>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Dimension</span><span class="zh">对比维度</span></th>
+            <th><span class="en">Red–Black Tree</span><span class="zh">红黑树（RB-Tree）</span></th>
+            <th><span class="en">AVL Tree</span><span class="zh">AVL 树</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span class="en">Balance &amp; Max Height</span><span class="zh">平衡条件与最大树高</span></strong></td>
+            <td><div class="bi"><span class="en">Looser color/black-height balance: \(h \le 2\lg(n+1)\).</span><span class="zh">较宽松的黑高着色平衡：\(h \le 2\lg(n+1)\)。</span></div></td>
+            <td><div class="bi"><span class="en">Strict height balance \(|h_L - h_R| \le 1\): \(h \lt 1.44\lg(n+2) \approx 1.44\lg n\).</span><span class="zh">严格高度差平衡 \(|h_L - h_R| \le 1\)：\(h \lt 1.44\lg(n+2) \approx 1.44\lg n\)。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><span class="en">Lookup Performance</span><span class="zh">查找性能</span></strong></td>
+            <td><div class="bi"><span class="en">\(O(\lg n)\), slightly deeper worst-case search paths than AVL.</span><span class="zh">\(O(\lg n)\)，最坏查找路径略深于 AVL 树。</span></div></td>
+            <td><div class="bi"><span class="en"><strong>Faster lookups</strong> in practice due to tighter \(1.44\lg n\) height bound.</span><span class="zh"><strong>查找更快</strong>，得益于更紧凑的 \(1.44\lg n\) 高度上界。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><span class="en">Update Rotations &amp; Trade-Off</span><span class="zh">更新旋转代价与适用场景</span></strong></td>
+            <td><div class="bi"><span class="en"><strong>\(O(1)\) rotations</strong> (\(\le 2\) insert, \(\le 3\) delete); ideal for <strong>update-heavy</strong> maps (<code>std::map</code>, Linux CFS).</span><span class="zh"><strong>常数次旋转</strong>（插入 \(\le 2\)、删除 \(\le 3\)）；适合<strong>频繁增删</strong>场景（C++ <code>std::map</code>、Linux 调度器）。</span></div></td>
+            <td><div class="bi"><span class="en">Insert \(\le 2\) rotations, but delete may cascade <strong>\(\Theta(\lg n)\) rotations</strong> to root; ideal for <strong>lookup-heavy</strong> sets.</span><span class="zh">插入至多 2 次旋转，但删除可能沿路向上触发 <strong>\(\Theta(\lg n)\) 次旋转</strong>；适合<strong>读多写少</strong>场景。</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3><span class="en">5.4 Augmenting Data Structures (CLRS 4e Ch. 17)</span><span class="zh">5.4 数据结构扩张四步法与扩张定理（CLRS 4e 第 17 章）</span></h3>
     <div class="formula-box">
       <div class="f-title"><span class="en">CLRS 4-Step Methodology &amp; Theorem 17.1 (Augmenting an RB-Tree)</span><span class="zh">CLRS 扩张四步法与红黑树扩张定理（定理 17.1）</span></div>
@@ -1621,7 +1703,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       <span class="zh"><strong>Strassen 矩阵乘法（CLRS 4.2）：</strong>朴素分块需 8 次半规模子矩阵乘法，得 \(T(n)=8T(n/2)+\Theta(n^2)=\Theta(n^3)\)。Strassen 用 18 次加减法构造出仅 7 次递归乘法 \(P_1,\dots,P_7\)，由主定理情形 1 解得 \(T(n)=7T(n/2)+\Theta(n^2)=\Theta(n^{\lg 7})\approx \Theta(n^{2.8074})\)。</span>
     </div>
 
-    <h3><span class="en">6.2 Dynamic Programming: Core Models &amp; Optimal Substructure Failure (Ch. 14)</span><span class="zh">6.2 动态规划：四大经典模型与最优子结构失效反例（第 14 章）</span></h3>
+    <h3><span class="en">6.2 Dynamic Programming: Core Models &amp; Optimal Substructure Failure (Ch. 14)</span><span class="zh">6.2 动态规划：五大经典模型与最优子结构失效反例（第 14 章）</span></h3>
     <div class="bi">
       <span class="en"><strong>Memoization vs Bottom-Up:</strong> Both achieve the same asymptotic complexity when all subproblems are needed. <em>Top-down memoization</em> only evaluates reachable subproblems (easier to code), while <em>bottom-up tabulation</em> follows the subproblem DAG in topological order (no recursion overhead, easier space compression).</span>
       <span class="zh"><strong>记忆化 vs 自底向上填表：</strong>需解全部子问题时二者渐近时间相同；记忆化只算可达状态，自底向上按子问题 DAG 拓扑序填表，无递归栈开销且易于滚动数组降空间。</span>
@@ -1665,6 +1747,26 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </table>
     </div>
 
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Optimal Binary Search Trees — OBST (CLRS 14.5)</span><span class="zh">最优二叉搜索树 OBST（CLRS 14.5）</span></div>
+      <div class="f-math">
+        \[
+          e[i, j] = \begin{cases}
+            q_{i-1} &amp; \text{if } j = i - 1, \\[4pt]
+            \displaystyle\min_{i \le r \le j}\bigl\{\, e[i, r-1] + e[r+1, j] + w(i, j) \,\bigr\} &amp; \text{if } i \le j,
+          \end{cases}
+          \qquad
+          w(i, j) = \sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, j-1) + p_j + q_j.
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en"><strong>Setup &amp; Intuition:</strong> Given sorted keys \(k_1 \lt \dots \lt k_n\) with hit probabilities \(p_1,\dots,p_n\) and miss (dummy-leaf) probabilities \(q_0,\dots,q_n\) (\(\sum p_l + \sum q_l = 1\)), minimize expected search cost \(1 + \sum \text{depth}(k_l)p_l + \sum \text{depth}(d_l)q_l\). When optimal left/right subtrees for \(k_i\dots k_{r-1}\) and \(k_{r+1}\dots k_j\) are hung under root \(k_r\), <em>every</em> key and dummy inside both subtrees drops one level deeper (\(+1\) comparison each), while root \(k_r\) adds \(1\cdot p_r\) — increasing total expected cost by exactly \(w(i,j)\)! Bottom-up DP by subproblem length \(l = 1\dots n\) runs in <strong>\(\Theta(n^3)\) time</strong> and <strong>\(\Theta(n^2)\) space</strong> (recording <code>root[i,j]</code>; Knuth's monotonicity reduces time to \(\Theta(n^2)\)).</span>
+          <span class="zh"><strong>模型与核心直觉：</strong>给定有序键 \(k_1\lt\dots\lt k_n\) 的命中概率 \(p_1,\dots,p_n\) 与区间未命中（伪叶）概率 \(q_0,\dots,q_n\)（总和为 1），求期望搜索代价最小的 BST。当左右最优子树挂到新根 \(k_r\) 下方时，两子树中<strong>所有</strong>键与伪叶的深度均增加 \(1\)，加上根节点自身的 \(p_r\)，总期望代价增量恰好等于整棵子树的概率总权 \(w(i,j)\)！按区间长度 \(l=1\dots n\) 递增填表，耗时 <strong>\(\Theta(n^3)\)</strong>、空间 <strong>\(\Theta(n^2)\)</strong>（并记录 <code>root[i,j]</code> 重构树；利用决策单调性可进一步降至 \(\Theta(n^2)\)）。</span>
+        </div>
+      </div>
+    </div>
+
     <div class="bi">
       <span class="en"><strong>When Optimal Substructure FAILS — Longest Simple Path (CLRS 14.3):</strong> Optimal substructure requires subproblems to be <em>independent</em> (no shared resource constraints). Consider the 4-vertex directed cycle \(q \leftrightarrow r \leftrightarrow t \leftrightarrow s \leftrightarrow q\): the longest simple path from \(q\) to \(t\) is \(q \to r \to t\) (uses \(r\)) or \(q \to s \to t\), and the longest simple path from \(t\) to \(q\) is \(t \to s \to q\) (or \(t \to r \to q\)). Yet a longest simple path \(q \to r \to t \to s\) cannot be decomposed into independent optimal subpaths because using vertex \(r\) in one subpath forbids reusing \(r\) in the other! (Indeed, Longest Simple Path is NP-Hard.)</span>
       <span class="zh"><strong>最优子结构失效经典反例 — 最长简单路径（CLRS 14.3）：</strong>最优子结构要求子问题之间<strong>相互独立</strong>（不争夺共享资源）。在 4 节点双向环 \(q \leftrightarrow r \leftrightarrow t \leftrightarrow s \leftrightarrow q\) 中，\(q\to r\) 的最长简单路径为 \(q\to s\to t\to r\)，\(r\to t\) 的最长简单路径为 \(r\to q\to s\to t\)，但两者共享节点 \(q,s\)，拼接后不再是简单路径！子问题互相占用顶点导致最优子结构崩溃（最长简单路径实为 NP 难问题）。</span>
@@ -1692,6 +1794,12 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
         <div class="bi">
           <span class="en"><strong>Fractional vs 0–1 Knapsack:</strong> Sorting by value-to-weight ratio \(v_i/w_i\) is optimal for <em>Fractional Knapsack</em> (\(O(n\lg n)\)) because we can always replace a lower-density chunk with a higher-density chunk. It <strong>FAILS for 0–1 Knapsack</strong>: take capacity \(W=50\) and 3 items \((w,v)\): \(I_1=(10,60)\,[6]\), \(I_2=(20,100)\,[5]\), \(I_3=(30,120)\,[4]\). Greedy picks \(I_1+I_2\) (weight \(30\), value \(160\), wasting \(20\)), whereas optimal picks \(I_2+I_3\) (weight \(50\), value \(220\))!</span>
           <span class="zh"><strong>分数背包 vs 0–1 背包：</strong>按单位价值 \(v_i/w_i\) 贪心对<em>分数背包</em>严格最优（\(O(n\lg n)\)），但对 <strong>0–1 背包失效</strong>：取容量 \(W=50\)，三件物品 \((w,v)\) 为 \((10,60)\)、\((20,100)\)、\((30,120)\)（性价比 6、5、4）；贪心选前两件得价值 \(160\)（浪费 20 容量），而最优解选后两件装满得价值 \(220\)。</span>
+        </div>
+      </li>
+      <li>
+        <div class="bi">
+          <span class="en"><strong>Offline Caching — Furthest-in-Future / Belady's Algorithm (CLRS 4e Ch. 15.4):</strong> Given a cache of capacity \(k\) and the full future request sequence \(\langle r_1,\dots,r_n\rangle\), minimize total <strong>cache misses</strong>. <em>Greedy rule:</em> on a miss when the cache is full, evict the cached item \(f\) whose <strong>next request lies furthest in the future</strong> (or never occurs again). <em>Exchange proof:</em> Any optimal eviction schedule can be converted to a <em>reduced</em> schedule (evicting only on misses); if an optimal schedule \(S^*\) evicts \(e \neq f\) at a miss, modifying \(S^*\) to evict \(f\) instead and keep \(e\) in cache until \(f\)'s next request (at which point \(e\) is already served or swapped back) produces an equally good or better schedule. Serves as the optimal offline benchmark against online policies like LRU/FIFO.</span>
+          <span class="zh"><strong>离线缓存 — 最远未来淘汰算法（Belady 最优贪心，CLRS 4e 15.4 节）：</strong>给定容量 \(k\) 的缓存与已知完整请求序列 \(\langle r_1,\dots,r_n\rangle\)，目标是最小化总<strong>缓存缺失次数</strong>。<em>贪心策略：</em>满载缺页时，淘汰缓存中<strong>下一次被访问时间最远</strong>（或不再出现）的数据块 \(f\)。<em>交换论证：</em>任何最优调度均可化为仅在缺失时淘汰的精简调度；若某最优调度 \(S^*\) 淘汰了 \(e\neq f\)，改换淘汰 \(f\) 并保留 \(e\) 直至 \(f\) 下次请求时再同步状态，总缺失数绝不增加。该算法是评估 LRU、FIFO 等在线缓存策略的理论最优基准。</span>
         </div>
       </li>
     </ul>
@@ -2068,6 +2176,20 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
         </tbody>
       </table>
     </div>
+    <ul>
+      <li>
+        <div class="bi">
+          <span class="en"><strong>APSP via Matrix Multiplication &amp; Repeated Squaring (CLRS 23.1):</strong> Let \(\ell_{ij}^{(m)}\) be the shortest \(i\leadsto j\) path weight using <em>at most \(m\) edges</em>. Extending by one edge computes the <strong>min-plus (tropical semiring)</strong> matrix product \(\ell_{ij}^{(m)} = \min_{1\le k\le n}\{\ell_{ik}^{(m-1)} + w_{kj}\}\) (replacing \((+,\times)\) with \((\min,+)\)), giving \(L^{(n-1)}\) naively in \(\Theta(V^4)\). Since min-plus multiplication is associative and \(L^{(m)} = L^{(n-1)}\) for all \(m \ge n-1\) (no negative cycles), <strong>repeated squaring</strong> \(W^1 \to W^2 \to W^4 \to \dots \to W^{2^{\lceil \lg(n-1)\rceil}}\) finishes in <strong>\(\Theta(V^3 \lg V)\)</strong> time (vs. \(\Theta(V^3)\) for Floyd–Warshall).</span>
+          <span class="zh"><strong>基于矩阵乘法反复平方的 APSP（CLRS 23.1）：</strong>令 \(\ell_{ij}^{(m)}\) 表示至多经 \(m\) 条边的 \(i\leadsto j\) 最短路权，递推 \(\ell_{ij}^{(m)} = \min_{1\le k\le n}\{\ell_{ik}^{(m-1)}+w_{kj}\}\) 本质是用 \((\min, +)\)（<strong>热带半环</strong>）替换普通矩阵乘法的 \((+,\times)\)。逐次乘需 \(\Theta(V^4)\)；利用结合律及无负环时 \(L^{(m)}=L^{(n-1)}\)（\(m\ge n-1\)），通过<strong>反复平方</strong> \(W^1\to W^2\to W^4\to\cdots\) 即可在 <strong>\(\Theta(V^3\lg V)\)</strong> 内求得全源最短路。</span>
+        </div>
+      </li>
+      <li>
+        <div class="bi">
+          <span class="en"><strong>Transitive Closure of a Directed Graph (CLRS 23.2):</strong> Determines whether a directed path \(i\leadsto j\) exists (\(t_{ij}\in\{0,1\}\)). Replacing \((\min,+)\) in Floyd–Warshall with Boolean \((\lor,\land)\) yields \(t_{ij}^{(k)} = t_{ij}^{(k-1)} \lor (t_{ik}^{(k-1)} \land t_{kj}^{(k-1)})\) (base \(t_{ij}^{(0)}=1\) iff \(i=j\) or \((i,j)\in E\)), running in <strong>\(\Theta(V^3)\)</strong> time with fast bitwise operations.</span>
+          <span class="zh"><strong>有向图的传递闭包（CLRS 23.2）：</strong>判定任意顶点对 \((i,j)\) 是否可达（\(t_{ij}\in\{0,1\}\)）。将 Floyd–Warshall 的 \((\min,+)\) 替换为布尔运算 \((\lor,\land)\) 即得 \(t_{ij}^{(k)} = t_{ij}^{(k-1)} \lor (t_{ik}^{(k-1)} \land t_{kj}^{(k-1)})\)（初值 \(t_{ij}^{(0)}=1 \iff i=j\) 或 \((i,j)\in E\)），时间复杂度 <strong>\(\Theta(V^3)\)</strong>（且可用位运算大幅加速）。</span>
+        </div>
+      </li>
+    </ul>
 
     <h3><span class="en">8.4 Maximum Flow, Min-Cut &amp; Edmonds–Karp (Ch. 24)</span><span class="zh">8.4 最大流、最小割与 Edmonds–Karp 算法（第 24 章）</span></h3>
     <div class="bi">
@@ -2173,6 +2295,23 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </figcaption>
     </figure>
 
+    <h4><span class="en">Maximum Bipartite Matching via Max Flow (Ch. 24.3)</span><span class="zh">最大二分图匹配与最大流归约（24.3 节）</span></h4>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Unit-Capacity Flow Reduction &amp; Integrality Theorem (CLRS Thm. 24.10)</span><span class="zh">单位容量流网络构造与整数流定理（CLRS 定理 24.10）</span></div>
+      <div class="f-math">
+        \[
+          G = (L \cup R,\, E) \;\longmapsto\; G' = \bigl(L \cup R \cup \{s, t\},\; E'\bigr), \quad
+          c(s, u) = c(u, v) = c(v, t) = 1 \;\implies\; |M^*| = |f^*|, \quad \text{Time: } O(VE).
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en"><strong>Construction &amp; Proof:</strong> Given undirected bipartite graph \(G=(L\cup R, E)\), orient every edge from \(L\) to \(R\) and add super-source \(s \to u\) (\(\forall u\in L\)) and \(v \to t\) (\(\forall v\in R\)), all with <strong>unit capacity \(1\)</strong>. By the <strong>Integrality Theorem</strong> (when all capacities are integers, Ford–Fulkerson produces an integer-valued maximum flow \(f^*\)), every edge carries flow \(f^*(u,v)\in\{0,1\}\). Unit capacities on \(s\to L\) and \(R\to t\) guarantee at most one matched edge per vertex, giving a 1-to-1 bijection between integral flows and matchings: \(M^* = \{(u,v)\in E : f^*(u,v)=1\}\) with \(|M^*|=|f^*|\). Since \(|f^*| \le \min(|L|,|R|) \le |V|\) and \(|E'| = O(E)\) (ignoring isolated vertices), basic Ford–Fulkerson runs in <strong>\(O(E\,|f^*|) = O(VE)\)</strong> time!</span>
+          <span class="zh"><strong>构造与正确性：</strong>对无向二分图 \(G=(L\cup R, E)\)，将全部原边定向为 \(L\to R\)，新增源点连边 \(s\to u\)（\(\forall u\in L\)）及汇点连边 \(v\to t\)（\(\forall v\in R\)），所有边容量均设为 <strong>\(1\)</strong>。由<strong>整数流定理</strong>（所有边容量为整数时，Ford–Fulkerson 必产出整数最大流 \(f^*\)），每条边流量仅取 \(0\) 或 \(1\)；源/汇边的单位容量保证每个顶点至多匹配一次，从而建立整数流与匹配的一一对应：\(M^*=\{(u,v)\in E : f^*(u,v)=1\}\)，且 \(|M^*|=|f^*|\)。由于 \(|f^*|\le\min(|L|,|R|)\le |V|\)，直接运行 Ford–Fulkerson 仅需 <strong>\(O(E|f^*|)=O(VE)\)</strong> 时间！</span>
+        </div>
+      </div>
+    </div>
+
     <div class="example-box">
       <div class="box-head"><span class="en">Worked Example 8.1 · Edmonds–Karp Trace &amp; Dijkstra Negative-Edge Counterexample</span><span class="zh">精讲例题 8.1 · Edmonds–Karp 增广全过程与 Dijkstra 负权失效反例</span></div>
       <div class="bi">
@@ -2257,7 +2396,29 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
     </div>
 
-    <h3><span class="en">9.2 Modular Linear Equations &amp; Modular Inverse (Ch. 31.4)</span><span class="zh">9.2 模线性方程与模逆元（31.4 节）</span></h3>
+    <h3><span class="en">9.2 Finite Groups, Lagrange's Theorem &amp; Cyclic Groups (Ch. 31.3)</span><span class="zh">9.2 有限群、拉格朗日定理与循环群（31.3 节）</span></h3>
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Finite Abelian Groups \((\mathbb{Z}_n, +)\) &amp; \((\mathbb{Z}_n^*, \times)\), Lagrange's Theorem &amp; Generators</span><span class="zh">有限阿贝尔群 \((\mathbb{Z}_n, +)\) 与 \((\mathbb{Z}_n^*, \times)\)、拉格朗日定理及生成元</span></div>
+      <div class="f-math">
+        \[
+          |\mathbb{Z}_n| = n, \qquad
+          |\mathbb{Z}_n^*| = \bigl|\{a\in\mathbb{Z}_n : \gcd(a,n)=1\}\bigr| = \phi(n) = n\prod_{p\mid n}\!\left(1 - \frac{1}{p}\right), \qquad
+          S' \le S \;\implies\; |S'| \mid |S|.
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en">• <strong>Two Canonical Finite Abelian Groups:</strong> A group \((S,\oplus)\) satisfies closure, associativity, identity \(e\), and inverses (plus commutativity \(\implies\) <em>Abelian</em>). <strong>Additive group \((\mathbb{Z}_n, +_n)\):</strong> identity \(0\), inverse \((-a)\bmod n\), order \(n\). <strong>Multiplicative group \((\mathbb{Z}_n^*, \times_n)\):</strong> elements coprime to \(n\), identity \(1\), inverse via <code>EXTENDED-EUCLID</code>, order \(\phi(n)\).<br>
+          • <strong>Lagrange's Theorem (Thm. 31.15) &amp; Element Order:</strong> The order \(|S'|\) of any subgroup \(S'\) of a finite group \(S\) <strong>divides \(|S|\)</strong>. For any \(a\in S\), the generated subgroup \(\langle a\rangle = \{a^1,a^2,\dots,a^t\}\) has size \(\operatorname{ord}(a) = t\) (smallest \(t\ge 1\) with \(a^t=e\)). Hence \(\operatorname{ord}(a)\mid |S|\) and <strong>\(a^{|S|} = e\)</strong> — immediately yielding Euler's Theorem (\(a^{\phi(n)}\equiv 1\pmod n\)) and Fermat's Little Theorem (\(a^{p-1}\equiv 1\pmod p\))!<br>
+          • <strong>Cyclic Groups &amp; Generators:</strong> \(S\) is <em>cyclic</em> if \(S = \langle g\rangle\) for some <strong>generator (primitive root)</strong> \(g\) with \(\operatorname{ord}(g) = |S|\). \((\mathbb{Z}_n, +_n)\) is always cyclic (\(g=1\)); \((\mathbb{Z}_n^*, \times_n)\) is cyclic iff \(n \in \{1, 2, 4, p^k, 2p^k\}\) for odd prime \(p\) (in particular, \(\mathbb{Z}_p^*\) is always cyclic for every prime \(p\), with \(\phi(p-1)\) generators).</span>
+          <span class="zh">• <strong>两大经典有限阿贝尔群：</strong>群 \((S,\oplus)\) 满足封闭性、结合律、单位元与逆元（加交换律即阿贝尔群）。<strong>加法群 \((\mathbb{Z}_n, +_n)\)</strong>：单位元 \(0\)，逆元 \((-a)\bmod n\)，阶 \(n\)；<strong>乘法群 \((\mathbb{Z}_n^*, \times_n)\)</strong>：由与 \(n\) 互素元素构成，单位元 \(1\)，逆元由扩展欧几里得求得，阶 \(\phi(n)\)。<br>
+          • <strong>拉格朗日定理（定理 31.15）与元素的阶：</strong>有限群 \(S\) 任意子群 \(S'\) 的阶必整除群阶（<strong>\(|S'| \mid |S|\)</strong>）。元素 \(a\) 生成的子群 \(\langle a\rangle\) 的大小即其阶 \(\operatorname{ord}(a)\)（满足 \(a^t=e\) 的最小正整数 \(t\)），故必有 \(\operatorname{ord}(a)\mid |S|\) 及 <strong>\(a^{|S|}=e\)</strong>——直接一行导出欧拉定理与费马小定理！<br>
+          • <strong>循环群与生成元（原根）：</strong>若存在元素 \(g\) 使 \(\langle g\rangle = S\)（即 \(\operatorname{ord}(g)=|S|\)），则称 \(S\) 为<em>循环群</em>、\(g\) 为<em>生成元</em>。\((\mathbb{Z}_n,+_n)\) 恒为循环群（如 \(g=1\)）；\((\mathbb{Z}_n^*,\times_n)\) 为循环群当且仅当 \(n\in\{1,2,4,p^k,2p^k\}\)（\(p\) 为奇素数），特别地对任意素数 \(p\)，\(\mathbb{Z}_p^*\) 必为循环群且有 \(\phi(p-1)\) 个原根。</span>
+        </div>
+      </div>
+    </div>
+
+    <h3><span class="en">9.3 Modular Linear Equations &amp; Modular Inverse (Ch. 31.4)</span><span class="zh">9.3 模线性方程与模逆元（31.4 节）</span></h3>
     <div class="formula-box">
       <div class="f-title"><span class="en">Theorem 31.25–31.26 · Solving \(ax \equiv b \pmod n\)</span><span class="zh">定理 31.25–31.26 · 模线性方程完整解结构</span></div>
       <div class="f-math">
@@ -2281,7 +2442,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
     </div>
 
-    <h3><span class="en">9.3 Chinese Remainder Theorem — CRT (Ch. 31.5)</span><span class="zh">9.3 中国剩余定理 CRT（31.5 节）</span></h3>
+    <h3><span class="en">9.4 Chinese Remainder Theorem — CRT (Ch. 31.5)</span><span class="zh">9.4 中国剩余定理 CRT（31.5 节）</span></h3>
     <div class="formula-box">
       <div class="f-title"><span class="en">Chinese Remainder Theorem (Pairwise Coprime Moduli)</span><span class="zh">中国剩余定理构造公式（模数两两互素）</span></div>
       <div class="f-math">
@@ -2301,7 +2462,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </div>
     </div>
 
-    <h3><span class="en">9.4 Repeated Squaring, Euler / Fermat, RSA &amp; Carmichael 561 (Ch. 31.6–31.7)</span><span class="zh">9.4 快速幂、欧拉/费马定理、RSA 正确性与卡迈克尔数 561（31.6–31.7 节）</span></h3>
+    <h3><span class="en">9.5 Repeated Squaring, Euler / Fermat, Miller–Rabin &amp; RSA (Ch. 31.6–31.8)</span><span class="zh">9.5 快速幂、欧拉/费马定理、Miller–Rabin 素性检验与 RSA（31.6–31.8 节）</span></h3>
     <ul>
       <li>
         <div class="bi">
@@ -2319,11 +2480,31 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </li>
       <li>
         <div class="bi">
-          <span class="en"><strong>Carmichael Number Caveat (\(561 = 3 \times 11 \times 17\)):</strong> The converse of Fermat's Little Theorem is <strong>FALSE</strong>! A composite integer \(n\) is a <em>Carmichael number</em> if \(a^{n-1} \equiv 1 \pmod n\) holds for <strong>every</strong> \(a \in \mathbb{Z}_n^*\) (every \(a\) coprime to \(n\)). The smallest Carmichael number is <strong>\(561 = 3\cdot 11\cdot 17\)</strong> (notice \(2, 10, 16\) all divide \(560\)). Hence Fermat's primality test fails unconditionally on Carmichael numbers, motivating <strong>Miller–Rabin</strong> (which additionally detects nontrivial square roots of \(1 \bmod n\)).</span>
-          <span class="zh"><strong>卡迈克尔数反例（\(561 = 3 \times 11 \times 17\)）：</strong>费马小定理的逆命题<strong>不成立</strong>！最小卡迈克尔数 <strong>\(561 = 3\times 11\times 17\)</strong> 是合数，却因 \(2,10,16\) 均整除 \(560\)，对<strong>所有</strong>与 561 互素的底数 \(a\) 都满足 \(a^{560}\equiv 1\pmod{561}\)。因此单纯费马素性检验存在系统性假阳性，实用中须用 <strong>Miller–Rabin</strong> 检验（额外排查 1 的非平凡平方根）。</span>
+          <span class="en"><strong>Carmichael Number Caveat (\(561 = 3 \times 11 \times 17\)):</strong> The converse of Fermat's Little Theorem is <strong>FALSE</strong>! A composite integer \(n\) is a <em>Carmichael number</em> if \(a^{n-1} \equiv 1 \pmod n\) holds for <strong>every</strong> \(a \in \mathbb{Z}_n^*\) (every \(a\) coprime to \(n\)). The smallest Carmichael number is <strong>\(561 = 3\cdot 11\cdot 17\)</strong> (notice \(2, 10, 16\) all divide \(560\)). Hence Fermat's primality test fails unconditionally on Carmichael numbers, motivating <strong>Miller–Rabin</strong> below.</span>
+          <span class="zh"><strong>卡迈克尔数反例（\(561 = 3 \times 11 \times 17\)）：</strong>费马小定理的逆命题<strong>不成立</strong>！最小卡迈克尔数 <strong>\(561 = 3\times 11\times 17\)</strong> 是合数，却因 \(2,10,16\) 均整除 \(560\)，对<strong>所有</strong>与 561 互素的底数 \(a\) 都满足 \(a^{560}\equiv 1\pmod{561}\)。因此单纯费马素性检验存在系统性假阳性，催生了下面的 <strong>Miller–Rabin</strong> 检验。</span>
         </div>
       </li>
     </ul>
+
+    <div class="formula-box">
+      <div class="f-title"><span class="en">Miller–Rabin Randomized Primality Test: Witness vs. Pseudoprime (CLRS 31.8)</span><span class="zh">Miller–Rabin 随机素性检验：合数证人与伪素数（CLRS 31.8）</span></div>
+      <div class="f-math">
+        \[
+          \text{Write odd } n - 1 = 2^t u \;(t \ge 1,\; u \text{ odd}); \qquad
+          x_0 = a^u \bmod n, \quad x_i = x_{i-1}^2 \bmod n \;(i = 1, \dots, t), \quad x_t = a^{n-1} \bmod n.
+        \]
+      </div>
+      <div class="f-note">
+        <div class="bi">
+          <span class="en">• <strong>Witness vs. Pseudoprime:</strong> Random base \(a \in \{1,\dots,n-1\}\) is a <strong>witness</strong> proving \(n\) is composite if either (1) \(x_t = a^{n-1} \not\equiv 1 \pmod n\) (Fermat failure), OR (2) at some squaring step \(x_i \equiv 1 \pmod n\) while \(x_{i-1} \not\equiv \pm 1 \pmod n\) (a <strong>nontrivial square root of \(1\bmod n\)</strong> — impossible for primes since \(p \mid (x-1)(x+1) \implies x\equiv\pm 1\pmod p\)!). A composite \(n\) that passes base \(a\) without triggering (1) or (2) is a <em>base-\(a\) (strong) pseudoprime</em>.<br>
+          • <strong>Catching Carmichael \(561\) (which fools Fermat):</strong> Write \(560 = 2^4 \cdot 35\) (\(t=4, u=35\)) and test \(a=7\): \(x_0 = 7^{35}\bmod 561 = 241 \to x_1 = 298 \to x_2 = 166 \to x_3 = \mathbf{67} \to x_4 = \mathbf{1}\). Fermat sees only \(x_4 = 1\) and is fooled, whereas Miller–Rabin spots \(67^2 \equiv 1 \pmod{561}\) with \(67\not\equiv\pm 1\) and proves \(561\) is composite!<br>
+          • <strong>Error Guarantee (Thm. 31.39):</strong> Never misclassifies a prime (<strong>zero false negatives</strong>); for <em>every</em> odd composite \(n\) (including Carmichael numbers), at least \(3/4\) of bases in \(\{1,\dots,n-1\}\) are witnesses (CLRS proves \(\ge 1/2\) directly), so \(s\) independent random trials have error probability \(\le 4^{-s} \le 2^{-s}\) in \(O(s\beta^3)\) bit time.</span>
+          <span class="zh">• <strong>证人（Witness）与伪素数（Pseudoprime）：</strong>对随机底数 \(a\in\{1,\dots,n-1\}\)，若（1）\(x_t = a^{n-1}\not\equiv 1\pmod n\)（费马检验失败），或（2）某次平方出现 \(x_i \equiv 1\pmod n\) 但 \(x_{i-1}\not\equiv\pm 1\pmod n\)（捕获<strong>模 \(n\) 下 \(1\) 的非平凡平方根</strong>——素数绝不可能存在！），则 \(a\) 即为 \(n\) 是合数的<strong>证人</strong>；若合数 \(n\) 侥幸通过上述两关，则称其为以 \(a\) 为基的<em>（强）伪素数</em>。<br>
+          • <strong>识破卡迈克尔数 \(561\)：</strong>分解 \(560 = 2^4\cdot 35\)（\(t=4,u=35\)），取 \(a=7\) 计算平方链：\(x_0=241 \to 298 \to 166 \to \mathbf{67} \to \mathbf{1}\pmod{561}\)。费马检验仅看末尾 \(x_4=1\) 被完全骗过，而 Miller–Rabin 立即抓获非平凡平方根 \(67^2\equiv 1\)（\(67\not\equiv\pm 1\)），断定 \(561\) 为合数！<br>
+          • <strong>误差界（定理 31.39）：</strong>对素数<strong>绝不误报</strong>（零假阴性）；对<strong>任意</strong>奇合数（含所有卡迈克尔数），至少 \(3/4\) 的底数是证人（CLRS 直接证明 \(\ge 1/2\)），故独立随机测 \(s\) 轮的误判率 \(\le 4^{-s} \le 2^{-s}\)，比特复杂度 \(O(s\beta^3)\)。</span>
+        </div>
+      </div>
+    </div>
 
     <div class="formula-box">
       <div class="f-title"><span class="en">RSA Public-Key Cryptosystem &amp; Full Correctness Proof for ALL \(M \in \mathbb{Z}_n\)</span><span class="zh">RSA 体制与对全体明文 \(M \in \mathbb{Z}_n\) 成立的完备正确性证明</span></div>
@@ -2592,6 +2773,57 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
       </figcaption>
     </figure>
 
+    <h4><span class="en">Classic CLRS Reduction Gadgets (Ch. 34.3–34.5)</span><span class="zh">CLRS 经典归约组件与核心构造速览（34.3–34.5 节）</span></h4>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Reduction</span><span class="zh">归约链</span></th>
+            <th><span class="en">Key Gadget / Construction Idea</span><span class="zh">核心组件与构造思路</span></th>
+            <th><span class="en">Equivalence Key</span><span class="zh">双向等价要点</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><code>CIRCUIT-SAT</code></strong><br><span class="en">(Cook–Levin root)</span><span class="zh">（Cook–Levin 根问题）</span></td>
+            <td><div class="bi"><span class="en">Unroll the polynomial-time verifier \(V(x,y)\) into a combinational Boolean circuit of AND/OR/NOT gates simulating each computation step (configuration tableau). Then <code>CIRCUIT-SAT</code> \(\le_p\) <code>SAT</code> \(\le_p\) <code>3-CNF-SAT</code> assigns a variable per wire and splits long clauses via auxiliary variables.</span><span class="zh">将任意多项式验证器 \(V(x,y)\) 的每步状态转移表展开为由与/或/非门构成的组合布尔电路；随后给每条导线设变量并引入辅助变量拆分长子句，得到 <code>CIRCUIT-SAT</code> \(\le_p\) <code>SAT</code> \(\le_p\) <code>3-CNF-SAT</code>。</span></div></td>
+            <td><div class="bi"><span class="en">Accepting certificate \(y\) exists \(\iff\) circuit output wire evaluates to \(1\).</span><span class="zh">存在可接受证书 \(y\) \(\iff\) 电路输出导线可取值为 \(1\)。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><code>3-CNF-SAT</code> \(\le_p\) <code>CLIQUE</code></strong></td>
+            <td><div class="bi"><span class="en">Make 3 vertices per clause (\(k\) triples, no edges inside a triple); add edge between vertices from <em>distinct</em> clauses iff their literals are non-complementary (\(\ell_{r,i} \neq \neg\ell_{s,j}\)).</span><span class="zh">每个子句建 3 个顶点（组内无边）；不同子句两顶点连边当且仅当对应文字不互补（\(\ell_{r,i}\neq\neg\ell_{s,j}\)）。</span></div></td>
+            <td><div class="bi"><span class="en">Satisfying assignment \(\iff\) \(k\)-clique (1 true literal per clause, pairwise consistent).</span><span class="zh">可满足赋值 \(\iff\) \(k\)-团（每子句选 1 个真文字且互不矛盾）。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><code>CLIQUE</code> \(\le_p\) <code>INDEPENDENT-SET</code></strong></td>
+            <td><div class="bi"><span class="en">Build the complement graph \(\bar{G}=(V,\bar{E})\) with identical parameter \(k\).</span><span class="zh">构造补图 \(\bar{G}=(V,\bar{E})\)，目标规模 \(k\) 保持不变。</span></div></td>
+            <td><div class="bi"><span class="en">\(S\) is a \(k\)-clique in \(G\) \(\iff\) \(S\) is a \(k\)-independent set in \(\bar{G}\).</span><span class="zh">\(S\) 是 \(G\) 的 \(k\)-团 \(\iff\) \(S\) 是 \(\bar{G}\) 的 \(k\)-独立集。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><code>INDEPENDENT-SET</code> \(\le_p\) <code>VERTEX-COVER</code></strong></td>
+            <td><div class="bi"><span class="en">Keep the same graph \(G=(V,E)\) and set cover budget \(k' = |V| - k\). (Equivalently, <code>CLIQUE</code> \(\le_p\) <code>VERTEX-COVER</code> directly via \(\langle\bar{G}, |V|-k\rangle\).)</span><span class="zh">保持原图 \(G=(V,E)\) 不变，令点覆盖预算 \(k'=|V|-k\)（合起来即补图直接归约 <code>CLIQUE</code> \(\le_p\) <code>VERTEX-COVER</code>）。</span></div></td>
+            <td><div class="bi"><span class="en">\(I\) is an independent set (\(|I|=k\)) \(\iff\) \(V\setminus I\) touches every edge (\(|V\setminus I|=|V|-k\)).</span><span class="zh">\(I\) 是独立集（无内部边）\(\iff\) 补集 \(V\setminus I\) 覆盖全部边。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><code>VERTEX-COVER</code> \(\le_p\) <code>SET-COVER</code></strong></td>
+            <td><div class="bi"><span class="en">Let universe \(U = E\) (all graph edges); for each vertex \(v\in V\), define subset \(S_v = \{e\in E : v\text{ incident to }e\}\); keep budget \(k\).</span><span class="zh">取全集 \(U = E\)（图的全体边）；对每个顶点 \(v\in V\) 建集合 \(S_v=\{e\in E : v\text{ 关联 }e\}\)，预算仍为 \(k\)。</span></div></td>
+            <td><div class="bi"><span class="en">\(k\) vertices cover all edges of \(G\) \(\iff\) \(k\) subsets cover universe \(U\).</span><span class="zh">\(k\) 个顶点覆盖所有边 \(\iff\) \(k\) 个子集覆盖全集 \(U\)。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><code>HAM-CYCLE</code> \(\le_p\) <code>TSP</code></strong></td>
+            <td><div class="bi"><span class="en">Form complete graph \(K_{|V|}\) with edge cost \(c(u,v)=0\) if \((u,v)\in E\) and \(1\) if \((u,v)\notin E\), with budget \(k=0\) (or weights \(1\) vs. \(2\) with budget \(|V|\) for metric TSP).</span><span class="zh">构造完全图 \(K_{|V|}\)：原图边权设为 \(0\)、非原图边权设为 \(1\)，预算 \(k=0\)（或权取 \(1/2\)、预算 \(|V|\) 以满足三角不等式）。</span></div></td>
+            <td><div class="bi"><span class="en">\(G\) has a Hamiltonian cycle \(\iff\) \(K_{|V|}\) has a TSP tour of cost \(\le 0\) (using only edges of \(E\)).</span><span class="zh">\(G\) 含哈密顿回路 \(\iff\) 完全图存在代价 \(\le 0\)（仅用原边）的旅行商回路。</span></div></td>
+          </tr>
+          <tr>
+            <td><strong><code>3-CNF-SAT</code> \(\le_p\) <code>SUBSET-SUM</code></strong></td>
+            <td><div class="bi"><span class="en">Build \((n+k)\)-digit base-10 integers (columns for \(n\) vars + \(k\) clauses): 2 numbers \(v_i, v'_i\) per variable (1 in var col \(x_i\) + 1s in clauses satisfied by \(x_i\) or \(\neg x_i\)) and 2 slack numbers \(s_j, s'_j\) per clause (digits 1 and 2 in col \(C_j\)); target \(t\) has <code>1</code> in every var col and <code>4</code> in every clause col.</span><span class="zh">构造 \((n+k)\) 位十进制数（前 \(n\) 列对应变量、后 \(k\) 列对应子句）：每变量设 \(v_i, v'_i\)（变量列填 1，满足的子句列填 1），每子句设两个松弛数 \(s_j, s'_j\)（该子句列填 1 和 2）；目标 \(t\) 在变量列全为 <code>1</code>、子句列全为 <code>4</code>。</span></div></td>
+            <td><div class="bi"><span class="en">Zero base-10 carries (col sum \(\le 6\)): var digit <code>1</code> picks exactly one of \(v_i, v'_i\); clause digit <code>4</code> with slack \(\{0,1,2,3\}\) requires \(\ge 1\) true literal per clause!</span><span class="zh">十进制永不进位（列和 \(\le 6\)）：变量位 <code>1</code> 强制 \(v_i, v'_i\) 二选一；子句位 <code>4</code> 配合松弛 \(\{0,1,2,3\}\) 强制每子句至少 1 个真文字！</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4><span class="en">P vs. NP-Complete Twins</span><span class="zh">P 与 NP 完全孪生问题对照</span></h4>
     <div class="tw">
       <table>
         <thead>

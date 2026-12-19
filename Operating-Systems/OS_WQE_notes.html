@@ -390,21 +390,21 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
           <td><strong>02</strong></td>
           <td><div class="bi"><span class="en"><a href="#t02">Thread Management</a></span><span class="zh"><a href="#t02">线程管理</a></span></div></td>
           <td>Ch. 4</td>
-          <td><div class="bi"><span class="en">Shared vs. private thread state, concurrency vs. parallelism, Amdahl's Law calculations, threading models (M:1, 1:1, M:M, Two-Level), implicit threading, <code>fork()/exec()</code>, signals, cancellation, TLS.</span><span class="zh">线程共享与私有资源、并发与并行、阿姆达尔定律计算、多线程映射模型（多对一/一对一/多对多/两级）、隐式线程、信号处理、线程取消与 TLS。</span></div></td>
+          <td><div class="bi"><span class="en">Shared vs. private thread state, concurrency vs. parallelism, Amdahl's Law, threading models (M:1, 1:1, M:M, Two-Level), thread libraries (Pthreads/Win32/Java), implicit threading, <code>fork()/exec()</code>, signals, cancellation, TLS.</span><span class="zh">线程共享与私有资源、并发与并行、阿姆达尔定律、多线程映射模型、三大线程库（Pthreads/Win32/Java）、隐式线程、信号处理、线程取消与 TLS。</span></div></td>
           <td><span class="prio p3">★★★</span></td>
         </tr>
         <tr>
           <td><strong>03</strong></td>
           <td><div class="bi"><span class="en"><a href="#t03">CPU Scheduling</a></span><span class="zh"><a href="#t03">CPU 调度</a></span></div></td>
           <td>Ch. 5</td>
-          <td><div class="bi"><span class="en">4 scheduling points, dispatcher, 5 metrics (TAT/WT/RT), FCFS, SJF/SRTF &amp; exponential averaging, Priority/Aging, RR (80% rule), MLQ/MLFQ, Real-Time RMS vs. EDF schedulability &amp; Gantt charts.</span><span class="zh">四大调度时机、分派延迟、五大指标（周转/等待/响应时间）、FCFS/SJF/SRTF 与指数平均、优先级/老化、时间片轮转、MLQ/MLFQ、实时调度 RMS 与 EDF 甘特图。</span></div></td>
+          <td><div class="bi"><span class="en">4 scheduling points, dispatcher, 5 metrics (TAT/WT/RT), FCFS, SJF/SRTF &amp; exponential averaging, Priority/Aging, RR (80% rule), MLQ/MLFQ, PCS vs. SCS, multiprocessor scheduling (SMP/affinity/push-pull/NUMA), RMS vs. EDF, algorithm evaluation (Little's Formula).</span><span class="zh">四大调度时机、分派延迟、五大指标、FCFS/SJF/SRTF 与指数平均、优先级/老化、RR、MLQ/MLFQ、线程竞争范围（PCS/SCS）、多处理器调度（SMP/亲和性/负载均衡/NUMA）、实时 RMS/EDF、算法评估与利特尔法则。</span></div></td>
           <td><span class="prio p3">★★★</span></td>
         </tr>
         <tr>
           <td><strong>04</strong></td>
           <td><div class="bi"><span class="en"><a href="#t04">Process Synchronization</a></span><span class="zh"><a href="#t04">进程同步</a></span></div></td>
           <td>Ch. 6</td>
-          <td><div class="bi"><span class="en">Race conditions, 3 CS requirements, Peterson's solution &amp; memory barriers, <code>test_and_set</code> / CAS (ABA), mutex vs. semaphore vs. spinlock, Monitors (Hoare <code>if</code> vs. Mesa <code>while</code>), classical problems.</span><span class="zh">竞态条件、临界区三要件、Peterson 算法与内存屏障、硬件原子指令（TAS/CAS/ABA）、互斥锁/信号量/自旋锁对比、管程（Hoare vs Mesa 语义）、三大经典同步问题。</span></div></td>
+          <td><div class="bi"><span class="en">Race conditions, 3 CS requirements, Peterson's solution &amp; memory barriers, <code>test_and_set</code> / CAS (ABA), mutex vs. semaphore vs. spinlock, Monitors (Hoare <code>if</code> vs. Mesa <code>while</code>), liveness hazards (deadlock/starvation/priority inversion), classical problems.</span><span class="zh">竞态条件、临界区三要件、Peterson 算法与内存屏障、硬件原子指令（TAS/CAS/ABA）、互斥锁/信号量/自旋锁、管程（Hoare vs Mesa）、活性危机（死锁/饥饿/优先级反转）、三大经典同步问题。</span></div></td>
           <td><span class="prio p3">★★★</span></td>
         </tr>
         <tr>
@@ -418,14 +418,14 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
           <td><strong>06</strong></td>
           <td><div class="bi"><span class="en"><a href="#t06">Main Memory</a></span><span class="zh"><a href="#t06">主存管理</a></span></div></td>
           <td>Ch. 9</td>
-          <td><div class="bi"><span class="en">Base/limit protection, address binding, logical vs. physical addresses, swapping, First/Best/Worst Fit &amp; fragmentation, paging translation \((p,d) \to (f,d)\), TLB EAT &amp; ASID, multi-level/hashed/inverted page tables.</span><span class="zh">基址/界限保护、三级地址绑定、逻辑与物理地址、交换、连续分配与内外碎片、分页硬件转换、TLB 有效访问时间（EAT）与 ASID、多级/哈希/反置页表。</span></div></td>
+          <td><div class="bi"><span class="en">Base/limit protection, address binding, logical vs. physical addresses, First/Best/Worst Fit &amp; fragmentation, paging \((p,d) \to (f,d)\), TLB EAT &amp; ASID, multi-level/hashed/inverted page tables, segmentation vs. paging, swapping (standard vs. mobile).</span><span class="zh">基址/界限保护、三级地址绑定、逻辑与物理地址、连续分配与内外碎片、分页转换、TLB EAT 与 ASID、多级/哈希/反置页表、分段与分页对比、交换（标准与移动端）。</span></div></td>
           <td><span class="prio p3">★★★</span></td>
         </tr>
         <tr>
           <td><strong>07</strong></td>
           <td><div class="bi"><span class="en"><a href="#t07">Virtual Memory</a></span><span class="zh"><a href="#t07">虚拟内存</a></span></div></td>
           <td>Ch. 10</td>
-          <td><div class="bi"><span class="en">Demand paging, 6-step page fault handling, Demand Paging EAT, Copy-on-Write, FIFO (Belady's anomaly), OPT, LRU, Clock &amp; Enhanced Clock \((R,M)\), frame allocation, thrashing (Working Set &amp; PFF), Buddy vs. Slab.</span><span class="zh">请求分页、缺页六步处理、请求分页 EAT、写时复制（CoW）、页面置换（FIFO/Belady 异常/OPT/LRU/Clock/改进 Clock）、帧分配、抖动（工作集与 PFF）、伙伴系统与 Slab。</span></div></td>
+          <td><div class="bi"><span class="en">Demand paging, 6-step fault handling, EAT, CoW, page replacement (FIFO/Belady, OPT, LRU, Clock, LFU/MFU, page buffering), frame allocation, thrashing (Working Set &amp; PFF), <code>mmap</code> &amp; memory compression, Buddy vs. Slab, VM design issues (prepaging, page size, TLB reach, program structure, I/O interlock).</span><span class="zh">请求分页、缺页六步流程、EAT、写时复制、页面置换（FIFO/OPT/LRU/Clock/LFU/MFU/页缓冲）、帧分配、抖动（工作集与 PFF）、<code>mmap</code> 与内存压缩、伙伴系统与 Slab、虚存设计权衡（预调页/页大小/TLB 覆盖率/程序结构/I/O 互锁）。</span></div></td>
           <td><span class="prio p3">★★★</span></td>
         </tr>
       </tbody>
@@ -861,7 +861,37 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
     </table>
   </div>
 
-  <h3><span class="en">2.4 Implicit Threading</span><span class="zh">2.4 隐式线程技术</span></h3>
+  <h3><span class="en">2.4 Thread Libraries (OSC Ch. 4.4)</span><span class="zh">2.4 三大主流线程库（OSC 4.4）</span></h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%"><span class="en">Library</span><span class="zh">线程库</span></th>
+          <th style="width:26%"><span class="en">Level &amp; Mapping</span><span class="zh">层级与映射</span></th>
+          <th><span class="en">Core API &amp; Exam Distinctions</span><span class="zh">核心 API 与高频考点</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>POSIX Pthreads</strong></span><span class="zh"><strong>POSIX Pthreads</strong></span></div></td>
+          <td><div class="bi"><span class="en"><strong>Specification, NOT an implementation</strong> (user- or kernel-level; Linux NPTL uses 1:1)</span><span class="zh"><strong>接口规范而非具体实现</strong>（可做用户级或内核级；Linux NPTL 为 1:1）</span></div></td>
+          <td><div class="bi"><span class="en">C API (<code>&lt;pthread.h&gt;</code>): <code>pthread_create()</code>, <code>pthread_join()</code>, <code>pthread_exit()</code>, <code>pthread_attr_init()</code>; shares globals and passes args via <code>void *</code> on UNIX/Linux/macOS.</span><span class="zh">UNIX/Linux/macOS C 接口（<code>&lt;pthread.h&gt;</code>）：<code>pthread_create()</code> 创建、<code>pthread_join()</code> 汇合、<code>pthread_exit()</code> 退出；共享全局变量，参数以 <code>void *</code> 传递。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Windows Threads (Win32)</strong></span><span class="zh"><strong>Windows 线程（Win32）</strong></span></div></td>
+          <td><div class="bi"><span class="en"><strong>Kernel-level library</strong> (native 1:1 mapping)</span><span class="zh"><strong>内核级线程库</strong>（原生 1:1 映射）</span></div></td>
+          <td><div class="bi"><span class="en"><code>CreateThread()</code> returns a thread <code>HANDLE</code>; parent waits via <code>WaitForSingleObject()</code> / <code>WaitForMultipleObjects()</code>; globals are shared across threads in the process.</span><span class="zh"><code>CreateThread()</code> 创建线程并返回 <code>HANDLE</code>，通过 <code>WaitForSingleObject()</code> / <code>WaitForMultipleObjects()</code> 等待结束；进程内全局变量共享。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Java Threads</strong></span><span class="zh"><strong>Java 线程</strong></span></div></td>
+          <td><div class="bi"><span class="en"><strong>JVM-managed</strong> (mapped onto host OS threads: Pthreads / Win32)</span><span class="zh"><strong>JVM 管理</strong>（底层映射至宿主 Pthreads / Win32 线程）</span></div></td>
+          <td><div class="bi"><span class="en">Implement <code>Runnable</code> (preferred) or extend <code>Thread</code>, invoke <code>start()</code> / <code>join()</code>; modern Java adds <code>ExecutorService</code> and <strong><code>ForkJoinPool</code></strong> (work-stealing deque pool for divide-and-conquer).</span><span class="zh">实现 <code>Runnable</code>（推荐）或继承 <code>Thread</code>，调用 <code>start()</code> / <code>join()</code>；现代 Java 提供 <code>ExecutorService</code> 与基于<strong>工作窃取</strong>的 <strong><code>ForkJoinPool</code></strong>。</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="en">2.5 Implicit Threading</span><span class="zh">2.5 隐式线程技术</span></h3>
   <div class="bi">
     <span class="en">To manage hundreds of concurrent tasks cleanly without manual thread bugs, <strong>implicit threading</strong> delegates thread creation and lifecycle management to compilers and runtime libraries:</span>
     <span class="zh">为避免手工管理大量线程带来的复杂度与隐患，<strong>隐式线程</strong>将线程的创建、调度与回收交由编译器和运行时库自动完成：</span>
@@ -873,7 +903,7 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
     <li><div class="bi"><span class="en"><strong>Grand Central Dispatch (GCD):</strong> Apple's runtime dispatching lightweight closures (<em>blocks</em>) onto <strong>serial</strong> (FIFO, one at a time) or <strong>concurrent</strong> (multiple at once) dispatch queues backed by a system-managed thread pool.</span><span class="zh"><strong>Grand Central Dispatch（GCD）：</strong>苹果生态的异步派发框架，将轻量闭包（Block）提交至<strong>串行队列</strong>或<strong>并发队列</strong>，由系统线程池自动弹性调度。</span></div></li>
   </ul>
 
-  <h3><span class="en">2.5 Threading Issues</span><span class="zh">2.5 多线程语义与工程难题</span></h3>
+  <h3><span class="en">2.6 Threading Issues</span><span class="zh">2.6 多线程语义与工程难题</span></h3>
   <div class="tw">
     <table>
       <thead>
@@ -1050,7 +1080,22 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
     <div class="f-note"><div class="bi"><span class="en">where \(t_n\) is the actual length of the \(n\)-th CPU burst, \(\tau_n\) is the previous prediction, and \(0 \le \alpha \le 1\). Special cases: \(\alpha = 0 \implies \tau_{n+1} = \tau_n\) (recent history ignored); \(\alpha = 1 \implies \tau_{n+1} = t_n\) (only most recent burst matters); typically \(\alpha = 0.5\) so older bursts decay geometrically.</span><span class="zh">其中 \(t_n\) 为第 \(n\) 次实际 CPU 区间长度，\(\tau_n\) 为上次预测值，\(0 \le \alpha \le 1\)。特例：\(\alpha = 0\) 完全忽略近期历史；\(\alpha = 1\) 只看最近一次实际值；常取 \(\alpha = 0.5\)，使越久远的历史权重按几何级数衰减。</span></div></div>
   </div>
 
-  <h3><span class="en">3.4 Real-Time CPU Scheduling: RMS vs. EDF</span><span class="zh">3.4 实时 CPU 调度：速率单调（RMS）与最早截止时间优先（EDF）</span></h3>
+  <h3><span class="en">3.4 Thread Contention Scope &amp; Multiprocessor Scheduling</span><span class="zh">3.4 线程竞争范围与多处理器调度</span></h3>
+  <h4><span class="en">Thread Scheduling Contention Scope (OSC Ch. 5.4)</span><span class="zh">线程调度竞争范围：PCS vs SCS（OSC 5.4）</span></h4>
+  <ul>
+    <li><div class="bi"><span class="en"><strong>PCS (Process-Contention Scope):</strong> Used in <strong>M:1</strong> and <strong>M:N</strong> models—the user thread library schedules user threads onto LWPs, so threads compete for CPU <em>within the same process</em> (priority-based; Pthreads <code>PTHREAD_SCOPE_PROCESS</code>).</span><span class="zh"><strong>PCS（进程竞争范围）：</strong>用于 <strong>M:1</strong> 与 <strong>M:N</strong> 模型——由用户态线程库将用户线程调度至 LWP，竞争仅限于<em>同进程内线程之间</em>（Pthreads <code>PTHREAD_SCOPE_PROCESS</code>）。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>SCS (System-Contention Scope):</strong> Used in <strong>1:1</strong> OS kernel schedulers (Linux, Windows, macOS)—the kernel schedules kernel threads across <em>all threads in the system</em> (only <code>PTHREAD_SCOPE_SYSTEM</code> allowed on Linux/macOS).</span><span class="zh"><strong>SCS（系统竞争范围）：</strong>用于 <strong>1:1</strong> 内核调度器（Linux/Windows/macOS）——内核在<em>全系统所有线程</em>间直接竞争物理核（Linux/macOS 仅支持 <code>PTHREAD_SCOPE_SYSTEM</code>）。</span></div></li>
+  </ul>
+
+  <h4><span class="en">Multiprocessor Scheduling (OSC Ch. 5.5)</span><span class="zh">多处理器调度核心机制（OSC 5.5）</span></h4>
+  <ul>
+    <li><div class="bi"><span class="en"><strong>Asymmetric vs. Symmetric Multiprocessing (SMP):</strong> <em>Asymmetric</em> uses one master CPU for all scheduling/kernel work while others run user code (simple, no kernel lock contention, but master bottlenecks). Modern OSes use <strong>SMP</strong>: every core is <em>self-scheduling</em>, using either a <strong>common ready queue</strong> (lock contention) or <strong>per-core private ready queues</strong> (scalable &amp; cache-friendly, requires load balancing).</span><span class="zh"><strong>非对称 vs 对称多处理（SMP）：</strong><em>非对称</em>由单一主核包办调度与内核任务（无锁竞争但主核成瓶颈）；现代 OS 均采 <strong>SMP</strong> 各核<em>自主调度</em>，可共享<strong>全局队列</strong>（锁争用大）或使用<strong>每核私有队列</strong>（扩展性好、亲和缓存，需负载均衡）。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>Processor Affinity (Soft vs. Hard):</strong> Migrating a thread invalidates its warm L1/L2 cache lines. <strong>Soft Affinity</strong> means the OS <em>tries</em> to keep a thread on the same core without guarantee; <strong>Hard Affinity</strong> lets a process pin itself to an explicit CPU subset (e.g., Linux <code>sched_setaffinity()</code>).</span><span class="zh"><strong>处理器亲和性（软亲和 vs 硬亲和）：</strong>线程跨核迁移会丢失 L1/L2 热缓存。<strong>软亲和</strong>指 OS <em>尽力</em>保持同核运行但不作保证；<strong>硬亲和</strong>允许进程显式绑定允许运行的 CPU 子集（如 Linux <code>sched_setaffinity()</code>）。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>Load Balancing (Push vs. Pull Migration) &amp; Affinity Tension:</strong> Needed with per-core queues so no core idles while another is overloaded. <strong>Push Migration</strong> periodically moves threads from overloaded to idle cores; <strong>Pull Migration</strong> has an idle core pull a waiting thread from a busy core (Linux CFS uses both). <strong>Exam Trade-off:</strong> load balancing directly <em>counteracts processor affinity</em> (balancing CPU load at the cost of cold-cache misses), so migration triggers only beyond an imbalance threshold.</span><span class="zh"><strong>负载均衡（推迁移 vs 拉迁移）及与亲和性的矛盾：</strong>私有队列下防核心忙闲不均：<strong>推迁移</strong>由周期任务把任务从过载核<em>推</em>给空闲核；<strong>拉迁移</strong>由空闲核主动从忙核<em>拉</em>取任务（Linux 兼采二者）。<strong>高频权衡：</strong>负载均衡与亲和性<em>天然冲突</em>（平衡负载会破坏热缓存），故仅超失衡阈值时迁移。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>NUMA-Aware Scheduling &amp; SMT:</strong> On <strong>NUMA</strong> systems, local RAM is far faster than remote memory across an interconnect; the scheduler and memory allocator cooperate to keep a thread on the CPU node holding its RAM frames. Multicore chips also hide <strong>memory stalls</strong> via <strong>SMT (Hyper-Threading)</strong> (two-level scheduling: OS \(\to\) logical CPUs; hardware \(\to\) core).</span><span class="zh"><strong>NUMA 感知调度与 SMT：</strong><strong>NUMA</strong> 架构下访问本地内存远快于远端内存，调度器与内存分配器联动使线程落在其物理页所在 CPU 节点。多核芯片还借 <strong>SMT（超线程）</strong>掩盖<strong>访存停顿</strong>（两级调度：OS 分配逻辑核，硬件调度物理核）。</span></div></li>
+  </ul>
+
+  <h3><span class="en">3.5 Real-Time CPU Scheduling: RMS vs. EDF</span><span class="zh">3.5 实时 CPU 调度：速率单调（RMS）与最早截止时间优先（EDF）</span></h3>
   <div class="bi">
     <span class="en"><strong>Soft real-time</strong> prioritizes critical processes without hard deadline guarantees; <strong>hard real-time</strong> strictly requires every periodic task \((p_i, t_i, d_i)\) (period \(p_i\), processing time \(t_i\), deadline \(d_i\), with \(0 \le t_i \le d_i \le p_i\)) to finish before its deadline. Let total CPU utilization be \(U = \sum_{i=1}^{n} \frac{t_i}{p_i}\).</span>
     <span class="zh"><strong>软实时</strong>优先保证关键任务但不承诺绝对截止时间；<strong>硬实时</strong>强制要求每个周期任务 \((p_i, t_i, d_i)\)（周期 \(p_i\)、执行时间 \(t_i\)、截止时间 \(d_i\)，满足 \(0 \le t_i \le d_i \le p_i\)）必须在截止时间前完成。令总 CPU 利用率 \(U = \sum_{i=1}^{n} \frac{t_i}{p_i}\)。</span>
@@ -1059,6 +1104,42 @@ figure.img-fig img { max-width: 100%; max-height: 380px; height: auto; border: 1
     <div class="f-title"><span class="en">Real-Time Schedulability Tests (assuming \(d_i = p_i\) and preemptive uniprocessor)</span><span class="zh">单处理器抢占式实时可调度性判定条件（设 \(d_i = p_i\)）</span></div>
     <div class="f-math">\[\text{RMS (Sufficient): } U = \sum_{i=1}^{n} \frac{t_i}{p_i} \le n\left(2^{1/n} - 1\right) \xrightarrow{n \to \infty} \ln 2 \approx 0.693 \qquad\Big|\qquad \text{EDF (Necessary \&amp; Sufficient): } U = \sum_{i=1}^{n} \frac{t_i}{p_i} \le 1\]</div>
     <div class="f-note"><div class="bi"><span class="en"><strong>RMS</strong> assigns <em>static</em> priorities inversely proportional to period \(p_i\) (shorter period \(=\) higher priority) and is optimal among all <em>fixed-priority</em> schedulers (\(n=1: 1.00,\; n=2: 0.828,\; n=3: 0.780\)). <strong>EDF</strong> assigns <em>dynamic</em> priorities based on earliest absolute deadline and achieves up to 100% theoretical CPU utilization.</span><span class="zh"><strong>RMS</strong> 按周期倒数分配<em>静态</em>优先级（周期越短优先级越高），是所有<em>固定优先级</em>算法中的最优者（\(n=1: 1.00,\; n=2: 0.828,\; n=3: 0.780\)）。<strong>EDF</strong> 按最早绝对截止时间动态赋权，理论上可实现高达 100% 的 CPU 利用率。</span></div></div>
+  </div>
+
+  <h3><span class="en">3.6 Algorithm Evaluation &amp; Little's Formula (OSC Ch. 5.8)</span><span class="zh">3.6 调度算法评估与利特尔法则（OSC 5.8）</span></h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%"><span class="en">Method</span><span class="zh">评估方法</span></th>
+          <th><span class="en">Mechanism, Strengths &amp; Limitations</span><span class="zh">原理、优点与局限</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Deterministic Modeling</strong></span><span class="zh"><strong>确定性建模</strong></span></div></td>
+          <td><div class="bi"><span class="en">Analytic evaluation on a fixed workload (arrival/burst table \(\to\) exact Avg WT). Simple and fast, but requires exact numbers and applies <em>only</em> to that specific case.</span><span class="zh">给定确定性工作负载表解析算精确指标（如甘特图平均等待时间）。简单快捷，但仅适用于该特定样例，缺乏普适性。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Queueing Models</strong></span><span class="zh"><strong>排队论模型</strong></span></div></td>
+          <td><div class="bi"><span class="en">Models CPU/I/O as server queues with arrival &amp; service distributions (using <strong>Little's Formula</strong>). Yields closed-form metrics, but relies on idealized math assumptions that may diverge from real workloads.</span><span class="zh">将 CPU/I/O 抽象为服务台排队网络并结合<strong>利特尔法则</strong>求闭式解；受限于理想化概率分布假设，常与真实负载有偏差。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Simulations (Trace-Driven)</strong></span><span class="zh"><strong>轨迹驱动仿真</strong></span></div></td>
+          <td><div class="bi"><span class="en">Software simulator driven by random distributions or recorded real-system <strong>trace files</strong> (reproducible, apples-to-apples comparison without kernel edits); costly to build/run and traces require huge storage.</span><span class="zh">以随机分布或真实系统录制的<strong>轨迹文件</strong>驱动仿真器公平对比各算法且不改内核；开发运行昂贵且轨迹文件体积庞大。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Implementation</strong></span><span class="zh"><strong>真实系统实现</strong></span></div></td>
+          <td><div class="bi"><span class="en">Codes the algorithm directly into the OS kernel under live workloads. <strong>Only completely accurate</strong> method, but highest cost (coding &amp; VM regression tests) and subject to <strong>environment shift</strong> (users adapt habits to game the scheduler).</span><span class="zh">编入真实内核并在实际负载下实测，<strong>唯一完全准确</strong>；但研发与回归测试成本最高，且会因用户适应策略而引发<strong>环境漂移</strong>。</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula-box">
+    <div class="f-title"><span class="en">Little's Formula (Steady-State Queueing Law)</span><span class="zh">利特尔法则（稳态排队定律）</span></div>
+    <div class="f-math">\[n = \lambda \cdot W\]</div>
+    <div class="f-note"><div class="bi"><span class="en">where \(n\) = average queue length, \(\lambda\) = average arrival rate (proc/s), and \(W\) = average waiting time. Holds for <em>any</em> steady-state scheduling algorithm and arrival distribution (e.g., \(\lambda = 7\text{ proc/s},\; n = 14 \implies W = n/\lambda = \mathbf{2\text{ s}}\)).</span><span class="zh">其中 \(n\) 为平均队长，\(\lambda\) 为平均到达率（进程/秒），\(W\) 为平均等待时间。稳态下对<em>任意</em>调度算法与到达分布均成立（例：\(\lambda = 7,\; n = 14 \implies W = n/\lambda = \mathbf{2\text{ 秒}}\)）。</span></div></div>
   </div>
 
   <div class="example-box">
@@ -1266,7 +1347,33 @@ int compare_and_swap(int *value, int expected, int new_value) {
     </table>
   </div>
 
-  <h3><span class="en">4.6 Classical Synchronization Problems</span><span class="zh">4.6 三大经典同步问题（标准伪代码）</span></h3>
+  <h3><span class="en">4.6 Liveness Hazards Summary (OSC Ch. 6.8)</span><span class="zh">4.6 活性危机速查汇总（OSC 6.8）</span></h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%"><span class="en">Liveness Hazard</span><span class="zh">活性危机</span></th>
+          <th><span class="en">Cause &amp; Standard Synchronization Remedy</span><span class="zh">成因与标准同步解法</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Deadlock</strong></span><span class="zh"><strong>死锁</strong></span></div></td>
+          <td><div class="bi"><span class="en">Two+ processes wait cyclically for each other's <code>signal()</code>/lock release (e.g., opposite <code>wait(S); wait(Q)</code> order). <strong>Fix:</strong> strict global lock ordering (breaks circular wait) or avoidance/detection (Module 05).</span><span class="zh">两个及以上进程循环互等对方的 <code>signal()</code> 或解锁（如相反的 <code>wait</code> 顺序）。<strong>解法：</strong>统一全局加锁偏序（破循环等待）或避免/检测（模块 05）。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Starvation</strong> (Indefinite Blocking)</span><span class="zh"><strong>饥饿（无限阻塞）</strong></span></div></td>
+          <td><div class="bi"><span class="en">A suspended process is never removed from a semaphore/mutex waiting queue (e.g., LIFO semaphore queue or Readers'-Preference lock). <strong>Fix:</strong> FIFO waiting queues, fair turnstiles, or <strong>Aging</strong>.</span><span class="zh">挂起进程永不被移出信号量/锁等待队列（如 LIFO 队列或读者优先方案）。<strong>解法：</strong>FIFO 公平队列、排队闸门或<strong>老化</strong>。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Priority Inversion</strong></span><span class="zh"><strong>优先级反转</strong></span></div></td>
+          <td><div class="bi"><span class="en">In \(\ge 3\)-priority systems, high-priority \(H\) blocks on a lock held by low-priority \(L\), while medium-priority \(M\) preempts \(L\) and delays \(H\) indefinitely. <strong>Fix:</strong> <strong>Priority-Inheritance Protocol</strong> temporarily boosts \(L\) to \(H\)'s priority until unlock.</span><span class="zh">在 \(\ge 3\) 级优先级系统中，高优先级 \(H\) 等低优先级 \(L\) 的锁，中优先级 \(M\) 抢占 \(L\) 致 \(H\) 无限受阻。<strong>解法：</strong><strong>优先级继承协议</strong>将 \(L\) 临时提权至 \(H\) 直到释放锁。</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="en">4.7 Classical Synchronization Problems</span><span class="zh">4.7 三大经典同步问题（标准伪代码）</span></h3>
   <h4><span class="en">1. Bounded-Buffer (Producer–Consumer)</span><span class="zh">1. 有界缓冲区（生产者—消费者问题）</span></h4>
   <div class="bi">
     <span class="en">Semaphores: <code>mutex = 1</code> (buffer lock), <code>empty = N</code> (free slots), <code>full = 0</code> (filled slots). <strong>Critical rule:</strong> always acquire the resource semaphore (<code>empty</code>/<code>full</code>) <em>before</em> <code>mutex</code>!</span>
@@ -1826,6 +1933,42 @@ signal(rw_mutex);                    if (read_count == 1) wait(rw_mutex); /* fir
     </table>
   </div>
 
+  <h3><span class="en">6.5 Segmentation vs. Paging &amp; Swapping (Standard vs. Mobile)</span><span class="zh">6.5 分段与分页对比及交换机制（标准 vs 移动端）</span></h3>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%"><span class="en">Dimension</span><span class="zh">对比维度</span></th>
+          <th style="width:41%"><span class="en">Segmentation</span><span class="zh">分段（Segmentation）</span></th>
+          <th style="width:40%"><span class="en">Paging</span><span class="zh">分页（Paging）</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Unit &amp; Visibility</strong></span><span class="zh"><strong>单位与可见性</strong></span></div></td>
+          <td><div class="bi"><span class="en"><strong>Variable-sized logical units</strong> (code, stack, heap, libraries); <em>programmer-visible</em>, natural per-module protection &amp; sharing.</span><span class="zh"><strong>可变长逻辑段</strong>（代码、栈、堆、库）；<em>对程序员可见</em>，天然支持按模块共享与保护。</span></div></td>
+          <td><div class="bi"><span class="en"><strong>Fixed-sized physical chunks</strong> (\(2^n\) B); <em>invisible to programmer</em>, simplifies OS frame management &amp; demand paging.</span><span class="zh"><strong>定长物理块</strong>（\(2^n\) 字节）；<em>对程序员透明</em>，便于 OS 帧管理与请求分页。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Address &amp; Table</strong></span><span class="zh"><strong>地址与硬件表</strong></span></div></td>
+          <td><div class="bi"><span class="en">Logical <code>&lt;segment#, offset&gt;</code> (\(\langle s, d \rangle\)); <strong>Segment Table</strong> stores <code>[base, limit]</code>, checks \(0 \le d &lt; \text{limit}\) (else traps), then computes \(\text{base} + d\).</span><span class="zh">逻辑地址 <code>&lt;段号, 偏移&gt;</code>（\(\langle s, d \rangle\)）；<strong>段表</strong>存 <code>[base, limit]</code>，校验 \(0 \le d &lt; \text{limit}\)（越界陷入）后算 \(\text{base} + d\)。</span></div></td>
+          <td><div class="bi"><span class="en">Bit-split \(\langle p, d \rangle\); <strong>Page Table</strong> maps \(p \to f\) with valid/R-W-X bits (no per-page limit needed); accelerated by TLB.</span><span class="zh">按位切分 \(\langle p, d \rangle\)；<strong>页表</strong>映射 \(p \to f\) 与权限位（等大页无需界限检查），由 TLB 加速。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Fragmentation &amp; Hybrid</strong></span><span class="zh"><strong>碎片与现代演进</strong></span></div></td>
+          <td><div class="bi"><span class="en"><strong>External fragmentation</strong> (no internal). IA-32 used <em>Segmented Paging</em> (logical \(\to\) linear \(\to\) physical); x86-64 flattens segmentation into pure paging.</span><span class="zh">存在<strong>外部碎片</strong>（无内部碎片）。IA-32 采<em>段页式</em>结合；现代 x86-64 已扁平化为纯分页。</span></div></td>
+          <td><div class="bi"><span class="en"><strong>Zero external fragmentation</strong>; modest <strong>internal fragmentation</strong> (avg \(\frac{1}{2}\) page in the last page).</span><span class="zh"><strong>零外部碎片</strong>；仅末页存在少量<strong>内部碎片</strong>（平均半页）。</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4><span class="en">Swapping: Standard vs. Paging vs. Mobile Systems (OSC Ch. 9.5)</span><span class="zh">交换机制：标准交换、分页交换与移动端（OSC 9.5）</span></h4>
+  <ul>
+    <li><div class="bi"><span class="en"><strong>Standard Swapping vs. Swapping with Paging:</strong> <em>Standard swapping</em> moves entire processes between RAM and backing store to oversubscribe memory—too slow for modern OSes. Modern Linux/Windows/macOS use <strong>swapping with paging</strong>, moving only individual inactive pages (page-out / page-in).</span><span class="zh"><strong>标准交换 vs 分页交换：</strong><em>标准交换</em>将整进程换出至后备存储，开销过大已基本淘汰；现代 Linux/Windows/macOS 采<strong>分页交换</strong>，仅按需换入/换出单个不活跃页面。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>Mobile Systems (iOS &amp; Android):</strong> Generally <strong>do NOT support disk swapping</strong> due to limited flash space, <strong>limited flash write endurance (wear-out)</strong>, and low flash–RAM throughput. Instead, <strong>iOS</strong> asks apps to free memory (discarding read-only code pages, never writing modified data to flash, terminating unresponsive apps) + uses <strong>memory compression</strong>; <strong>Android</strong> terminates background apps under pressure after saving their state to flash for fast restart.</span><span class="zh"><strong>移动系统（iOS 与 Android）：</strong>因闪存空间小、<strong>擦写寿命有限（磨损）</strong>及带宽低，通常<strong>不支持外存交换</strong>。<strong>iOS</strong> 要求应用主动释放内存（丢弃只读代码页、脏页绝不写闪存、强杀不配合者）并配合<strong>内存压缩</strong>；<strong>Android</strong> 在内存紧张时将后台状态存入闪存后直接终止进程。</span></div></li>
+  </ul>
+
   <div class="example-box">
     <div class="box-head"><span class="en">Worked Example 6.1 · Paging Bit Math, 2-Level Split &amp; TLB EAT</span><span class="zh">精讲例题 6.1 · 分页地址翻译、二级页表拆分与 TLB 有效访问时间计算</span></div>
     <div class="bi">
@@ -1954,6 +2097,10 @@ signal(rw_mutex);                    if (read_count == 1) wait(rw_mutex); /* fir
       </tbody>
     </table>
   </div>
+  <ul>
+    <li><div class="bi"><span class="en"><strong>Counting-Based Replacement (LFU / MFU, OSC 10.4.6):</strong> Tracks per-page reference counts. <strong>LFU</strong> evicts the smallest count (flaw: heavily used init pages linger forever \(\implies\) mitigated by periodically right-shifting counts for exponential decay); <strong>MFU</strong> evicts the largest count (assuming low-count pages were just loaded). Both are rarely used (costly &amp; poor OPT fit).</span><span class="zh"><strong>基于计数的置换（LFU / MFU，OSC 10.4.6）：</strong>按页维护访问计数。<strong>LFU</strong> 淘汰计数最小页（隐患：初始化高频页长期滞留，须定期右移 1 位做指数衰减）；<strong>MFU</strong> 淘汰计数最大页（假设低计数页刚载入尚未使用）。因开销大且拟合 OPT 差均罕用。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>Page-Buffering Algorithms (OSC 10.4.7):</strong> Maintains (1) a <strong>free-frame pool</strong> so faulting pages load immediately before victim write-out; (2) a <strong>modified-page list</strong> flushed lazily when disk is idle (\(M \leftarrow 0\), keeping victims clean); and (3) old-page tags on free frames so recently evicted pages can be <strong>reclaimed from RAM with zero disk I/O</strong> if reused in time.</span><span class="zh"><strong>页缓冲算法（OSC 10.4.7）：</strong>维护（1）常备<strong>空闲帧池</strong>，缺页时直接载入并先重启进程再异步写回牺牲页；（2）<strong>修改页链表</strong>，趁磁盘空闲刷盘清零 \(M\)；（3）记录空闲帧原页号，若覆写前被再访问则<strong>零磁盘 I/O 原地回收</strong>。</span></div></li>
+  </ul>
 
   <h3><span class="en">7.4 Frame Allocation, Thrashing, Working Set &amp; PFF</span><span class="zh">7.4 帧分配策略、抖动（Thrashing）与控制模型</span></h3>
   <ul>
@@ -1964,7 +2111,13 @@ signal(rw_mutex);                    if (read_count == 1) wait(rw_mutex); /* fir
     <li><div class="bi"><span class="en"><strong>Page-Fault Frequency (PFF):</strong> Directly monitors each process's fault rate against upper and lower bounds: if \(\text{PFF} &gt; \text{upper bound}\), allocate another frame (or swap out a process if no frames free); if \(\text{PFF} &lt; \text{lower bound}\), reclaim an excess frame.</span><span class="zh"><strong>缺页率控制（PFF）：</strong>为进程设定缺页率上下限：高于上限则增配物理帧（无空闲帧时挂起进程）；低于下限则回收多余帧以供他人使用。</span></div></li>
   </ul>
 
-  <h3><span class="en">7.5 Allocating Kernel Memory: Buddy System vs. Slab Allocator</span><span class="zh">7.5 内核内存分配：伙伴系统与 Slab 分配器</span></h3>
+  <h3><span class="en">7.5 Memory-Mapped Files (<code>mmap</code>) &amp; Memory Compression</span><span class="zh">7.5 内存映射文件（<code>mmap</code>）与内存压缩</span></h3>
+  <ul>
+    <li><div class="bi"><span class="en"><strong>Memory-Mapped Files (<code>mmap</code>):</strong> Maps a disk file directly into virtual address space so file I/O becomes regular memory loads/stores (demand-paged into the page cache; flushed lazily or via <code>msync()</code>/<code>munmap()</code>). Eliminates repeated <code>read()</code>/<code>write()</code> copies and enables fast <strong>shared-memory IPC</strong> when multiple processes map the same file.</span><span class="zh"><strong>内存映射文件（<code>mmap</code>）：</strong>将文件直接映射进虚拟地址空间，以普通访存替代频繁 <code>read()</code>/<code>write()</code> 拷贝（按需调入页缓存，延迟或经 <code>msync()</code>/<code>munmap()</code> 刷盘），多进程映射同一文件即可实现高速<strong>共享内存 IPC</strong>。</span></div></li>
+    <li><div class="bi"><span class="en"><strong>Memory Compression (OSC Ch. 10.7):</strong> Mobile/macOS/Windows 10+ alternative to disk paging. Under RAM pressure, the OS compresses several modified LRU frames into one physical frame (e.g., \(3 \to 1\), freeing 2 frames) on a <em>compressed frame list</em>; later access faults and decompresses in RAM—avoiding flash wear and often beating SSD paging (trading parallel CPU cycles for RAM).</span><span class="zh"><strong>内存压缩（OSC 10.7）：</strong>移动端/macOS/Windows 10+ 的磁盘换页替代方案。内存紧张时将多帧 LRU 脏页压缩塞进单个物理帧（如 \(3 \to 1\)，净释放 2 帧）挂入压缩链表；再访问时内存内快速解压，避免闪存磨损且常快于 SSD 换页。</span></div></li>
+  </ul>
+
+  <h3><span class="en">7.6 Allocating Kernel Memory: Buddy System vs. Slab Allocator</span><span class="zh">7.6 内核内存分配：伙伴系统与 Slab 分配器</span></h3>
   <div class="bi">
     <span class="en">Kernel memory differs from user demand paging because the kernel allocates many small structures of varying sizes (PCBs, inodes, semaphores) and certain hardware devices (DMA) require <strong>physically contiguous</strong> memory:</span>
     <span class="zh">内核内存分配与用户态分页不同：一方面需高频分配大量尺寸各异的小内核对象（PCB、inode、信号量），另一方面 DMA 等硬件设备要求<strong>物理地址连续</strong>的内存块：</span>
@@ -1988,6 +2141,45 @@ signal(rw_mutex);                    if (read_count == 1) wait(rw_mutex); /* fir
           <td><strong>Slab Allocator</strong><br><span class="zh">Slab 分配器</span></td>
           <td><div class="bi"><span class="en">Builds dedicated <strong>caches</strong> for each kernel object type (e.g., <code>task_struct</code>, file descriptors). Each cache contains physically contiguous <strong>slabs</strong> partitioned into exact object-sized slots (marked <em>free</em> or <em>used</em>).</span><span class="zh">为每种特定内核对象维护专属<strong>缓存（Cache）</strong>，每个缓存由若干物理连续页组成的 <strong>Slab</strong> 构成，并精确切分为等大对象槽位。</span></div></td>
           <td><div class="bi"><span class="en"><strong>Zero internal fragmentation</strong> (exact object fit) and <strong>instant allocation/freeing</strong> because objects remain pre-initialized in cache without repeated construction/destruction!</span><span class="zh"><strong>零内部碎片</strong>（槽位与对象严丝合缝），且对象预初始化驻留缓存，分配与回收近乎瞬时完成！</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="en">7.7 Virtual Memory Design Issues (OSC Ch. 10.9)</span><span class="zh">7.7 虚拟内存五大设计权衡（OSC 10.9）</span></h3>
+  <div class="formula-box">
+    <div class="f-title"><span class="en">TLB Reach &amp; Prepaging Trade-Off</span><span class="zh">TLB 覆盖率与预调页盈亏公式</span></div>
+    <div class="f-math">\[\text{TLB Reach} = (\text{TLB Entries}) \times (\text{Page Size}), \qquad \text{Prepaging: } s \cdot \alpha \text{ (used)} \;\text{vs.}\; s(1 - \alpha) \text{ (wasted)}\]</div>
+    <div class="f-note"><div class="bi"><span class="en">Goal: fit the working set inside <strong>TLB Reach</strong>. <strong>Prepaging</strong> \(s\) pages pays off iff the cost of \(s \cdot \alpha\) saved demand faults exceeds the wasted I/O of \(s(1 - \alpha)\) unused pages.</span><span class="zh">目标：使进程工作集落入 <strong>TLB 覆盖率</strong>内。<strong>预调页</strong>载入 \(s\) 页仅在省下 \(s \cdot \alpha\) 次缺页的收益大于白读 \(s(1-\alpha)\) 页的开销时划算。</span></div></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:21%"><span class="en">Design Issue</span><span class="zh">设计议题</span></th>
+          <th><span class="en">Trade-Offs &amp; WQE Short-Answer Essentials</span><span class="zh">权衡要点与简答题必背结论</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Prepaging</strong></span><span class="zh"><strong>预调页</strong></span></div></td>
+          <td><div class="bi"><span class="en">Pre-loads predicted pages (e.g., a swapped-out process's saved working set) before access to curb startup fault storms; profitable only when usage fraction \(\alpha \to 1\).</span><span class="zh">提前加载预计访问页（如换出进程的工作集）以抑制初期缺页风暴；仅当使用比例 \(\alpha\) 接近 1 时获益。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Page Size Trade-Off</strong></span><span class="zh"><strong>页面大小权衡</strong></span></div></td>
+          <td><div class="bi"><span class="en"><strong>Larger pages:</strong> smaller page table, lower I/O latency, fewer faults, wider TLB reach. <strong>Smaller pages:</strong> less internal fragmentation (\(\frac{1}{2}\) page avg) and finer locality resolution. Historical trend favors larger/multiple sizes.</span><span class="zh"><strong>大页：</strong>页表小、I/O 寻道摊薄、缺页少、TLB 覆盖广；<strong>小页：</strong>内部碎片小（平均半页）、局部性更精细。现代趋势偏向大页与多页尺寸。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>TLB Reach</strong></span><span class="zh"><strong>TLB 覆盖率</strong></span></div></td>
+          <td><div class="bi"><span class="en">Virtual memory addressable via TLB without page-table walks. Since enlarging associative TLB entries is costly/power-hungry, modern CPUs boost reach via <strong>larger or multiple page sizes</strong> (e.g., 4 KB + 2 MB / 1 GB <em>huge pages</em>).</span><span class="zh">TLB 直接覆盖的虚存容量。扩容相联 TLB 表项昂贵耗电，现代架构主要通过支持<strong>更大页或多页尺寸</strong>（如 4 KB + 2 MB/1 GB <em>大页</em>）倍增覆盖率。</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>Program Structure</strong></span><span class="zh"><strong>程序结构与访问序</strong></span></div></td>
+          <td><div class="bi"><span class="en">C/C++ stores <code>int A[128][128]</code> in <strong>row-major order</strong> (1 row = 1 page if page = 512 B): <strong>row-major</strong> loop incurs <strong>128 faults</strong>, whereas <strong>column-major</strong> loop (with \(&lt; 128\) frames) incurs up to <strong>\(128 \times 128 = 16{,}384\) faults</strong>! (Stacks beat hash tables in locality.)</span><span class="zh">C/C++ 数组 <code>int A[128][128]</code> 按<strong>行主序</strong>存储（每行占 1 页）：<strong>按行遍历</strong>仅 <strong>128 次缺页</strong>，帧数不足 128 时<strong>按列遍历</strong>高达 <strong>\(16{,}384\) 次缺页</strong>（128 倍差距）！</span></div></td>
+        </tr>
+        <tr>
+          <td><div class="bi"><span class="en"><strong>I/O Interlock (Pinning)</strong></span><span class="zh"><strong>I/O 互锁（锁页）</strong></span></div></td>
+          <td><div class="bi"><span class="en">Prevents <strong>DMA</strong> buffer frames from being evicted mid-transfer (which would overwrite another process's newly assigned frame!). <strong>Fixes:</strong> (1) perform I/O via pinned <em>kernel buffers</em>, or (2) set a per-frame <strong>lock (pin) bit</strong> so replacement skips it until DMA completes.</span><span class="zh">防止正在进行 <strong>DMA 传输</strong>的帧中途被换出（否则 DMA 会错写新进程内存！）。<strong>解法：</strong>（1）经由常驻<em>内核缓冲区</em>中转 I/O；（2）置位物理帧<strong>锁定位（Pin Bit）</strong>使置换跳过直至 DMA 完成。</span></div></td>
         </tr>
       </tbody>
     </table>
